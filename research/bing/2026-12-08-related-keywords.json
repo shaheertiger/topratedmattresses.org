@@ -4367,5 +4367,350 @@
     "broad": 18
    }
   ]
+ },
+ "queen-size-bed-dimensions": {
+  "seed": "queen size bed dimensions",
+  "related": [
+   {
+    "q": "queen size bed dimensions",
+    "imp": 5001,
+    "broad": 5362
+   },
+   {
+    "q": "queen size mattress",
+    "imp": 3937,
+    "broad": 6671
+   },
+   {
+    "q": "queen bed dimensions",
+    "imp": 3746,
+    "broad": 4051
+   },
+   {
+    "q": "queen bed size",
+    "imp": 2439,
+    "broad": 3007
+   },
+   {
+    "q": "queen size bed",
+    "imp": 2043,
+    "broad": 13991
+   },
+   {
+    "q": "how wide is a queen bed",
+    "imp": 1874,
+    "broad": 1874
+   },
+   {
+    "q": "queen mattress dimensions",
+    "imp": 1812,
+    "broad": 1812
+   },
+   {
+    "q": "queen mattress size",
+    "imp": 1732,
+    "broad": 1835
+   },
+   {
+    "q": "queen size mattress dimensions",
+    "imp": 1433,
+    "broad": 1448
+   },
+   {
+    "q": "dimensions of a queen bed",
+    "imp": 927,
+    "broad": 1700
+   },
+   {
+    "q": "size of queen bed",
+    "imp": 915,
+    "broad": 915
+   },
+   {
+    "q": "what are the dimensions of a queen bed",
+    "imp": 773,
+    "broad": 773
+   },
+   {
+    "q": "how big is a queen size bed",
+    "imp": 723,
+    "broad": 723
+   },
+   {
+    "q": "what size is a queen bed",
+    "imp": 650,
+    "broad": 650
+   },
+   {
+    "q": "size of a queen bed",
+    "imp": 526,
+    "broad": 899
+   }
+  ]
+ },
+ "king-size-bed-dimensions": {
+  "seed": "king size bed dimensions",
+  "related": [
+   {
+    "q": "king size",
+    "imp": 7287,
+    "broad": 58900
+   },
+   {
+    "q": "king size mattress",
+    "imp": 4989,
+    "broad": 8418
+   },
+   {
+    "q": "king size bed dimensions",
+    "imp": 4308,
+    "broad": 4854
+   },
+   {
+    "q": "king size bed",
+    "imp": 3531,
+    "broad": 19528
+   },
+   {
+    "q": "king bed dimensions",
+    "imp": 2450,
+    "broad": 2892
+   },
+   {
+    "q": "mattress deals king size",
+    "imp": 1420,
+    "broad": 1426
+   },
+   {
+    "q": "king bed size",
+    "imp": 1356,
+    "broad": 2345
+   },
+   {
+    "q": "king size mattress dimensions",
+    "imp": 1295,
+    "broad": 1295
+   },
+   {
+    "q": "king mattress dimensions",
+    "imp": 997,
+    "broad": 1042
+   },
+   {
+    "q": "king mattress size",
+    "imp": 913,
+    "broad": 1180
+   },
+   {
+    "q": "split king adjustable bed",
+    "imp": 690,
+    "broad": 713
+   },
+   {
+    "q": "king size beds",
+    "imp": 679,
+    "broad": 782
+   },
+   {
+    "q": "california king bed size",
+    "imp": 565,
+    "broad": 565
+   },
+   {
+    "q": "how wide is a king size bed",
+    "imp": 556,
+    "broad": 556
+   },
+   {
+    "q": "best king size mattress",
+    "imp": 545,
+    "broad": 597
+   }
+  ]
+ },
+ "full-size-bed-dimensions": {
+  "seed": "full size bed dimensions",
+  "related": [
+   {
+    "q": "full size mattress",
+    "imp": 5191,
+    "broad": 8154
+   },
+   {
+    "q": "full size bed dimensions",
+    "imp": 3280,
+    "broad": 3343
+   },
+   {
+    "q": "full size bed",
+    "imp": 2841,
+    "broad": 12908
+   },
+   {
+    "q": "full size mattress dimensions",
+    "imp": 2086,
+    "broad": 2114
+   },
+   {
+    "q": "full mattress size",
+    "imp": 957,
+    "broad": 957
+   },
+   {
+    "q": "double bed size",
+    "imp": 801,
+    "broad": 877
+   },
+   {
+    "q": "full mattress dimensions",
+    "imp": 625,
+    "broad": 625
+   },
+   {
+    "q": "mattress deals full size",
+    "imp": 581,
+    "broad": 581
+   },
+   {
+    "q": "what are the dimensions of a full size bed",
+    "imp": 572,
+    "broad": 572
+   },
+   {
+    "q": "full size beds",
+    "imp": 516,
+    "broad": 516
+   },
+   {
+    "q": "dimensions of a full size bed",
+    "imp": 498,
+    "broad": 498
+   },
+   {
+    "q": "how big is a full size bed",
+    "imp": 495,
+    "broad": 495
+   },
+   {
+    "q": "full size bed measurements",
+    "imp": 489,
+    "broad": 489
+   },
+   {
+    "q": "full size box spring",
+    "imp": 463,
+    "broad": 463
+   },
+   {
+    "q": "how wide is a full size bed",
+    "imp": 448,
+    "broad": 448
+   }
+  ]
+ },
+ "twin-bed-dimensions": {
+  "seed": "twin bed dimensions",
+  "related": [
+   {
+    "q": "twin bed size",
+    "imp": 2018,
+    "broad": 2169
+   },
+   {
+    "q": "twin mattress size",
+    "imp": 1900,
+    "broad": 1943
+   },
+   {
+    "q": "twin bed dimensions",
+    "imp": 1811,
+    "broad": 1811
+   },
+   {
+    "q": "twin size mattress",
+    "imp": 1510,
+    "broad": 2216
+   },
+   {
+    "q": "twin size bed",
+    "imp": 1288,
+    "broad": 2889
+   },
+   {
+    "q": "twin size bed dimensions",
+    "imp": 1187,
+    "broad": 1187
+   },
+   {
+    "q": "twin mattress dimensions",
+    "imp": 1029,
+    "broad": 1029
+   },
+   {
+    "q": "twin size mattress dimensions",
+    "imp": 536,
+    "broad": 536
+   },
+   {
+    "q": "size of twin bed",
+    "imp": 486,
+    "broad": 486
+   },
+   {
+    "q": "what size is a twin bed",
+    "imp": 398,
+    "broad": 398
+   },
+   {
+    "q": "dimensions of a twin bed",
+    "imp": 337,
+    "broad": 670
+   },
+   {
+    "q": "what are the dimensions of a twin bed",
+    "imp": 333,
+    "broad": 333
+   },
+   {
+    "q": "size of a twin bed",
+    "imp": 326,
+    "broad": 384
+   },
+   {
+    "q": "size of twin mattress",
+    "imp": 293,
+    "broad": 293
+   },
+   {
+    "q": "what size is a twin mattress",
+    "imp": 207,
+    "broad": 207
+   }
+  ]
+ },
+ "mattress-pad-vs-topper": {
+  "seed": "mattress pad vs topper",
+  "related": [
+   {
+    "q": "mattress topper",
+    "imp": 6636,
+    "broad": 42640
+   },
+   {
+    "q": "mattress toppers",
+    "imp": 1986,
+    "broad": 9574
+   },
+   {
+    "q": "mattress pad",
+    "imp": 1467,
+    "broad": 5405
+   },
+   {
+    "q": "heated mattress pad",
+    "imp": 1392,
+    "broad": 2337
+   }
+  ]
  }
 }

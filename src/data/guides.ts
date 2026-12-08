@@ -50,6 +50,10 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     guides: [
       { title: "Twin vs Twin XL", description: "A twin is 38 by 75 inches and a twin XL is 38 by 80: same width, 5 inches longer. Pick a twin XL for teens, dorms and anyone taller than about 5 feet 10.", badge: "Size Guide", url: '/twin-vs-twin-xl/' },
       { title: "California King vs King", description: "A king is 76 by 80 inches and a California king is 72 by 84. The king is 4 inches wider; the Cal king is 4 inches longer. Pick by height and room shape.", badge: "Comparison", url: '/california-king-vs-king/' },
+      { title: "Queen Size Bed Dimensions", description: "A queen is 60 by 80 inches (152 x 203 cm): 30 inches per person for two. Queen vs full and king, room size, frames, sheets and the Olympic and split queens.", badge: "Size Guide", url: '/queen-size-bed-dimensions/' },
+      { title: "King Size Bed Dimensions", description: "A king is 76 by 80 inches (193 x 203 cm), giving two sleepers 38 inches each. King vs queen and California king, split kings, room size, frames and sheets.", badge: "Size Guide", url: '/king-size-bed-dimensions/' },
+      { title: "Full Size Bed Dimensions", description: "A full (double) is 54 by 75 inches (137 x 191 cm): roomy for one adult, tight for two. Full vs twin and queen, full XL, room size, frames and sheets.", badge: "Size Guide", url: '/full-size-bed-dimensions/' },
+      { title: "Twin Bed Dimensions", description: "A twin is 38 by 75 inches (97 x 191 cm), the usual first bed after a crib. Twin vs twin XL and full, bunk bed thickness rules, room size, frames and sheets.", badge: "Size Guide", url: '/twin-bed-dimensions/' },
     ],
   },
   {
@@ -60,6 +64,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       { title: "How to Fix a Sagging Mattress", description: "Check the base, rotate the mattress, add plywood or a firm topper, and file a warranty claim if the dip is deep. Past about 1.5 inches, replacement is best.", badge: "How-To", url: '/how-to-fix-a-sagging-mattress/' },
       { title: "How to Clean a Mattress", description: "To clean a mattress, vacuum it, blot stains with mild soap or enzyme cleaner, leave baking soda on for 4+ hours, then let it dry fully before making the bed.", badge: "How-To", url: '/how-to-clean-a-mattress/' },
       { title: "Do Mattress Toppers Work?", description: "Yes, for comfort: a 2 to 3 inch topper can soften a firm bed and ease pressure points. No topper fixes sagging or a worn-out mattress. Here's how to choose one.", badge: "Explainer", url: '/do-mattress-toppers-work/' },
+      { title: "Mattress Pad vs Topper", description: "A topper (2 to 4 inches) changes how firm your bed feels; a pad (under 2 inches) adds light softness and washable protection. Which one you need, and when neither helps.", badge: "Comparison", url: '/mattress-pad-vs-topper/' },
       { title: "Do You Need a Mattress Protector?", description: "Yes for most people: a $30 to $100 mattress protector blocks spills, sweat and allergens and helps keep your warranty valid. See the types and how to choose.", badge: "Explainer", url: '/do-you-need-a-mattress-protector/' },
       { title: "Do You Need a Box Spring?", description: "Most foam and hybrid mattresses do not need a box spring: any solid or slatted base with gaps under about 3 inches works. Traditional innersprings may need one.", badge: "Explainer", url: '/do-you-need-a-box-spring/' },
       { title: "When to Buy a Mattress", description: "The best time to buy a mattress is a holiday sale: Presidents Day, Memorial Day, July 4, Labor Day or Black Friday. See the calendar and what a good price is.", badge: "Buying Guide", url: '/when-to-buy-a-mattress/' },

@@ -1,0 +1,922 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Mattress Sizes and Dimensions",
+    "url": "/mattress-sizes/"
+  },
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "How Much Does a Mattress Cost?",
+    "url": "/how-much-does-a-mattress-cost/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Full Size Bed Dimensions (2026): 54 x 75 Inches Explained";
+const description =
+  "A full size bed is 54 inches wide and 75 inches long (137 x 191 cm). See full vs twin and queen, full XL, room size, frame and sheet sizes, and who it fits.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Full Size Bed Dimensions",
+          item: "https://www.topratedmattresses.org/full-size-bed-dimensions/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What are the dimensions of a full size bed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A full mattress is 54 inches wide and 75 inches long, which is 4 feet 6 inches by 6 feet 3 inches or about 137 by 191 centimeters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a full the same as a double?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Full and double are two names for the same 54 by 75 inch mattress."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a full and a queen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A queen is 60 by 80 inches, 6 inches wider and 5 inches longer than a full. A queen suits couples and tall sleepers; a full suits one adult."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can two adults sleep on a full size bed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, but each person gets only 27 inches of width. Many couples find it cramped and prefer a queen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much bigger is a full than a twin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A full is 16 inches wider than a twin at the same 75-inch length, about 42 percent more surface."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What size room do you need for a full bed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 9.5 by 10.5 feet gives comfortable walkways, and a full fits well in a 10 by 10 foot bedroom."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are full size mattress dimensions in cm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 137 centimeters wide by 191 centimeters long."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "full size bed dimensions",
+      "full size mattress dimensions",
+      "full size bed",
+      "full size mattress",
+      "double bed size",
+      "full xl"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Top Rated Mattresses",
+    link: "/top-rated-mattresses/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Size Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Full Size Bed <span class="text-[#38BDF8]">Dimensions</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A full, or double, is 54 by 75 inches. Here is who it fits, how it compares with a twin and a queen, and the room, frame and sheet sizes it needs.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#dimensions"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See the Dimensions
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#dimensions" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Full Dimensions</a>
+          <a href="#who" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Who a Full Fits</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Full vs Twin vs Queen</a>
+          <a href="#upgrade" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Full or Queen?</a>
+          <a href="#fullxl" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Full XL and Variants</a>
+          <a href="#room" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Room Size</a>
+          <a href="#frames" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Frames and Box Springs</a>
+          <a href="#bedding" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Sheets and Comforters</a>
+          <a href="#weight" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Full Mattress Weight</a>
+          <a href="#choosing" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Choosing a Full Mattress</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          A full size bed is 54 inches wide and 75 inches long, or about 137 by 191 centimeters. It is also called a double. A full gives one adult plenty of room, but it is tight for two and, at 75 inches long, short for anyone over about 5 feet 10 inches. This guide covers full dimensions in every unit, how a full compares with a twin and a queen, the full XL, and the room, frame and bedding sizes you need. For every other size, see our <a href="/mattress-sizes/">mattress sizes and dimensions chart</a>.
+        </p>
+
+        <TopPick />
+
+        <div id="dimensions" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Full Size Bed Dimensions in Inches, Feet and Centimeters
+          </h2>
+
+          <p>
+            A full size bed is 54 inches wide and 75 inches long. That is 4 feet 6 inches by 6 feet 3 inches, or about 137 by 191 centimeters. A full is also called a double, and the two names mean the same mattress. It sits between the twin and the queen on our <a href="/mattress-sizes/">mattress sizes chart</a>: 16 inches wider than a twin and 6 inches narrower than a queen.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Measurement</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Inches</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feet</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Centimeters</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Width</td>
+                    <td class="px-4 py-4 text-gray-700">54 in</td>
+                    <td class="px-4 py-4 text-gray-700">4 ft 6 in</td>
+                    <td class="px-4 py-4 text-gray-700">137 cm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Length</td>
+                    <td class="px-4 py-4 text-gray-700">75 in</td>
+                    <td class="px-4 py-4 text-gray-700">6 ft 3 in</td>
+                    <td class="px-4 py-4 text-gray-700">191 cm</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Surface area</td>
+                    <td class="px-4 py-4 text-gray-700">4,050 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">28.1 sq ft</td>
+                    <td class="px-4 py-4 text-gray-700">2.6 sq m</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Width per person (two sleepers)</td>
+                    <td class="px-4 py-4 text-gray-700">27 in</td>
+                    <td class="px-4 py-4 text-gray-700">2 ft 3 in</td>
+                    <td class="px-4 py-4 text-gray-700">69 cm</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Typical mattress height</td>
+                    <td class="px-4 py-4 text-gray-700">8 to 14 in</td>
+                    <td class="px-4 py-4 text-gray-700"></td>
+                    <td class="px-4 py-4 text-gray-700">20 to 36 cm</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">Full Size at a Glance</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">54 x 75</p>
+                <p class="text-gray-400 text-xs mt-1">Inches, width by length</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">137 x 191</p>
+                <p class="text-gray-400 text-xs mt-1">Centimeters</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">4,050</p>
+                <p class="text-gray-400 text-xs mt-1">Square inches of sleep surface</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">6 ft 3 in</p>
+                <p class="text-gray-400 text-xs mt-1">Length, same as a twin</p>
+              </div>
+            </div>
+          </div>
+
+          <p>
+            The full is the same length as a twin, 75 inches, which is the most important thing to know about it. It is plenty wide for one adult, but at 6 feet 3 inches long it is short for anyone over about 5 feet 10 inches, whose feet may hang near or over the end.
+          </p>
+
+          <p>
+            Real mattresses vary a little. Boxed foam and hybrid fulls may expand to an inch less than 54 by 75, and some pillow tops run slightly large. Check the spec sheet if the mattress must fit an exact frame, a daybed or a built-in.
+          </p>
+        </div>
+
+        <div id="who" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. Who a Full Bed Fits
+          </h2>
+
+          <p>
+            A full is best for one adult. At 54 inches wide, a single sleeper has room to turn over, stretch out and sleep on their side with their knees bent, which is hard on a 38-inch twin. It is a common choice for teenagers, single adults in apartments, guest rooms and smaller bedrooms.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Can two adults sleep on a full?</h3>
+
+          <p>
+            They can, but it is tight. Two people on a full each get 27 inches of width, a little less than a crib mattress is wide. Many couples manage for a while, especially if both are slim and sleep still, but most find a queen's extra 6 inches of width, and 5 inches of length, a real improvement. If you share a bed most nights, a queen is usually the better buy.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Full for teens and kids</h3>
+
+          <p>
+            A full is a popular upgrade from a twin for older children and teens, because it gives them room to grow sideways. But a full is no longer than a twin, so a tall teen may be better off in a twin XL, which is 80 inches long, or a queen. Our <a href="/twin-bed-dimensions/">twin bed dimensions guide</a> and <a href="/twin-vs-twin-xl/">twin vs twin XL comparison</a> cover those options.
+          </p>
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Full vs Twin vs Queen: How the Sizes Compare
+          </h2>
+
+          <p>
+            Most people choosing a full are weighing it against a twin or a queen. Here is how the three compare.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Inches (W x L)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Surface area</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Minimum room</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin</td>
+                    <td class="px-4 py-4 text-gray-700">38 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">2,850 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">Kids, bunk beds</td>
+                    <td class="px-4 py-4 text-gray-700">About 7 x 10 ft</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin XL</td>
+                    <td class="px-4 py-4 text-gray-700">38 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">3,040 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">Dorms, tall teens</td>
+                    <td class="px-4 py-4 text-gray-700">About 7 x 10 ft</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full</td>
+                    <td class="px-4 py-4 text-gray-700">54 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">4,050 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">One adult, guest rooms</td>
+                    <td class="px-4 py-4 text-gray-700">About 9.5 x 10.5 ft</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full XL</td>
+                    <td class="px-4 py-4 text-gray-700">54 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">4,320 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">Tall single adults</td>
+                    <td class="px-4 py-4 text-gray-700">About 9.5 x 11 ft</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen</td>
+                    <td class="px-4 py-4 text-gray-700">60 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">4,800 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">Couples</td>
+                    <td class="px-4 py-4 text-gray-700">About 10 x 10 ft</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A full has about 42 percent more surface than a twin, almost all of it in width. A queen has about 18 percent more than a full, split between 6 inches of width and 5 inches of length. If you are 5 feet 10 or taller, that extra length is the main reason to choose a queen over a full.
+          </p>
+
+          <p>
+            Price also climbs by size. A full typically costs 10 to 20 percent less than the same model in a queen and 15 to 25 percent more than the twin. Our guide to <a href="/how-much-does-a-mattress-cost/">how much a mattress costs</a> lists typical prices by type, and our <a href="/queen-size-bed-dimensions/">queen size bed dimensions guide</a> covers the next size up.
+          </p>
+        </div>
+
+        <div id="upgrade" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Full or Queen: Which Should You Buy?
+          </h2>
+
+          <p>
+            This is the most common question about the full, and the answer usually comes down to three things: how many people sleep in the bed, how tall they are, and how big the room is.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Your situation</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Better choice</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">One adult, under 5 ft 10, room under 10 ft wide</td>
+                    <td class="px-4 py-4 text-gray-700">Full</td>
+                    <td class="px-4 py-4 text-gray-700">Plenty of width, saves floor space and money</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">One adult, 5 ft 10 or taller</td>
+                    <td class="px-4 py-4 text-gray-700">Queen</td>
+                    <td class="px-4 py-4 text-gray-700">5 more inches of length</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Couple sharing most nights</td>
+                    <td class="px-4 py-4 text-gray-700">Queen</td>
+                    <td class="px-4 py-4 text-gray-700">30 inches each instead of 27</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Guest room used a few nights a year</td>
+                    <td class="px-4 py-4 text-gray-700">Full</td>
+                    <td class="px-4 py-4 text-gray-700">Cheaper, fits smaller rooms</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Teen who is still growing</td>
+                    <td class="px-4 py-4 text-gray-700">Queen or twin XL</td>
+                    <td class="px-4 py-4 text-gray-700">Length to grow into</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Studio apartment</td>
+                    <td class="px-4 py-4 text-gray-700">Full</td>
+                    <td class="px-4 py-4 text-gray-700">Leaves room for a sofa and table</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The price gap between a full and a queen is usually small, often $100 to $200 for the same model, and queen sheets are just as cheap and easy to find. So if the room can take a queen, many buyers find the extra size worth it, especially for a bed they will sleep on every night for the better part of a decade.
+          </p>
+
+          <p>
+            Where a full clearly wins is in small rooms. Six inches of width does not sound like much, but in a 9-foot-wide bedroom it can be the difference between walkways on both sides of the bed and pushing the bed against the wall. A full also suits a room that doubles as an office or a nursery, where floor space is worth more than bed space.
+          </p>
+
+          <p>
+            If you are moving up from a twin, a full will feel spacious for one person. If you are moving down from a queen, for a smaller apartment, expect the bed to feel noticeably narrower when you share it, and consider whether a queen could still fit with a smaller nightstand or a wall-mounted shelf instead.
+          </p>
+        </div>
+
+        <div id="fullxl" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Full XL, Three-Quarter and Other Full Variants
+          </h2>
+
+          <p>
+            There are a few less common variants of the full size. Like most nonstandard sizes, their sheets and frames can be hard to find.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Variant</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Inches (W x L)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it is for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Availability</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full (double)</td>
+                    <td class="px-4 py-4 text-gray-700">54 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">Most buyers</td>
+                    <td class="px-4 py-4 text-gray-700">Every brand</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full XL</td>
+                    <td class="px-4 py-4 text-gray-700">54 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">Tall single sleepers</td>
+                    <td class="px-4 py-4 text-gray-700">Some brands; special sheets</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Three-quarter</td>
+                    <td class="px-4 py-4 text-gray-700">48 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">Antique and vintage frames</td>
+                    <td class="px-4 py-4 text-gray-700">Specialists only</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">RV full (short full)</td>
+                    <td class="px-4 py-4 text-gray-700">53 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">RVs and campers</td>
+                    <td class="px-4 py-4 text-gray-700">RV specialists</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The full XL adds 5 inches of length, making it long enough for tall adults while staying narrower than a queen. It is a sensible size for a tall single person in a small room, but full XL sheets are uncommon, so many people in that situation choose a queen instead, which costs little more and has much easier bedding.
+          </p>
+
+          <p>
+            The three-quarter size is mainly found on antique beds. If you have inherited a vintage frame and a standard full will not fit, measure it: it may be a three-quarter, and you will need a mattress made to that size.
+          </p>
+        </div>
+
+        <div id="room" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. What Size Room Does a Full Bed Need?
+          </h2>
+
+          <p>
+            A full fits in a room of about 9 feet 6 inches by 10 feet 6 inches with comfortable walkways, and it is a good size for bedrooms of 10 by 10 feet or a little smaller. The mattress is 4 feet 6 inches wide, so with 30-inch walkways on both sides the bed and walkways take about 9 feet 6 inches of width.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Room size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Full fit</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What else fits</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">8 x 10 ft</td>
+                    <td class="px-4 py-4 text-gray-700">Tight</td>
+                    <td class="px-4 py-4 text-gray-700">Bed against a wall, one walkway</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">9 x 10 ft</td>
+                    <td class="px-4 py-4 text-gray-700">Comfortable for one</td>
+                    <td class="px-4 py-4 text-gray-700">One nightstand, small dresser</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">10 x 10 ft</td>
+                    <td class="px-4 py-4 text-gray-700">Comfortable</td>
+                    <td class="px-4 py-4 text-gray-700">Two nightstands</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">10 x 12 ft and up</td>
+                    <td class="px-4 py-4 text-gray-700">Roomy</td>
+                    <td class="px-4 py-4 text-gray-700">Nightstands, dresser and a desk</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            In a small room, putting one long side of the bed against a wall saves about 30 inches of width, which can make a full fit where a queen would not. That works well for one sleeper; for two, the person on the wall side has to climb over. Mark out the mattress plus a few inches for the frame with painter's tape before you buy.
+          </p>
+        </div>
+
+        <div id="frames" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Full Bed Frame and Box Spring Dimensions
+          </h2>
+
+          <p>
+            A full frame is built for a 54 by 75 inch mattress. Outside dimensions range from about 55 by 76 inches for a basic metal frame to 62 by 90 inches or more for an upholstered or sleigh bed with a headboard.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Frame type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical outside size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Basic metal frame</td>
+                    <td class="px-4 py-4 text-gray-700">About 55 x 76 to 56 x 77 in</td>
+                    <td class="px-4 py-4 text-gray-700">Usually needs a box spring</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Platform bed</td>
+                    <td class="px-4 py-4 text-gray-700">About 56 x 78 to 60 x 82 in</td>
+                    <td class="px-4 py-4 text-gray-700">Slats or a solid deck</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Upholstered bed</td>
+                    <td class="px-4 py-4 text-gray-700">About 58 x 80 to 62 x 86 in</td>
+                    <td class="px-4 py-4 text-gray-700">Headboard adds length</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Daybed (full)</td>
+                    <td class="px-4 py-4 text-gray-700">About 57 x 78 in</td>
+                    <td class="px-4 py-4 text-gray-700">Check it accepts a full, not a twin</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Full box springs and foundations measure 54 by 75 inches. Most foam and hybrid fulls do not need a box spring, just a firm, flat base with slats no more than about 3 inches apart. Our guide on <a href="/do-you-need-a-box-spring/">whether you need a box spring</a> explains what each mattress type needs and what to check in the warranty.
+          </p>
+
+          <p>
+            Be careful with bunk beds and daybeds. Many twin-over-full bunk beds and some daybeds are built for a thin mattress, often 6 to 8 inches. A thick hybrid can raise the sleeper above the guardrail on a top bunk, which is a safety issue, so follow the bunk maker's maximum mattress height.
+          </p>
+        </div>
+
+        <div id="bedding" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Full Sheet, Comforter and Duvet Sizes
+          </h2>
+
+          <p>
+            Full bedding is common and inexpensive. Some bedding is sold as full/queen, which works for both sizes on top, but fitted sheets must match the mattress exactly.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Item</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical size (inches)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to check</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Fitted sheet</td>
+                    <td class="px-4 py-4 text-gray-700">54 x 75, with a 12 to 16 in pocket</td>
+                    <td class="px-4 py-4 text-gray-700">Never use a queen fitted sheet</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Flat sheet</td>
+                    <td class="px-4 py-4 text-gray-700">About 81 x 96</td>
+                    <td class="px-4 py-4 text-gray-700">Full/queen flat sheets also work</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Comforter or duvet</td>
+                    <td class="px-4 py-4 text-gray-700">About 80 to 88 x 86 to 90</td>
+                    <td class="px-4 py-4 text-gray-700">Full/queen sizes drape more</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pillows</td>
+                    <td class="px-4 py-4 text-gray-700">Two 20 x 26 standard</td>
+                    <td class="px-4 py-4 text-gray-700">Two standard pillows fit across</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A full/queen comforter is sized for a queen, so on a full it hangs further over the sides, which many people prefer. Fitted sheets are different: a queen fitted sheet is 6 inches wider and 5 inches longer and will bunch and slip on a full. Pair the sheets with a fitted <a href="/do-you-need-a-mattress-protector/">mattress protector</a> to keep the mattress clean and the warranty valid.
+          </p>
+        </div>
+
+        <div id="weight" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. How Much Does a Full Mattress Weigh?
+          </h2>
+
+          <p>
+            A full mattress usually weighs between about 40 and 120 pounds. All-foam fulls weigh about 40 to 70 pounds, hybrids about 70 to 100 pounds, and natural latex fulls about 85 to 120 pounds.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical full weight</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Moving tip</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">40 to 70 lb</td>
+                    <td class="px-4 py-4 text-gray-700">One strong person, two is easier</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">70 to 100 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Two people</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Innerspring</td>
+                    <td class="px-4 py-4 text-gray-700">50 to 80 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Keep upright through doors</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">85 to 120 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Two people; do not fold</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A full is the smallest mattress size that most adults sleep on for years, so durability matters. Higher-density foam and well-made coils last longer; our guide to <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a> shows typical lifespans by type.
+          </p>
+        </div>
+
+        <div id="choosing" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. How to Choose a Full Mattress
+          </h2>
+
+          <p>
+            Start with who will sleep on it. For a single adult, choose firmness by sleep position: softer for side sleepers, medium-firm for back sleepers, firmer for stomach sleepers. Our picks for the <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a> all come in a full. Our <a href="/mattress-firmness-scale/">mattress firmness scale</a> explains the numbers brands use. For a guest room, a medium to medium-firm bed suits the widest range of visitors.
+          </p>
+
+          <p>
+            Next, think about budget. Fulls are often bought for guest rooms and kids' rooms, where a mid-priced all-foam bed is a sensible choice. For an adult's main bed, a hybrid often sleeps cooler and has stronger edges, which matters more on a narrower bed where you use the whole surface. Most of our <a href="/top-rated-mattresses/">top rated mattresses</a> come in a full, at a lower price than the queen.
+          </p>
+
+          <p>
+            Finally, confirm the trial and warranty. Even a budget full should have at least a 100-night trial and a 10-year warranty. If you are still deciding between a full and another size, our <a href="/mattress-sizes/">mattress size guide</a> compares all of them, and our <a href="/top-rated-mattresses/">top rated mattresses of 2026</a> list the price of each pick.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Quick Answer</p>
+            <p class="text-xl font-bold text-white mb-3">A full is 54 x 75 inches.</p>
+            <p class="text-gray-300 leading-relaxed m-0">That is 4 feet 6 inches by 6 feet 3 inches, or about 137 by 191 cm. It suits one adult, is tight for two, and is the same length as a twin, so sleepers over about 5 foot 10 should consider a queen.</p>
+          </div>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            11. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying a Full for a Tall Adult</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A full is 75 inches long, the same as a twin. Anyone over about 5 feet 10 is better on a queen or a full XL.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Expecting a Full to Fit Two Comfortably</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Each person gets 27 inches. Couples who share most nights usually prefer a queen.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using Queen Fitted Sheets</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Full/queen comforters work on both, but a queen fitted sheet will slip on a full.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring Bunk Bed Height Limits</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A thick mattress on a top bunk can raise the sleeper above the guardrail. Follow the maker's limit.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying a Full XL Without Checking Sheets</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Full XL bedding is rare. For a tall single sleeper, a queen is often easier.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            12. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What are the dimensions of a full size bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A full mattress is 54 inches wide and 75 inches long, which is 4 feet 6 inches by 6 feet 3 inches or about 137 by 191 centimeters.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a full the same as a double?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes. Full and double are two names for the same 54 by 75 inch mattress.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the difference between a full and a queen?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A queen is 60 by 80 inches, 6 inches wider and 5 inches longer than a full. A queen suits couples and tall sleepers; a full suits one adult.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can two adults sleep on a full size bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, but each person gets only 27 inches of width. Many couples find it cramped and prefer a queen.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How much bigger is a full than a twin?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A full is 16 inches wider than a twin at the same 75-inch length, about 42 percent more surface.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What size room do you need for a full bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                About 9.5 by 10.5 feet gives comfortable walkways, and a full fits well in a 10 by 10 foot bedroom.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What are full size mattress dimensions in cm?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                About 137 centimeters wide by 191 centimeters long.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Size Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/mattress-sizes/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Size Chart</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress Sizes and Dimensions</h3>
+              <p class="text-gray-500 text-sm mt-2">Every US mattress size in inches and centimeters.</p>
+            </a>
+            <a href="/queen-size-bed-dimensions/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Size Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Queen Size Bed Dimensions</h3>
+              <p class="text-gray-500 text-sm mt-2">60 by 80 inches, the next size up.</p>
+            </a>
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Eight picks for every sleeper and budget.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            A full size bed is 54 by 75 inches, or 4 feet 6 inches by 6 feet 3 inches. It is a good bed for one adult, a teen or a guest room, and it fits in a 10 by 10 foot room. It is tight for two, and the same length as a twin, so tall sleepers and couples are usually better off with a queen.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Compare every size on our <a href="/mattress-sizes/">mattress sizes chart</a>, then pick the bed itself from our <a href="/top-rated-mattresses/">top rated mattresses</a>.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

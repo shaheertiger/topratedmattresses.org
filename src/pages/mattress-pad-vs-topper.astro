@@ -1,0 +1,785 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Do Mattress Toppers Work?",
+    "url": "/do-mattress-toppers-work/"
+  },
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "Do You Need a Mattress Protector?",
+    "url": "/do-you-need-a-mattress-protector/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Mattress Pad vs Topper: Which Is Better in 2026?";
+const description =
+  "A mattress topper (2 to 4 inches) changes how your bed feels; a mattress pad (under 2 inches) adds light softness and protection. Here is which one you need.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Mattress Pad vs Topper",
+          item: "https://www.topratedmattresses.org/mattress-pad-vs-topper/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What is the difference between a mattress pad and a mattress topper?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A topper is 2 to 4 inches thick and changes how firm the bed feels. A pad is under about 2 inches, fits like a sheet, and adds light softness and protection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a mattress pad or a topper better for a firm mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A topper. A 2 to 3 inch memory foam or soft latex topper can make a firm bed feel noticeably softer; a pad cannot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a mattress pad if I have a topper?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It helps. A pad or protector over the topper keeps it clean, and most foam toppers cannot be machine washed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a mattress pad the same as a mattress protector?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A protector is a thin waterproof barrier; a pad is a quilted comfort layer. Some waterproof pads do both jobs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are heated mattress pads safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Modern heated pads use low-voltage wiring and auto shut-off. Follow the maker's instructions, do not use one with an infant, and replace a damaged pad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a mattress topper last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 3 to 5 years for memory foam and polyfoam, and longer for natural latex. Pads usually last 2 to 5 years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a mattress pad or topper fix a sagging mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Both follow the shape of the mattress underneath. A deep or lasting sag means the mattress needs replacing."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "mattress pad vs topper",
+      "mattress pad",
+      "mattress topper",
+      "heated mattress pad",
+      "difference between mattress pad and topper",
+      "mattress pad vs protector"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Top Rated Mattresses",
+    link: "/top-rated-mattresses/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Comparison
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Mattress Pad vs <span class="text-[#38BDF8]">Topper</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A topper changes how your bed feels. A pad protects it and softens it slightly. Here is how they differ and which one you need.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#verdict"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See the Verdict
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#verdict" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. The Short Answer</a>
+          <a href="#pad" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. What a Pad Is</a>
+          <a href="#topper" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. What a Topper Is</a>
+          <a href="#differences" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Key Differences</a>
+          <a href="#cant-fix" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. What Neither Can Fix</a>
+          <a href="#both" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Using Both Together</a>
+          <a href="#sizes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Pad and Topper Sizes</a>
+          <a href="#who" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Which to Pick</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          A mattress topper is a 2 to 4 inch layer of foam, latex or fiber that changes how firm your bed feels. A mattress pad is a thin quilted layer, usually under 2 inches, that fits like a sheet and adds light cushioning and protection. Buy a topper if your mattress feels wrong, and a pad if it feels right and you want to keep it that way. Neither fixes a sagging bed; if yours sags, our <a href="/top-rated-mattresses/">top rated mattresses</a> are a better use of the money. This guide compares the two on comfort, protection, cleaning, temperature and price.
+        </p>
+
+        <TopPick />
+
+        <div id="verdict" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. The Short Answer: Pad or Topper?
+          </h2>
+
+          <p>
+            Buy a mattress topper if you want to change how your mattress feels. Buy a mattress pad if you like your mattress and only want a little extra softness and protection. That is the whole difference in one line. A topper is a 2 to 4 inch layer of foam, latex, fiber or feathers that changes the bed's firmness. A pad is a thin, quilted layer, usually under an inch or two, that adds a touch of cushioning and guards the mattress against everyday wear. If your mattress is fine but you want it to stay that way, a pad. If it is too firm, a topper. And if it sags, neither will fix it: our guide on whether <a href="/do-mattress-toppers-work/">mattress toppers work</a> explains why.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm"></th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress pad</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress topper</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Thickness</td>
+                    <td class="px-4 py-4 text-gray-700">About 0.5 to 2 in</td>
+                    <td class="px-4 py-4 text-gray-700">About 2 to 4 in</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Main job</td>
+                    <td class="px-4 py-4 text-gray-700">Light cushioning and protection</td>
+                    <td class="px-4 py-4 text-gray-700">Changing the feel and firmness</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">How it attaches</td>
+                    <td class="px-4 py-4 text-gray-700">Fitted skirt, like a sheet</td>
+                    <td class="px-4 py-4 text-gray-700">Sits on top; sometimes straps or a cover</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Materials</td>
+                    <td class="px-4 py-4 text-gray-700">Quilted cotton, polyester fill, wool, down alternative</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam, latex, polyfoam, fiber, feathers</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Typical queen price</td>
+                    <td class="px-4 py-4 text-gray-700">About $30 to $150</td>
+                    <td class="px-4 py-4 text-gray-700">About $60 to $400</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Washable</td>
+                    <td class="px-4 py-4 text-gray-700">Usually machine washable</td>
+                    <td class="px-4 py-4 text-gray-700">Usually not; spot clean or wash the cover</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Lifespan</td>
+                    <td class="px-4 py-4 text-gray-700">About 2 to 5 years</td>
+                    <td class="px-4 py-4 text-gray-700">About 3 to 5 years (latex longer)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Verdict</p>
+            <p class="text-xl font-bold text-white mb-3">Topper to change the feel; pad to protect and refine it.</p>
+            <p class="text-gray-300 leading-relaxed m-0">A topper can make a firm mattress feel medium. A pad cannot. A pad is easier to wash and cheaper, and it is the better choice when your mattress already feels right.</p>
+          </div>
+        </div>
+
+        <div id="pad" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Is a Mattress Pad?
+          </h2>
+
+          <p>
+            A mattress pad is a thin layer that fits over your mattress like a fitted sheet, with an elastic skirt that wraps around the sides. Most are quilted fabric with a fiber fill, usually polyester, cotton, wool or a down alternative. They are typically under 2 inches thick, and many are well under an inch.
+          </p>
+
+          <p>
+            A pad does three things. It adds a slight layer of softness, which can take the edge off a mattress that feels a little hard on the surface. It protects the mattress from body oils, sweat and everyday wear, which keeps the cover looking new. And because it goes on and comes off like a sheet and can usually go in a washing machine, it is easy to keep clean.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Types of mattress pads</h3>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it is</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Quilted fiber pad</td>
+                    <td class="px-4 py-4 text-gray-700">Polyester or cotton fill stitched in a quilt</td>
+                    <td class="px-4 py-4 text-gray-700">Most people; light softness</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Waterproof pad</td>
+                    <td class="px-4 py-4 text-gray-700">Quilted top with a waterproof backing</td>
+                    <td class="px-4 py-4 text-gray-700">Kids, pets, spill protection with comfort</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Wool pad</td>
+                    <td class="px-4 py-4 text-gray-700">Wool fill or wool top</td>
+                    <td class="px-4 py-4 text-gray-700">Temperature regulation, natural materials</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pillow top pad</td>
+                    <td class="px-4 py-4 text-gray-700">Thicker fill, up to about 2 in</td>
+                    <td class="px-4 py-4 text-gray-700">A bit more cushioning without a topper</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Heated mattress pad</td>
+                    <td class="px-4 py-4 text-gray-700">Pad with low-voltage heating wires</td>
+                    <td class="px-4 py-4 text-gray-700">Cold bedrooms and people who sleep cold</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Cooling pad</td>
+                    <td class="px-4 py-4 text-gray-700">Cooling fabric or phase-change materials</td>
+                    <td class="px-4 py-4 text-gray-700">Hot sleepers who want a cooler surface</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A mattress pad is not the same as a mattress protector. A protector is a thin waterproof cover designed to block liquids, allergens and stains, and it adds almost no cushioning. Some pads have a waterproof layer and do both jobs. Our guide on whether you <a href="/do-you-need-a-mattress-protector/">need a mattress protector</a> explains the difference in detail.
+          </p>
+        </div>
+
+        <div id="topper" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. What Is a Mattress Topper?
+          </h2>
+
+          <p>
+            A mattress topper is a thick, removable layer, usually 2 to 4 inches, that sits on top of your mattress to change how it feels. Unlike a pad, a topper does not usually have a fitted skirt; it lies on the mattress under your fitted sheet, and some have straps or a zippered cover to keep them in place.
+          </p>
+
+          <p>
+            The main reason to buy a topper is firmness. A 3-inch memory foam topper can make a firm mattress feel medium, giving side sleepers more room for the shoulder and hip to sink in. A firm latex topper can add a bit of support to a mattress that feels too soft on the surface. Toppers are a common fix for a new mattress that turns out to be too firm, and for side sleepers on a bed that is a little hard. Our guide to the <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a> explains why softness matters so much for that position.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Types of mattress toppers</h3>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Watch out for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Slow, contouring hug</td>
+                    <td class="px-4 py-4 text-gray-700">Pressure relief, side sleepers</td>
+                    <td class="px-4 py-4 text-gray-700">Can trap heat</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Bouncy, responsive</td>
+                    <td class="px-4 py-4 text-gray-700">Durability, sleeping cooler</td>
+                    <td class="px-4 py-4 text-gray-700">Price; some feel firm</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Polyfoam</td>
+                    <td class="px-4 py-4 text-gray-700">Springy, basic</td>
+                    <td class="px-4 py-4 text-gray-700">Budgets</td>
+                    <td class="px-4 py-4 text-gray-700">Shorter lifespan</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Fiber (down alternative)</td>
+                    <td class="px-4 py-4 text-gray-700">Plush, pillowy</td>
+                    <td class="px-4 py-4 text-gray-700">Soft surface feel</td>
+                    <td class="px-4 py-4 text-gray-700">Flattens; needs fluffing</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Feather or down</td>
+                    <td class="px-4 py-4 text-gray-700">Soft, airy</td>
+                    <td class="px-4 py-4 text-gray-700">Luxury feel</td>
+                    <td class="px-4 py-4 text-gray-700">Quills, allergies, flattens</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Wool</td>
+                    <td class="px-4 py-4 text-gray-700">Soft, breathable</td>
+                    <td class="px-4 py-4 text-gray-700">Temperature control</td>
+                    <td class="px-4 py-4 text-gray-700">Less change in firmness</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Thickness matters more than material for how much a topper changes the bed. A 2-inch topper softens the surface; a 3-inch topper is the usual choice for real firmness change; a 4-inch topper can make the bed feel quite different, but it can also make you sink in and is harder to move. Our <a href="/mattress-firmness-scale/">mattress firmness scale</a> explains how much a topper can shift a bed's feel.
+          </p>
+        </div>
+
+        <div id="differences" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Mattress Pad vs Topper: The Key Differences
+          </h2>
+
+          <p>
+            Here is how the two compare on the points that matter most when you choose.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Comfort and feel</h3>
+
+          <p>
+            This is the biggest difference. A pad changes the feel of the bed only slightly; you will notice a softer surface, but a firm bed will still feel firm. A topper can change the feel a lot, from firm to medium or from medium to plush. If you are uncomfortable on your mattress, a pad will rarely be enough.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Protection</h3>
+
+          <p>
+            A pad protects better. It covers the top and sides, takes the sweat and oils that would otherwise reach the mattress, and goes in the wash. A topper protects the mattress underneath it too, but the topper itself then needs protecting, and most foam toppers cannot be machine washed. Many people use both: a topper on the mattress, with a pad or protector over the topper.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Cleaning and care</h3>
+
+          <p>
+            Most pads can be machine washed and tumble dried on low, so they are easy to keep fresh. Foam and latex toppers cannot go in the washer; you spot clean them or wash a removable cover. Feather and fiber toppers can sometimes be washed in a large commercial machine. Our guide on <a href="/how-to-clean-a-mattress/">how to clean a mattress</a> covers spot cleaning methods that work on toppers too.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Temperature</h3>
+
+          <p>
+            Thick memory foam toppers can make a bed sleep warmer, because dense foam traps body heat. Latex, wool and fiber toppers sleep cooler. Pads are thin, so they have less effect, though a cooling pad can make the surface feel cooler to the touch and a heated pad can warm a cold bed.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Cost</h3>
+
+          <p>
+            A good queen pad costs about $30 to $150. A good queen topper costs about $60 to $400, with latex and thick memory foam at the top end. Both cost far less than a new mattress, which is why they are worth considering before you replace a bed. Our guide to <a href="/how-much-does-a-mattress-cost/">how much a mattress costs</a> shows what a full replacement would run.
+          </p>
+        </div>
+
+        <div id="cant-fix" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. What Neither a Pad nor a Topper Can Fix
+          </h2>
+
+          <p>
+            Neither a pad nor a topper can fix a mattress that is sagging, lumpy or broken down. A topper will follow the shape of the mattress under it, so if there is a 2-inch dip in the middle of the bed, the topper will dip too. It may make the dip feel a little less obvious for a while, but it will not restore support, and sleeping in a sag can leave you stiff and sore.
+          </p>
+
+          <p>
+            If your mattress has a visible dip of more than about 1.5 inches, or you wake up sore and feel better after a night elsewhere, the mattress is probably worn out. Our guide on <a href="/how-to-fix-a-sagging-mattress/">how to fix a sagging mattress</a> covers what can help, and our guide on <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a> explains the signs it is time to replace it. At that point, the money is better spent on one of our <a href="/top-rated-mattresses/">top rated mattresses</a> than on a topper.
+          </p>
+
+          <p>
+            A topper also cannot make a soft mattress meaningfully firmer. A firm latex topper can add a little surface support, but if the mattress underneath is too soft for you, you will still sink into it. A soft mattress usually needs replacing, or a firmer mattress chosen during the trial period.
+          </p>
+        </div>
+
+        <div id="both" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Can You Use a Mattress Pad and a Topper Together?
+          </h2>
+
+          <p>
+            Yes, and many people do. The usual order, from the mattress up, is: mattress, topper, mattress pad or protector, fitted sheet. The pad or protector then guards the topper, which is usually the harder of the two to clean, and the pad's skirt helps hold the topper in place.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Layer (bottom to top)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Job</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mattress</td>
+                    <td class="px-4 py-4 text-gray-700">Support</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Topper (optional)</td>
+                    <td class="px-4 py-4 text-gray-700">Changes the feel</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mattress pad or protector</td>
+                    <td class="px-4 py-4 text-gray-700">Protects the topper and mattress; light comfort</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Fitted sheet</td>
+                    <td class="px-4 py-4 text-gray-700">Comfort and easy washing</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Stacking layers adds height, so check your fitted sheets. A 12-inch mattress with a 3-inch topper and a pad is roughly 16 inches tall, which needs deep-pocket sheets. Our guides to <a href="/queen-size-bed-dimensions/">queen size bed dimensions</a> and the <a href="/mattress-sizes/">mattress sizes chart</a> list typical sheet pocket depths by size.
+          </p>
+        </div>
+
+        <div id="sizes" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Mattress Pad and Topper Sizes
+          </h2>
+
+          <p>
+            Pads and toppers are sold in the standard mattress sizes. Toppers are often an inch or so smaller than the mattress so they sit inside the fitted sheet; pads match the mattress size and wrap around it.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress (inches)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Pad skirt fits</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Topper (typical)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin</td>
+                    <td class="px-4 py-4 text-gray-700">38 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">Up to about 14 to 18 in deep</td>
+                    <td class="px-4 py-4 text-gray-700">About 38 x 75</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin XL</td>
+                    <td class="px-4 py-4 text-gray-700">38 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">Up to about 14 to 18 in deep</td>
+                    <td class="px-4 py-4 text-gray-700">About 38 x 80</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full</td>
+                    <td class="px-4 py-4 text-gray-700">54 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">Up to about 14 to 18 in deep</td>
+                    <td class="px-4 py-4 text-gray-700">About 53 x 75</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen</td>
+                    <td class="px-4 py-4 text-gray-700">60 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">Up to about 14 to 21 in deep</td>
+                    <td class="px-4 py-4 text-gray-700">About 60 x 80</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">King</td>
+                    <td class="px-4 py-4 text-gray-700">76 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">Up to about 14 to 21 in deep</td>
+                    <td class="px-4 py-4 text-gray-700">About 76 x 80</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">California king</td>
+                    <td class="px-4 py-4 text-gray-700">72 x 84</td>
+                    <td class="px-4 py-4 text-gray-700">Up to about 14 to 21 in deep</td>
+                    <td class="px-4 py-4 text-gray-700">About 72 x 84</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Check the pad's skirt depth against your mattress height. A pad made for 14-inch mattresses will not stay on a 16-inch hybrid with a topper. If you are not sure of your size, our <a href="/mattress-sizes/">mattress sizes guide</a> lists every standard dimension.
+          </p>
+        </div>
+
+        <div id="who" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Pick a Mattress Pad If... Pick a Topper If...
+          </h2>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Pick a mattress pad if</h3>
+
+          <p>
+            Your mattress feels right and you want to keep it that way. You want something machine washable that protects against sweat and wear. You want a slight softening of the surface, not a big change. You want warmth from a heated pad or a cooler feel from a cooling pad. Or you are on a budget and want the cheapest upgrade.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Pick a topper if</h3>
+
+          <p>
+            Your mattress is too firm, especially if you sleep on your side and wake with sore shoulders or hips. You are stuck with a mattress you cannot return, such as a new bed past its trial or a guest bed. You want to try a different feel, like latex bounce or memory foam hug, without replacing the mattress. Or you want to soften a dorm or rental bed. Our guide on whether <a href="/do-mattress-toppers-work/">mattress toppers work</a> covers how to choose thickness and material.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Replace the mattress if</h3>
+
+          <p>
+            The bed sags, has lumps or is more than about 8 to 10 years old and you wake up sore. In that case, start with our <a href="/top-rated-mattresses/">top rated mattresses of 2026</a>, and use the trial period to make sure the new bed is right.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Expecting a Pad to Soften a Firm Bed</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A pad is too thin to change firmness much. If the bed is too hard, you need a 2 to 4 inch topper.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using a Topper to Fix a Sag</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A topper follows the dip underneath it. Past about 1.5 inches of sag, replace the mattress.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Confusing a Pad With a Protector</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A protector blocks liquids and allergens; a pad adds comfort. Buy a waterproof pad if you want both.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring Skirt and Sheet Depth</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A topper plus a pad can add 3 to 5 inches. Check pad skirt depth and sheet pockets.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Machine Washing a Foam Topper</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Foam can tear and hold water. Spot clean it, or wash only its removable cover.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the difference between a mattress pad and a mattress topper?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A topper is 2 to 4 inches thick and changes how firm the bed feels. A pad is under about 2 inches, fits like a sheet, and adds light softness and protection.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a mattress pad or a topper better for a firm mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A topper. A 2 to 3 inch memory foam or soft latex topper can make a firm bed feel noticeably softer; a pad cannot.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do I need a mattress pad if I have a topper?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It helps. A pad or protector over the topper keeps it clean, and most foam toppers cannot be machine washed.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a mattress pad the same as a mattress protector?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. A protector is a thin waterproof barrier; a pad is a quilted comfort layer. Some waterproof pads do both jobs.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Are heated mattress pads safe?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Modern heated pads use low-voltage wiring and auto shut-off. Follow the maker's instructions, do not use one with an infant, and replace a damaged pad.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does a mattress topper last?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                About 3 to 5 years for memory foam and polyfoam, and longer for natural latex. Pads usually last 2 to 5 years.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a mattress pad or topper fix a sagging mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. Both follow the shape of the mattress underneath. A deep or lasting sag means the mattress needs replacing.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/do-mattress-toppers-work/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Do Mattress Toppers Work?</h3>
+              <p class="text-gray-500 text-sm mt-2">What a topper can and cannot fix.</p>
+            </a>
+            <a href="/do-you-need-a-mattress-protector/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Do You Need a Mattress Protector?</h3>
+              <p class="text-gray-500 text-sm mt-2">Spills, sweat, allergens and warranties.</p>
+            </a>
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Eight picks for every sleeper and budget.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            A mattress topper changes how your bed feels; a mattress pad protects it and softens it slightly. Choose a 2 to 4 inch topper if your mattress is too firm or you want a different feel, and a washable pad if your mattress feels right and you want to keep it clean. Many people use both, with the pad over the topper.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Neither fixes sagging. If your mattress dips or leaves you sore, compare our <a href="/top-rated-mattresses/">top rated mattresses</a> and use the trial to find the right feel.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

@@ -63,6 +63,10 @@
     ],
     "california-king-vs-king": [
       {
+        "title": "King Size Bed Dimensions",
+        "url": "/king-size-bed-dimensions/"
+      },
+      {
         "title": "Top Rated Mattresses of 2026",
         "url": "/top-rated-mattresses/"
       },
@@ -119,6 +123,10 @@
         "url": "/best-mattress-for-back-pain/"
       },
       {
+        "title": "Mattress Pad vs Topper: Which Is Better?",
+        "url": "/mattress-pad-vs-topper/"
+      },
+      {
         "title": "Top Rated Mattresses of 2026",
         "url": "/top-rated-mattresses/"
       },
@@ -137,6 +145,10 @@
       {
         "title": "How Long Does a Mattress Last?",
         "url": "/how-long-does-a-mattress-last/"
+      },
+      {
+        "title": "Memory Foam vs Hybrid Mattress: Which Is Better?",
+        "url": "/memory-foam-vs-hybrid-mattress/"
       }
     ],
     "do-you-need-a-box-spring": [
@@ -215,6 +227,36 @@
       {
         "title": "Mattress for Hip Pain",
         "url": "/mattress-for-hip-pain/"
+      },
+      {
+        "title": "Mattress for Shoulder Pain",
+        "url": "/mattress-for-shoulder-pain/"
+      }
+    ],
+    "full-size-bed-dimensions": [
+      {
+        "title": "King Size Bed Dimensions",
+        "url": "/king-size-bed-dimensions/"
+      },
+      {
+        "title": "Queen Size Bed Dimensions",
+        "url": "/queen-size-bed-dimensions/"
+      },
+      {
+        "title": "Mattress Sizes and Dimensions",
+        "url": "/mattress-sizes/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "How Much Does a Mattress Cost?",
+        "url": "/how-much-does-a-mattress-cost/"
+      },
+      {
+        "title": "Twin Bed Dimensions",
+        "url": "/twin-bed-dimensions/"
       }
     ],
     "how-long-does-a-mattress-last": [
@@ -307,6 +349,36 @@
       {
         "title": "Can a Mattress Cause Back Pain?",
         "url": "/can-a-mattress-cause-back-pain/"
+      }
+    ],
+    "king-size-bed-dimensions": [
+      {
+        "title": "Full Size Bed Dimensions",
+        "url": "/full-size-bed-dimensions/"
+      },
+      {
+        "title": "Twin Bed Dimensions",
+        "url": "/twin-bed-dimensions/"
+      },
+      {
+        "title": "Mattress Sizes and Dimensions",
+        "url": "/mattress-sizes/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "How Much Does a Mattress Cost?",
+        "url": "/how-much-does-a-mattress-cost/"
+      },
+      {
+        "title": "Queen Size Bed Dimensions",
+        "url": "/queen-size-bed-dimensions/"
+      },
+      {
+        "title": "California King vs King: Which Is Better?",
+        "url": "/california-king-vs-king/"
       }
     ],
     "latex-vs-memory-foam-mattress": [
@@ -419,6 +491,10 @@
       {
         "title": "Pillow Top Mattress",
         "url": "/pillow-top-mattress/"
+      },
+      {
+        "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
+        "url": "/firm-vs-medium-firm-mattress/"
       }
     ],
     "mattress-in-a-box": [
@@ -447,7 +523,29 @@
         "url": "/mattress-firmness-scale/"
       }
     ],
+    "mattress-pad-vs-topper": [
+      {
+        "title": "Do Mattress Toppers Work?",
+        "url": "/do-mattress-toppers-work/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Do You Need a Mattress Protector?",
+        "url": "/do-you-need-a-mattress-protector/"
+      }
+    ],
     "mattress-sizes": [
+      {
+        "title": "King Size Bed Dimensions",
+        "url": "/king-size-bed-dimensions/"
+      },
+      {
+        "title": "Queen Size Bed Dimensions",
+        "url": "/queen-size-bed-dimensions/"
+      },
       {
         "title": "Top Rated Mattresses of 2026",
         "url": "/top-rated-mattresses/"
@@ -461,8 +559,8 @@
         "url": "/best-mattress-for-back-pain/"
       },
       {
-        "title": "California King vs King: Which Is Better?",
-        "url": "/california-king-vs-king/"
+        "title": "Twin Bed Dimensions",
+        "url": "/twin-bed-dimensions/"
       }
     ],
     "memory-foam-vs-hybrid-mattress": [
@@ -489,6 +587,10 @@
       {
         "title": "Mattress Firmness Scale",
         "url": "/mattress-firmness-scale/"
+      },
+      {
+        "title": "Do Mattress Toppers Work?",
+        "url": "/do-mattress-toppers-work/"
       }
     ],
     "pillow-top-mattress": [
@@ -519,6 +621,32 @@
       {
         "title": "Latex vs Memory Foam Mattress: Which Is Better?",
         "url": "/latex-vs-memory-foam-mattress/"
+      }
+    ],
+    "queen-size-bed-dimensions": [
+      {
+        "title": "Full Size Bed Dimensions",
+        "url": "/full-size-bed-dimensions/"
+      },
+      {
+        "title": "Twin Bed Dimensions",
+        "url": "/twin-bed-dimensions/"
+      },
+      {
+        "title": "Mattress Sizes and Dimensions",
+        "url": "/mattress-sizes/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "How Much Does a Mattress Cost?",
+        "url": "/how-much-does-a-mattress-cost/"
+      },
+      {
+        "title": "King Size Bed Dimensions",
+        "url": "/king-size-bed-dimensions/"
       }
     ],
     "soft-vs-firm-mattress": [
@@ -569,7 +697,41 @@
         "url": "/how-much-does-a-mattress-cost/"
       }
     ],
+    "twin-bed-dimensions": [
+      {
+        "title": "Queen Size Bed Dimensions",
+        "url": "/queen-size-bed-dimensions/"
+      },
+      {
+        "title": "King Size Bed Dimensions",
+        "url": "/king-size-bed-dimensions/"
+      },
+      {
+        "title": "Mattress Sizes and Dimensions",
+        "url": "/mattress-sizes/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "How Much Does a Mattress Cost?",
+        "url": "/how-much-does-a-mattress-cost/"
+      },
+      {
+        "title": "Twin vs Twin XL Mattress: Which Is Better?",
+        "url": "/twin-vs-twin-xl/"
+      },
+      {
+        "title": "Full Size Bed Dimensions",
+        "url": "/full-size-bed-dimensions/"
+      }
+    ],
     "twin-vs-twin-xl": [
+      {
+        "title": "Twin Bed Dimensions",
+        "url": "/twin-bed-dimensions/"
+      },
       {
         "title": "Top Rated Mattresses of 2026",
         "url": "/top-rated-mattresses/"

@@ -1,0 +1,881 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Mattress Sizes and Dimensions",
+    "url": "/mattress-sizes/"
+  },
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "How Much Does a Mattress Cost?",
+    "url": "/how-much-does-a-mattress-cost/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "King Size Bed Dimensions (2026): 76 x 80 Inches Explained";
+const description =
+  "A king size bed is 76 inches wide and 80 inches long (193 x 203 cm). See king vs queen and California king, split kings, room size, frames and sheets.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "King Size Bed Dimensions",
+          item: "https://www.topratedmattresses.org/king-size-bed-dimensions/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What are the dimensions of a king size bed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A standard king mattress is 76 inches wide and 80 inches long, which is 6 feet 4 inches by 6 feet 8 inches or about 193 by 203 centimeters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much bigger is a king than a queen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A king is 16 inches wider than a queen at the same 80-inch length, about 27 percent more surface: 6,080 square inches against 4,800."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a California king bigger than a king?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A California king is 4 inches longer but 4 inches narrower, at 72 by 84 inches, and has slightly less surface area than a king."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a split king?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A split king is two twin XL mattresses, each 38 by 80 inches, side by side. Together they measure the same as a king."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What size room do you need for a king bed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 12 by 12 feet is the comfortable minimum, and 13 by 13 feet or larger leaves room for nightstands and a dresser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a king size mattress weigh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most kings weigh 70 to 200 pounds: foam is lightest, hybrids are in the middle and natural latex is heaviest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do king sheets fit a California king?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. King fitted sheets are 76 by 80 inches and California king sheets are 72 by 84. A king sheet will be loose and too short on a California king."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "king size bed dimensions",
+      "king bed dimensions",
+      "king bed size",
+      "king size mattress dimensions",
+      "split king",
+      "king size bed"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Top Rated Mattresses",
+    link: "/top-rated-mattresses/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Size Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          King Size Bed <span class="text-[#38BDF8]">Dimensions</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A king is 76 by 80 inches. Here is what that means for your room, your frame and your sheets, and when a split or California king is the better choice.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#dimensions"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See the Dimensions
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#dimensions" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. King Dimensions</a>
+          <a href="#who" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Who a King Is For</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. King vs Queen vs Cal King</a>
+          <a href="#variants" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Split and Oversized Kings</a>
+          <a href="#room" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Room Size</a>
+          <a href="#frames" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Frames and Box Springs</a>
+          <a href="#bedding" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Sheets and Comforters</a>
+          <a href="#weight" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. King Mattress Weight</a>
+          <a href="#choosing" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Choosing a King Mattress</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          A king size bed is 76 inches wide and 80 inches long, or about 193 by 203 centimeters. It is the widest standard US mattress, and it gives each of two sleepers 38 inches, the same width as a twin bed. This guide covers king dimensions in every unit, how the king compares with the queen and the California king, split and oversized kings, and the room, frame and bedding sizes a king needs. For every other size, see our <a href="/mattress-sizes/">mattress sizes and dimensions chart</a>.
+        </p>
+
+        <TopPick />
+
+        <div id="dimensions" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. King Size Bed Dimensions in Inches, Feet and Centimeters
+          </h2>
+
+          <p>
+            A standard king size bed is 76 inches wide and 80 inches long. That is 6 feet 4 inches by 6 feet 8 inches, or about 193 by 203 centimeters. It is the widest standard mattress sold in the US, and it is sometimes called an Eastern king to tell it apart from the California king. You can see how it sits against every other size on our <a href="/mattress-sizes/">mattress sizes chart</a>.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Measurement</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Inches</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feet</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Centimeters</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Width</td>
+                    <td class="px-4 py-4 text-gray-700">76 in</td>
+                    <td class="px-4 py-4 text-gray-700">6 ft 4 in</td>
+                    <td class="px-4 py-4 text-gray-700">193 cm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Length</td>
+                    <td class="px-4 py-4 text-gray-700">80 in</td>
+                    <td class="px-4 py-4 text-gray-700">6 ft 8 in</td>
+                    <td class="px-4 py-4 text-gray-700">203 cm</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Surface area</td>
+                    <td class="px-4 py-4 text-gray-700">6,080 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">42.2 sq ft</td>
+                    <td class="px-4 py-4 text-gray-700">3.9 sq m</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Width per person (two sleepers)</td>
+                    <td class="px-4 py-4 text-gray-700">38 in</td>
+                    <td class="px-4 py-4 text-gray-700">3 ft 2 in</td>
+                    <td class="px-4 py-4 text-gray-700">97 cm</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Typical mattress height</td>
+                    <td class="px-4 py-4 text-gray-700">8 to 16 in</td>
+                    <td class="px-4 py-4 text-gray-700"></td>
+                    <td class="px-4 py-4 text-gray-700">20 to 41 cm</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">King Size at a Glance</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">76 x 80</p>
+                <p class="text-gray-400 text-xs mt-1">Inches, width by length</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">193 x 203</p>
+                <p class="text-gray-400 text-xs mt-1">Centimeters</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">6,080</p>
+                <p class="text-gray-400 text-xs mt-1">Square inches of sleep surface</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">38 in</p>
+                <p class="text-gray-400 text-xs mt-1">Width for each of two sleepers</p>
+              </div>
+            </div>
+          </div>
+
+          <p>
+            Those 38 inches per person are the key number. A twin mattress is also 38 inches wide, so a couple on a king each gets the width of a full twin bed. That is why two twin XL mattresses, each 38 by 80 inches, pushed together make exactly one king, which is the basis of the split king.
+          </p>
+
+          <p>
+            As with any size, real mattresses vary by up to about an inch. Boxed foam and hybrid kings can come in a little short of 76 by 80 when they finish expanding. If the bed has to fit an exact frame or a built-in space, check the brand's listed dimensions.
+          </p>
+        </div>
+
+        <div id="who" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. Who a King Bed Is For
+          </h2>
+
+          <p>
+            A king is for couples who want space. At 38 inches each, partners can sleep without touching, roll over without waking each other and keep a little distance on hot nights. It is the size most often chosen by couples where one person is a restless sleeper, where the two keep different hours, or where a child or a dog often joins the bed.
+          </p>
+
+          <p>
+            A king also suits larger-bodied sleepers. Two adults with broad shoulders can find a queen's 30 inches each tight; a king gives them room to lie on their backs without bumping elbows. Single sleepers who sprawl diagonally, and people who simply like a big bed, buy kings too.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">When a king is too much</h3>
+
+          <p>
+            A king needs a room of about 12 by 12 feet, costs more than a queen, and needs bigger, more expensive bedding. If you sleep alone, if your room is under about 11 feet wide, or if your stairs and doors are narrow, a queen may be the better choice. Our <a href="/queen-size-bed-dimensions/">queen size bed dimensions guide</a> covers what you give up and what you save.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">King or California king?</h3>
+
+          <p>
+            If you are tall, consider a California king instead. It is 72 by 84 inches: 4 inches narrower and 4 inches longer than a king. A king is the better choice for width and for couples; a California king is better for sleepers over about 6 feet 2 and for long, narrow rooms. Our <a href="/california-king-vs-king/">California king vs king comparison</a> goes through the choice in detail.
+          </p>
+
+          <p>
+            Couples with a baby or toddler who often ends up in the bed also tend to choose a king. Even then, safe-sleep guidance from pediatric groups is that infants should sleep on their own firm, flat surface, such as a crib, rather than in an adult bed, so plan for the king as space for older children and pets, not as a substitute for a crib.
+          </p>
+
+          <p>
+            Think, too, about how long you will keep the bed. A good mattress lasts 7 to 10 years, so if you expect a partner, a child or a larger home in that time, buying a king now can save buying twice. If you expect to move to a smaller apartment, a queen is easier to fit.
+          </p>
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. King vs Queen vs California King
+          </h2>
+
+          <p>
+            Here is how the king compares with the sizes buyers usually weigh it against.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Inches (W x L)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Surface area</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Width per person (two)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Minimum room</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen</td>
+                    <td class="px-4 py-4 text-gray-700">60 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">4,800 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">30 in</td>
+                    <td class="px-4 py-4 text-gray-700">About 10 x 10 ft</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">King</td>
+                    <td class="px-4 py-4 text-gray-700">76 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">6,080 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">38 in</td>
+                    <td class="px-4 py-4 text-gray-700">About 12 x 12 ft</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">California king</td>
+                    <td class="px-4 py-4 text-gray-700">72 x 84</td>
+                    <td class="px-4 py-4 text-gray-700">6,048 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">36 in</td>
+                    <td class="px-4 py-4 text-gray-700">About 12 x 12 ft</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Split king</td>
+                    <td class="px-4 py-4 text-gray-700">Two 38 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">6,080 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">38 in</td>
+                    <td class="px-4 py-4 text-gray-700">About 12 x 12 ft</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A king is 16 inches wider than a queen at the same length, which adds about 27 percent more sleep surface. It has slightly more area than a California king, 6,080 square inches against 6,048, so the king is the bigger bed overall even though the California king is longer.
+          </p>
+
+          <p>
+            Cost rises with size. A king usually costs about 20 to 30 percent more than the same model in a queen, and bedding, frames and toppers cost more too. Our guide to <a href="/how-much-does-a-mattress-cost/">how much a mattress costs</a> shows typical prices by type; expect a good king to cost a few hundred dollars more than the queen.
+          </p>
+        </div>
+
+        <div id="variants" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Split King, Alaskan King and Other Oversized Kings
+          </h2>
+
+          <p>
+            Beyond the standard king, there are a few variants. The split king is common and genuinely useful; the oversized kings are specialty beds made by a small number of companies.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Variant</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Inches (W x L)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it is for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Standard (Eastern) king</td>
+                    <td class="px-4 py-4 text-gray-700">76 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">Most couples</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">California king</td>
+                    <td class="px-4 py-4 text-gray-700">72 x 84</td>
+                    <td class="px-4 py-4 text-gray-700">Tall sleepers, long rooms</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Split king</td>
+                    <td class="px-4 py-4 text-gray-700">Two 38 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">Adjustable bases, different firmness per side</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Split California king</td>
+                    <td class="px-4 py-4 text-gray-700">Two 36 x 84</td>
+                    <td class="px-4 py-4 text-gray-700">Tall couples on adjustable bases</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Wyoming king</td>
+                    <td class="px-4 py-4 text-gray-700">84 x 84</td>
+                    <td class="px-4 py-4 text-gray-700">Extra width and length</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Texas king</td>
+                    <td class="px-4 py-4 text-gray-700">80 x 98</td>
+                    <td class="px-4 py-4 text-gray-700">Very tall sleepers</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Alaskan king</td>
+                    <td class="px-4 py-4 text-gray-700">108 x 108</td>
+                    <td class="px-4 py-4 text-gray-700">Families who co-sleep</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Split king</h3>
+
+          <p>
+            A split king is two twin XL mattresses side by side on one frame or on a split adjustable base. It has the same footprint as a king and uses standard king bedding on top, but each half can be a different model or firmness, and each side of an adjustable base can move on its own. It is the best fix for couples who disagree about firmness; see our <a href="/mattress-firmness-scale/">mattress firmness scale</a> for how far apart two sides can sensibly be. The downside is a seam down the middle, which some couples notice when they cuddle.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Alaskan, Texas and Wyoming kings</h3>
+
+          <p>
+            These oversized beds are made to order by a handful of manufacturers. They need custom frames and custom sheets, often cost several thousand dollars, and need very large rooms: an Alaskan king is 9 feet square. Unless you need a bed for a whole family, a standard king or a split king is usually the better buy.
+          </p>
+        </div>
+
+        <div id="room" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. What Size Room Does a King Bed Need?
+          </h2>
+
+          <p>
+            A king bed fits comfortably in a room of about 12 by 12 feet, and a room of 13 by 13 feet or larger leaves space for nightstands and a dresser. The mattress itself is 6 feet 4 inches by 6 feet 8 inches; a frame and headboard add several inches more.
+          </p>
+
+          <p>
+            With 30-inch walkways on each side and at the foot, a king needs a room about 11 feet 4 inches wide and about 9 feet 2 inches long before any furniture. Add two 20-inch nightstands and the width you need climbs to about 12 feet 8 inches if you want to keep walkways clear.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Room size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">King fit</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What else fits</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">11 x 12 ft</td>
+                    <td class="px-4 py-4 text-gray-700">Tight</td>
+                    <td class="px-4 py-4 text-gray-700">Small nightstands, narrow walkways</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">12 x 12 ft</td>
+                    <td class="px-4 py-4 text-gray-700">Comfortable minimum</td>
+                    <td class="px-4 py-4 text-gray-700">Two nightstands</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">13 x 13 ft</td>
+                    <td class="px-4 py-4 text-gray-700">Comfortable</td>
+                    <td class="px-4 py-4 text-gray-700">Nightstands and a dresser</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">14 x 16 ft and up</td>
+                    <td class="px-4 py-4 text-gray-700">Roomy</td>
+                    <td class="px-4 py-4 text-gray-700">Seating area or a bench</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Mark 76 by 84 inches on the floor with tape to allow for a frame, then check doors, closets and drawers. Also check the route into the room. A king box spring is too large for many stairwells, which is why most king foundations come as two twin XL halves. A king mattress in a box is easier, though a hybrid king can still weigh 130 pounds or more.
+          </p>
+        </div>
+
+        <div id="frames" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. King Bed Frame and Box Spring Dimensions
+          </h2>
+
+          <p>
+            A king frame is built for a 76 by 80 inch mattress, but its outside dimensions are larger: from about 77 by 81 inches for a basic metal frame to 84 by 96 inches or more for an upholstered or sleigh bed with a headboard and footboard.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Frame type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical outside size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Basic metal frame</td>
+                    <td class="px-4 py-4 text-gray-700">About 77 x 81 to 78 x 82 in</td>
+                    <td class="px-4 py-4 text-gray-700">Needs center support legs</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Platform bed</td>
+                    <td class="px-4 py-4 text-gray-700">About 78 x 84 to 82 x 88 in</td>
+                    <td class="px-4 py-4 text-gray-700">Slats or solid deck</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Upholstered bed</td>
+                    <td class="px-4 py-4 text-gray-700">About 80 x 86 to 84 x 92 in</td>
+                    <td class="px-4 py-4 text-gray-700">Headboard adds length</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sleigh or storage bed</td>
+                    <td class="px-4 py-4 text-gray-700">About 82 x 90 to 86 x 98 in</td>
+                    <td class="px-4 py-4 text-gray-700">Check drawer clearance</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Because a king is so wide, the frame needs a center rail with at least one or two support legs; without them, the middle of the mattress can sag over time and many warranties are void. King foundations are usually sold as two 38 by 80 inch pieces, which together support the full 76-inch width. Our guide on <a href="/do-you-need-a-box-spring/">whether you need a box spring</a> explains which bases work with foam, hybrid and innerspring beds.
+          </p>
+
+          <p>
+            Do not put a king on a California king frame or the other way round. The king is 4 inches wider and the California king 4 inches longer, so either swap leaves a gap on one side and a squeeze on the other.
+          </p>
+        </div>
+
+        <div id="bedding" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. King Sheet, Comforter and Duvet Sizes
+          </h2>
+
+          <p>
+            King bedding is widely available, but it costs more and is easy to confuse with California king bedding. The numbers below are typical and vary by a few inches between brands.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Item</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical size (inches)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to check</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Fitted sheet</td>
+                    <td class="px-4 py-4 text-gray-700">76 x 80, with a 12 to 16 in pocket</td>
+                    <td class="px-4 py-4 text-gray-700">Not interchangeable with Cal king</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Flat sheet</td>
+                    <td class="px-4 py-4 text-gray-700">About 108 x 102</td>
+                    <td class="px-4 py-4 text-gray-700">Width for tucking</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Comforter or duvet</td>
+                    <td class="px-4 py-4 text-gray-700">About 104 to 110 x 88 to 96</td>
+                    <td class="px-4 py-4 text-gray-700">Oversized for tall mattresses</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Coverlet or quilt</td>
+                    <td class="px-4 py-4 text-gray-700">About 106 x 96 to 110 x 100</td>
+                    <td class="px-4 py-4 text-gray-700">Drape over the sides</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">King pillows</td>
+                    <td class="px-4 py-4 text-gray-700">Two or three 20 x 36</td>
+                    <td class="px-4 py-4 text-gray-700">Three standard pillows also fit</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A split king uses one king flat sheet and comforter on top but two twin XL fitted sheets, one for each mattress. On a split adjustable base, those separate fitted sheets let each side move without pulling the other. Protectors work the same way: buy two twin XL protectors for a split king. Our guide on <a href="/do-you-need-a-mattress-protector/">mattress protectors</a> explains why one is worth buying for an expensive king.
+          </p>
+        </div>
+
+        <div id="weight" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. How Much Does a King Mattress Weigh?
+          </h2>
+
+          <p>
+            A king mattress usually weighs between about 70 and 200 pounds. All-foam kings are the lightest at about 70 to 110 pounds; hybrids usually weigh 110 to 160 pounds; natural latex kings can reach 150 to 200 pounds.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical king weight</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Moving tip</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">70 to 110 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Two people</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">110 to 160 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Two people; use handles</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Innerspring</td>
+                    <td class="px-4 py-4 text-gray-700">80 to 130 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Keep upright through doors</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">150 to 200 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Two or three people</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Weight matters when you rotate the mattress, which most makers recommend every 3 to 6 months to even out wear. A heavy king is a two-person job, so plan for it. Dense materials also tend to last longer; our guide to <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a> shows how much lifespan varies by type.
+          </p>
+        </div>
+
+        <div id="choosing" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. How to Choose a King Mattress
+          </h2>
+
+          <p>
+            With a king, two people usually share the bed, so the choice has to work for both. Start with firmness. If you agree, choose by sleep position: softer for side sleepers, firmer for back and stomach sleepers. If either of you has back trouble, our guide to the <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a> explains why medium-firm usually works best. If you disagree, consider a split king, or a mattress sold with a different firmness on each side. Our <a href="/top-rated-mattresses/">top rated mattresses</a> note which picks come in a split or dual-firmness king.
+          </p>
+
+          <p>
+            Next, consider motion. On a king you lie farther apart than on a queen, but a bouncy innerspring still transfers movement. Foam and pocketed-coil hybrids isolate motion best. If you or your partner sleeps hot, a hybrid or latex bed sleeps cooler than dense memory foam; see our <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid guide</a>.
+          </p>
+
+          <p>
+            Finally, check the trial and warranty, which matter even more at king prices. Look for at least a 100-night trial and a 10-year warranty, and keep the receipt. When you are ready, compare models on our <a href="/top-rated-mattresses/">top rated mattresses of 2026</a>, and if you are still unsure whether a king or a queen is right for you, our <a href="/mattress-sizes/">mattress size guide</a> compares every size side by side.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Quick Answer</p>
+            <p class="text-xl font-bold text-white mb-3">A king is 76 x 80 inches.</p>
+            <p class="text-gray-300 leading-relaxed m-0">That is 6 feet 4 inches by 6 feet 8 inches, or about 193 by 203 cm. Each of two sleepers gets 38 inches, the width of a twin, and the bed fits best in a room of about 12 by 12 feet or larger.</p>
+          </div>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Confusing King and California King</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A king is 76 by 80 inches; a California king is 72 by 84. Sheets, frames and foundations do not swap.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Skipping Center Support</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A king frame needs a center rail with legs. Without it the middle can sag, and many warranties require it.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying a King for a Small Room</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A king needs about 12 by 12 feet. In an 11-foot room, a queen leaves you walkways.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Forgetting the Stairs</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A one-piece king box spring will not fit many stairwells. Choose a split foundation or a mattress in a box.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using One Fitted Sheet on a Split King</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A split king on an adjustable base needs two twin XL fitted sheets so each side can move.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            11. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What are the dimensions of a king size bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A standard king mattress is 76 inches wide and 80 inches long, which is 6 feet 4 inches by 6 feet 8 inches or about 193 by 203 centimeters.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How much bigger is a king than a queen?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A king is 16 inches wider than a queen at the same 80-inch length, about 27 percent more surface: 6,080 square inches against 4,800.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a California king bigger than a king?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. A California king is 4 inches longer but 4 inches narrower, at 72 by 84 inches, and has slightly less surface area than a king.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is a split king?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A split king is two twin XL mattresses, each 38 by 80 inches, side by side. Together they measure the same as a king.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What size room do you need for a king bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                About 12 by 12 feet is the comfortable minimum, and 13 by 13 feet or larger leaves room for nightstands and a dresser.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How much does a king size mattress weigh?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most kings weigh 70 to 200 pounds: foam is lightest, hybrids are in the middle and natural latex is heaviest.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do king sheets fit a California king?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. King fitted sheets are 76 by 80 inches and California king sheets are 72 by 84. A king sheet will be loose and too short on a California king.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Size Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/mattress-sizes/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Size Chart</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress Sizes and Dimensions</h3>
+              <p class="text-gray-500 text-sm mt-2">Every US mattress size in inches and centimeters.</p>
+            </a>
+            <a href="/california-king-vs-king/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Comparison</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">California King vs King</h3>
+              <p class="text-gray-500 text-sm mt-2">Width or length: how the two biggest beds compare.</p>
+            </a>
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Eight picks for every sleeper and budget.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            A king size bed is 76 by 80 inches, or 6 feet 4 inches by 6 feet 8 inches. It gives two sleepers 38 inches each, needs a room of about 12 by 12 feet, and needs a frame with center support. Choose a California king if you are tall, and a split king if you and your partner want different firmness or an adjustable base.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Compare the king with every other size on our <a href="/mattress-sizes/">mattress sizes chart</a>, then choose the bed itself from our <a href="/top-rated-mattresses/">top rated mattresses</a>.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

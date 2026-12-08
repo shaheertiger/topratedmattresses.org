@@ -1,0 +1,880 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Mattress Sizes and Dimensions",
+    "url": "/mattress-sizes/"
+  },
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "How Much Does a Mattress Cost?",
+    "url": "/how-much-does-a-mattress-cost/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Twin Bed Dimensions (2026): 38 x 75 Inches Explained";
+const description =
+  "A twin bed is 38 inches wide and 75 inches long (97 x 191 cm). See twin vs twin XL and full, bunk bed and trundle rules, room size, frames and sheets.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Twin Bed Dimensions",
+          item: "https://www.topratedmattresses.org/twin-bed-dimensions/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What are the dimensions of a twin bed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A twin mattress is 38 inches wide and 75 inches long, which is 3 feet 2 inches by 6 feet 3 inches or about 97 by 191 centimeters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the twin bed size in feet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A twin is about 3 feet 2 inches wide and 6 feet 3 inches long."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a twin the same as a single?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In the US, twin and single describe the same 38 by 75 inch mattress."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a twin and a twin XL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both are 38 inches wide, but a twin XL is 80 inches long and a twin is 75. A twin XL suits teens and adults over about 5 feet 10."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do two twin beds make a king?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Two twins together are 76 by 75 inches, 5 inches shorter than a king. Two twin XLs make a king."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What size room do you need for a twin bed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 7 by 10 feet is comfortable for one twin. Two twins side by side need a room about 10 feet wide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How thick should a bunk bed mattress be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually 6 to 8 inches. Follow the maximum thickness on the bunk bed's label so the guardrail stays at least 5 inches above the mattress."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "twin bed dimensions",
+      "twin bed size",
+      "twin mattress dimensions",
+      "twin size bed",
+      "single bed size",
+      "bunk bed mattress size"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Top Rated Mattresses",
+    link: "/top-rated-mattresses/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Size Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Twin Bed <span class="text-[#38BDF8]">Dimensions</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A twin is 38 by 75 inches. Here is who it fits, the bunk bed and trundle rules, and the room, frame and sheet sizes a twin needs.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#dimensions"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See the Dimensions
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#dimensions" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Twin Dimensions</a>
+          <a href="#who" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Who a Twin Is For</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Twin vs Twin XL vs Full</a>
+          <a href="#bunks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Bunks, Trundles and Daybeds</a>
+          <a href="#measure" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Measuring a Twin</a>
+          <a href="#room" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Room Size</a>
+          <a href="#frames" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Frames and Box Springs</a>
+          <a href="#bedding" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Sheets and Comforters</a>
+          <a href="#kids" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Twin Mattresses for Kids</a>
+          <a href="#choosing" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Twin Mattresses for Adults</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          A twin bed is 38 inches wide and 75 inches long, or about 97 by 191 centimeters. It is the smallest standard adult mattress and the usual first bed after a crib, and it is the size used on most bunk beds, trundles and daybeds. This guide covers twin dimensions in every unit, how a twin compares with a twin XL and a full, bunk bed safety, and the room, frame and bedding sizes you need. For every other size, see our <a href="/mattress-sizes/">mattress sizes and dimensions chart</a>.
+        </p>
+
+        <TopPick />
+
+        <div id="dimensions" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Twin Bed Dimensions in Inches, Feet and Centimeters
+          </h2>
+
+          <p>
+            A twin bed is 38 inches wide and 75 inches long. That is 3 feet 2 inches by 6 feet 3 inches, or about 97 by 191 centimeters. A twin is also called a single, and it is the smallest standard adult mattress in the US. It is the first size after the crib on our <a href="/mattress-sizes/">mattress sizes chart</a>.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Measurement</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Inches</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feet</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Centimeters</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Width</td>
+                    <td class="px-4 py-4 text-gray-700">38 in</td>
+                    <td class="px-4 py-4 text-gray-700">3 ft 2 in</td>
+                    <td class="px-4 py-4 text-gray-700">97 cm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Length</td>
+                    <td class="px-4 py-4 text-gray-700">75 in</td>
+                    <td class="px-4 py-4 text-gray-700">6 ft 3 in</td>
+                    <td class="px-4 py-4 text-gray-700">191 cm</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Surface area</td>
+                    <td class="px-4 py-4 text-gray-700">2,850 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">19.8 sq ft</td>
+                    <td class="px-4 py-4 text-gray-700">1.8 sq m</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Fits sleepers up to about</td>
+                    <td class="px-4 py-4 text-gray-700">5 ft 10 in</td>
+                    <td class="px-4 py-4 text-gray-700"></td>
+                    <td class="px-4 py-4 text-gray-700">178 cm</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Typical mattress height</td>
+                    <td class="px-4 py-4 text-gray-700">6 to 12 in</td>
+                    <td class="px-4 py-4 text-gray-700"></td>
+                    <td class="px-4 py-4 text-gray-700">15 to 30 cm</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">Twin Size at a Glance</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">38 x 75</p>
+                <p class="text-gray-400 text-xs mt-1">Inches, width by length</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">97 x 191</p>
+                <p class="text-gray-400 text-xs mt-1">Centimeters</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">2,850</p>
+                <p class="text-gray-400 text-xs mt-1">Square inches of sleep surface</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">1</p>
+                <p class="text-gray-400 text-xs mt-1">Sleeper</p>
+              </div>
+            </div>
+          </div>
+
+          <p>
+            A twin is sized for one person. Its 38-inch width is enough for a child or a slim adult who sleeps on their back or side, but it leaves little room to sprawl. Its 75-inch length is the same as a full, which is fine for children and most teens but short for adults over about 5 feet 10 inches.
+          </p>
+
+          <p>
+            Twin mattresses for bunk beds and trundles are often thinner than the 10 to 12 inches common on adult beds, usually 6 to 8 inches, so they sit safely below guardrails and slide under a trundle frame. As with every size, real mattresses can measure up to about an inch smaller or larger than the nominal size, so check the spec sheet for tight frames.
+          </p>
+        </div>
+
+        <div id="who" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. Who a Twin Bed Is For
+          </h2>
+
+          <p>
+            A twin is the standard bed for children moving out of a crib or toddler bed, and it usually lasts them until their teens. It is also the size used on most bunk beds, trundle beds and daybeds, and it is a good choice for small guest rooms, home offices that double as spare rooms, and single adults in very small spaces.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Kids and the move from a crib</h3>
+
+          <p>
+            Most children move from a crib to a twin somewhere between about 18 months and 3 years, often when they start climbing out of the crib. A crib mattress is about 28 by 52 inches, so a twin gives a young child a lot more room and will fit them for years. Many parents add a removable guardrail on the open side for the first months.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Teens and adults</h3>
+
+          <p>
+            A twin is still common for teenagers, but as teens grow past about 5 feet 10 inches, their feet start to reach the end of a 75-inch bed. A twin XL, at 80 inches long, fixes that without taking more floor space, which is why it is the standard size in college dorms. Our <a href="/twin-vs-twin-xl/">twin vs twin XL comparison</a> covers that choice in detail. For a single adult with more space, a full gives 16 extra inches of width.
+          </p>
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Twin vs Twin XL vs Full
+          </h2>
+
+          <p>
+            These are the three sizes most often considered for one sleeper. Here is how they compare.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Inches (W x L)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Surface area</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Minimum room</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Crib</td>
+                    <td class="px-4 py-4 text-gray-700">About 28 x 52</td>
+                    <td class="px-4 py-4 text-gray-700">About 1,460 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">Babies and toddlers</td>
+                    <td class="px-4 py-4 text-gray-700">Any nursery</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin</td>
+                    <td class="px-4 py-4 text-gray-700">38 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">2,850 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">Kids, bunk beds, daybeds</td>
+                    <td class="px-4 py-4 text-gray-700">About 7 x 10 ft</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin XL</td>
+                    <td class="px-4 py-4 text-gray-700">38 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">3,040 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">Teens, dorms, tall adults</td>
+                    <td class="px-4 py-4 text-gray-700">About 7 x 10.5 ft</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full</td>
+                    <td class="px-4 py-4 text-gray-700">54 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">4,050 sq in</td>
+                    <td class="px-4 py-4 text-gray-700">One adult, guest rooms</td>
+                    <td class="px-4 py-4 text-gray-700">About 9.5 x 10.5 ft</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A twin XL is the same width as a twin but 5 inches longer; a full is the same length as a twin but 16 inches wider. So the choice comes down to whether the sleeper needs length, width or neither. For a growing child, a twin is usually enough. For a tall teen, a twin XL. For an adult who wants room, a full or a queen; see our <a href="/full-size-bed-dimensions/">full size bed dimensions guide</a>.
+          </p>
+
+          <p>
+            Twins are the cheapest adult-size mattress, often 20 to 30 percent less than the same model in a full. Our guide to <a href="/how-much-does-a-mattress-cost/">how much a mattress costs</a> lists typical prices by type and size.
+          </p>
+        </div>
+
+        <div id="bunks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Twin Bunk Beds, Trundles and Daybeds
+          </h2>
+
+          <p>
+            Twin mattresses are used in more kinds of furniture than any other size, and each one has its own rules.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Furniture</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical max thickness</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bunk bed (top bunk)</td>
+                    <td class="px-4 py-4 text-gray-700">Twin, 38 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">6 to 8 in</td>
+                    <td class="px-4 py-4 text-gray-700">Top of mattress must sit well below the guardrail</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bunk bed (bottom bunk)</td>
+                    <td class="px-4 py-4 text-gray-700">Twin or full</td>
+                    <td class="px-4 py-4 text-gray-700">8 to 10 in</td>
+                    <td class="px-4 py-4 text-gray-700">Check headroom under the top bunk</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Trundle bed</td>
+                    <td class="px-4 py-4 text-gray-700">Twin, often slightly shorter</td>
+                    <td class="px-4 py-4 text-gray-700">5 to 7 in</td>
+                    <td class="px-4 py-4 text-gray-700">Must slide under the main bed</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Daybed</td>
+                    <td class="px-4 py-4 text-gray-700">Twin, 38 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">6 to 10 in</td>
+                    <td class="px-4 py-4 text-gray-700">Many will not take a twin XL</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Loft bed</td>
+                    <td class="px-4 py-4 text-gray-700">Twin or twin XL</td>
+                    <td class="px-4 py-4 text-gray-700">6 to 8 in</td>
+                    <td class="px-4 py-4 text-gray-700">Follow the guardrail rule</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The bunk bed thickness rule</h3>
+
+          <p>
+            US safety standards for bunk beds require guardrails to stand at least 5 inches above the top of the mattress, and bunk beds carry a label stating the maximum mattress thickness. A thick 12-inch mattress on a top bunk can defeat the guardrail, so always use a mattress at or under the limit, and keep children under 6 off the top bunk.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Trundles and daybeds</h3>
+
+          <p>
+            Trundle mattresses must be thin enough to roll under the main bed, so they are often 5 to 6 inches thick and sometimes an inch or two shorter than a standard twin. Daybeds are usually built for a standard twin; a twin XL will hang off the end, so measure before you upgrade.
+          </p>
+        </div>
+
+        <div id="measure" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. How to Measure a Twin Bed Before You Buy
+          </h2>
+
+          <p>
+            Because twin mattresses go into so many kinds of furniture, measuring first saves more returns with this size than any other. Use a metal tape measure and check these points before you order.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to measure</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why it matters</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Inside of the frame</td>
+                    <td class="px-4 py-4 text-gray-700">Rail to rail, headboard to footboard</td>
+                    <td class="px-4 py-4 text-gray-700">Twin and twin XL frames look alike</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Guardrail height on a bunk</td>
+                    <td class="px-4 py-4 text-gray-700">From the slats to the top of the rail</td>
+                    <td class="px-4 py-4 text-gray-700">Sets your maximum mattress thickness</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Trundle clearance</td>
+                    <td class="px-4 py-4 text-gray-700">Floor to the underside of the main bed</td>
+                    <td class="px-4 py-4 text-gray-700">The trundle and its mattress must slide under</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Headroom on a bottom bunk</td>
+                    <td class="px-4 py-4 text-gray-700">Bottom mattress top to top-bunk slats</td>
+                    <td class="px-4 py-4 text-gray-700">A thick mattress can leave too little room to sit up</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">The route into the room</td>
+                    <td class="px-4 py-4 text-gray-700">Doors, stairs and corners</td>
+                    <td class="px-4 py-4 text-gray-700">Matters most for one-piece box springs</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Measure the inside of a frame rather than trusting the label, especially on older, used or hand-me-down furniture. Some older beds and European imports use slightly different sizes, such as 36 by 75 or 39 by 75 inches, and a standard twin may be loose or tight in them.
+          </p>
+
+          <p>
+            If a twin mattress will go on the floor, on a low platform or in a dorm-style frame, also think about airflow. Foam mattresses placed directly on a solid floor can trap moisture underneath; a slatted base or a breathable mattress pad between the floor and the bed helps prevent mold, especially in humid rooms and basements.
+          </p>
+        </div>
+
+        <div id="room" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. What Size Room Does a Twin Bed Need?
+          </h2>
+
+          <p>
+            A twin bed fits comfortably in a room of about 7 by 10 feet. The mattress is 3 feet 2 inches wide, so with a 30-inch walkway on one side and the other side against a wall, the bed takes up only about 5 feet 8 inches of the room's width.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Room size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Twin fit</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What else fits</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">7 x 9 ft</td>
+                    <td class="px-4 py-4 text-gray-700">Tight</td>
+                    <td class="px-4 py-4 text-gray-700">Bed against a wall, small dresser</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">7 x 10 ft</td>
+                    <td class="px-4 py-4 text-gray-700">Comfortable</td>
+                    <td class="px-4 py-4 text-gray-700">Nightstand and dresser</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">9 x 10 ft</td>
+                    <td class="px-4 py-4 text-gray-700">Roomy for one twin</td>
+                    <td class="px-4 py-4 text-gray-700">Desk, or two twins with a shared nightstand</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">10 x 12 ft and up</td>
+                    <td class="px-4 py-4 text-gray-700">Two twins</td>
+                    <td class="px-4 py-4 text-gray-700">Two beds with walkways</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Two twins side by side need a room of about 10 feet wide or more, allowing for walkways and a nightstand between them. That layout is common in shared kids' rooms and in guest rooms that need to sleep either two friends or a couple, since many hotels and some homes push two twins together for couples. Note that two standard twins together measure 76 by 75 inches, which is not a king: they are 5 inches shorter. Two twin XLs make a true king.
+          </p>
+        </div>
+
+        <div id="frames" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Twin Bed Frame and Box Spring Dimensions
+          </h2>
+
+          <p>
+            A twin frame holds a 38 by 75 inch mattress. Outside dimensions range from about 39 by 76 inches for a basic metal frame to about 44 by 88 inches for an upholstered bed with a headboard.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Frame type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical outside size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Basic metal frame</td>
+                    <td class="px-4 py-4 text-gray-700">About 39 x 76 to 40 x 77 in</td>
+                    <td class="px-4 py-4 text-gray-700">Usually needs a box spring</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Platform bed</td>
+                    <td class="px-4 py-4 text-gray-700">About 40 x 78 to 42 x 82 in</td>
+                    <td class="px-4 py-4 text-gray-700">Slats or a solid deck</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Captain's or storage bed</td>
+                    <td class="px-4 py-4 text-gray-700">About 41 x 80 to 44 x 84 in</td>
+                    <td class="px-4 py-4 text-gray-700">Drawers need clearance</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Upholstered bed</td>
+                    <td class="px-4 py-4 text-gray-700">About 42 x 80 to 44 x 88 in</td>
+                    <td class="px-4 py-4 text-gray-700">Headboard adds length</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Twin box springs and foundations measure 38 by 75 inches. Most modern foam and hybrid twins work on any solid or slatted base with slats no more than about 3 inches apart. Our guide on <a href="/do-you-need-a-box-spring/">whether you need a box spring</a> explains what each mattress type needs.
+          </p>
+
+          <p>
+            Twin and twin XL frames are not interchangeable. A twin XL mattress will hang 5 inches off a twin frame, and a twin on a twin XL frame leaves a gap at the foot. Check which length a frame is built for, especially when buying a used bunk bed or daybed.
+          </p>
+        </div>
+
+        <div id="bedding" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Twin Sheet, Comforter and Duvet Sizes
+          </h2>
+
+          <p>
+            Twin bedding is widely available and the cheapest of any size, but twin and twin XL bedding is easy to confuse.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Item</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical size (inches)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to check</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Fitted sheet</td>
+                    <td class="px-4 py-4 text-gray-700">38 x 75, with a 9 to 15 in pocket</td>
+                    <td class="px-4 py-4 text-gray-700">Twin XL sheets are 5 in longer</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Flat sheet</td>
+                    <td class="px-4 py-4 text-gray-700">About 66 x 96</td>
+                    <td class="px-4 py-4 text-gray-700">Fine on twin XL too</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Comforter or duvet</td>
+                    <td class="px-4 py-4 text-gray-700">About 66 to 68 x 86 to 90</td>
+                    <td class="px-4 py-4 text-gray-700">Twin/twin XL comforters fit both</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pillow</td>
+                    <td class="px-4 py-4 text-gray-700">One 20 x 26 standard</td>
+                    <td class="px-4 py-4 text-gray-700">One pillow fits across</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Flat sheets and comforters usually work on both a twin and a twin XL, but fitted sheets do not: a twin fitted sheet will not stretch over a twin XL, and a twin XL sheet bunches at the foot of a twin. For children's beds, a waterproof <a href="/do-you-need-a-mattress-protector/">mattress protector</a> is worth buying from day one; it protects the mattress and keeps the warranty valid after accidents.
+          </p>
+        </div>
+
+        <div id="kids" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. Choosing a Twin Mattress for a Child
+          </h2>
+
+          <p>
+            For a child, choose a medium to medium-firm mattress. Children are light, so a soft bed rarely feels too firm to them, and a supportive surface holds up better as they grow. Avoid very soft memory foam for young children. Our <a href="/mattress-firmness-scale/">mattress firmness scale</a> explains what brands mean by medium and medium-firm.
+          </p>
+
+          <p>
+            Look for certifications. CertiPUR-US certified foam is tested for certain chemicals and emissions, and GREENGUARD Gold certification limits volatile organic compounds, which many parents prefer in a child's room. Mattresses sold in the US must also meet federal flammability standards.
+          </p>
+
+          <p>
+            Durability matters, because a child's bed gets jumped on. Hybrids and denser foams usually hold up better than thin, low-density foam. A child's twin does not need to be expensive, but it should come with a trial and a warranty of at least 10 years. Many of our <a href="/top-rated-mattresses/">top rated mattresses</a> are sold in a twin at a much lower price than the queen.
+          </p>
+        </div>
+
+        <div id="choosing" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. How to Choose a Twin Mattress for an Adult
+          </h2>
+
+          <p>
+            For an adult on a twin, the narrow width makes edge support more important, because you sleep closer to the edge. Hybrids, with a coil border, usually feel steadier at the edge than all-foam beds. Choose firmness by sleep position: softer for side sleepers, medium-firm for back sleepers, firmer for stomach sleepers. Adults with back pain should start with our <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a>. Our <a href="/soft-vs-firm-mattress/">soft vs firm mattress guide</a> explains how to match firmness to your body.
+          </p>
+
+          <p>
+            If you are over about 5 feet 10 inches, buy a twin XL instead; it costs a little more but fits. If you have the space, consider a full, which gives an adult room to turn over. Our <a href="/mattress-sizes/">mattress size guide</a> compares every option, and our <a href="/top-rated-mattresses/">top rated mattresses of 2026</a> list the trial, warranty and price of each pick.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Quick Answer</p>
+            <p class="text-xl font-bold text-white mb-3">A twin is 38 x 75 inches.</p>
+            <p class="text-gray-300 leading-relaxed m-0">That is 3 feet 2 inches by 6 feet 3 inches, or about 97 by 191 cm. It suits kids, bunk beds, daybeds and small rooms. Sleepers over about 5 foot 10 need a twin XL, which is 80 inches long.</p>
+          </div>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            11. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Putting a Thick Mattress on a Top Bunk</h3>
+              <p class="text-gray-700 text-sm m-0">
+                The guardrail must stand at least 5 inches above the mattress. Use the thickness on the bunk's label.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying a Twin for a Tall Teen</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A twin is 75 inches long. Past about 5 feet 10, a twin XL fits much better.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Mixing Up Twin and Twin XL Sheets</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Flat sheets and comforters work on both; fitted sheets do not.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Expecting Two Twins to Make a King</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Two twins are 76 by 75 inches, 5 inches short of a king. Two twin XLs make a king.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Skipping a Protector on a Kid's Bed</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Accidents and spills can void a warranty. A waterproof protector is cheap insurance.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            12. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What are the dimensions of a twin bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A twin mattress is 38 inches wide and 75 inches long, which is 3 feet 2 inches by 6 feet 3 inches or about 97 by 191 centimeters.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the twin bed size in feet?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A twin is about 3 feet 2 inches wide and 6 feet 3 inches long.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a twin the same as a single?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes. In the US, twin and single describe the same 38 by 75 inch mattress.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the difference between a twin and a twin XL?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Both are 38 inches wide, but a twin XL is 80 inches long and a twin is 75. A twin XL suits teens and adults over about 5 feet 10.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do two twin beds make a king?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. Two twins together are 76 by 75 inches, 5 inches shorter than a king. Two twin XLs make a king.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What size room do you need for a twin bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                About 7 by 10 feet is comfortable for one twin. Two twins side by side need a room about 10 feet wide.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How thick should a bunk bed mattress be?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually 6 to 8 inches. Follow the maximum thickness on the bunk bed's label so the guardrail stays at least 5 inches above the mattress.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Size Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/mattress-sizes/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Size Chart</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress Sizes and Dimensions</h3>
+              <p class="text-gray-500 text-sm mt-2">Every US mattress size in inches and centimeters.</p>
+            </a>
+            <a href="/twin-vs-twin-xl/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Comparison</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Twin vs Twin XL</h3>
+              <p class="text-gray-500 text-sm mt-2">Same width, 5 inches longer: which one to buy.</p>
+            </a>
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Eight picks for every sleeper and budget.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            A twin bed is 38 by 75 inches, or 3 feet 2 inches by 6 feet 3 inches. It is the right size for children, bunk beds, trundles, daybeds and small rooms. For anyone over about 5 feet 10 inches, a twin XL adds 5 inches of length, and for an adult with space, a full adds 16 inches of width.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            On bunk beds, follow the maximum mattress thickness on the label. Compare every size on our <a href="/mattress-sizes/">mattress sizes chart</a>, and choose the bed itself from our <a href="/top-rated-mattresses/">top rated mattresses</a>.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>
