@@ -1,0 +1,97 @@
+---
+// One ranked pick, laid out like Good Housekeeping's product entries inside the THR
+// article structure: number + label, name, large photo with a price button, pros and
+// cons, then the review under fixed subheadings and a specs strip. Picks without a
+// structured review (src/data/reviews.ts) fall back to their description, split
+// into short paragraphs.
+import ProductImage from './ProductImage.astro';
+import { amazonLink } from '../data/affiliate';
+import { REVIEWS } from '../data/reviews';
+import { toParagraphs } from '../data/text';
+
+interface Props {
+  product: {
+    id: string;
+    name: string;
+    badge?: string;
+    category?: string;
+    amazonUrl?: string;
+    pros: string[];
+    cons: string[];
+    bottomLine?: string;
+    description?: string;
+  };
+  rank: number;
+  reviewId?: string;
+}
+const { product, rank, reviewId } = Astro.props;
+const review = REVIEWS[reviewId ?? product.id];
+const href = amazonLink(product.amazonUrl, product.name, product.id);
+const sub = 'text-xl font-black text-gray-900 mt-8 mb-3';
+---
+<div id={product.id} class="scroll-mt-24 mt-14 first:mt-8 not-prose">
+  <div class="border-t-4 border-gray-900 pt-5">
+    <p class="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#FF4500] m-0">
+      <span class="bg-gray-900 text-white w-6 h-6 rounded-full flex items-center justify-center text-[11px]">{rank}</span>
+      {product.badge}
+    </p>
+    <h3 class="text-2xl lg:text-3xl font-black text-gray-900 leading-tight mt-3 mb-1">{product.name}</h3>
+    {product.category && <p class="text-sm text-gray-500 m-0 mb-5">{product.category}</p>}
+
+    <ProductImage id={product.id} name={product.name} href={href} />
+
+    <a href={href} target="_blank" rel="sponsored nofollow noopener" class="block bg-[#FF4500] hover:bg-[#E63E00] text-white text-center py-3.5 rounded-xl font-black no-underline transition-colors uppercase tracking-widest text-sm mb-6">
+      Check Price on Amazon &rarr;
+    </a>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+      <div class="bg-green-50 rounded-xl p-4">
+        <p class="text-xs font-black uppercase tracking-widest text-green-700 mb-3">Pros</p>
+        <ul class="space-y-2 list-none p-0 m-0">
+          {product.pros.map((pro) => <li class="flex gap-2 text-sm text-green-900"><span aria-hidden="true" class="text-green-600 font-black">✓</span><span>{pro}</span></li>)}
+        </ul>
+      </div>
+      <div class="bg-red-50 rounded-xl p-4">
+        <p class="text-xs font-black uppercase tracking-widest text-red-700 mb-3">Cons</p>
+        <ul class="space-y-2 list-none p-0 m-0">
+          {product.cons.map((con) => <li class="flex gap-2 text-sm text-red-900"><span aria-hidden="true" class="text-red-500 font-black">✗</span><span>{con}</span></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="text-gray-700 text-[1.0625rem] leading-relaxed">
+      {review ? (
+        <>
+          <h4 class={sub}>{review.chooseTitle}</h4>
+          <div class="space-y-4">{review.choose.map((t) => <p class="m-0">{t}</p>)}</div>
+          <h4 class={sub}>What you're getting (and what you're giving up)</h4>
+          <div class="space-y-4">{review.getting.map((t) => <p class="m-0">{t}</p>)}</div>
+          <h4 class={sub}>{review.standsOutTitle}</h4>
+          <div class="space-y-4">{review.standsOut.map((t) => <p class="m-0">{t}</p>)}</div>
+          <h4 class={sub}>What owners say</h4>
+          <div class="space-y-4">{review.owners.map((t) => <p class="m-0">{t}</p>)}</div>
+        </>
+      ) : (
+        <div class="space-y-4 mt-6">{toParagraphs(product.description ?? '').map((t) => <p class="m-0">{t}</p>)}</div>
+      )}
+    </div>
+
+    {review && (
+      <dl class={`grid grid-cols-2 ${{ 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-4', 5: 'sm:grid-cols-3 lg:grid-cols-5' }[review.specs.length] ?? 'sm:grid-cols-3'} gap-px bg-gray-200 border border-gray-200 rounded-xl overflow-hidden mt-8 mb-0`}>
+        {review.specs.map(([k, v]) => (
+          <div class="bg-white p-3">
+            <dt class="text-[11px] font-black uppercase tracking-widest text-gray-500">{k}</dt>
+            <dd class="text-sm font-bold text-gray-900 m-0 mt-1">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    {product.bottomLine && (
+      <div class="bg-gray-50 rounded-xl p-4 border border-gray-100 mt-6">
+        <p class="text-xs font-black uppercase tracking-widest text-gray-500 mb-1">The Bottom Line</p>
+        <p class="text-gray-900 font-bold m-0">{product.bottomLine}</p>
+      </div>
+    )}
+  </div>
+</div>
