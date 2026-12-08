@@ -1,0 +1,74 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SITE_NAME, SITE_URL } from "../data/site";
+
+const title = "How We Review Mattresses";
+const description =
+  "How we choose and rank mattresses: the specifications, warranty and trial terms and owner-review patterns we compare, and how affiliate links work here.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "How We Review", item: `${SITE_URL}/how-we-test/` },
+      ],
+    },
+    { "@type": "WebPage", name: title, description, url: `${SITE_URL}/how-we-test/`, publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL } },
+  ],
+};
+
+const criteria = [
+  ["Materials and construction (30%)", "Foam types and densities, coil type and count, zoning, latex type, comfort-layer thickness and total height, taken from the brand's own specifications. Higher-density foams and individually wrapped coils predict a longer life."],
+  ["Owner-reported durability (25%)", "Patterns across large samples of owner reviews on retailer sites and forums: sagging and body impressions, edge collapse, and how long the mattress stays comfortable. We weigh the complaints that recur, not single angry reviews."],
+  ["Fit for the sleeper (20%)", "Firmness on the common 1-10 scale, pressure relief for side sleepers, support for back and stomach sleepers, heat retention, motion isolation and suitability for heavier bodies."],
+  ["Trial, returns and warranty (15%)", "Trial length and any minimum keep period, return fees, and what the warranty actually counts as a defect, especially the sag depth it requires."],
+  ["Value (10%)", "Typical queen price, including how often it is discounted, compared with mattresses of similar materials."],
+];
+---
+
+<Layout title={title} description={description} jsonLd={schema}>
+  <article class="max-w-3xl mx-auto px-4 py-16 lg:py-24">
+    <p class="text-xs font-black uppercase tracking-widest text-[#FF4500] mb-4">Our Method</p>
+    <h1 class="text-4xl lg:text-5xl font-black text-gray-900 leading-tight mb-6">How We Review Mattresses</h1>
+    <p class="text-xl text-gray-600 leading-relaxed mb-10">
+      Our guides are research-based. We do not sleep-test mattresses in-house, and no page on this site claims we do. Instead, we compare every mattress on the facts you can check, and we say where each fact comes from.
+    </p>
+
+    <h2 class="text-2xl font-black text-gray-900 mb-6">1. What we compare</h2>
+    <div class="space-y-4 mb-12">
+      {criteria.map(([name, text]) => (
+        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6">
+          <p class="font-black text-gray-900 mb-2">{name}</p>
+          <p class="text-sm text-gray-600 leading-relaxed m-0">{text}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="text-2xl font-black text-gray-900 mb-4">2. Where our facts come from</h2>
+    <ul class="text-gray-700 leading-relaxed mb-10 space-y-2">
+      <li>Manufacturer specification pages, law tags and spec sheets.</li>
+      <li>Published trial, return and warranty documents.</li>
+      <li>Third-party certifications such as CertiPUR-US, OEKO-TEX, GOLS and GOTS.</li>
+      <li>Owner reviews on retailer sites and forums, read in bulk for recurring patterns.</li>
+      <li>Published research on sleep surfaces and back pain, cited where we use it.</li>
+    </ul>
+
+    <h2 class="text-2xl font-black text-gray-900 mb-4">3. How rankings are decided</h2>
+    <p class="text-gray-700 leading-relaxed mb-10">
+      Each mattress is scored on the five criteria above, weighted as shown. The "best for" labels come from where a mattress scores highest for a specific sleeper, not from its overall score alone. Brands cannot pay for a placement or see a guide before it is published.
+    </p>
+
+    <h2 class="text-2xl font-black text-gray-900 mb-4">4. Affiliate links</h2>
+    <p class="text-gray-700 leading-relaxed mb-10">
+      Some links on this site are affiliate links, including Amazon links. As an Amazon Associate we earn from qualifying purchases, at no extra cost to you. Commission does not decide which mattress ranks where.
+    </p>
+
+    <h2 class="text-2xl font-black text-gray-900 mb-4">5. Keeping guides current</h2>
+    <p class="text-gray-700 leading-relaxed m-0">
+      Mattress lines, prices and policies change often. Every guide shows the date it was last updated, and we revise picks when a model is discontinued or its terms change. Spot something out of date? <a href="/contact/" class="text-[#1E90FF] font-bold no-underline hover:underline">Tell us</a>.
+    </p>
+  </article>
+</Layout>

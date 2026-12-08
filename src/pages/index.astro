@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TrustBadge from '../components/TrustBadge.astro';
+import { GUIDE_SECTIONS, ALL_GUIDES } from '../data/guides';
+import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from '../data/site';
+
+const description =
+  'Top rated mattresses compared on materials, firmness, trial length, warranty and thousands of owner reviews, plus mattress size charts and price guides.';
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/`, description },
+    {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/logo.png`,
+      description,
+      contactPoint: { '@type': 'ContactPoint', contactType: 'editorial', email: CONTACT_EMAIL },
+    },
+  ],
+};
+const featured = ALL_GUIDES[0] ?? { title: 'All Guides', url: '/best-of/' };
+---
+<Layout
+  title="Top Rated Mattresses (2026): Honest Mattress Reviews & Guides"
+  description={description}
+  jsonLd={siteSchema}
+  aiSummary="Home page of Top Rated Mattresses, an independent, research-based mattress buying-guide site. It links to the site's mattress rankings, sleeper-specific guides, size charts and price guides."
+>
+  <div class="space-y-20">
+    <section class="relative overflow-hidden pt-16 pb-20 lg:pt-28 lg:pb-28 bg-gradient-to-br from-white to-gray-50">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-block mb-4"><TrustBadge /></div>
+        <h1 class="text-5xl lg:text-7xl font-black tracking-tight text-[#333333] mb-6 leading-[1.1]">
+          Top Rated Mattresses <br /><span class="text-[#1E90FF]">Without the Sales Pitch.</span>
+        </h1>
+        <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+          We compare mattresses on what you can check before you buy: what is inside them, how firm they are, how long the trial and warranty last, and what owners report after the first year.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href={featured.url} class="bg-[#FF4500] hover:bg-[#E63E00] text-white px-8 py-4 rounded-xl font-bold text-lg shadow-xl no-underline">
+            See the {featured.title}
+          </a>
+          <a href="/how-we-test/" class="bg-white hover:bg-gray-50 text-[#333333] border-2 border-gray-200 px-8 py-4 rounded-xl font-bold text-lg shadow-sm no-underline">
+            How We Review
+          </a>
+        </div>
+      </div>
+    </section>
+
+    {GUIDE_SECTIONS.filter((s) => s.guides.length).map((section) => (
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold mb-8">{section.name}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {section.guides.map((g) => (
+            <a href={g.url} class="block bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-[#1E90FF]/30 transition-all group no-underline">
+              <span class="bg-[#FF4500]/10 text-[#FF4500] px-2.5 py-0.5 rounded-full text-xs font-black uppercase">{g.badge}</span>
+              <h3 class="text-lg font-black text-gray-900 group-hover:text-[#1E90FF] mt-3 mb-2">{g.title}</h3>
+              <p class="text-gray-500 text-sm leading-relaxed m-0">{g.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-10 lg:p-14 text-white">
+        <h2 class="text-3xl font-black mb-6">How We Pick Mattresses</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div><p class="font-bold mb-2">What is inside</p><p class="text-white/80 leading-relaxed m-0">Foam types and densities, coil counts and zoning, latex type, cover fabrics and certifications such as CertiPUR-US, from each brand's published specifications.</p></div>
+          <div><p class="font-bold mb-2">What you are promised</p><p class="text-white/80 leading-relaxed m-0">Trial length, return fees, warranty years and what the warranty counts as a defect, since a 1.5-inch sag limit and a 0.75-inch one are very different promises.</p></div>
+          <div><p class="font-bold mb-2">What owners report</p><p class="text-white/80 leading-relaxed m-0">Patterns across large samples of owner reviews: sagging, heat, edge support, off-gassing and how the firmness compares with the label.</p></div>
+        </div>
+        <p class="text-white/60 text-sm mt-8 m-0">We do not test mattresses in-house, and no guide on this site says we do. We earn commissions on some purchases; they never decide a ranking.</p>
+      </div>
+    </section>
+  </div>
+</Layout>

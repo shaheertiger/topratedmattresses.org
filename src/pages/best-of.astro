@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { GUIDE_SECTIONS, ALL_GUIDES } from '../data/guides';
+import { SITE_URL } from '../data/site';
+
+const title = 'All Mattress Guides (2026): Rankings, Size Charts & Prices';
+const description = `Every guide on Top Rated Mattresses in one place: ${ALL_GUIDES.length} mattress rankings, sleeper-specific picks, size charts and cost guides.`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'All Guides', item: `${SITE_URL}/best-of/` },
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      name: title,
+      itemListElement: ALL_GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: `${SITE_URL}${g.url}` })),
+    },
+  ],
+};
+---
+<Layout title={title} description={description} jsonLd={schema}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+    <header class="text-center mb-16">
+      <h1 class="text-4xl lg:text-6xl font-black text-[#333333] mb-6 tracking-tight">All Mattress Guides</h1>
+      <p class="text-xl text-gray-500 max-w-2xl mx-auto mb-8">{description}</p>
+      <div class="flex flex-wrap justify-center gap-2">
+        {GUIDE_SECTIONS.map((s) => (
+          <a href={`#${s.id}`} class="px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-bold text-gray-700 hover:bg-[#1E90FF] hover:text-white no-underline">{s.name}</a>
+        ))}
+      </div>
+    </header>
+    {GUIDE_SECTIONS.filter((s) => s.guides.length).map((section, i) => (
+      <section id={section.id} class="mb-16">
+        <h2 class="text-2xl lg:text-3xl font-black text-[#333333] mb-8 pb-4 border-b-2 border-gray-200">
+          {i + 1}. {section.name}
+          <span class="text-base font-normal text-gray-400 ml-3">{section.guides.length} guides</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {section.guides.map((g) => (
+            <a href={g.url} class="block bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-[#1E90FF]/30 transition-all group no-underline">
+              <span class="bg-[#FF4500]/10 text-[#FF4500] px-2.5 py-0.5 rounded-full text-xs font-black uppercase">{g.badge}</span>
+              <h3 class="text-lg font-black text-gray-900 group-hover:text-[#1E90FF] mt-3 mb-2">{g.title}</h3>
+              <p class="text-gray-500 text-sm leading-relaxed m-0">{g.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Layout>
