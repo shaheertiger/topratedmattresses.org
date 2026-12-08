@@ -1,16 +1,21 @@
 {
-  "pillars": {},
-  "spokes": {},
-  "categories": {
-    "how-much-does-a-mattress-cost": {
-      "guide": "best-mattress-for-back-pain",
-      "keyword": "mattress for back pain",
-      "title": "7 Best Mattresses for Back Pain"
+  "pillars": {
+    "best-mattress-for-back-pain": {
+      "id": "casper-original-hybrid-back",
+      "name": "Casper Original Hybrid Mattress",
+      "badge": "Best Overall for Back Pain",
+      "guide": "7 Best Mattresses for Back Pain"
     },
-    "mattress-sizes": {
-      "guide": "best-mattress-for-side-sleepers",
-      "keyword": "mattress for side sleepers",
-      "title": "6 Best Mattresses for Side Sleepers"
+    "best-mattress-for-side-sleepers": {
+      "id": "helix-midnight-side",
+      "name": "Helix Midnight Hybrid Mattress",
+      "badge": "Best Overall for Side Sleepers",
+      "guide": "6 Best Mattresses for Side Sleepers"
     }
-  }
+  },
+  "spokes": {
+    "how-much-does-a-mattress-cost": "best-mattress-for-back-pain",
+    "mattress-sizes": "best-mattress-for-side-sleepers"
+  },
+  "categories": {}
 }

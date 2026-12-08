@@ -1,13 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import TrustBadge from '../components/TrustBadge.astro';
+import AuthorAvatar from '../components/AuthorAvatar.astro';
+import AuthorBio from '../components/AuthorBio.astro';
+import QuickPicks from '../components/QuickPicks.astro';
 import HomeBuyingGuide from '../components/HomeBuyingGuide.astro';
 import { HOME_FAQ } from '../data/home-faq';
-import { GUIDE_SECTIONS, ALL_GUIDES } from '../data/guides';
+import { HOME_PICKS } from '../data/home-picks';
+import { GUIDE_SECTIONS } from '../data/guides';
+import { amazonLink } from '../data/affiliate';
+import productImages from '../data/product-images.json';
+import { pageDates } from '../data/dates';
 import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from '../data/site';
 
+const images = productImages as Record<string, string>;
+const dates = pageDates(Astro.url.pathname, { published: '2026-12-08', modified: '2026-12-08' });
 const description =
-  'Top rated mattresses compared on materials, firmness, trial length, warranty and thousands of owner reviews, plus mattress size charts and price guides.';
+  'Top rated mattresses for every sleeper, ranked on materials, firmness, trial, warranty and owner reviews, plus a complete guide to choosing the right mattress.';
 const siteSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -21,6 +30,16 @@ const siteSchema = {
       contactPoint: { '@type': 'ContactPoint', contactType: 'editorial', email: CONTACT_EMAIL },
     },
     {
+      '@type': 'ItemList',
+      name: 'Top rated mattresses by sleeper',
+      itemListElement: HOME_PICKS.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: `${p.badge}: ${p.name}`,
+        url: `${SITE_URL}/#${p.id}`,
+      })),
+    },
+    {
       '@type': 'FAQPage',
       mainEntity: HOME_FAQ.map((f) => ({
         '@type': 'Question',
@@ -30,62 +49,178 @@ const siteSchema = {
     },
   ],
 };
-const featured = ALL_GUIDES[0] ?? { title: 'All Guides', url: '/best-of/' };
+
+const toc = [
+  ['top-picks', 'The 7 Top Rated Mattresses by Sleeper'],
+  ['sleep-position', 'Start With How You Sleep'],
+  ['body-weight', 'Adjust for Your Body Weight'],
+  ['mattress-types', 'Choose a Mattress Type'],
+  ['specs', 'Read the Specs That Matter'],
+  ['hot-sleepers', 'Hot Sleepers, Couples and Back Pain'],
+  ['specific-needs', 'Mattresses for Specific Needs'],
+  ['trials', 'Trials, Returns and Warranties'],
+  ['price', 'Price, Size and Where to Buy'],
+  ['care', 'Base, Break-In and Care'],
+  ['mistakes', 'Common Mistakes'],
+  ['faq', 'FAQ'],
+];
 ---
 <Layout
-  title="Top Rated Mattresses (2026): Honest Mattress Reviews & Guides"
+  title="Top Rated Mattresses (2026): Honest Reviews, Picks & Buying Guide"
   description={description}
   jsonLd={siteSchema}
-  aiSummary="Home page of Top Rated Mattresses, an independent, research-based mattress buying-guide site. It links to the site's mattress rankings, sleeper-specific guides, size charts and price guides."
+  aiSummary="Home page of Top Rated Mattresses, an independent, research-based mattress buying-guide site. It ranks seven top rated mattresses by sleeper type (best overall, side sleepers, back pain, hot sleepers, stomach sleepers, heavier people and budget) and includes a complete guide to choosing a mattress by sleep position, body weight, type, specs, trial, warranty, price and size."
 >
-  <div class="space-y-20">
-    <section class="relative overflow-hidden pt-16 pb-20 lg:pt-28 lg:pb-28 bg-gradient-to-br from-white to-gray-50">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="inline-block mb-4"><TrustBadge /></div>
-        <h1 class="text-5xl lg:text-7xl font-black tracking-tight text-[#333333] mb-6 leading-[1.1]">
-          Top Rated Mattresses <br /><span class="text-[#1E90FF]">Without the Sales Pitch.</span>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6"><TrustBadge /></div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">7 Picks + Buying Guide</span>
+          <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">Updated {dates.display}</span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Top Rated Mattresses <span class="text-[#38BDF8]">for Every Kind of Sleeper</span>
         </h1>
-        <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-          We compare mattresses on what you can check before you buy: what is inside them, how firm they are, how long the trial and warranty last, and what owners report after the first year.
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          No sales pitch. Seven mattresses ranked on what you can check before you buy: what is inside them, how firm they are, how long the trial and warranty last, and what owners say after the first year.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href={featured.url} class="bg-[#FF4500] hover:bg-[#E63E00] text-white px-8 py-4 rounded-xl font-bold text-lg shadow-xl no-underline">
-            See the {featured.title}
-          </a>
-          <a href="/how-we-test/" class="bg-white hover:bg-gray-50 text-[#333333] border-2 border-gray-200 px-8 py-4 rounded-xl font-bold text-lg shadow-sm no-underline">
-            How We Review
-          </a>
+          <a href={`#${HOME_PICKS[0].id}`} class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline">See Our #1 Pick</a>
+          <a href="#sleep-position" class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline">How to Choose</a>
         </div>
       </div>
-    </section>
+    </div>
 
-    {GUIDE_SECTIONS.filter((s) => s.guides.length).map((section) => (
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl font-bold mb-8">{section.name}</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {section.guides.map((g) => (
-            <a href={g.url} class="block bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-[#1E90FF]/30 transition-all group no-underline">
-              <span class="bg-[#FF4500]/10 text-[#FF4500] px-2.5 py-0.5 rounded-full text-xs font-black uppercase">{g.badge}</span>
-              <h3 class="text-lg font-black text-gray-900 group-hover:text-[#1E90FF] mt-3 mb-2">{g.title}</h3>
-              <p class="text-gray-500 text-sm leading-relaxed m-0">{g.description}</p>
-            </a>
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4">In This Guide</h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {toc.map(([id, label], i) => (
+            <a href={`#${id}`} class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">{i + 1}. {label}</a>
+          ))}
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The top rated mattress for most people is the Nectar Classic: medium-firm memory foam with a 365-night trial and a lifetime warranty. Side sleepers should choose the Helix Midnight, people with back pain the Casper Original Hybrid, and hot sleepers the Purple Mattress. Below are all seven picks, then everything you need to choose the right one.
+        </p>
+
+        <QuickPicks products={HOME_PICKS} heading="Our Picks at a Glance" />
+
+        <!-- Picks -->
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">1. The 7 Top Rated Mattresses by Sleeper</h2>
+          <p>
+            One pick for each kind of sleeper, chosen from published specifications, trial and warranty terms, certifications and large samples of owner reviews. We do not sleep-test mattresses in-house. Each pick links to the guide where we cover it in full.
+          </p>
+
+          {HOME_PICKS.map((p, index) => (
+            <div id={p.id} class="scroll-mt-24 mt-10 not-prose">
+              <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <div class="bg-gray-900 px-6 py-4 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="bg-[#FF4500] text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-black shrink-0">{index + 1}</span>
+                    {images[p.id] && (
+                      <img src={images[p.id]} alt={p.name} loading="lazy" width="40" height="40" class="w-10 h-10 rounded-lg bg-white object-contain p-1 shrink-0" />
+                    )}
+                    <div class="min-w-0">
+                      <h3 class="text-white font-black text-lg leading-snug m-0"><span class="block text-[#38BDF8] text-xs font-bold uppercase tracking-wide mb-1 sm:hidden">{p.badge}</span>{p.name}</h3>
+                      <p class="text-gray-400 text-xs m-0">{p.category}</p>
+                    </div>
+                  </div>
+                  <span class="bg-[#38BDF8]/20 text-[#38BDF8] px-3 py-1 rounded-full text-xs font-bold hidden sm:block shrink-0">{p.badge}</span>
+                </div>
+                <div class="p-6">
+                  <p class="text-sm text-gray-700 mb-4"><strong class="text-gray-900">Best for:</strong> {p.bestFor}</p>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                    <div class="bg-green-50 rounded-xl p-4">
+                      <p class="text-xs font-black uppercase tracking-widest text-green-700 mb-3">Pros</p>
+                      <ul class="space-y-2 list-none p-0 m-0">
+                        {p.pros.map((pro) => <li class="text-sm text-green-800">✓ {pro}</li>)}
+                      </ul>
+                    </div>
+                    <div class="bg-red-50 rounded-xl p-4">
+                      <p class="text-xs font-black uppercase tracking-widest text-red-700 mb-3">Cons</p>
+                      <ul class="space-y-2 list-none p-0 m-0">
+                        {p.cons.map((con) => <li class="text-sm text-red-800">✗ {con}</li>)}
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                    <p class="text-xs font-black uppercase tracking-widest text-gray-500 mb-1">The Bottom Line</p>
+                    <p class="text-gray-900 font-bold m-0">{p.bottomLine}</p>
+                  </div>
+                  <div class="mt-5 flex flex-col sm:flex-row gap-3">
+                    <a href={amazonLink(undefined, p.name, p.id)} target="_blank" rel="sponsored nofollow noopener" class="flex-1 bg-[#FF4500] hover:bg-[#E63E00] text-white text-center py-4 rounded-xl font-black no-underline transition-colors uppercase tracking-widest text-sm">Check Price &rarr;</a>
+                    <a href={p.guide.url} class="flex-1 bg-white hover:bg-gray-50 text-gray-900 text-center py-4 rounded-xl font-bold no-underline border-2 border-gray-200 text-sm">Read the {p.guide.title}</a>
+                  </div>
+                </div>
+              </div>
+            </div>
           ))}
         </div>
-      </section>
-    ))}
-
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-10 lg:p-14 text-white">
-        <h2 class="text-3xl font-black mb-6">How We Pick Mattresses</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div><p class="font-bold mb-2">What is inside</p><p class="text-white/80 leading-relaxed m-0">Foam types and densities, coil counts and zoning, latex type, cover fabrics and certifications such as CertiPUR-US, from each brand's published specifications.</p></div>
-          <div><p class="font-bold mb-2">What you are promised</p><p class="text-white/80 leading-relaxed m-0">Trial length, return fees, warranty years and what the warranty counts as a defect, since a 1.5-inch sag limit and a 0.75-inch one are very different promises.</p></div>
-          <div><p class="font-bold mb-2">What owners report</p><p class="text-white/80 leading-relaxed m-0">Patterns across large samples of owner reviews: sagging, heat, edge support, off-gassing and how the firmness compares with the label.</p></div>
-        </div>
-        <p class="text-white/60 text-sm mt-8 m-0">We do not test mattresses in-house, and no guide on this site says we do. We earn commissions on some purchases; they never decide a ranking.</p>
       </div>
-    </section>
 
-    <HomeBuyingGuide />
-  </div>
+      <HomeBuyingGuide />
+
+      <!-- All guides -->
+      <div id="guides" class="scroll-mt-24 mt-16">
+        <h2 class="text-3xl font-black text-gray-900 mb-6">Everything Else About Mattresses</h2>
+        <p class="text-gray-700 leading-relaxed mb-6">Every guide on the site, grouped by topic. Start with the <a href="/top-rated-mattresses/" class="text-[#1E90FF] font-bold">top rated mattresses of 2026</a> if you want the full ranking, or see <a href="/best-of/" class="text-[#1E90FF] font-bold">all guides</a> on one page.</p>
+        {GUIDE_SECTIONS.filter((s) => s.guides.length).map((section) => (
+          <div class="mb-8">
+            <p class="text-xs font-black uppercase tracking-widest text-gray-500 mb-3">{section.name}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {section.guides.map((g) => (
+                <a href={g.url} class="block bg-white border border-gray-200 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-[#1E90FF]/30 transition-all group no-underline">
+                  <span class="bg-[#FF4500]/10 text-[#FF4500] px-2.5 py-0.5 rounded-full text-xs font-black uppercase">{g.badge}</span>
+                  <h3 class="text-base font-black text-gray-900 group-hover:text-[#1E90FF] mt-3 mb-1">{g.title}</h3>
+                  <p class="text-gray-500 text-sm leading-relaxed m-0">{g.description}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Closing -->
+      <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+        <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+        <p class="text-gray-300 leading-relaxed mb-4">
+          For most people, the Nectar Classic is the safest mattress to buy: medium-firm, a full-year trial and a lifetime warranty at a mid-range price. Choose the Helix Midnight if you sleep on your side, the Casper Original Hybrid for back pain, the Purple Mattress if you sleep hot, the Tuft &amp; Needle Original if you sleep on your stomach, the Brooklyn Bedding Signature Hybrid in firm if you weigh more than about 230 pounds, and the Zinus Green Tea if price comes first.
+        </p>
+        <p class="text-gray-300 leading-relaxed m-0">
+          Choose firmness by sleep position, adjust it for your weight, then pick the type. Buy where the trial is long and returns are cheap, wait for a holiday sale if you can, and give the new mattress about 30 nights before you decide.
+        </p>
+      </div>
+
+      <div class="mt-12"><AuthorBio /></div>
+    </div>
+  </article>
 </Layout>
