@@ -135,6 +135,8 @@ async function handle(request, env) {
   if (url.hostname === APEX_HOST) {
     url.hostname = CANONICAL_HOST;
     url.protocol = 'https:';
+    // Add the trailing slash in the same hop, so the apex needs one redirect, not two.
+    if (isContentRoute(url.pathname) && !url.pathname.endsWith('/')) url.pathname += '/';
     return Response.redirect(url.toString(), 301);
   }
 
