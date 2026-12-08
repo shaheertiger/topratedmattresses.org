@@ -1,0 +1,872 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "Best Mattress for Back Pain",
+    "url": "/best-mattress-for-back-pain/"
+  },
+  {
+    "title": "How Much Does a Mattress Cost?",
+    "url": "/how-much-does-a-mattress-cost/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "6 Best Mattresses for Side Sleepers in 2026: No Shoulder Pain";
+const description =
+  "Side sleepers need softer mattresses that let the shoulder and hip sink in. Six picks matched to body weight, plus how to stop shoulder and hip pain.";
+
+const PRODUCTS = [
+  {
+    "id": "helix-midnight-side",
+    "name": "Helix Midnight Hybrid Mattress",
+    "category": "Hybrid, Medium Feel, Designed for Side Sleepers",
+    "badge": "Best Overall for Side Sleepers",
+    "amazonUrl": "#",
+    "pros": [
+      "Designed by Helix specifically for side sleepers",
+      "Foam layers let the shoulder and hip sink in",
+      "Pocketed coils hold up the waist so the spine stays straight",
+      "Easy to change position and sleeps cooler than all-foam",
+      "Luxe version adds zoned coils and a pillow top"
+    ],
+    "cons": [
+      "Too soft for most stomach sleepers",
+      "Shorter trial than Nectar",
+      "Heavy to move"
+    ],
+    "bottomLine": "The best all-round mattress for side sleepers: pressure relief at the shoulder and hip over coil support that keeps the spine level.",
+    "description": "Side sleepers need two things that pull in opposite directions: enough softness for the shoulder and hip to sink in, and enough support that the waist does not sag. The Helix Midnight is designed for exactly that balance. Helix puts foam comfort layers on top, which give at the pressure points, over a core of individually wrapped coils that hold up the middle of the body. Lying on your side, that keeps the spine closer to a straight line from neck to tailbone, which is what stops the shoulder numbness and hip ache that side sleepers get on firm beds. Helix describes the feel as medium, which suits side sleepers from about 130 to 230 pounds; lighter people usually find it comfortably soft at the shoulder. Because it is a hybrid, it is easy to roll over on and air moves through the coils, so it sleeps cooler than memory foam. The Midnight Luxe adds zoned coils, firmer under the hips and softer under the shoulders, and a pillow top. For side sleepers with shoulder pain or broad shoulders, the Luxe is worth the extra cost. The drawbacks: it is too soft for stomach sleepers, Helix's trial is shorter than Nectar's year, and like any hybrid it is heavy. Buy the Purple Mattress instead if you sleep hot and dislike the sinking feel of foam."
+  },
+  {
+    "id": "purple-mattress-side",
+    "name": "Purple Mattress",
+    "category": "GelFlex Grid Over Foam, Pressure Relief Without Sink",
+    "badge": "Best for Hot Side Sleepers",
+    "amazonUrl": "#",
+    "pros": [
+      "Grid collapses under the shoulder and hip and supports everywhere else",
+      "Open grid design sleeps cool",
+      "Springs back instantly, so turning over is easy",
+      "Purple hybrid versions add coils and a thicker grid",
+      "Good for side sleepers who also spend time on their back"
+    ],
+    "cons": [
+      "The grid feel takes getting used to",
+      "Original model may be firm for very light side sleepers",
+      "Heavy and bouncy"
+    ],
+    "bottomLine": "Pressure relief that does not trap heat: the side sleeper pick for anyone who runs warm or hates sinking into foam.",
+    "description": "Purple's GelFlex Grid is unusually well suited to side sleeping. The grid is made of hollow columns that stay upright under light pressure and buckle under heavier pressure. Lying on your side, the shoulder and hip press hard enough to make the columns collapse, so they sink in, while the waist and legs press lightly and stay supported. That is the same thing a soft comfort foam does for side sleepers, but without the slow sinking feel of memory foam, and the grid springs back the moment you move. The open grid also lets heat out, which makes Purple one of the coolest-sleeping beds you can buy. Most owners describe the original Purple Mattress as medium-firm. Side sleepers of average weight usually find enough give at the shoulder, but lighter side sleepers may want one of Purple's hybrids, which use a thicker grid and feel softer at the shoulder. Heavier side sleepers also do better on the hybrids, which add coil support. The main risk is the feel itself, which some people never take to, so use the trial. Buy the Helix Midnight instead if you prefer a conventional foam-and-coil feel."
+  },
+  {
+    "id": "brooklyn-bedding-signature-soft",
+    "name": "Brooklyn Bedding Signature Hybrid (Soft)",
+    "category": "Hybrid, Soft Option, Pocketed Coils",
+    "badge": "Best for Lightweight Side Sleepers",
+    "amazonUrl": "#",
+    "pros": [
+      "Soft version gives light side sleepers real pressure relief",
+      "Pocketed coils keep support under the soft top",
+      "Also sold in medium for average-weight side sleepers",
+      "Made in Brooklyn Bedding's own Arizona factory",
+      "Usually priced below premium hybrids"
+    ],
+    "cons": [
+      "Soft version is too soft for heavier people and stomach sleepers",
+      "Fewer long-term owner reports than the biggest brands",
+      "Hybrid weight"
+    ],
+    "bottomLine": "For side sleepers under about 130 pounds, who barely compress medium mattresses: a genuinely soft top over coil support.",
+    "description": "Lighter side sleepers have a problem most mattress reviews ignore. If you weigh under about 130 pounds, you do not press into a mattress very far, so a bed that feels medium to an average person feels firm to you, and your shoulder and hip never sink in. The soft version of the Brooklyn Bedding Signature Hybrid fixes that. It uses the same pocketed coil core as the medium and firm versions, with a softer comfort layer on top that compresses under lighter bodies. You get the pressure relief at the shoulder that lighter side sleepers need, while the coils underneath keep the waist from sinking. Average-weight side sleepers should choose the medium version instead, which most will find closer to the Helix Midnight. Brooklyn Bedding makes its mattresses in its own factory in Arizona and is one of the larger independent mattress manufacturers. The downsides are that the soft version is too soft for heavier people and for anyone who spends time on their stomach, and the brand has fewer long-term owner reports to judge durability than the largest names. Buy the Helix Midnight instead if you weigh more than about 130 pounds."
+  },
+  {
+    "id": "nectar-classic-side",
+    "name": "Nectar Classic Memory Foam Mattress",
+    "category": "All-Foam, Medium-Firm, Memory Foam Comfort Layer",
+    "badge": "Best Memory Foam for Couples",
+    "amazonUrl": "#",
+    "pros": [
+      "Memory foam contours closely to the shoulder and hip",
+      "Excellent motion isolation for couples",
+      "365-night home trial, per Nectar",
+      "Forever Warranty, per Nectar",
+      "Mid-range price"
+    ],
+    "cons": [
+      "Medium-firm is firmer than ideal for many side sleepers",
+      "Sleeps warmer than a hybrid",
+      "Slow to respond when you turn over"
+    ],
+    "bottomLine": "For side sleepers who share a bed and want memory foam's hug, with a full year to make sure it is soft enough.",
+    "description": "Memory foam is a natural fit for side sleeping because it softens with body heat and contours closely around the shoulder and hip. It also absorbs motion better than any other material, which matters if you share a bed with someone who gets up in the night. The Nectar Classic has a memory foam comfort layer over a firmer support foam, and it is the memory foam bed we recommend most. The caveat for side sleepers is firmness. Most owners describe the Nectar as medium-firm, which is firmer than the ideal for many side sleepers, especially lighter ones. Average-weight side sleepers usually find it comfortable because memory foam lets the shoulder sink further than its firmness rating suggests, but this is where the trial matters. Nectar offers a 365-night home trial and a Forever Warranty, so you have a full year to find out. If it turns out a little firm, a 2 to 3 inch memory foam topper is an inexpensive fix. Memory foam also sleeps warmer than a hybrid and is slower to respond when you turn over. Buy the Helix Midnight instead if you want a softer feel and you do not need maximum motion isolation."
+  },
+  {
+    "id": "casper-original-side",
+    "name": "Casper Original Hybrid Mattress",
+    "category": "Zoned Support, Medium Feel, Softer at the Shoulders",
+    "badge": "Best Zoned Support",
+    "amazonUrl": "#",
+    "pros": [
+      "Softer foam under the shoulders, firmer under the hips, per Casper",
+      "Medium feel suits side and back sleepers",
+      "Pocketed coils add support and bounce",
+      "Good for combination sleepers",
+      "Well-established brand"
+    ],
+    "cons": [
+      "Costs more than the all-foam version",
+      "Shorter trial than Nectar",
+      "Not soft enough for very light side sleepers"
+    ],
+    "bottomLine": "Zoning that puts the softness where side sleepers need it most: the shoulders.",
+    "description": "The shoulder is where side sleepers feel a mattress most, because it is the widest, boniest point and carries a lot of weight. Zoned mattresses address it directly. The Casper Original uses softer foam under the shoulders and firmer foam under the hips and lower back, so the shoulder can sink in while the heavier hips are held up. For side sleepers, that means less pressure at the shoulder and a straighter spine at the same time. The hybrid version puts those zones over pocketed coils, which add support, airflow and bounce, and make the edges firmer. It is the version we would choose. Casper describes the feel as medium, which makes the Original a good fit for side sleepers who also spend part of the night on their back, and for couples where one person sleeps on their side and the other on their back. Very light side sleepers may still find it a little firm, and the trial is shorter than Nectar's. The hybrid also costs more than the all-foam version. Buy the Brooklyn Bedding Signature Hybrid in soft instead if you are a light side sleeper."
+  },
+  {
+    "id": "zinus-green-tea-side",
+    "name": "Zinus Green Tea Memory Foam Mattress (12 inch)",
+    "category": "All-Foam, Softer Thick Version, Budget",
+    "badge": "Best Budget for Side Sleepers",
+    "amazonUrl": "#",
+    "pros": [
+      "Very low price",
+      "The 12-inch version has more comfort foam and feels softer, per Zinus",
+      "Memory foam contours around the shoulder",
+      "CertiPUR-US certified foams, per Zinus",
+      "Good for guest rooms and kids"
+    ],
+    "cons": [
+      "Lower-density foams soften sooner",
+      "Owner reviews report more sagging over time than premium beds",
+      "Sleeps warm"
+    ],
+    "bottomLine": "The low-cost way to get a soft, contouring surface for side sleeping, if you accept a shorter lifespan.",
+    "description": "On a tight budget, side sleepers face a problem: many cheap mattresses are firm, and a firm mattress is exactly what causes shoulder and hip pain on your side. The Zinus Green Tea line is sold in several thicknesses, and the thicker versions have more comfort foam, so they feel softer. The 12-inch version is the one we would pick for an adult side sleeper on a budget. It has a memory foam top layer that contours around the shoulder and hip, infused with green tea extract and charcoal that Zinus says help keep it fresh, over a firmer base foam, and Zinus says the foams are CertiPUR-US certified. For a guest room, a teenager or a first apartment, it is very good value. The compromise is durability. Budget foams are lower in density and soften sooner, and owner reviews mention sagging more often than they do for the premium mattresses in this guide. That matters more for side sleepers, because a dip under the hip lets the spine bend. It also sleeps warm, and heavier side sleepers will get too little support from it. Expect to replace it sooner. Buy the Nectar Classic instead if you can spend more for a longer-lasting memory foam bed."
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Best Lists",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Best Mattress for Side Sleepers",
+          item: "https://www.topratedmattresses.org/best-mattress-for-side-sleepers/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What is the best mattress for side sleepers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Helix Midnight is our top pick: a medium hybrid designed for side sleepers, with foam that lets the shoulder and hip sink in over coils that keep the spine level. The Purple Mattress suits hot sleepers and the soft Brooklyn Bedding Signature Hybrid suits lighter people."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should side sleepers have a soft or firm mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most side sleepers do best on medium-soft to medium. Lighter side sleepers can go softer, and heavier side sleepers should choose a medium to medium-firm hybrid with thick comfort layers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is memory foam good for side sleepers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if it is not too firm. Memory foam contours closely around the shoulder and hip and isolates motion well. It sleeps warmer and is slower to respond than a hybrid."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What mattress is best for side sleepers with shoulder pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A softer top layer or zoned support that is softer under the shoulders, like the Casper Original Hybrid or Helix Midnight Luxe, combined with a pillow tall enough to keep the head level."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What mattress is best for side sleepers with hip pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A medium hybrid that lets the hip sink without the pelvis sagging. Use a pillow between the knees to keep the hips stacked. Persistent hip pain should be checked by a doctor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are hybrid mattresses good for side sleepers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hybrids are the best type for most side sleepers: foam or latex on top relieves pressure, while pocketed coils support the waist, sleep cool and make turning over easy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How thick should a mattress be for a side sleeper?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Look for at least 10 inches, and 12 inches or more if you weigh over about 230 pounds, so there is enough comfort material for the shoulder and hip to sink into."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.name.split(" ")[0],
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "best mattress for side sleepers",
+      "mattress for side sleepers",
+      "best mattress for side sleepers with shoulder pain",
+      "best mattress for side sleepers with hip pain",
+      "soft mattress for side sleepers"
+    ],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 6 Best <span class="text-[#38BDF8]">Mattresses for Side Sleepers</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Side sleepers need a mattress soft enough for the shoulder and hip to sink in, and supportive enough to keep the waist up. Six picks, matched to body weight and budget.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#helix-midnight-side"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 6 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#why" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Why Side Sleepers Need Softer</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 6 Best Mattresses</a>
+          <a href="#weight" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Firmness by Body Weight</a>
+          <a href="#materials" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Best Mattress Type</a>
+          <a href="#pain" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Shoulder and Hip Pain</a>
+          <a href="#cooling" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Cooling for Hot Sleepers</a>
+          <a href="#checklist" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Step-by-Step Checklist</a>
+          <a href="#break-in" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. The Break-In Period</a>
+          <a href="#pillow" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Pillows and Toppers</a>
+          <a href="#couples" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Sharing a Bed</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best mattress for side sleepers is the Helix Midnight, a medium hybrid that lets the shoulder and hip sink in over coils that keep the spine straight. Hot sleepers should choose the Purple Mattress, light side sleepers the Brooklyn Bedding Signature Hybrid in soft, and couples the Nectar Classic. Most side sleepers do best on medium-soft to medium.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="why" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Why Side Sleepers Need a Softer Mattress
+          </h2>
+
+          <p>
+            Side sleeping is the most common sleep position for adults, and it is the position that asks the most of a mattress. Lying on your side, your weight rests on a narrow strip of the body, and two bony points, the shoulder and the hip, carry most of it. On a firm surface those points cannot sink in, so the mattress pushes back hard exactly where you are most sensitive. That is why side sleepers on firm mattresses often wake with a numb arm, a sore shoulder or an aching hip.
+          </p>
+
+          <p>
+            The other problem is alignment. Your shoulders and hips are wider than your waist. If the shoulder and hip cannot sink in, the waist drops toward the mattress, and the spine curves sideways for hours. If the mattress is too soft, the hips sink too far and the spine bends the other way. The right mattress lets the shoulder and hip sink just far enough that the spine stays level from neck to tailbone.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">The Test</p>
+            <p class="text-xl font-bold text-white mb-3">Lie on your side and check your spine</p>
+            <p class="text-gray-300 leading-relaxed m-0">Have someone look at your back while you lie on your side on the mattress. Your spine should form a roughly straight line from the base of the neck to the tailbone. If it curves down at the waist, the bed is too firm; if it dips at the hips, too soft.</p>
+          </div>
+        </div>
+
+        <!-- Picks -->
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. The 6 Best Mattresses for Side Sleepers in 2026
+          </h2>
+
+          <p>
+            Each pick was chosen from published construction details, firmness as reported by owners and independent reviewers, trial and warranty terms and large samples of owner reviews, in December 2026. We have not sleep-tested them in-house. Firmness labels are not standardized between brands, so use the trial.
+          </p>
+
+          {PRODUCTS.map((product, index) => (
+            <div id={product.id} class="scroll-mt-24 mt-12 first:mt-8">
+              <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <div class="bg-gray-900 px-6 py-4 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="bg-[#FF4500] text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-black">
+                      {index + 1}
+                    </span>
+                    {productImages[product.id] && (
+                      <img
+                        src={productImages[product.id]}
+                        alt={product.name}
+                        loading="lazy"
+                        width="40"
+                        height="40"
+                        class="w-10 h-10 rounded-lg bg-white object-contain p-1 shrink-0"
+                      />
+                    )}
+                    <div>
+                      <h3 class="text-white font-black text-lg leading-snug m-0"><span class="block text-[#38BDF8] text-xs font-bold uppercase tracking-wide mb-1 sm:hidden">{product.badge}</span>{product.name}</h3>
+                      <p class="text-gray-400 text-xs">{product.category}</p>
+                    </div>
+                  </div>
+                  <span class="bg-[#38BDF8]/20 text-[#38BDF8] px-3 py-1 rounded-full text-xs font-bold hidden sm:block">
+                    {product.badge}
+                  </span>
+                </div>
+                <div class="p-6">
+                  {product.rating && product.reviewCount && (
+                  <div class="flex items-center gap-2 mb-4">
+                    <div class="flex text-yellow-400">
+                      {[...Array(5)].map((_, i) => (
+                        <svg
+                          class={`w-4 h-4 ${i < Math.floor(product.rating) ? "fill-current" : "text-gray-200"}`}
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                      ))}
+                    </div>
+                    <span class="text-gray-500 text-sm font-bold">{product.rating}</span>
+                    <span class="text-gray-400 text-xs">({product.reviewCount.toLocaleString()} ratings)</span>
+                  </div>
+                  )}
+
+                  <p class="text-gray-700 leading-relaxed mb-6">{product.description}</p>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-green-50 rounded-xl p-4">
+                      <p class="text-xs font-black uppercase tracking-widest text-green-700 mb-3">Pros</p>
+                      <ul class="space-y-2">
+                        {product.pros.map((pro) => (
+                          <li class="flex items-start gap-2 text-sm text-green-800">
+                            <svg class="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            {pro}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div class="bg-red-50 rounded-xl p-4">
+                      <p class="text-xs font-black uppercase tracking-widest text-red-700 mb-3">Cons</p>
+                      <ul class="space-y-2">
+                        {product.cons.map((con) => (
+                          <li class="flex items-start gap-2 text-sm text-red-800">
+                            <svg class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            {con}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                    <p class="text-xs font-black uppercase tracking-widest text-gray-500 mb-1">The Bottom Line</p>
+                    <p class="text-gray-900 font-bold">{product.bottomLine}</p>
+                  </div>
+
+                  <a
+                    href={amazonLink(product.amazonUrl, product.name, product.id)}
+                    target="_blank"
+                    rel="sponsored nofollow noopener"
+                    class="mt-6 block bg-[#FF4500] hover:bg-[#E63E00] text-white text-center py-4 rounded-xl font-black no-underline transition-colors uppercase tracking-widest text-sm"
+                  >
+                    Check Price &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div id="weight" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Best Firmness for Side Sleepers by Body Weight
+          </h2>
+
+          <p>
+            Body weight changes the right firmness more for side sleepers than for any other position, because the shoulder and hip carry so much of the load. A lighter person barely compresses a medium mattress; a heavier person can push through the comfort layers of a soft one.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Body weight</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Firmness to look for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Our pick</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Under 130 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Soft to medium-soft (3 to 5 out of 10)</td>
+                    <td class="px-4 py-4 text-gray-700">Brooklyn Bedding Signature Hybrid (Soft)</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">130 to 230 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-soft to medium (4 to 6)</td>
+                    <td class="px-4 py-4 text-gray-700">Helix Midnight</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Over 230 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Medium to medium-firm hybrid (5 to 7)</td>
+                    <td class="px-4 py-4 text-gray-700">Purple hybrid or Helix Midnight Luxe</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Heavier side sleepers need a firmer mattress than other side sleepers, which surprises people. The reason is that their shoulder and hip already sink a long way into a medium bed, and on a soft one they reach the firm support layers underneath, which feels hard and lets the spine bend. A medium to medium-firm hybrid with thick comfort layers and sturdy coils gives both pressure relief and support. Look for a mattress at least 12 inches thick.
+          </p>
+        </div>
+
+        <div id="materials" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Best Mattress Type for Side Sleepers
+          </h2>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Hybrid</h3>
+
+          <p>
+            A hybrid with thick comfort layers is the best type for most side sleepers. The foam or latex on top relieves pressure at the shoulder and hip, and the pocketed coils underneath keep the waist supported, make it easy to turn over and let heat escape. The Helix Midnight, Casper Original Hybrid and Brooklyn Bedding Signature Hybrid are all hybrids.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Memory Foam</h3>
+
+          <p>
+            Memory foam contours more closely than any other material, which side sleepers often love, and it isolates motion best for couples. Its downsides are heat and the slow response that makes turning over harder. Choose a memory foam bed with a medium or softer feel; firm memory foam defeats the purpose.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Latex</h3>
+
+          <p>
+            Latex is springy rather than sinking and sleeps cooler than memory foam. A soft or medium latex layer works well for side sleepers who dislike foam's hug. Latex mattresses usually cost more, but they tend to last longer.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Innerspring</h3>
+
+          <p>
+            Traditional innersprings with thin padding are usually the worst choice for side sleepers, because there is too little material on top to let the shoulder sink. If you like the bounce of springs, choose a hybrid or an innerspring with a thick pillow top instead.
+          </p>
+        </div>
+
+        <div id="pain" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Shoulder Pain, Hip Pain and Side Sleeping
+          </h2>
+
+          <p>
+            Shoulder and hip pain are the two most common complaints from side sleepers, and both often point to a mattress that is too firm at the pressure points. A mattress cannot treat bursitis, a rotator cuff injury or arthritis, and anyone with persistent joint pain should see a doctor, but the right surface can stop a mattress from making it worse.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Shoulder Pain</h3>
+
+          <p>
+            For shoulder pain, look for a mattress with a soft top layer or zoned support that is softer under the shoulders, such as the Casper Original or the Helix Midnight Luxe. Pair it with a pillow tall enough to fill the gap between your ear and the mattress, so your head does not tip down and load the shoulder. Hugging a pillow in front of your chest keeps the top shoulder from rolling forward.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Hip Pain</h3>
+
+          <p>
+            For hip pain, the mattress needs enough give at the hip without letting the pelvis sink too far. A medium hybrid is usually the best balance. A pillow between the knees keeps the top leg from pulling the pelvis out of line, which takes strain off the hip and lower back. If you already own a firm mattress you otherwise like, a 2 to 3 inch soft memory foam or latex topper can add the cushioning the hips need.
+          </p>
+        </div>
+
+        <div id="cooling" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Cooling Mattresses for Side Sleepers Who Run Hot
+          </h2>
+
+          <p>
+            Side sleepers have a heat problem that back sleepers do not. To get pressure relief, the shoulder and hip sink deep into the comfort layers, which means more of the body is wrapped in material, and dense memory foam in particular holds that warmth against the skin. If you wake up hot, the type of mattress matters more than any cooling gel or special cover.
+          </p>
+
+          <p>
+            Coils help most. A hybrid has open space in its core where air can move, so heat does not build up the way it does in a solid block of foam. Purple's open grid works the same way at the surface. Latex is naturally more breathable than memory foam. Cooling gels, graphite and copper infusions in foam can help a little, but they mostly affect how cool the surface feels when you first lie down rather than how warm the bed gets over a whole night.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feature</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Effect on heat</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Where you find it</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pocketed coil core</td>
+                    <td class="px-4 py-4 text-gray-700">Large: air moves through the base</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrids such as the Helix Midnight</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Open polymer grid</td>
+                    <td class="px-4 py-4 text-gray-700">Large: little material against the body</td>
+                    <td class="px-4 py-4 text-gray-700">Purple Mattress</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex comfort layer</td>
+                    <td class="px-4 py-4 text-gray-700">Moderate: more open cell structure than memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Latex and latex hybrid beds</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Gel, graphite or copper infusions</td>
+                    <td class="px-4 py-4 text-gray-700">Small: mostly the first few minutes</td>
+                    <td class="px-4 py-4 text-gray-700">Many foam mattresses</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Cooling cover fabric</td>
+                    <td class="px-4 py-4 text-gray-700">Small to moderate: depends on the fabric</td>
+                    <td class="px-4 py-4 text-gray-700">Premium models</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Bedding matters too. Breathable cotton or linen sheets, a protector that is not plastic-backed and a lighter duvet can make as much difference as the mattress. A thick memory foam topper added to soften a firm bed will usually make it sleep warmer, so hot side sleepers who need more cushioning should look at latex toppers instead.
+          </p>
+        </div>
+
+        <div id="checklist" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. How to Choose a Mattress as a Side Sleeper: Step by Step
+          </h2>
+
+          <p>
+            Put the advice above in order and the choice gets much simpler. Work through these steps and you will have narrowed the field to two or three mattresses.
+          </p>
+
+          <p>
+            First, settle the type. For most side sleepers that means a hybrid; choose memory foam if you share a bed and want the best motion isolation, or latex if you want something springy and long-lasting. Second, use your weight to set the firmness: soft to medium-soft under about 130 pounds, medium-soft to medium up to about 230, medium to medium-firm above that, with a thicker hybrid. Third, think about your other positions. If you spend part of the night on your back, a medium with zoned support suits you better than a very soft bed; if you ever sleep on your stomach, avoid the softest options. Fourth, check heat: if you run warm, favor coils, latex or Purple's grid over solid memory foam.
+          </p>
+
+          <p>
+            Fifth, read the trial terms on the store you are buying from, including any minimum keep period and return fees. Sixth, budget for a pillow that suits the new mattress, since a softer bed lowers your shoulder and usually calls for a slightly lower pillow than you used before. And last, plan to give it time. The first week on a softer mattress can feel strange to someone used to a firm one.
+          </p>
+        </div>
+
+        <div id="break-in" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. The Break-In Period: What to Expect in the First Month
+          </h2>
+
+          <p>
+            New foam is at its firmest when it arrives, and it softens slightly over the first few weeks as the cells loosen. At the same time, your body is adjusting to a different pressure pattern. Side sleepers moving from an old, sagging bed to a new one sometimes feel a few nights of unfamiliar soreness simply because their spine is being held in a different position.
+          </p>
+
+          <p>
+            Give a new mattress three to four weeks before you decide, unless it is clearly wrong, such as a firm bed that leaves your arm numb every night. Walking on the mattress on your knees, or sleeping on different parts of it, can help a foam bed break in evenly. Most brands require you to keep a mattress for around 30 nights before they will accept a return, so the break-in period and the minimum keep period usually line up.
+          </p>
+        </div>
+
+        <div id="pillow" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. Pillows and Toppers for Side Sleepers
+          </h2>
+
+          <p>
+            Side sleepers need a taller pillow than back or stomach sleepers, because it has to fill the space between the ear and the mattress, which is roughly the width of the shoulder. Too low and the head drops toward the mattress; too high and it tips up. Broad-shouldered people need the tallest pillows. On a softer mattress where the shoulder sinks further, you need a slightly lower pillow, so choose the pillow after the mattress.
+          </p>
+
+          <p>
+            If your mattress is a little firm, a topper is the cheapest fix. A 2 to 3 inch memory foam topper adds contouring at the shoulder and hip, and a latex topper adds pressure relief with a springier, cooler feel. A topper cannot fix a sagging mattress, though; it will simply follow the dip.
+          </p>
+        </div>
+
+        <div id="couples" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. Side Sleepers Sharing a Bed
+          </h2>
+
+          <p>
+            Couples where one person sleeps on their side and the other on their back or stomach have the hardest choice, because the right firmness is different for each. A medium mattress is the usual compromise, and zoned support like the Casper's helps both. If you need very different firmness, a split king, two Twin XL mattresses side by side on a king frame, lets each person choose their own, and pairs well with an adjustable base.
+          </p>
+
+          <p>
+            For light sleepers, motion isolation matters too. Memory foam, like the Nectar, absorbs a partner's movement best, while bouncy grids and coils pass on a little more. Pocketed coils isolate motion much better than the connected coils in older innersprings, so most modern hybrids are acceptable for couples.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            11. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying a Firm Mattress for Back Support</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Firm beds push back hard at the shoulder and hip. Most side sleepers need medium-soft to medium, with support from coils underneath.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring Body Weight</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Light side sleepers need softer beds and heavier side sleepers firmer, thicker hybrids. The same label feels different at different weights.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Keeping a Pillow That Is Too Low</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Side sleepers need a pillow that fills the gap to the shoulder. A flat pillow tips the head down and loads the shoulder.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Choosing an Innerspring With Thin Padding</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Traditional innersprings have too little cushioning on top for side sleeping. Choose a hybrid or a thick pillow top.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Expecting a Topper to Fix Sagging</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A topper adds softness to a flat, firm bed. It cannot fix a dip; replace the mattress or claim the warranty.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            12. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best mattress for side sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The Helix Midnight is our top pick: a medium hybrid designed for side sleepers, with foam that lets the shoulder and hip sink in over coils that keep the spine level. The Purple Mattress suits hot sleepers and the soft Brooklyn Bedding Signature Hybrid suits lighter people.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Should side sleepers have a soft or firm mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most side sleepers do best on medium-soft to medium. Lighter side sleepers can go softer, and heavier side sleepers should choose a medium to medium-firm hybrid with thick comfort layers.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is memory foam good for side sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, if it is not too firm. Memory foam contours closely around the shoulder and hip and isolates motion well. It sleeps warmer and is slower to respond than a hybrid.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What mattress is best for side sleepers with shoulder pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A softer top layer or zoned support that is softer under the shoulders, like the Casper Original Hybrid or Helix Midnight Luxe, combined with a pillow tall enough to keep the head level.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What mattress is best for side sleepers with hip pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A medium hybrid that lets the hip sink without the pelvis sagging. Use a pillow between the knees to keep the hips stacked. Persistent hip pain should be checked by a doctor.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Are hybrid mattresses good for side sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Hybrids are the best type for most side sleepers: foam or latex on top relieves pressure, while pocketed coils support the waist, sleep cool and make turning over easy.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How thick should a mattress be for a side sleeper?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Look for at least 10 inches, and 12 inches or more if you weigh over about 230 pounds, so there is enough comfort material for the shoulder and hip to sink into.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Eight picks for every sleeper and budget.</p>
+            </a>
+            <a href="/best-mattress-for-back-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress for Back Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">Medium-firm and zoned picks, by sleep position.</p>
+            </a>
+            <a href="/mattress-sizes/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Size Chart</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress Sizes and Dimensions</h3>
+              <p class="text-gray-500 text-sm mt-2">Every size in inches, including split king.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            For most side sleepers, the Helix Midnight is the best mattress: a medium hybrid that lets the shoulder and hip sink in while coils keep the spine level. Choose the Purple Mattress if you sleep hot, the soft Brooklyn Bedding Signature Hybrid if you are light, the Nectar Classic if you share a bed and want memory foam, the Casper Original Hybrid for zoned support at the shoulders, and the Zinus Green Tea if price comes first.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Match firmness to your body weight, choose a pillow tall enough to keep your head level, and use the trial to make sure the shoulder and hip sink in far enough. If shoulder or hip pain persists, see a doctor.
+          </p>
+        </div>
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

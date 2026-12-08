@@ -6,10 +6,17 @@ export interface NavGroup { label: string; links: NavLink[] }
 export const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Best Mattresses',
-    links: [],
+    links: [
+      { title: 'Top Rated Mattresses of 2026', href: '/top-rated-mattresses/' },
+      { title: 'Best Mattress for Back Pain', href: '/best-mattress-for-back-pain/' },
+      { title: 'Best Mattress for Side Sleepers', href: '/best-mattress-for-side-sleepers/' },
+    ],
   },
   {
     label: 'Buying Guides',
-    links: [],
+    links: [
+      { title: 'Mattress Sizes and Dimensions', href: '/mattress-sizes/' },
+      { title: 'How Much Does a Mattress Cost?', href: '/how-much-does-a-mattress-cost/' },
+    ],
   },
 ];

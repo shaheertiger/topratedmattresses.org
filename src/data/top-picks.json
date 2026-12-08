@@ -1,5 +1,16 @@
 {
   "pillars": {},
   "spokes": {},
-  "categories": {}
+  "categories": {
+    "how-much-does-a-mattress-cost": {
+      "guide": "best-mattress-for-back-pain",
+      "keyword": "mattress for back pain",
+      "title": "7 Best Mattresses for Back Pain"
+    },
+    "mattress-sizes": {
+      "guide": "best-mattress-for-side-sleepers",
+      "keyword": "mattress for side sleepers",
+      "title": "6 Best Mattresses for Side Sleepers"
+    }
+  }
 }

@@ -1,0 +1,857 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "Mattress Sizes and Dimensions",
+    "url": "/mattress-sizes/"
+  },
+  {
+    "title": "Best Mattress for Side Sleepers",
+    "url": "/best-mattress-for-side-sleepers/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "How Much Does a Mattress Cost? $300 to $2,500 for a Queen";
+const description =
+  "A queen mattress usually costs $300 to $2,500: budget foam $200-500, hybrids $800-2,500, latex $1,200+. Prices by type and size, hidden costs and how to pay less.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "How Much Does a Mattress Cost?",
+          item: "https://www.topratedmattresses.org/how-much-does-a-mattress-cost/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "How much does a good mattress cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A good mid-range queen mattress from an established brand usually costs about $700 to $1,500 on sale. You can find decent budget beds for $300 to $500, but they tend to wear out sooner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the average cost of a mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Across types, most queen mattresses sell for about $300 to $2,500, with mid-range foam and hybrid beds around $700 to $1,500. Prices vary widely by type, size and brand."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a queen mattress cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A queen typically costs $200 to $500 for budget foam, $500 to $1,200 for mid-range foam, $800 to $2,500 for a hybrid, and $1,200 to $3,000 or more for latex."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a king mattress cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A king usually costs about 20% to 35% more than the queen of the same model. If a queen is $1,000, expect the king to be about $1,200 to $1,350."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are mattresses so expensive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Materials, thickness, coils and latex drive cost, along with showroom overheads, marketing, long trials and free delivery. Online brands are often cheaper for comparable materials."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is the cheapest time to buy a mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Holiday weekends: Presidents Day, Memorial Day, the Fourth of July, Labor Day and Black Friday through Cyber Monday usually bring the deepest discounts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a $300 mattress worth it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a guest room, a child's bed or short-term use, often yes. For an adult's everyday bed, a budget foam mattress may need replacing in three to five years."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "how much does a mattress cost",
+      "mattress prices",
+      "mattress cost",
+      "average cost of a mattress",
+      "queen mattress price",
+      "how much is a good mattress"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Top Rated Mattresses",
+    link: "/top-rated-mattresses/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Cost Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          How Much Does a <span class="text-[#38BDF8]">Mattress Cost?</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A new queen usually costs $300 to $2,500 at the prices people actually pay. Here is what each type and size costs, the extras to budget for, and how to pay less.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#summary"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Prices by Type
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#summary" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Prices at a Glance</a>
+          <a href="#by-type" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Cost by Mattress Type</a>
+          <a href="#by-size" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Cost by Size</a>
+          <a href="#factors" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. What Makes Mattresses Expensive</a>
+          <a href="#hidden" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Hidden Costs</a>
+          <a href="#per-year" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Cost Per Year</a>
+          <a href="#budget" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. How Much to Spend</a>
+          <a href="#online-vs-store" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Online vs In-Store</a>
+          <a href="#save" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. How to Pay Less</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          A new queen mattress usually costs between about $300 and $2,500 at sale prices: $200 to $500 for budget foam, $500 to $1,200 for mid-range foam, $800 to $2,500 for a hybrid, and $1,200 or more for latex. Most people buying from a well-known brand pay around $700 to $1,500. Budget another $100 to $500 for a base, a protector and sheets.
+        </p>
+
+        <TopPick />
+
+        <div id="summary" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Mattress Prices at a Glance
+          </h2>
+
+          <p>
+            A new queen mattress typically costs about $300 to $2,500 at the prices people actually pay, which are usually sale prices. Budget foam beds sit at the bottom of that range, mid-range foam and innerspring beds in the middle, and hybrids and latex at the top. Most shoppers buying a mid-range mattress from a well-known brand pay somewhere around $700 to $1,500 for a queen.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">Typical Queen Prices, December 2026</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">$200-500</p>
+                <p class="text-gray-400 text-xs mt-1">Budget foam</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">$500-1,200</p>
+                <p class="text-gray-400 text-xs mt-1">Mid-range foam</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">$800-2,500</p>
+                <p class="text-gray-400 text-xs mt-1">Hybrid</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">$1,200-3,000+</p>
+                <p class="text-gray-400 text-xs mt-1">Latex</p>
+              </div>
+            </div>
+          </div>
+
+          <p>
+            These ranges come from comparing the regular selling prices of major mattress brands at the time of writing, not their list prices. List prices on direct-to-consumer mattresses are often far higher than what anyone pays, because most brands run a sale most of the year. Treat any list price as a ceiling, and compare sale prices instead.
+          </p>
+        </div>
+
+        <div id="by-type" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. How Much Does a Mattress Cost by Type?
+          </h2>
+
+          <p>
+            The type of mattress drives most of the price, because it decides how much material goes in and how hard the mattress is to make and ship.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical queen price</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What you get for the money</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Budget all-foam</td>
+                    <td class="px-4 py-4 text-gray-700">$200 to $500</td>
+                    <td class="px-4 py-4 text-gray-700">Thinner, lower-density foams; shorter lifespan</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mid-range memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">$500 to $1,200</td>
+                    <td class="px-4 py-4 text-gray-700">Denser foams, longer trials and warranties</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Innerspring</td>
+                    <td class="px-4 py-4 text-gray-700">$300 to $1,500</td>
+                    <td class="px-4 py-4 text-gray-700">Coils with padding; cheaper models have thin comfort layers</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">$800 to $2,500</td>
+                    <td class="px-4 py-4 text-gray-700">Pocketed coils under foam or latex; the best all-rounder</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex and latex hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">$1,200 to $3,000 or more</td>
+                    <td class="px-4 py-4 text-gray-700">Durable natural or blended latex; often organic options</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Adjustable air (smart beds)</td>
+                    <td class="px-4 py-4 text-gray-700">$1,000 to $5,000 or more</td>
+                    <td class="px-4 py-4 text-gray-700">Adjustable firmness per side; often sold with bases</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Luxury handmade</td>
+                    <td class="px-4 py-4 text-gray-700">$4,000 to well over $10,000</td>
+                    <td class="px-4 py-4 text-gray-700">Natural fibers, hand-tied springs, brand prestige</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Memory Foam and All-Foam</h3>
+
+          <p>
+            All-foam mattresses are the cheapest to make and ship, so they dominate the budget end. The difference between a $300 and a $1,000 foam mattress is mostly foam density and thickness: denser foams cost more but resist sagging longer. A mid-range all-foam bed like the Nectar Classic usually costs well under a comparable hybrid and comes with a longer trial than most budget beds.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Hybrid</h3>
+
+          <p>
+            Hybrids cost more because they combine a pocketed coil core with several foam or latex layers, and because they are heavier to ship. In return they sleep cooler, support heavier people better and usually last longer than foam. Most of the hybrids in our top rated mattresses guide sit in the mid-range to premium bracket.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Latex</h3>
+
+          <p>
+            Latex is the most expensive common material, especially certified organic latex. Natural latex is also very durable, so a latex mattress often costs less per year of use than its price suggests.
+          </p>
+        </div>
+
+        <div id="by-size" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Mattress Prices by Size
+          </h2>
+
+          <p>
+            Every size of the same model is priced differently. The queen is usually the reference size, and the others follow a fairly consistent pattern across brands.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Price compared with a queen</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Example if a queen costs $1,000</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin</td>
+                    <td class="px-4 py-4 text-gray-700">About 55% to 70%</td>
+                    <td class="px-4 py-4 text-gray-700">About $550 to $700</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin XL</td>
+                    <td class="px-4 py-4 text-gray-700">About 60% to 75%</td>
+                    <td class="px-4 py-4 text-gray-700">About $600 to $750</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full</td>
+                    <td class="px-4 py-4 text-gray-700">About 80% to 90%</td>
+                    <td class="px-4 py-4 text-gray-700">About $800 to $900</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen</td>
+                    <td class="px-4 py-4 text-gray-700">Reference</td>
+                    <td class="px-4 py-4 text-gray-700">$1,000</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">King</td>
+                    <td class="px-4 py-4 text-gray-700">About 120% to 135%</td>
+                    <td class="px-4 py-4 text-gray-700">About $1,200 to $1,350</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">California King</td>
+                    <td class="px-4 py-4 text-gray-700">About 120% to 135%</td>
+                    <td class="px-4 py-4 text-gray-700">About $1,200 to $1,350</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Split King</td>
+                    <td class="px-4 py-4 text-gray-700">About 130% to 150%</td>
+                    <td class="px-4 py-4 text-gray-700">About $1,300 to $1,500</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            These ratios are typical, not fixed; check each brand's prices. A split king is two twin XL mattresses, so it usually costs more than a single king of the same model. Bigger beds also cost more to set up: king sheets, protectors and frames all cost more than queen versions.
+          </p>
+        </div>
+
+        <div id="factors" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. What Makes a Mattress Cost More?
+          </h2>
+
+          <p>
+            Two mattresses of the same type and size can be hundreds of dollars apart. These are the main reasons, roughly in order of how much they matter.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Materials and Density</h3>
+
+          <p>
+            Higher-density foams, thicker comfort layers, more and better coils, zoned support and natural latex all add cost. Of these, foam density is the one most linked to how long a mattress lasts, and it is worth paying for if you want a mattress to last close to a decade.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Thickness and Layers</h3>
+
+          <p>
+            A 14-inch mattress has more material than a 10-inch one. Extra thickness helps heavier sleepers and side sleepers, but past about 12 to 14 inches you are often paying for extra layers rather than better support.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Certifications and Organic Materials</h3>
+
+          <p>
+            Certified organic latex, wool and cotton, and certifications such as GOTS and GOLS, add cost. CertiPUR-US certification for foams is common even on budget beds, so it rarely changes the price much.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Brand, Showroom and Sales Model</h3>
+
+          <p>
+            Mattresses sold in showrooms carry the cost of the showroom and sales staff, and they are often sold under store-specific model names that make comparing prices hard. Online brands avoid those costs, which is part of why a comparable mattress can cost less online. Marketing spending and brand reputation add to the price as well.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Trial, Warranty and Delivery</h3>
+
+          <p>
+            Long trials, free returns, long warranties and white-glove delivery all cost the brand money, and that cost is built into the price. A slightly more expensive mattress with a year-long trial can be the cheaper choice overall if it saves you buying a second mattress.
+          </p>
+        </div>
+
+        <div id="hidden" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Hidden Costs When You Buy a Mattress
+          </h2>
+
+          <p>
+            The mattress is rarely the only cost. Budget for these before you decide what you can spend.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Extra</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical cost</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Do you need it?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Foundation or slatted base</td>
+                    <td class="px-4 py-4 text-gray-700">About $100 to $400</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, if your current base is worn or slats are too far apart</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Adjustable base</td>
+                    <td class="px-4 py-4 text-gray-700">About $300 to $2,000 or more</td>
+                    <td class="px-4 py-4 text-gray-700">Optional; useful for reading in bed or some back pain</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mattress protector</td>
+                    <td class="px-4 py-4 text-gray-700">About $30 to $100</td>
+                    <td class="px-4 py-4 text-gray-700">Yes: many warranties are void if the mattress is stained</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">New sheets</td>
+                    <td class="px-4 py-4 text-gray-700">About $30 to $200 or more</td>
+                    <td class="px-4 py-4 text-gray-700">If you change size or need deeper pockets</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">White-glove delivery and setup</td>
+                    <td class="px-4 py-4 text-gray-700">Free to about $200</td>
+                    <td class="px-4 py-4 text-gray-700">Optional; helpful for heavy hybrids</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Old mattress removal</td>
+                    <td class="px-4 py-4 text-gray-700">Free to about $150</td>
+                    <td class="px-4 py-4 text-gray-700">Unless you can recycle or dispose of it yourself</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">State recycling fee</td>
+                    <td class="px-4 py-4 text-gray-700">Usually a small fixed fee</td>
+                    <td class="px-4 py-4 text-gray-700">Charged on new mattresses in California, Connecticut and Rhode Island, among others</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Return fee</td>
+                    <td class="px-4 py-4 text-gray-700">Free to about $100 or more</td>
+                    <td class="px-4 py-4 text-gray-700">Only if you return it and the brand charges</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The base is the one people most often forget. Putting a new mattress on a sagging box spring, or on slats more than about three inches apart, can make it feel soft and sag early, and many warranties require proper support. Check what your mattress's warranty asks for before you reuse an old base.
+          </p>
+        </div>
+
+        <div id="per-year" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Cost Per Year: Is a More Expensive Mattress Worth It?
+          </h2>
+
+          <p>
+            A better way to compare prices is cost per year of good sleep. A cheap mattress that needs replacing in four years can cost more per year than a mid-range one that lasts eight.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Example price (queen)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical comfortable life</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Cost per year</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Budget foam</td>
+                    <td class="px-4 py-4 text-gray-700">$350</td>
+                    <td class="px-4 py-4 text-gray-700">3 to 5 years</td>
+                    <td class="px-4 py-4 text-gray-700">About $70 to $115</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mid-range foam</td>
+                    <td class="px-4 py-4 text-gray-700">$800</td>
+                    <td class="px-4 py-4 text-gray-700">6 to 8 years</td>
+                    <td class="px-4 py-4 text-gray-700">About $100 to $135</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mid-range hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">$1,300</td>
+                    <td class="px-4 py-4 text-gray-700">7 to 10 years</td>
+                    <td class="px-4 py-4 text-gray-700">About $130 to $185</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">$2,000</td>
+                    <td class="px-4 py-4 text-gray-700">10 years or more</td>
+                    <td class="px-4 py-4 text-gray-700">About $200 or less</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The numbers are illustrations, not promises: lifespan depends on the materials, your weight, how many people sleep on the bed and whether it has proper support. The pattern they show is useful, though. Up to roughly the mid-range, spending more usually buys real durability. Above about $2,000 for a queen, you are mostly paying for luxury materials, extra layers and brand, which may feel nicer but do not necessarily mean better sleep.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Where the Value Is</p>
+            <p class="text-xl font-bold text-white mb-3">Mid-range usually wins</p>
+            <p class="text-gray-300 leading-relaxed m-0">For most people, a mid-range foam or hybrid mattress from an established brand, bought on sale with a long trial, offers the best balance of price, comfort and lifespan.</p>
+          </div>
+        </div>
+
+        <div id="budget" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. How Much Should You Spend on a Mattress?
+          </h2>
+
+          <p>
+            The right budget depends on who will sleep on the mattress, how often, and for how long. Spending more makes the most sense for a main bed used every night by adults, and the least for a bed used a few nights a year.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Situation</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Sensible queen budget</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Guest room, a few nights a year</td>
+                    <td class="px-4 py-4 text-gray-700">$200 to $500</td>
+                    <td class="px-4 py-4 text-gray-700">Light use means a budget foam bed lasts for years</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Child's bed (twin)</td>
+                    <td class="px-4 py-4 text-gray-700">$150 to $400</td>
+                    <td class="px-4 py-4 text-gray-700">Kids are light, and they outgrow beds</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">First apartment or short-term</td>
+                    <td class="px-4 py-4 text-gray-700">$300 to $700</td>
+                    <td class="px-4 py-4 text-gray-700">Good enough for a few years without over-investing</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Main bed, one adult</td>
+                    <td class="px-4 py-4 text-gray-700">$600 to $1,200</td>
+                    <td class="px-4 py-4 text-gray-700">Mid-range foam or hybrid with a long trial</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Main bed, couple</td>
+                    <td class="px-4 py-4 text-gray-700">$800 to $1,800</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid support, edge strength and motion isolation</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Heavier sleepers (over about 230 lb)</td>
+                    <td class="px-4 py-4 text-gray-700">$1,000 to $2,000</td>
+                    <td class="px-4 py-4 text-gray-700">Sturdy coils and dense foams resist sagging</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Back pain or specific needs</td>
+                    <td class="px-4 py-4 text-gray-700">$800 to $2,000</td>
+                    <td class="px-4 py-4 text-gray-700">Zoned support and a long trial to find the right firmness</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            These are starting points, not rules, and a sale can move a mattress from one bracket to the next. The two situations where it pays to stretch the budget are heavier sleepers, because budget foams wear out fastest under more weight, and anyone with back pain, because a long trial and the right firmness matter more than saving a couple of hundred dollars.
+          </p>
+        </div>
+
+        <div id="online-vs-store" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Online vs In-Store Mattress Prices
+          </h2>
+
+          <p>
+            The same quality of mattress often costs less online than in a showroom, mostly because online brands do not pay for stores and commissioned sales staff, and because foam and many hybrids can be compressed and shipped in a box. Online brands also tend to offer longer home trials, because you cannot lie on the mattress before you buy.
+          </p>
+
+          <p>
+            Stores have real advantages, though. You can lie on mattresses before you buy, which is the best way to get a feel for firmness, and in-store prices are often negotiable in a way online prices are not. The catch is that many store mattresses are sold under model names used only by that retailer, so you cannot easily compare prices elsewhere. A good approach is to use a store to learn which type and firmness you like, then compare that against online brands with similar construction, and buy whichever offers the better total package of price, trial and warranty.
+          </p>
+
+          <p>
+            Warehouse clubs sit in between: they sell a limited range of brand-name and store-brand mattresses at low prices, often with generous return policies. If you are a member, they are worth checking. Compare the club's return window with a brand's home trial before deciding, since the better deal is the one you can undo if the mattress turns out to be wrong for you.
+          </p>
+        </div>
+
+        <div id="save" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. How to Pay Less for a Mattress
+          </h2>
+
+          <p>
+            Mattress pricing is flexible, and a few habits reliably cut the cost.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Buy During a Holiday Sale</h3>
+
+          <p>
+            The biggest discounts usually come around Presidents Day, Memorial Day, the Fourth of July, Labor Day and Black Friday through Cyber Monday. Searches for mattress deals spike every year around Black Friday for good reason. If you can wait for one of those weekends, you will usually save the most.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Never Pay List Price Online</h3>
+
+          <p>
+            Most direct-to-consumer brands discount all year. If there is no sale on the day you look, there will usually be one soon, and brands often add free pillows or sheets.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Compare the Same Mattress Across Stores</h3>
+
+          <p>
+            Online brands sell on their own sites, on Amazon and sometimes at warehouse clubs, and prices differ. Check that the trial and warranty apply wherever you buy; a lower price with a shorter return window can be a poor trade.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Negotiate in Showrooms</h3>
+
+          <p>
+            In mattress stores, prices are often negotiable, especially near the end of a month or a sales weekend. Ask for free delivery, old mattress removal or a protector if the price will not move.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Look at Floor Models and Last Year's Version</h3>
+
+          <p>
+            Some stores discount floor models and discontinued models heavily. Inspect a floor model carefully and confirm the warranty still applies. When a brand updates a model, the outgoing version is often discounted on Amazon and elsewhere.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Comparing List Prices</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Online mattress list prices are rarely what anyone pays. Compare current sale prices, and never pay full list price.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying the Cheapest Mattress for Everyday Use</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Low-density budget foam can sag in a few years. For a main bed, cost per year often favors a mid-range mattress.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Forgetting the Base and Protector</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A worn base can ruin a new mattress, and stains can void a warranty. Budget for both.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Overpaying for Luxury Layers</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Above about $2,000 for a queen, extra cost mostly buys luxury materials and brand, not better support.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring Trial and Return Fees</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A cheap mattress with no trial, or a costly return fee, can end up more expensive than a slightly pricier bed with free returns.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            11. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How much does a good mattress cost?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A good mid-range queen mattress from an established brand usually costs about $700 to $1,500 on sale. You can find decent budget beds for $300 to $500, but they tend to wear out sooner.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the average cost of a mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Across types, most queen mattresses sell for about $300 to $2,500, with mid-range foam and hybrid beds around $700 to $1,500. Prices vary widely by type, size and brand.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How much does a queen mattress cost?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A queen typically costs $200 to $500 for budget foam, $500 to $1,200 for mid-range foam, $800 to $2,500 for a hybrid, and $1,200 to $3,000 or more for latex.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How much does a king mattress cost?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A king usually costs about 20% to 35% more than the queen of the same model. If a queen is $1,000, expect the king to be about $1,200 to $1,350.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Why are mattresses so expensive?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Materials, thickness, coils and latex drive cost, along with showroom overheads, marketing, long trials and free delivery. Online brands are often cheaper for comparable materials.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">When is the cheapest time to buy a mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Holiday weekends: Presidents Day, Memorial Day, the Fourth of July, Labor Day and Black Friday through Cyber Monday usually bring the deepest discounts.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a $300 mattress worth it?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For a guest room, a child's bed or short-term use, often yes. For an adult's everyday bed, a budget foam mattress may need replacing in three to five years.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Eight picks from budget to premium.</p>
+            </a>
+            <a href="/mattress-sizes/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Size Chart</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress Sizes and Dimensions</h3>
+              <p class="text-gray-500 text-sm mt-2">Every size in inches and the room it needs.</p>
+            </a>
+            <a href="/best-mattress-for-back-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress for Back Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">Medium-firm picks at every price.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            A new queen mattress usually costs $300 to $2,500 at sale prices. Budget foam starts around $200, mid-range foam and innerspring beds sit around $500 to $1,500, hybrids run $800 to $2,500 and latex starts around $1,200. Kings cost about a fifth to a third more than queens.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            For most people, the best value is a mid-range foam or hybrid mattress from an established brand, bought on a holiday sale with a long trial. Add $100 to $500 for a base, protector and sheets, and compare cost per year rather than price alone.
+          </p>
+        </div>
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

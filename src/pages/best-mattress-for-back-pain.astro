@@ -1,0 +1,924 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "Best Mattress for Side Sleepers",
+    "url": "/best-mattress-for-side-sleepers/"
+  },
+  {
+    "title": "Mattress Sizes and Dimensions",
+    "url": "/mattress-sizes/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "7 Best Mattresses for Back Pain in 2026: Medium-Firm Wins";
+const description =
+  "The best mattress for back pain is usually medium-firm with zoned support. Seven picks for back, side and stomach sleepers, plus what the research says.";
+
+const PRODUCTS = [
+  {
+    "id": "casper-original-hybrid-back",
+    "name": "Casper Original Hybrid Mattress",
+    "category": "Zoned Support, Medium Feel, Pocketed Coils",
+    "badge": "Best Overall for Back Pain",
+    "amazonUrl": "#",
+    "pros": [
+      "Zoned support: firmer under the hips and lower back, softer at the shoulders, per Casper",
+      "Medium feel keeps the lower back supported without hard pressure points",
+      "Pocketed coils add support, airflow and edge strength",
+      "Easy to change position on",
+      "Suits back and combination sleepers"
+    ],
+    "cons": [
+      "Costs more than the all-foam version",
+      "Shorter trial than some rivals",
+      "Heavier stomach sleepers may want firmer"
+    ],
+    "bottomLine": "Zoned support built into a medium hybrid: the most direct design answer to lower back pain for back and combination sleepers.",
+    "description": "If your back hurts, the part of the mattress that matters most is the middle third, where your hips and lower back press in hardest. The Casper Original Hybrid is built around that. Casper uses zoned support, with firmer foam under the hips, waist and lower back and softer foam under the shoulders, so the heavy middle of the body is held up while the shoulders can sink in. The result is a spine that stays closer to a straight line, which is the goal for anyone whose back is sore in the morning. The hybrid version puts those zoned foams over individually wrapped coils, which add support, push back enough that turning over is easy, and let air move through the bed. Casper describes the feel as medium. That matches the research on back pain, which favors medium-firm over hard mattresses, and it works for back sleepers and for people who switch between back and side. We prefer the hybrid to the all-foam Original for back pain because coils give firmer, more consistent support over time, especially for heavier people. The cons: the hybrid costs more, Casper's trial is shorter than Nectar's, and stomach sleepers over about 230 pounds may want something firmer. Buy the Brooklyn Bedding Signature Hybrid in firm instead if you need firmer support."
+  },
+  {
+    "id": "brooklyn-bedding-signature-firm",
+    "name": "Brooklyn Bedding Signature Hybrid (Firm)",
+    "category": "Hybrid, Firm Option, Pocketed Coils, Made in Arizona",
+    "badge": "Best for Heavier People",
+    "amazonUrl": "#",
+    "pros": [
+      "Firm option keeps the hips from sinking for heavier and stomach sleepers",
+      "Pocketed coil core for durable support",
+      "Same model also sold in soft and medium",
+      "Strong edges from the coil perimeter",
+      "Usually priced below premium hybrids"
+    ],
+    "cons": [
+      "Firm is too hard for most side sleepers",
+      "Fewer long-term owner reports than the biggest brands",
+      "You need to choose the firmness correctly"
+    ],
+    "bottomLine": "The firm hybrid for heavier back and stomach sleepers whose hips sink on softer beds.",
+    "description": "Heavier people often find that mattresses described as medium-firm feel soft, because more body weight compresses the comfort layers further. When the hips sink, the lower back bends, and that is a common source of morning back pain. The firm version of the Brooklyn Bedding Signature Hybrid is our pick for that problem. It is a hybrid with foam comfort layers over a pocketed coil core, and the firm setting keeps the comfort layer thin enough that the coils do most of the work. That gives heavier back sleepers and stomach sleepers of most weights the firm, even support that keeps the pelvis level. Brooklyn Bedding also sells the same model in soft and medium, which makes it useful if two people in a household need different firmness; each can buy the version that suits them. The company makes its mattresses in its own Arizona factory and has been making mattresses for many years. The downside of a firm mattress is pressure. Side sleepers, especially lighter ones, will often feel it at the shoulder and hip, so this is not the version for them. Brooklyn Bedding is also less of a household name than Casper or Purple, so there are fewer long-term owner reports to go on. Buy the Casper Original Hybrid instead if you weigh less and want zoned support with a medium feel."
+  },
+  {
+    "id": "nectar-classic-back",
+    "name": "Nectar Classic Memory Foam Mattress",
+    "category": "All-Foam, Medium-Firm, 365-Night Trial, Forever Warranty",
+    "badge": "Best Memory Foam",
+    "amazonUrl": "#",
+    "pros": [
+      "Medium-firm feel, the firmness most often linked to less back pain",
+      "Memory foam fills the curve of the lower back",
+      "365-night home trial, per Nectar",
+      "Forever Warranty, per Nectar",
+      "Isolates a partner's movement well"
+    ],
+    "cons": [
+      "Sleeps warmer than a hybrid",
+      "Slow memory foam can make changing position harder",
+      "Edges are softer than coil edges"
+    ],
+    "bottomLine": "A medium-firm memory foam bed with a full year to find out whether it helps your back.",
+    "description": "Memory foam can be good for back pain because it fills the gaps. Lying on your back, there is a natural curve at the lower back that a firm, flat surface leaves unsupported, and memory foam softens and rises into that curve. The Nectar Classic pairs a memory foam comfort layer with a firmer support foam, and most owners and reviewers describe it as medium-firm, which is the range that research on back pain points toward. What makes it especially worth considering for back pain is the trial. Nectar sells it with a 365-night home trial and a Forever Warranty, and back pain is exactly the situation where you need time: it can take several weeks for your body to adjust to a new mattress, and you will only know whether it helps after sleeping on it for a while. A year gives you that time with little risk. Memory foam does have drawbacks for some people with back pain. The slow response makes it harder to roll over, which matters if moving hurts, and it sleeps warmer than a hybrid. If changing position is painful for you, a hybrid or a responsive foam is a better choice. Buy the Purple Mattress instead if you want pressure relief that springs back quickly as you move."
+  },
+  {
+    "id": "purple-mattress-back",
+    "name": "Purple Mattress",
+    "category": "GelFlex Grid Over Foam, Responsive, Sleeps Cool",
+    "badge": "Best for Easy Movement",
+    "amazonUrl": "#",
+    "pros": [
+      "Grid relieves pressure at the hips and shoulders without a sinking feel",
+      "Springs back instantly, so changing position takes little effort",
+      "Sleeps cool thanks to the open grid",
+      "Medium-firm feel works for back and combination sleepers",
+      "Hybrid versions available for heavier people"
+    ],
+    "cons": [
+      "Unusual feel that takes some getting used to",
+      "Heavy for its size",
+      "Bouncier than memory foam"
+    ],
+    "bottomLine": "For back pain that makes rolling over hard: pressure relief that responds instantly, with no memory foam sink.",
+    "description": "One complaint people with back pain have about memory foam is the effort it takes to turn over. Memory foam molds to you slowly, and climbing out of that hollow can strain a sore back. Purple solves that with its GelFlex Grid, an elastic polymer grid that buckles under pressure points and springs back the moment the pressure moves. You get pressure relief at the shoulder and hip, but the surface responds immediately when you shift, so changing position is easy. Most owners describe the original Purple Mattress as medium-firm. That suits back sleepers who want the lower back supported and combination sleepers who move between back and side through the night. The open grid also lets heat escape, which helps if you sleep hot. For heavier people, Purple's hybrid line adds a pocketed coil core under a thicker grid for firmer, longer-lasting support. The feel is the main question mark: some people never take to the grid, so use the trial. It is also heavy, and it transmits a little more motion than memory foam. Buy the Nectar Classic instead if you prefer the close hug of memory foam."
+  },
+  {
+    "id": "tuft-and-needle-original-back",
+    "name": "Tuft & Needle Original Mattress",
+    "category": "All-Foam, Medium-Firm, Responsive Adaptive Foam",
+    "badge": "Best for Stomach Sleepers",
+    "amazonUrl": "#",
+    "pros": [
+      "Medium-firm foam keeps the hips level for stomach sleepers",
+      "Responsive foam is easier to move on than memory foam",
+      "Cooling gel and graphite infusions, per Tuft & Needle",
+      "Simple two-layer design",
+      "Usually priced below most name-brand beds"
+    ],
+    "cons": [
+      "Too firm for many side sleepers",
+      "Thinner than most mattresses here",
+      "Not ideal for people over about 230 pounds"
+    ],
+    "bottomLine": "A firmer, responsive foam bed that keeps stomach sleepers from arching the lower back.",
+    "description": "Stomach sleeping is hard on the lower back. Face down, the hips sit in the middle of the bed, and on a soft mattress they sink, pulling the lower back into an arch. Many stomach sleepers who wake with lower back stiffness are on a mattress that is simply too soft. The Tuft & Needle Original is a simple, firmer foam mattress: a layer of adaptive foam over a firm support foam. Adaptive foam is less clingy than memory foam and springs back faster, so the surface stays supportive and keeps the hips level. It also makes the bed easier to move on. Tuft & Needle says the top foam is infused with gel and graphite to carry heat away. Average-weight back sleepers usually do well on it too. Heavier stomach sleepers should go firmer still, to the Brooklyn Bedding Signature Hybrid in firm, because all-foam beds soften faster under more weight. Side sleepers, especially lighter ones, will often find the Tuft & Needle too firm at the shoulder. If you sleep on your stomach and have back pain, it is also worth trying a thin pillow under the hips and a very low pillow under the head, which takes strain off the lower back and neck. Buy the Casper Original Hybrid instead if you sleep mostly on your back and want zoned support."
+  },
+  {
+    "id": "helix-midnight-back",
+    "name": "Helix Midnight Hybrid Mattress",
+    "category": "Hybrid, Medium Feel, Designed for Side Sleepers",
+    "badge": "Best for Side Sleepers With Back Pain",
+    "amazonUrl": "#",
+    "pros": [
+      "Lets the shoulder and hip sink so the spine stays level on your side",
+      "Pocketed coils support the waist and lower back",
+      "Easy to change position on",
+      "Sleeps cooler than all-foam beds",
+      "Luxe version adds zoned coils"
+    ],
+    "cons": [
+      "Too soft for most stomach sleepers",
+      "Shorter trial than Nectar",
+      "Heavy to move"
+    ],
+    "bottomLine": "The side sleeper's back pain pick: enough give at the shoulder and hip to keep the spine straight, with coil support in the middle.",
+    "description": "Back pain advice usually assumes you sleep on your back, but most adults spend much of the night on their side. For side sleepers, the cause of back pain is often a mattress that is too firm. When the shoulder and hip cannot sink in, the waist sags toward the mattress and the spine curves sideways. The Helix Midnight is a medium hybrid designed for side sleepers: foam comfort layers that let the shoulder and hip sink, over pocketed coils that hold up the waist and lower back. That keeps the spine closer to straight when you lie on your side. The coils also make it easy to turn over and let the mattress breathe. Helix sells a Midnight Luxe with zoned coils and a pillow top for people who want extra cushioning at the shoulder and firmer support at the hips. For side sleepers with back pain, the Luxe is worth the extra cost. A medium hybrid is too soft for most stomach sleepers, though, and the trial is shorter than Nectar's. Buy the Nectar Classic instead if you switch between back and side and want memory foam."
+  },
+  {
+    "id": "linenspa-hybrid-back",
+    "name": "Linenspa 12 Inch Hybrid Mattress",
+    "category": "Budget Hybrid, Memory Foam Over Coils, Medium-Firm",
+    "badge": "Best Budget",
+    "amazonUrl": "#",
+    "pros": [
+      "Coil support at a budget price",
+      "Medium-firm feel in the 12-inch version, per Linenspa",
+      "Sleeps cooler than budget all-foam beds",
+      "CertiPUR-US certified foams, per Linenspa",
+      "Good for guest rooms and short-term use"
+    ],
+    "cons": [
+      "Thinner, lower-density comfort foams",
+      "Owner reviews report more sagging than with premium hybrids",
+      "Returns follow the retailer's policy"
+    ],
+    "bottomLine": "The cheapest way to get coil support for a sore back: fine for now, but not a ten-year mattress.",
+    "description": "If your budget is tight, a cheap hybrid usually supports a sore back better than a cheap all-foam bed, because steel coils hold their shape longer than low-density foam. Linenspa is one of the best-selling budget mattress brands on Amazon, and its 12-inch hybrid puts a memory foam comfort layer over a core of coils. Linenspa describes the 12-inch version as medium-firm, which is a reasonable firmness for back sleepers on a budget, and the coils let air move so it sleeps cooler than budget foam. Linenspa says its foams are CertiPUR-US certified. Be realistic about what a budget hybrid is. The comfort foams are thinner and less dense than those on mid-range beds, so they soften sooner, and owner reviews mention sagging more often than they do for premium hybrids. For a guest room, a teenager or a short-term fix while you save for something better, it is good value. For long-term relief from chronic back pain, it is worth stretching to the Casper, Brooklyn Bedding or Nectar if you can. Buy the Nectar Classic instead for a much longer trial and warranty."
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Best Lists",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Best Mattress for Back Pain",
+          item: "https://www.topratedmattresses.org/best-mattress-for-back-pain/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What is the best mattress for back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For most people, a medium-firm hybrid with zoned support is best, and the Casper Original Hybrid is our top pick. Heavier sleepers should choose a firm hybrid like the Brooklyn Bedding Signature Hybrid, and side sleepers a medium hybrid like the Helix Midnight."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a firm or soft mattress better for back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Neither extreme. A randomized trial in The Lancet found medium-firm mattresses led to better outcomes for chronic low back pain than firm ones. Very soft mattresses let the hips sink and bend the spine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best mattress for lower back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Look for medium-firm support with zoning that is firmer under the hips and lower back. The Casper Original Hybrid and Nectar Classic both suit back sleepers with lower back pain; stomach sleepers should go firmer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is memory foam good for back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can be. Memory foam fills the curve of the lower back and relieves pressure. Its slow response can make turning over harder, so people who find moving painful often do better on a hybrid or responsive foam."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a bad mattress cause back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A sagging or unsuitable mattress can contribute to morning stiffness and pain, especially if the pain eases soon after you get up or you sleep better elsewhere. Severe or persistent pain needs a doctor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to adjust to a new mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually three to four weeks. Some stiffness at first is common as your body adjusts. Most trials require you to keep the mattress around 30 nights before returning it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I put a board under my mattress for back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. The idea that harder is better is not supported by research. Fix sagging by replacing a worn base or mattress instead."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.name.split(" ")[0],
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "best mattress for back pain",
+      "mattress for back pain",
+      "best mattress for lower back pain",
+      "best mattress for back pain 2026",
+      "best firm mattress for back pain"
+    ],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 7 Best <span class="text-[#38BDF8]">Mattresses for Back Pain</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          The research is clear on one thing: for most people with back pain, medium-firm beats rock hard. Seven picks, matched to how you sleep and what you weigh.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#casper-original-hybrid-back"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Why Medium-Firm Wins
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#causes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. What the Research Says</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 7 Best Mattresses</a>
+          <a href="#position" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. By Sleep Position</a>
+          <a href="#features" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Features That Matter</a>
+          <a href="#firmness-weight" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Firmness by Body Weight</a>
+          <a href="#replace" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. When to Replace</a>
+          <a href="#toppers" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Can a Topper Help?</a>
+          <a href="#habits" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Habits That Help</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best mattress for back pain for most people is a medium-firm hybrid with zoned support, and the Casper Original Hybrid is our top pick. Heavier sleepers should choose the firm Brooklyn Bedding Signature Hybrid, side sleepers the Helix Midnight, and stomach sleepers the Tuft & Needle Original. Research favors medium-firm over firm mattresses for chronic low back pain.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="causes" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Can a Mattress Cause Back Pain? What the Research Says
+          </h2>
+
+          <p>
+            A mattress cannot cure a back condition, and nothing in this guide is medical advice. But a mattress can make morning back pain better or worse, because it decides what position your spine spends seven or eight hours in. The goal is neutral alignment: the spine keeping roughly the same gentle curves it has when you stand well, rather than sagging, arching or bending sideways.
+          </p>
+
+          <p>
+            The best evidence on firmness comes from a randomized trial of 313 adults with chronic low back pain, published in The Lancet in 2003. People given medium-firm mattresses reported less pain in bed and on rising, and less disability, than people given firm mattresses. A 2021 review of the research in the Journal of Orthopaedics and Traumatology came to a similar conclusion: medium-firm surfaces were associated with better sleep comfort and spinal alignment, while very hard mattresses were not shown to be better.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">The Short Version</p>
+            <p class="text-xl font-bold text-white mb-3">Medium-firm, not rock hard</p>
+            <p class="text-gray-300 leading-relaxed m-0">The old advice to sleep on the firmest mattress you can find, or even a board, is not what the research supports. For most people with back pain, a medium-firm mattress that keeps the hips level and fills the curve of the lower back is the place to start.</p>
+          </div>
+
+          <p>
+            Two warning signs suggest your current mattress is part of the problem: you wake up stiff or sore and the pain eases within half an hour of getting up, or you sleep better on a hotel bed or a guest bed than on your own. A visible sag or a dip where you sleep is a third. If your pain is severe, follows an injury, comes with numbness or weakness, or does not ease when you get up, see a doctor rather than a mattress store.
+          </p>
+        </div>
+
+        <!-- Picks -->
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. The 7 Best Mattresses for Back Pain in 2026
+          </h2>
+
+          <p>
+            Each pick was chosen from published construction details, firmness as reported by owners and independent reviewers, trial and warranty terms and large samples of owner reviews, in December 2026. We have not sleep-tested them in-house, and no mattress is a medical treatment: any relief claims are the makers' own.
+          </p>
+
+          {PRODUCTS.map((product, index) => (
+            <div id={product.id} class="scroll-mt-24 mt-12 first:mt-8">
+              <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <div class="bg-gray-900 px-6 py-4 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="bg-[#FF4500] text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-black">
+                      {index + 1}
+                    </span>
+                    {productImages[product.id] && (
+                      <img
+                        src={productImages[product.id]}
+                        alt={product.name}
+                        loading="lazy"
+                        width="40"
+                        height="40"
+                        class="w-10 h-10 rounded-lg bg-white object-contain p-1 shrink-0"
+                      />
+                    )}
+                    <div>
+                      <h3 class="text-white font-black text-lg leading-snug m-0"><span class="block text-[#38BDF8] text-xs font-bold uppercase tracking-wide mb-1 sm:hidden">{product.badge}</span>{product.name}</h3>
+                      <p class="text-gray-400 text-xs">{product.category}</p>
+                    </div>
+                  </div>
+                  <span class="bg-[#38BDF8]/20 text-[#38BDF8] px-3 py-1 rounded-full text-xs font-bold hidden sm:block">
+                    {product.badge}
+                  </span>
+                </div>
+                <div class="p-6">
+                  {product.rating && product.reviewCount && (
+                  <div class="flex items-center gap-2 mb-4">
+                    <div class="flex text-yellow-400">
+                      {[...Array(5)].map((_, i) => (
+                        <svg
+                          class={`w-4 h-4 ${i < Math.floor(product.rating) ? "fill-current" : "text-gray-200"}`}
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                      ))}
+                    </div>
+                    <span class="text-gray-500 text-sm font-bold">{product.rating}</span>
+                    <span class="text-gray-400 text-xs">({product.reviewCount.toLocaleString()} ratings)</span>
+                  </div>
+                  )}
+
+                  <p class="text-gray-700 leading-relaxed mb-6">{product.description}</p>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-green-50 rounded-xl p-4">
+                      <p class="text-xs font-black uppercase tracking-widest text-green-700 mb-3">Pros</p>
+                      <ul class="space-y-2">
+                        {product.pros.map((pro) => (
+                          <li class="flex items-start gap-2 text-sm text-green-800">
+                            <svg class="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            {pro}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div class="bg-red-50 rounded-xl p-4">
+                      <p class="text-xs font-black uppercase tracking-widest text-red-700 mb-3">Cons</p>
+                      <ul class="space-y-2">
+                        {product.cons.map((con) => (
+                          <li class="flex items-start gap-2 text-sm text-red-800">
+                            <svg class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            {con}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                    <p class="text-xs font-black uppercase tracking-widest text-gray-500 mb-1">The Bottom Line</p>
+                    <p class="text-gray-900 font-bold">{product.bottomLine}</p>
+                  </div>
+
+                  <a
+                    href={amazonLink(product.amazonUrl, product.name, product.id)}
+                    target="_blank"
+                    rel="sponsored nofollow noopener"
+                    class="mt-6 block bg-[#FF4500] hover:bg-[#E63E00] text-white text-center py-4 rounded-xl font-black no-underline transition-colors uppercase tracking-widest text-sm"
+                  >
+                    Check Price &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div id="position" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Best Mattress for Back Pain by Sleep Position
+          </h2>
+
+          <p>
+            The right mattress for back pain depends more on how you sleep than on anything else, because each position loads the spine differently.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Sleep position</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What goes wrong</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Firmness to look for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Our pick</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Back</td>
+                    <td class="px-4 py-4 text-gray-700">Lower back unsupported; hips sink on soft beds</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Casper Original Hybrid</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Side</td>
+                    <td class="px-4 py-4 text-gray-700">Mattress too firm: waist sags, spine bends sideways</td>
+                    <td class="px-4 py-4 text-gray-700">Medium to medium-soft</td>
+                    <td class="px-4 py-4 text-gray-700">Helix Midnight</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Stomach</td>
+                    <td class="px-4 py-4 text-gray-700">Hips sink, lower back arches</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm to firm</td>
+                    <td class="px-4 py-4 text-gray-700">Tuft & Needle Original</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Combination</td>
+                    <td class="px-4 py-4 text-gray-700">Stuck in memory foam, strain turning over</td>
+                    <td class="px-4 py-4 text-gray-700">Medium to medium-firm, responsive</td>
+                    <td class="px-4 py-4 text-gray-700">Purple Mattress</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Over 230 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Comfort layers bottom out, hips sink</td>
+                    <td class="px-4 py-4 text-gray-700">Firm hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Brooklyn Bedding Signature Hybrid (Firm)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Back Sleepers</h3>
+
+          <p>
+            Lying on your back, your weight is spread fairly evenly, but the hips are heavier than the rest of the body. On a soft mattress they sink and the lower back flattens or bends. On a very hard one there is a gap under the lower back that nothing fills. Medium-firm with zoned support, like the Casper, or medium-firm memory foam, like the Nectar, deals with both. A small pillow under the knees takes extra strain off the lower back.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Side Sleepers</h3>
+
+          <p>
+            Side sleepers with back pain usually need a softer mattress than they expect. If the shoulder and hip cannot sink in, the waist drops toward the bed and the spine bends sideways. A medium hybrid like the Helix Midnight lets the shoulder and hip in while coils hold up the waist. A pillow between the knees keeps the pelvis level and takes twist out of the lower back.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Stomach Sleepers</h3>
+
+          <p>
+            Stomach sleeping is the position most likely to cause lower back pain, because the hips sink and the back arches, and the neck is turned for hours. Choose a firmer mattress, use a very thin pillow or none under your head, and try a thin pillow under your hips. If you can train yourself toward side sleeping, many people find their back pain improves.
+          </p>
+        </div>
+
+        <div id="features" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Features That Matter for Back Pain
+          </h2>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Zoned Support</h3>
+
+          <p>
+            Zoned mattresses are firmer under the hips and lower back and softer under the shoulders. Because the hips are the heaviest part of the body, this keeps the middle of the spine from sagging while letting the shoulders sink in. Zoning can be built into the foam, as on the Casper, or into the coils, as on many premium hybrids. It is one of the few mattress features with a clear mechanical reason to help back pain.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Coils Versus All-Foam</h3>
+
+          <p>
+            Pocketed coils tend to give firmer, more consistent support than foam alone, and they keep that support longer, which matters for heavier sleepers. Coils also make it easier to change position, which helps if movement hurts. All-foam beds isolate motion better and fill the curve of the lower back closely. For most people with back pain, a hybrid is the safer choice, and memory foam is a good alternative if you sleep mostly on your back and do not move much.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Edge Support</h3>
+
+          <p>
+            Strong edges matter more than you might think when your back hurts. Sitting on the edge to put on socks, or pushing yourself up to stand, is easier on a firm perimeter. Coil hybrids usually have firmer edges than all-foam beds.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Adjustable Bases</h3>
+
+          <p>
+            An adjustable base that raises the head and knees can take pressure off the lower back for some people, a position often called zero gravity. Most foam and hybrid mattresses work on an adjustable base, but check the maker's guidance first. It is a significant extra cost, so it makes most sense if you also read or watch TV in bed.
+          </p>
+        </div>
+
+        <div id="firmness-weight" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Firmness for Back Pain by Body Weight
+          </h2>
+
+          <p>
+            Body weight changes how firm a mattress feels. A heavier person sinks further into the same mattress, so they need a firmer one to get the same support. A lighter person barely compresses the comfort layers, so a firm mattress feels hard and creates pressure points.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Body weight</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Back sleepers</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Side sleepers</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Stomach sleepers</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Under 130 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Medium (5 to 6)</td>
+                    <td class="px-4 py-4 text-gray-700">Soft to medium-soft (3 to 5)</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm (6)</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">130 to 230 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm (6 to 7)</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-soft to medium (4 to 6)</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm (6 to 7)</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Over 230 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Firm (7 to 8)</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm (6 to 7)</td>
+                    <td class="px-4 py-4 text-gray-700">Firm (7 to 8)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            These ranges are consensus guidance, not rules, and the numbers are approximate because firmness labels are not standardized between brands. If you are between two ranges, the research on back pain suggests leaning toward medium-firm rather than firm. Heavier sleepers should also prefer hybrids with sturdy coils and a profile of 12 inches or more, which hold up better over time.
+          </p>
+        </div>
+
+        <div id="replace" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. When to Replace a Mattress That Hurts Your Back
+          </h2>
+
+          <p>
+            Mattresses wear out gradually, which is why many people do not notice until their back starts to complain. Most last about 6 to 10 years, but that range hides a lot: a budget memory foam bed under a heavier sleeper can soften noticeably in three or four years, while a well-made latex or coil hybrid can stay supportive for a decade or more.
+          </p>
+
+          <p>
+            Look for these signs. A visible dip or body impression where you sleep, especially one you can measure with a straight edge laid across the bed. Waking with stiffness that eases within half an hour of getting up. Sleeping noticeably better in a hotel, a guest room or on a friend's couch. Rolling toward the middle or toward your partner. And coils you can feel through the top layers, or creaking when you move. Any one of these is worth paying attention to; two or three together usually mean the mattress has stopped doing its job.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Sign</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it suggests</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to do</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Dip deeper than about 1 inch</td>
+                    <td class="px-4 py-4 text-gray-700">Comfort or support layers have broken down</td>
+                    <td class="px-4 py-4 text-gray-700">Check the warranty, then replace</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Morning stiffness that fades quickly</td>
+                    <td class="px-4 py-4 text-gray-700">The mattress no longer keeps your spine level</td>
+                    <td class="px-4 py-4 text-gray-700">Check the base, then consider replacing</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Better sleep elsewhere</td>
+                    <td class="px-4 py-4 text-gray-700">Your mattress is the variable</td>
+                    <td class="px-4 py-4 text-gray-700">Compare firmness and type of the better bed</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Rolling to the middle</td>
+                    <td class="px-4 py-4 text-gray-700">Center support has softened</td>
+                    <td class="px-4 py-4 text-gray-700">Rotate the mattress; replace if it continues</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mattress older than about 8 years</td>
+                    <td class="px-4 py-4 text-gray-700">Normal wear even if no single sign shows</td>
+                    <td class="px-4 py-4 text-gray-700">Start comparing replacements</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Before you replace anything, rule out the base. A box spring that has sagged or a slatted frame with slats more than about three inches apart lets even a new mattress dip in the middle, and many warranties require proper support. Rotating the mattress head to foot every few months also spreads wear more evenly and can delay sagging, although most modern one-sided mattresses should not be flipped.
+          </p>
+        </div>
+
+        <div id="toppers" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Can a Mattress Topper Fix Back Pain?
+          </h2>
+
+          <p>
+            A topper can help if your mattress is too firm, but it cannot fix a mattress that sags. If your mattress has a dip or body impression, a topper will follow the dip and you will still be sleeping in a hollow. Check by laying a straight edge, such as a broom handle, across the bed where you sleep. A gap of more than about an inch usually means the mattress needs replacing, and it may also be a warranty claim.
+          </p>
+
+          <p>
+            If the mattress is flat but too hard, a 2 to 3 inch memory foam or latex topper can add the pressure relief side sleepers need. If it is too soft, a topper rarely helps, because the problem is the support underneath. In that case, check the base first: a sagging box spring or slats spaced too far apart can make a good mattress feel soft.
+          </p>
+        </div>
+
+        <div id="habits" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Sleep Habits That Help a Sore Back
+          </h2>
+
+          <p>
+            A new mattress works best alongside a few simple habits. These are general measures that many people find helpful; for anything persistent, follow your doctor's or physical therapist's advice.
+          </p>
+
+          <p>
+            Use a pillow that keeps your neck in line with your spine: thicker for side sleepers, medium for back sleepers, thin for stomach sleepers. Put a pillow under your knees if you sleep on your back, or between your knees if you sleep on your side. Get out of bed by rolling onto your side, dropping your legs over the edge and pushing up with your arms, rather than sitting straight up. And give a new mattress time: it often takes three to four weeks for your body to adjust, so do not judge it on the first few nights unless it is clearly wrong.
+          </p>
+
+          <p>
+            Keep a simple note for the first month: how you slept, how your back felt on waking, and how long any stiffness lasted. Back pain varies from day to day for many reasons, and a few weeks of notes make it much easier to tell whether the new mattress is helping before the return window closes. If the notes show no improvement after a month, or the pain is worse, use the trial and try a different firmness rather than assuming every mattress will feel the same.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying the Firmest Mattress You Can Find</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Research favors medium-firm over firm for chronic low back pain. A very hard mattress leaves the lower back unsupported and creates pressure points.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring Your Sleep Position</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A mattress that helps a back sleeper can hurt a side sleeper. Match firmness to how you actually sleep, not how you fall asleep.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Covering a Sagging Mattress With a Topper</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A topper follows the dip. If your mattress sags more than about an inch, replace it or make a warranty claim.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Forgetting the Base</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A worn box spring or widely spaced slats make any mattress sag in the middle. Check the support before blaming the mattress.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Giving Up After a Few Nights</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Your body needs three to four weeks to adjust to a new surface. Use the trial, but give it time unless the mattress is clearly wrong.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best mattress for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most people, a medium-firm hybrid with zoned support is best, and the Casper Original Hybrid is our top pick. Heavier sleepers should choose a firm hybrid like the Brooklyn Bedding Signature Hybrid, and side sleepers a medium hybrid like the Helix Midnight.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a firm or soft mattress better for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Neither extreme. A randomized trial in The Lancet found medium-firm mattresses led to better outcomes for chronic low back pain than firm ones. Very soft mattresses let the hips sink and bend the spine.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best mattress for lower back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Look for medium-firm support with zoning that is firmer under the hips and lower back. The Casper Original Hybrid and Nectar Classic both suit back sleepers with lower back pain; stomach sleepers should go firmer.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is memory foam good for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It can be. Memory foam fills the curve of the lower back and relieves pressure. Its slow response can make turning over harder, so people who find moving painful often do better on a hybrid or responsive foam.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a bad mattress cause back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A sagging or unsuitable mattress can contribute to morning stiffness and pain, especially if the pain eases soon after you get up or you sleep better elsewhere. Severe or persistent pain needs a doctor.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does it take to adjust to a new mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually three to four weeks. Some stiffness at first is common as your body adjusts. Most trials require you to keep the mattress around 30 nights before returning it.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Should I put a board under my mattress for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually not. The idea that harder is better is not supported by research. Fix sagging by replacing a worn base or mattress instead.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Eight picks for every sleeper and budget.</p>
+            </a>
+            <a href="/best-mattress-for-side-sleepers/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress for Side Sleepers</h3>
+              <p class="text-gray-500 text-sm mt-2">Pressure relief for the shoulder and hip.</p>
+            </a>
+            <a href="/how-much-does-a-mattress-cost/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Cost Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How Much Does a Mattress Cost?</h3>
+              <p class="text-gray-500 text-sm mt-2">Typical prices by type, and how to pay less.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            For most people with back pain, the Casper Original Hybrid is the best mattress: medium feel, zoned support and pocketed coils that keep the lower back level. Choose the firm Brooklyn Bedding Signature Hybrid if you are heavier, the Nectar Classic for memory foam and a full-year trial, the Purple Mattress if turning over hurts, the Tuft & Needle Original if you sleep on your stomach, the Helix Midnight if you sleep on your side, and the Linenspa hybrid if budget comes first.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Aim for medium-firm rather than hard, match the firmness to your sleep position and weight, check that your base is not sagging, and give a new mattress three to four weeks. If your pain is severe or does not ease when you get up, see a doctor.
+          </p>
+        </div>
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

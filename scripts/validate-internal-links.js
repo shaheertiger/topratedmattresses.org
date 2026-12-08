@@ -8,7 +8,7 @@ import { join } from 'node:path';
 
 const SRC_DIR = join(import.meta.dirname, '..', 'src');
 const PAGES_DIR = join(SRC_DIR, 'pages');
-const SITE = 'https://www.thehonestreviewers.com';
+const SITE = 'https://www.topratedmattresses.org';
 
 const pages = new Set(
   readdirSync(PAGES_DIR)

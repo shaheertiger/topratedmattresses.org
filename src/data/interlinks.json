@@ -1,6 +1,87 @@
 {
-  "pillarOf": {},
-  "more": {},
+  "pillarOf": {
+    "top-rated-mattresses": "best-mattress-for-side-sleepers"
+  },
+  "more": {
+    "best-mattress-for-back-pain": [
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Best Mattress for Side Sleepers",
+        "url": "/best-mattress-for-side-sleepers/"
+      },
+      {
+        "title": "Mattress Sizes and Dimensions",
+        "url": "/mattress-sizes/"
+      }
+    ],
+    "best-mattress-for-side-sleepers": [
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Best Mattress for Back Pain",
+        "url": "/best-mattress-for-back-pain/"
+      },
+      {
+        "title": "How Much Does a Mattress Cost?",
+        "url": "/how-much-does-a-mattress-cost/"
+      }
+    ],
+    "how-much-does-a-mattress-cost": [
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Mattress Sizes and Dimensions",
+        "url": "/mattress-sizes/"
+      },
+      {
+        "title": "Best Mattress for Side Sleepers",
+        "url": "/best-mattress-for-side-sleepers/"
+      }
+    ],
+    "mattress-sizes": [
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "How Much Does a Mattress Cost?",
+        "url": "/how-much-does-a-mattress-cost/"
+      },
+      {
+        "title": "Best Mattress for Back Pain",
+        "url": "/best-mattress-for-back-pain/"
+      }
+    ],
+    "top-rated-mattresses": [
+      {
+        "title": "Best Mattress for Side Sleepers",
+        "url": "/best-mattress-for-side-sleepers/"
+      },
+      {
+        "title": "Best Mattress for Back Pain",
+        "url": "/best-mattress-for-back-pain/"
+      },
+      {
+        "title": "Mattress Sizes and Dimensions",
+        "url": "/mattress-sizes/"
+      },
+      {
+        "title": "How Much Does a Mattress Cost?",
+        "url": "/how-much-does-a-mattress-cost/"
+      }
+    ]
+  },
   "cluster": {},
-  "planQuestions": []
+  "planQuestions": [
+    "best-mattress-for-back-pain",
+    "best-mattress-for-side-sleepers",
+    "top-rated-mattresses"
+  ]
 }
