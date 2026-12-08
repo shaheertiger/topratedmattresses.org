@@ -4712,5 +4712,310 @@
     "broad": 2337
    }
   ]
+ },
+ "bed-bugs-in-mattress": {
+  "seed": "bed bugs",
+  "related": [
+   {
+    "q": "bed bugs",
+    "imp": 23803,
+    "broad": 53478
+   },
+   {
+    "q": "bed bug bites",
+    "imp": 14364,
+    "broad": 22270
+   },
+   {
+    "q": "bed bug",
+    "imp": 6029,
+    "broad": 42843
+   },
+   {
+    "q": "bed bugs pictures",
+    "imp": 3994,
+    "broad": 4064
+   },
+   {
+    "q": "bed bugs bites",
+    "imp": 2481,
+    "broad": 3030
+   },
+   {
+    "q": "how big are bed bugs",
+    "imp": 465,
+    "broad": 465
+   },
+   {
+    "q": "what are bed bugs",
+    "imp": 353,
+    "broad": 353
+   },
+   {
+    "q": "bed bug infestation",
+    "imp": 246,
+    "broad": 329
+   }
+  ]
+ },
+ "murphy-bed": {
+  "seed": "murphy bed",
+  "related": [
+   {
+    "q": "murphy bed",
+    "imp": 14803,
+    "broad": 25121
+   },
+   {
+    "q": "murphy beds",
+    "imp": 3715,
+    "broad": 6491
+   },
+   {
+    "q": "murphy bed queen",
+    "imp": 1897,
+    "broad": 1918
+   }
+  ]
+ },
+ "futon-mattress": {
+  "seed": "futon mattress",
+  "related": [
+   {
+    "q": "futon",
+    "imp": 8262,
+    "broad": 22323
+   },
+   {
+    "q": "futon couch",
+    "imp": 2061,
+    "broad": 2079
+   },
+   {
+    "q": "futon mattress",
+    "imp": 1627,
+    "broad": 1751
+   },
+   {
+    "q": "futons",
+    "imp": 1446,
+    "broad": 2220
+   },
+   {
+    "q": "futon sofa bed",
+    "imp": 1285,
+    "broad": 1285
+   },
+   {
+    "q": "futons with mattress included",
+    "imp": 698,
+    "broad": 698
+   },
+   {
+    "q": "futon bed",
+    "imp": 530,
+    "broad": 711
+   },
+   {
+    "q": "futon shop",
+    "imp": 384,
+    "broad": 1033
+   },
+   {
+    "q": "futon mattresses replacement",
+    "imp": 324,
+    "broad": 324
+   },
+   {
+    "q": "futon beds",
+    "imp": 149,
+    "broad": 335
+   },
+   {
+    "q": "futon sofa",
+    "imp": 134,
+    "broad": 1419
+   },
+   {
+    "q": "futon chair",
+    "imp": 79,
+    "broad": 114
+   },
+   {
+    "q": "futon meaning",
+    "imp": 74,
+    "broad": 74
+   },
+   {
+    "q": "futons for sale",
+    "imp": 33,
+    "broad": 33
+   },
+   {
+    "q": "futon company",
+    "imp": 28,
+    "broad": 43
+   }
+  ]
+ },
+ "adjustable-bed": {
+  "seed": "adjustable bed",
+  "related": [
+   {
+    "q": "adjustable beds",
+    "imp": 5083,
+    "broad": 8187
+   },
+   {
+    "q": "adjustable bed frame",
+    "imp": 1673,
+    "broad": 2221
+   },
+   {
+    "q": "adjustable bed",
+    "imp": 998,
+    "broad": 6734
+   },
+   {
+    "q": "adjustable beds for seniors",
+    "imp": 723,
+    "broad": 742
+   },
+   {
+    "q": "split king adjustable bed",
+    "imp": 690,
+    "broad": 713
+   },
+   {
+    "q": "adjustable beds with mattresses included",
+    "imp": 672,
+    "broad": 981
+   },
+   {
+    "q": "best adjustable beds",
+    "imp": 666,
+    "broad": 699
+   },
+   {
+    "q": "adjustable bed frames",
+    "imp": 425,
+    "broad": 473
+   },
+   {
+    "q": "split queen adjustable bed",
+    "imp": 371,
+    "broad": 371
+   },
+   {
+    "q": "sven and son adjustable bed",
+    "imp": 363,
+    "broad": 363
+   },
+   {
+    "q": "tempurpedic adjustable bed",
+    "imp": 346,
+    "broad": 346
+   },
+   {
+    "q": "nectar adjustable bed frame",
+    "imp": 287,
+    "broad": 287
+   },
+   {
+    "q": "adjustable bed base",
+    "imp": 245,
+    "broad": 245
+   },
+   {
+    "q": "craftmatic adjustable bed",
+    "imp": 211,
+    "broad": 211
+   },
+   {
+    "q": "adjustable bed frame queen",
+    "imp": 192,
+    "broad": 192
+   }
+  ]
+ },
+ "air-mattress": {
+  "seed": "air mattress",
+  "related": [
+   {
+    "q": "air mattress",
+    "imp": 4640,
+    "broad": 10401
+   },
+   {
+    "q": "air mattress with built-in pump",
+    "imp": 824,
+    "broad": 864
+   },
+   {
+    "q": "blow up mattress",
+    "imp": 708,
+    "broad": 795
+   },
+   {
+    "q": "inflatable mattress",
+    "imp": 543,
+    "broad": 544
+   },
+   {
+    "q": "twin air mattress",
+    "imp": 506,
+    "broad": 546
+   },
+   {
+    "q": "air mattresses",
+    "imp": 491,
+    "broad": 491
+   },
+   {
+    "q": "best air mattress",
+    "imp": 435,
+    "broad": 666
+   },
+   {
+    "q": "spring air mattress",
+    "imp": 323,
+    "broad": 323
+   },
+   {
+    "q": "queen air mattress",
+    "imp": 273,
+    "broad": 273
+   },
+   {
+    "q": "air mattress pump",
+    "imp": 259,
+    "broad": 259
+   },
+   {
+    "q": "air mattress for hospital bed",
+    "imp": 201,
+    "broad": 201
+   },
+   {
+    "q": "blow up mattress with pump",
+    "imp": 87,
+    "broad": 87
+   },
+   {
+    "q": "self inflating air mattress",
+    "imp": 26,
+    "broad": 26
+   },
+   {
+    "q": "costco air mattress",
+    "imp": 16,
+    "broad": 16
+   },
+   {
+    "q": "arjo air mattress",
+    "imp": 1,
+    "broad": 1
+   }
+  ]
  }
 }

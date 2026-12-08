@@ -13,6 +13,48 @@
     "top-rated-mattresses": "best-mattress-for-side-sleepers"
   },
   "more": {
+    "adjustable-bed": [
+      {
+        "title": "Mattress Sizes and Dimensions",
+        "url": "/mattress-sizes/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "How Much Does a Mattress Cost?",
+        "url": "/how-much-does-a-mattress-cost/"
+      }
+    ],
+    "air-mattress": [
+      {
+        "title": "Mattress Sizes and Dimensions",
+        "url": "/mattress-sizes/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "How Much Does a Mattress Cost?",
+        "url": "/how-much-does-a-mattress-cost/"
+      }
+    ],
+    "bed-bugs-in-mattress": [
+      {
+        "title": "How to Clean a Mattress",
+        "url": "/how-to-clean-a-mattress/"
+      },
+      {
+        "title": "Do You Need a Mattress Protector?",
+        "url": "/do-you-need-a-mattress-protector/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      }
+    ],
     "best-mattress-for-back-pain": [
       {
         "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
@@ -35,8 +77,8 @@
         "url": "/mattress-sizes/"
       },
       {
-        "title": "Mattress for Hip Pain",
-        "url": "/mattress-for-hip-pain/"
+        "title": "Mattress for Shoulder Pain",
+        "url": "/mattress-for-shoulder-pain/"
       }
     ],
     "best-mattress-for-side-sleepers": [
@@ -259,6 +301,20 @@
         "url": "/twin-bed-dimensions/"
       }
     ],
+    "futon-mattress": [
+      {
+        "title": "Mattress Sizes and Dimensions",
+        "url": "/mattress-sizes/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "How Much Does a Mattress Cost?",
+        "url": "/how-much-does-a-mattress-cost/"
+      }
+    ],
     "how-long-does-a-mattress-last": [
       {
         "title": "Top Rated Mattresses of 2026",
@@ -405,10 +461,6 @@
       {
         "title": "Do Mattress Toppers Work?",
         "url": "/do-mattress-toppers-work/"
-      },
-      {
-        "title": "Pillow Top Mattress",
-        "url": "/pillow-top-mattress/"
       }
     ],
     "mattress-firmness-scale": [
@@ -593,6 +645,20 @@
         "url": "/do-mattress-toppers-work/"
       }
     ],
+    "murphy-bed": [
+      {
+        "title": "Mattress Sizes and Dimensions",
+        "url": "/mattress-sizes/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "How Much Does a Mattress Cost?",
+        "url": "/how-much-does-a-mattress-cost/"
+      }
+    ],
     "pillow-top-mattress": [
       {
         "title": "6 Best Mattresses for Side Sleepers",
@@ -617,10 +683,6 @@
       {
         "title": "How Long Does a Mattress Last?",
         "url": "/how-long-does-a-mattress-last/"
-      },
-      {
-        "title": "Latex vs Memory Foam Mattress: Which Is Better?",
-        "url": "/latex-vs-memory-foam-mattress/"
       }
     ],
     "queen-size-bed-dimensions": [
@@ -719,12 +781,12 @@
         "url": "/how-much-does-a-mattress-cost/"
       },
       {
-        "title": "Twin vs Twin XL Mattress: Which Is Better?",
-        "url": "/twin-vs-twin-xl/"
-      },
-      {
         "title": "Full Size Bed Dimensions",
         "url": "/full-size-bed-dimensions/"
+      },
+      {
+        "title": "Twin vs Twin XL Mattress: Which Is Better?",
+        "url": "/twin-vs-twin-xl/"
       }
     ],
     "twin-vs-twin-xl": [
@@ -755,6 +817,10 @@
       {
         "title": "When Is the Best Time to Buy a Mattress?",
         "url": "/when-to-buy-a-mattress/"
+      },
+      {
+        "title": "Full Size Bed Dimensions",
+        "url": "/full-size-bed-dimensions/"
       }
     ],
     "what-is-a-hybrid-mattress": [

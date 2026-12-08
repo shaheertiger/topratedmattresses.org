@@ -1,0 +1,863 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Mattress Sizes and Dimensions",
+    "url": "/mattress-sizes/"
+  },
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "How Much Does a Mattress Cost?",
+    "url": "/how-much-does-a-mattress-cost/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Adjustable Bed (2026): Costs, Positions, Pros and Cons";
+const description =
+  "An adjustable bed base raises the head and feet of your mattress. A queen costs about $300 to $3,000. Positions, split kings, compatible mattresses and pros and cons.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Adjustable Bed",
+          item: "https://www.topratedmattresses.org/adjustable-bed/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What is an adjustable bed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A motorized base that raises and lowers the head and foot of your mattress, controlled with a remote or app. It replaces a box spring or platform."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does an adjustable bed cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A queen base costs about $300 to $700 for a basic model, $700 to $1,500 mid-range and $1,500 to $3,000 or more premium. Split kings cost roughly double."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you use any mattress on an adjustable bed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Memory foam, latex and most pocketed-coil hybrids work; traditional innersprings with connected coils usually do not. Check the warranty."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are adjustable beds good for seniors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many older adults find them helpful because raising the head makes it easier to sit up and get out of bed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is zero gravity on an adjustable bed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A preset that raises the head and knees so the legs are above the heart, giving a relaxed, reclined position."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you need a split king adjustable bed for couples?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not always, but it is the best choice if you want different positions or firmness on each side."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do adjustable beds help with snoring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Raising the head slightly helps some people snore less. It does not treat sleep apnea; see a doctor if you snore loudly or stop breathing in sleep."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "adjustable bed",
+      "adjustable beds",
+      "adjustable bed frame",
+      "adjustable beds for seniors",
+      "split king adjustable bed",
+      "zero gravity bed"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Top Rated Mattresses",
+    link: "/top-rated-mattresses/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Explainer
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Adjustable <span class="text-[#38BDF8]">Bed</span> Guide
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          What an adjustable bed does, the positions, which mattresses work on one, split kings for couples, what it costs and whether it is worth it.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#what"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See the Guide
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#what" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. What an Adjustable Bed Is</a>
+          <a href="#positions" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Positions</a>
+          <a href="#who" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Who Benefits</a>
+          <a href="#mattress" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Compatible Mattresses</a>
+          <a href="#split" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Split Kings for Couples</a>
+          <a href="#cost" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Cost</a>
+          <a href="#pros" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Pros and Cons</a>
+          <a href="#frames" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Frames and Headboards</a>
+          <a href="#living" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Living With One</a>
+          <a href="#choosing" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. How to Choose</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          An adjustable bed is a motorized base that raises the head and foot of your mattress, so you can sit up to read, sleep with a slight incline or rest in the zero-gravity position. A queen base costs about $300 for a basic model to $3,000 or more for one with massage and presets. Foam, latex and most pocketed-coil hybrid mattresses work on one, and couples often choose a split king so each side moves on its own. This guide covers positions, compatible mattresses, costs, and pros and cons; for the mattress itself, see our <a href="/top-rated-mattresses/">top rated mattresses</a>.
+        </p>
+
+        <TopPick />
+
+        <div id="what" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. What Is an Adjustable Bed?
+          </h2>
+
+          <p>
+            An adjustable bed is a motorized base that raises and lowers the head and foot of your mattress, usually with a remote control or a phone app. It replaces a box spring or platform under the mattress, and with the mattress flat it looks and works like any other bed. Raise the head and you can sit up to read or watch TV; raise the feet and your legs are elevated; raise both and you get the reclined position often called zero gravity.
+          </p>
+
+          <p>
+            Adjustable beds used to be associated with hospitals, but modern bases are designed for bedrooms and sold by most major mattress brands. They range from simple bases that lift only the head to premium models with massage, lighting, presets and sleep tracking.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feature</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Basic base</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mid-range base</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Premium base</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Head lift</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Foot lift</td>
+                    <td class="px-4 py-4 text-gray-700">Sometimes</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Wireless remote</td>
+                    <td class="px-4 py-4 text-gray-700">Wired or wireless</td>
+                    <td class="px-4 py-4 text-gray-700">Wireless</td>
+                    <td class="px-4 py-4 text-gray-700">Wireless and app</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Presets (zero gravity, anti-snore, flat)</td>
+                    <td class="px-4 py-4 text-gray-700">Few or none</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, programmable</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Massage</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                    <td class="px-4 py-4 text-gray-700">Sometimes</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, several modes</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Lumbar or head tilt</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                    <td class="px-4 py-4 text-gray-700">Rarely</td>
+                    <td class="px-4 py-4 text-gray-700">Often</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Under-bed lighting, USB ports</td>
+                    <td class="px-4 py-4 text-gray-700">Sometimes</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Typical queen price</td>
+                    <td class="px-4 py-4 text-gray-700">About $300 to $700</td>
+                    <td class="px-4 py-4 text-gray-700">About $700 to $1,500</td>
+                    <td class="px-4 py-4 text-gray-700">About $1,500 to $3,000+</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">Adjustable Bed at a Glance</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">0-60°</p>
+                <p class="text-gray-400 text-xs mt-1">Typical head lift range</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">$300-3,000+</p>
+                <p class="text-gray-400 text-xs mt-1">Typical queen base price</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">Split king</p>
+                <p class="text-gray-400 text-xs mt-1">Lets couples adjust each side</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">Foam or hybrid</p>
+                <p class="text-gray-400 text-xs mt-1">Mattresses that work best</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="positions" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. Adjustable Bed Positions and What They Are For
+          </h2>
+
+          <p>
+            Most bases offer the same handful of positions, often as one-touch presets on the remote.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Position</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it does</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why people use it</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Flat</td>
+                    <td class="px-4 py-4 text-gray-700">Mattress lies flat</td>
+                    <td class="px-4 py-4 text-gray-700">Normal sleeping</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Head up</td>
+                    <td class="px-4 py-4 text-gray-700">Raises the upper body</td>
+                    <td class="px-4 py-4 text-gray-700">Reading, TV, working in bed</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Anti-snore</td>
+                    <td class="px-4 py-4 text-gray-700">Raises the head a few degrees</td>
+                    <td class="px-4 py-4 text-gray-700">Some people snore less with the head slightly raised</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Zero gravity</td>
+                    <td class="px-4 py-4 text-gray-700">Raises head and knees so the legs sit above the heart</td>
+                    <td class="px-4 py-4 text-gray-700">Relaxed, weightless feel; takes pressure off the lower back for some</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Legs up</td>
+                    <td class="px-4 py-4 text-gray-700">Raises the feet</td>
+                    <td class="px-4 py-4 text-gray-700">Tired or swollen legs after a long day</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Lounge</td>
+                    <td class="px-4 py-4 text-gray-700">Raises the head and slightly the knees</td>
+                    <td class="px-4 py-4 text-gray-700">Sitting up comfortably</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Zero gravity is the position most people associate with adjustable beds. The name comes from the reclined posture astronauts were said to use during launch. Many owners find it the most comfortable way to rest, especially at the end of the day, though most still sleep flat or with only a small incline through the night.
+          </p>
+
+          <p>
+            Raising the head of the bed slightly is a common suggestion for people whose snoring gets worse on their back, and doctors sometimes recommend raising the head of the bed for nighttime heartburn. An adjustable base makes that easy, but it is not a treatment for sleep apnea or any medical condition. If you snore loudly, stop breathing in your sleep or have persistent reflux, talk to a doctor.
+          </p>
+        </div>
+
+        <div id="who" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Who Benefits Most From an Adjustable Bed
+          </h2>
+
+          <p>
+            An adjustable bed is a comfort and convenience purchase. It suits people who read, watch TV or work in bed and want proper back support while sitting up; people who find a slight incline helps them sleep, such as some snorers and people with nighttime heartburn; and people who want their legs raised after a long day on their feet.
+          </p>
+
+          <p>
+            It also suits people who find it hard to get in and out of a flat bed. Raising the head helps you sit up before standing, which many older adults find easier; adjustable beds for seniors are one of the most common searches in this category. Some bases also have a height-adjustable frame. If back pain is your main concern, the mattress matters more than the base: our <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a> explain why medium-firm usually works best, and our guide on whether <a href="/can-a-mattress-cause-back-pain/">a mattress can cause back pain</a> covers the signs your bed is the problem.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Who may not need one</h3>
+
+          <p>
+            If you always sleep flat, never sit up in bed and have no trouble getting in and out, an adjustable base adds cost without much benefit. A simple platform or slatted base is cheaper, quieter and has nothing to break.
+          </p>
+        </div>
+
+        <div id="mattress" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Which Mattresses Work on an Adjustable Bed?
+          </h2>
+
+          <p>
+            Not every mattress bends well. The mattress has to flex at the hip and knee hinges without creasing, cracking or losing support.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Works on an adjustable base?</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, very well</td>
+                    <td class="px-4 py-4 text-gray-700">Flexes easily; the most common pairing</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, very well</td>
+                    <td class="px-4 py-4 text-gray-700">Flexible and durable; heavier</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hybrid (pocketed coils)</td>
+                    <td class="px-4 py-4 text-gray-700">Usually yes</td>
+                    <td class="px-4 py-4 text-gray-700">Individually wrapped coils bend; check the brand</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Innerspring (connected coils)</td>
+                    <td class="px-4 py-4 text-gray-700">Usually no</td>
+                    <td class="px-4 py-4 text-gray-700">Interconnected coils resist bending and can be damaged</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pillow top</td>
+                    <td class="px-4 py-4 text-gray-700">Sometimes</td>
+                    <td class="px-4 py-4 text-gray-700">Thick pillow tops can bunch at the hinge</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Air bed</td>
+                    <td class="px-4 py-4 text-gray-700">Often yes</td>
+                    <td class="px-4 py-4 text-gray-700">Many smart air beds are designed for adjustable bases</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Most foam and latex mattresses work on adjustable bases, and most hybrids with individually wrapped coils do too. Check the brand's warranty: most say clearly whether the mattress is approved for adjustable bases. Our <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid comparison</a> and <a href="/latex-vs-memory-foam-mattress/">latex vs memory foam comparison</a> explain how each type feels.
+          </p>
+
+          <p>
+            Thickness matters too. Mattresses between about 8 and 14 inches usually work best; very thick beds can be stiff at the bend and may push against the headboard when raised. Our <a href="/what-is-a-hybrid-mattress/">hybrid mattress guide</a> covers coil types and which hybrids flex well.
+          </p>
+        </div>
+
+        <div id="split" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Split King and Split Queen Adjustable Beds
+          </h2>
+
+          <p>
+            For couples, the main question is whether one base is enough. On a single base, both sides move together, so if one person raises the head to read, the other is raised too. A split base solves that: it is two separate bases side by side, each with its own controls, under two separate mattresses.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Option</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattresses</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Each side moves separately?</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen base</td>
+                    <td class="px-4 py-4 text-gray-700">One queen, 60 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                    <td class="px-4 py-4 text-gray-700">Cheapest for couples</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">King base (one piece)</td>
+                    <td class="px-4 py-4 text-gray-700">One king, 76 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                    <td class="px-4 py-4 text-gray-700">Less common</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Split king</td>
+                    <td class="px-4 py-4 text-gray-700">Two twin XL, each 38 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">The most popular choice for couples</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Split California king</td>
+                    <td class="px-4 py-4 text-gray-700">Two 36 x 84</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">For tall couples</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Split head king</td>
+                    <td class="px-4 py-4 text-gray-700">One king, split at the head only</td>
+                    <td class="px-4 py-4 text-gray-700">Head only</td>
+                    <td class="px-4 py-4 text-gray-700">No center gap at the feet</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A split king is two twin XL mattresses on two twin XL bases, together the size of a king. It lets each partner choose their own firmness as well as their own position. The downside is the gap down the middle, which some couples notice. Our <a href="/king-size-bed-dimensions/">king size bed dimensions guide</a> explains split kings in detail, and our <a href="/twin-vs-twin-xl/">twin vs twin XL comparison</a> covers the twin XL size.
+          </p>
+        </div>
+
+        <div id="cost" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. How Much Does an Adjustable Bed Cost?
+          </h2>
+
+          <p>
+            Adjustable bases are priced separately from the mattress. These are typical ranges.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Basic base</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mid-range base</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Premium base</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin XL</td>
+                    <td class="px-4 py-4 text-gray-700">About $250 to $500</td>
+                    <td class="px-4 py-4 text-gray-700">About $500 to $1,000</td>
+                    <td class="px-4 py-4 text-gray-700">About $1,000 to $2,000</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen</td>
+                    <td class="px-4 py-4 text-gray-700">About $300 to $700</td>
+                    <td class="px-4 py-4 text-gray-700">About $700 to $1,500</td>
+                    <td class="px-4 py-4 text-gray-700">About $1,500 to $3,000</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Split king (two bases)</td>
+                    <td class="px-4 py-4 text-gray-700">About $600 to $1,200</td>
+                    <td class="px-4 py-4 text-gray-700">About $1,200 to $3,000</td>
+                    <td class="px-4 py-4 text-gray-700">About $3,000 to $6,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Add the mattress, which for an adjustable bed is usually foam, latex or a pocketed-coil hybrid; our guide to <a href="/how-much-does-a-mattress-cost/">how much a mattress costs</a> lists typical prices. Many brands sell mattress-and-base bundles, and big holiday sales are a good time to buy both; our guide on <a href="/when-to-buy-a-mattress/">when to buy a mattress</a> lists the best sale dates.
+          </p>
+        </div>
+
+        <div id="pros" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Adjustable Bed Pros and Cons
+          </h2>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Pros</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Cons</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sit up in bed with proper support</td>
+                    <td class="px-4 py-4 text-gray-700">Costs much more than a standard base</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Easy incline for snoring or heartburn</td>
+                    <td class="px-4 py-4 text-gray-700">Not every mattress is compatible</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Legs-up and zero-gravity positions</td>
+                    <td class="px-4 py-4 text-gray-700">Heavy: 75 to 150+ lb for a queen base</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Easier to get in and out for some people</td>
+                    <td class="px-4 py-4 text-gray-700">Motors and electronics can fail</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Split versions suit couples</td>
+                    <td class="px-4 py-4 text-gray-700">Needs a power outlet; may not fit some headboards and frames</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Adjustable bases are heavy and come in large boxes, so many brands offer white-glove delivery. Check the warranty on the base separately from the mattress: motors and electronics often have a shorter warranty, such as 1 to 5 years in full, with longer limited coverage on the frame.
+          </p>
+        </div>
+
+        <div id="frames" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Using an Adjustable Base With Your Existing Bed Frame
+          </h2>
+
+          <p>
+            Most adjustable bases can stand on their own legs, sit inside a bed frame, or both. If you want to keep your existing frame, measure its inside dimensions and depth, and check that the base can drop into it without the motors hitting the side rails. Some bases need the frame to have no center support or slats in the way.
+          </p>
+
+          <p>
+            Headboards need thought too. A raised mattress can push against a headboard, so many bases come with brackets to attach a headboard directly to the base, and some include a wall-hugging design that keeps you close to the nightstand as you sit up. You do not need a box spring with an adjustable base; the base replaces it, as our guide on <a href="/do-you-need-a-box-spring/">whether you need a box spring</a> explains.
+          </p>
+        </div>
+
+        <div id="living" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. Living With an Adjustable Bed
+          </h2>
+
+          <p>
+            A few practical things are worth knowing before you buy, because they come up in the first weeks of ownership.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Keeping the mattress in place</h3>
+
+          <p>
+            When the head is raised, gravity pulls the mattress toward the foot of the bed. Most bases have a retainer bar at the foot and a grippy top surface to stop it sliding. If your mattress creeps, check that the retainer bar is fitted, and avoid slippery mattress pads between the base and the mattress.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Sheets and bedding</h3>
+
+          <p>
+            Deep-pocket fitted sheets with strong elastic stay on better when the mattress bends. On a split king, use two twin XL fitted sheets so each side can move on its own, with a king flat sheet and comforter on top. Sheet straps that clip across the underside of the corners also help.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Power and noise</h3>
+
+          <p>
+            A base needs a nearby outlet, and many come with a battery backup that lowers the bed flat in a power cut. Use a surge protector, since the motors and control box are electronic. Most modern bases are quiet, with a low hum while moving, but massage modes make noticeable vibration, which a partner may feel on a single base.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Under-bed space</h3>
+
+          <p>
+            The motors and frame take up most of the space under the bed, so you usually lose under-bed storage. Some bases allow a robot vacuum underneath; check the clearance if that matters to you. If you keep things under the bed now, plan where they will go before the base arrives.
+          </p>
+        </div>
+
+        <div id="choosing" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. How to Choose an Adjustable Bed
+          </h2>
+
+          <p>
+            Decide first what you want it to do. If you mainly want to sit up in bed, a basic head-lift base is enough. If you want zero gravity, legs-up or anti-snore presets, choose a mid-range base. If you share the bed and want independent positions, buy a split king.
+          </p>
+
+          <p>
+            Next, choose the mattress. A medium-firm foam, latex or pocketed-coil hybrid between 8 and 14 inches thick suits most adjustable bases. Our <a href="/top-rated-mattresses/">top rated mattresses of 2026</a> list the trial and warranty terms for each pick; check the brand's warranty to confirm it is approved for adjustable bases. Side sleepers should still pick by pressure relief; see our <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a>.
+          </p>
+
+          <p>
+            Finally, check the practical details: base weight, delivery and setup, the warranty on the motors, the return policy (bases often have stricter returns than mattresses), and whether it fits your frame and headboard. Then compare mattresses on our <a href="/top-rated-mattresses/">top rated mattresses</a> list.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Quick Answer</p>
+            <p class="text-xl font-bold text-white mb-3">An adjustable bed is a motorized base.</p>
+            <p class="text-gray-300 leading-relaxed m-0">It raises the head and feet of your mattress for reading, zero gravity or a slight incline. A queen base costs about $300 to $3,000, and foam, latex and most pocketed-coil hybrid mattresses work on it. Couples often choose a split king.</p>
+          </div>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            11. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using an Innerspring With Connected Coils</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Interconnected coils resist bending and can be damaged. Choose foam, latex or a pocketed-coil hybrid.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying One Base for a Couple Who Disagree</h3>
+              <p class="text-gray-700 text-sm m-0">
+                On a single base both sides move together. A split king lets each person choose.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring the Base Warranty</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Motors often have shorter warranties than the mattress. Read the terms.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Forgetting the Headboard</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A raised mattress can hit the headboard. Use brackets or a wall-hugging base.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Expecting It to Treat a Condition</h3>
+              <p class="text-gray-700 text-sm m-0">
+                An incline can make some people more comfortable, but it is not a medical treatment. See a doctor for apnea or reflux.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            12. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is an adjustable bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A motorized base that raises and lowers the head and foot of your mattress, controlled with a remote or app. It replaces a box spring or platform.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How much does an adjustable bed cost?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A queen base costs about $300 to $700 for a basic model, $700 to $1,500 mid-range and $1,500 to $3,000 or more premium. Split kings cost roughly double.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you use any mattress on an adjustable bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. Memory foam, latex and most pocketed-coil hybrids work; traditional innersprings with connected coils usually do not. Check the warranty.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Are adjustable beds good for seniors?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Many older adults find them helpful because raising the head makes it easier to sit up and get out of bed.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is zero gravity on an adjustable bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A preset that raises the head and knees so the legs are above the heart, giving a relaxed, reclined position.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do you need a split king adjustable bed for couples?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Not always, but it is the best choice if you want different positions or firmness on each side.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do adjustable beds help with snoring?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Raising the head slightly helps some people snore less. It does not treat sleep apnea; see a doctor if you snore loudly or stop breathing in sleep.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Bed Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/king-size-bed-dimensions/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Size Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">King Size Bed Dimensions</h3>
+              <p class="text-gray-500 text-sm mt-2">Split kings, frames and room size.</p>
+            </a>
+            <a href="/memory-foam-vs-hybrid-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Comparison</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Memory Foam vs Hybrid</h3>
+              <p class="text-gray-500 text-sm mt-2">Which type suits your sleep.</p>
+            </a>
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Eight picks for every sleeper and budget.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            An adjustable bed is a motorized base that raises the head and feet of your mattress. It is most useful for people who sit up in bed, sleep better with a slight incline or want help getting in and out of bed. A queen base costs about $300 to $3,000, and couples often choose a split king.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Pair it with a foam, latex or pocketed-coil hybrid mattress approved for adjustable bases. Compare picks on our <a href="/top-rated-mattresses/">top rated mattresses</a> and confirm adjustable-base approval in each warranty.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,923 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Mattress Sizes and Dimensions",
+    "url": "/mattress-sizes/"
+  },
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "How Much Does a Mattress Cost?",
+    "url": "/how-much-does-a-mattress-cost/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Futon Mattress (2026): Sizes, Fills, Thickness and How to Choose";
+const description =
+  "A full futon mattress is 54 x 75 inches. For sleeping, choose 8 to 10 inches with a foam or innerspring core. Futon sizes, fills, frames, costs and care.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Futon Mattress",
+          item: "https://www.topratedmattresses.org/futon-mattress/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What size is a futon mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most futons are full size, 54 by 75 inches. Twin futons are about 39 by 75 and queen futons 60 by 80."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How thick should a futon mattress be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "6 to 8 inches for regular sitting and occasional sleeping; 8 to 10 inches for sleeping every night."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you sleep on a futon every night?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, on a thick, supportive futon mattress with a foam or innerspring core and a sturdy frame. Thin cotton futons compress quickly with nightly use."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you use a regular mattress on a futon frame?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not on a folding frame: regular mattresses are too stiff to bend. A thin foam mattress can work on a frame left flat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a Japanese futon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A shikibuton: a thin cotton mattress, 2 to 4 inches thick, laid on the floor at night and folded away during the day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a futon mattress last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 2 to 4 years for basic cotton and up to 7 to 10 years for wool, latex or good innerspring futon mattresses."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you make a futon more comfortable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add a 2 to 3 inch topper in bed mode, flip the mattress regularly, or upgrade to a thicker foam or innerspring futon mattress."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "futon mattress",
+      "futon",
+      "futon mattress size",
+      "full futon mattress",
+      "japanese futon",
+      "futon vs sofa bed"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Top Rated Mattresses",
+    link: "/top-rated-mattresses/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buying Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Futon <span class="text-[#38BDF8]">Mattress</span> Guide
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Futon mattress sizes, fills and thickness, the frames they fit, whether you can sleep on one every night, and how to choose.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#what"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See the Guide
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#what" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. What a Futon Mattress Is</a>
+          <a href="#sizes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Sizes</a>
+          <a href="#types" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Fills and Types</a>
+          <a href="#thickness" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Thickness</a>
+          <a href="#frames" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Frames</a>
+          <a href="#japanese" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Japanese Futons</a>
+          <a href="#sleep" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Sleeping on a Futon Every Night</a>
+          <a href="#care" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Care</a>
+          <a href="#cost" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Cost</a>
+          <a href="#vs" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Futon vs Sofa Bed</a>
+          <a href="#choosing" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. How to Choose</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">13. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          A futon mattress is a flexible mattress made to fold over a futon frame. The most common size is a full, 54 by 75 inches. For sitting, a 6 to 8-inch cotton-and-foam mattress works well; for sleeping every night, choose 8 to 10 inches with a memory foam or innerspring core, and flip it monthly. This guide covers futon sizes, fills, thickness, frames, costs and care. If a futon will be your only bed, compare it with a regular mattress from our <a href="/top-rated-mattresses/">top rated mattresses</a>.
+        </p>
+
+        <TopPick />
+
+        <div id="what" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. What Is a Futon Mattress?
+          </h2>
+
+          <p>
+            A futon mattress is a flexible mattress made to fold. In the US, a futon usually means a sofa that converts into a bed: a wooden or metal frame that hinges from a seat to a flat bed, with a thick, flexible mattress that bends with it. In Japan, where the word comes from, a futon is something different: a thin, cotton-filled mattress, called a shikibuton, that is laid on the floor at night and folded away in the morning.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm"></th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Western futon</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Japanese futon (shikibuton)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">What it is</td>
+                    <td class="px-4 py-4 text-gray-700">Sofa that folds flat into a bed</td>
+                    <td class="px-4 py-4 text-gray-700">Thin mattress laid on the floor</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mattress thickness</td>
+                    <td class="px-4 py-4 text-gray-700">About 6 to 10 in</td>
+                    <td class="px-4 py-4 text-gray-700">About 2 to 4 in</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Used on</td>
+                    <td class="px-4 py-4 text-gray-700">A bi-fold or tri-fold frame</td>
+                    <td class="px-4 py-4 text-gray-700">A tatami mat or the floor</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Daily routine</td>
+                    <td class="px-4 py-4 text-gray-700">Stays on the frame</td>
+                    <td class="px-4 py-4 text-gray-700">Folded and stored, aired regularly</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Typical fill</td>
+                    <td class="px-4 py-4 text-gray-700">Cotton, foam, innerspring or mixed</td>
+                    <td class="px-4 py-4 text-gray-700">Cotton, sometimes wool or latex</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Both kinds have to bend without breaking down, which is what separates a futon mattress from a regular one. A standard mattress with a rigid coil unit or thick foam slab will not fold over a futon frame, and it may crack or lose its shape if you try.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">Futon at a Glance</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">54 x 75</p>
+                <p class="text-gray-400 text-xs mt-1">Full futon, the most common size</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">6-10 in</p>
+                <p class="text-gray-400 text-xs mt-1">Typical futon mattress thickness</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">$100-500</p>
+                <p class="text-gray-400 text-xs mt-1">Typical futon mattress price</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">Monthly</p>
+                <p class="text-gray-400 text-xs mt-1">Flip and rotate to prevent lumps</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sizes" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. Futon Mattress Sizes
+          </h2>
+
+          <p>
+            Futon mattresses are sized to match futon frames, and the full size is by far the most common. Most futon sizes match standard mattress sizes, so standard sheets fit, but always check the frame's dimensions. Our <a href="/mattress-sizes/">mattress sizes chart</a> lists every standard size.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Futon size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Inches (W x L)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Matches</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin futon</td>
+                    <td class="px-4 py-4 text-gray-700">About 39 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">Twin</td>
+                    <td class="px-4 py-4 text-gray-700">Kids' rooms, dorms, small spaces</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full futon</td>
+                    <td class="px-4 py-4 text-gray-700">54 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">Full (double)</td>
+                    <td class="px-4 py-4 text-gray-700">Most futons; one adult or a couple for a night</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen futon</td>
+                    <td class="px-4 py-4 text-gray-700">60 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">Queen</td>
+                    <td class="px-4 py-4 text-gray-700">Couples, guest rooms</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Loveseat or chair futon</td>
+                    <td class="px-4 py-4 text-gray-700">About 54 x 54 or smaller</td>
+                    <td class="px-4 py-4 text-gray-700">No standard size</td>
+                    <td class="px-4 py-4 text-gray-700">Seating more than sleeping</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A full futon is 54 by 75 inches, the same as a full mattress, and sleeps one adult comfortably or two for a night or two. If guests are couples who stay more often, a queen futon gives each person 3 more inches of width; our <a href="/full-size-bed-dimensions/">full size bed dimensions guide</a> and <a href="/queen-size-bed-dimensions/">queen size bed dimensions guide</a> compare the two.
+          </p>
+
+          <p>
+            Remember that a futon sofa sticks out further when it is flat. A full futon is about 3 feet deep as a sofa but over 6 feet long as a bed, so measure the room with the futon open before you buy.
+          </p>
+        </div>
+
+        <div id="types" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Futon Mattress Types and Fills
+          </h2>
+
+          <p>
+            What is inside the futon mattress decides how it feels, how long it lasts and how easily it folds. Most good futon mattresses mix materials.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fill</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Pros</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Cons</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Cotton</td>
+                    <td class="px-4 py-4 text-gray-700">Firm, dense</td>
+                    <td class="px-4 py-4 text-gray-700">Traditional, breathable, cheap</td>
+                    <td class="px-4 py-4 text-gray-700">Compresses and gets lumpy; heavy</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Cotton and foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Holds shape better than all-cotton</td>
+                    <td class="px-4 py-4 text-gray-700">Thicker foam is less flexible</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Contouring, soft</td>
+                    <td class="px-4 py-4 text-gray-700">Pressure relief, good for sleeping</td>
+                    <td class="px-4 py-4 text-gray-700">Can be stiff to fold in the cold</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Innerspring</td>
+                    <td class="px-4 py-4 text-gray-700">Bouncy, supportive</td>
+                    <td class="px-4 py-4 text-gray-700">Most like a regular bed; durable</td>
+                    <td class="px-4 py-4 text-gray-700">Heavier; needs a frame made for it</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Wool or latex layers</td>
+                    <td class="px-4 py-4 text-gray-700">Resilient, cooler</td>
+                    <td class="px-4 py-4 text-gray-700">Long-lasting, breathable</td>
+                    <td class="px-4 py-4 text-gray-700">Expensive</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Polyester fiber</td>
+                    <td class="px-4 py-4 text-gray-700">Soft, light</td>
+                    <td class="px-4 py-4 text-gray-700">Cheap and light</td>
+                    <td class="px-4 py-4 text-gray-700">Flattens fastest</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            For a futon used mostly as a sofa, a cotton-and-foam mattress is a good balance of firmness and flexibility. For a futon someone sleeps on often, a thicker mattress with a memory foam or innerspring core sleeps more like a real bed. Our <a href="/latex-vs-memory-foam-mattress/">latex vs memory foam comparison</a> explains the difference between the two foams.
+          </p>
+        </div>
+
+        <div id="thickness" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. How Thick Should a Futon Mattress Be?
+          </h2>
+
+          <p>
+            Thickness is a trade-off between comfort and how well the futon folds.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Thickness</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Comfort</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Folding</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">4 to 6 in</td>
+                    <td class="px-4 py-4 text-gray-700">Thin; you may feel the frame</td>
+                    <td class="px-4 py-4 text-gray-700">Folds easily</td>
+                    <td class="px-4 py-4 text-gray-700">Occasional use, kids, light sleepers</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">6 to 8 in</td>
+                    <td class="px-4 py-4 text-gray-700">Comfortable for most people</td>
+                    <td class="px-4 py-4 text-gray-700">Folds on most frames</td>
+                    <td class="px-4 py-4 text-gray-700">Everyday sitting, regular guests</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">8 to 10 in</td>
+                    <td class="px-4 py-4 text-gray-700">Closest to a real bed</td>
+                    <td class="px-4 py-4 text-gray-700">Harder to fold; check the frame</td>
+                    <td class="px-4 py-4 text-gray-700">Nightly sleeping</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Over 10 in</td>
+                    <td class="px-4 py-4 text-gray-700">Very comfortable</td>
+                    <td class="px-4 py-4 text-gray-700">Often too thick to fold</td>
+                    <td class="px-4 py-4 text-gray-700">Usually only on frames made for it</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            For a futon you sleep on more than a few nights a month, 8 inches is a good minimum, because thinner mattresses let you feel the frame's slats and hinges. Check the frame maker's recommended thickness: some bi-fold frames will not close properly with a mattress over 8 inches.
+          </p>
+        </div>
+
+        <div id="frames" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Futon Frames: Bi-Fold, Tri-Fold and Floor
+          </h2>
+
+          <p>
+            The frame shapes how the mattress folds, so the two need to match.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Frame</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How it works</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress needs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bi-fold</td>
+                    <td class="px-4 py-4 text-gray-700">Mattress folds in half; seat and back</td>
+                    <td class="px-4 py-4 text-gray-700">Flexible enough to bend once</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Tri-fold</td>
+                    <td class="px-4 py-4 text-gray-700">Mattress folds into thirds</td>
+                    <td class="px-4 py-4 text-gray-700">Thinner and more flexible</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Front-loading (wall-hugger)</td>
+                    <td class="px-4 py-4 text-gray-700">Seat slides forward, back lowers</td>
+                    <td class="px-4 py-4 text-gray-700">Saves wall space</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Low platform / floor</td>
+                    <td class="px-4 py-4 text-gray-700">Mattress lies flat; no folding</td>
+                    <td class="px-4 py-4 text-gray-700">Any futon; shikibuton style</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Wooden frames are sturdier and quieter; metal frames are cheaper and lighter. On a floor or a low platform, a futon or shikibuton needs airflow underneath to stop moisture building up; if you leave it down all the time, lift and air it regularly. Our guide on <a href="/do-you-need-a-box-spring/">whether you need a box spring</a> explains why airflow matters under any mattress.
+          </p>
+        </div>
+
+        <div id="japanese" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Sleeping on a Japanese Futon (Shikibuton)
+          </h2>
+
+          <p>
+            A traditional Japanese futon set has three parts: the shikibuton, a thin mattress of about 2 to 4 inches; the kakebuton, a quilted comforter on top; and a buckwheat or bean-filled pillow. In Japan the set is laid on tatami, firm woven straw mats that give a little cushioning and let air pass underneath. Each morning the futon is folded and put away in a closet, which frees the room for daytime use.
+          </p>
+
+          <p>
+            Sleeping on a shikibuton feels much firmer than a Western mattress. Some people like it: back sleepers in particular often find the flat, firm surface comfortable once they adjust, which can take a couple of weeks. Side sleepers and people with sore shoulders or hips often find it too hard without a topper or a thicker shikibuton, because there is little give for the shoulder and hip to sink into.
+          </p>
+
+          <p>
+            If you want to try one in a Western home, use it on a slatted base, a tatami mat or a breathable rug pad rather than directly on a hard floor or carpet, and air it often. Cotton absorbs body moisture overnight, and in Japan futons are hung outside in the sun regularly to dry and fluff the fill. A shikibuton left down on a solid floor for weeks can develop mold on its underside.
+          </p>
+
+          <p>
+            Shikibutons are also a practical choice for guests in a small apartment, for children who like to sleep on the floor, and for anyone who wants a minimal bedroom. They are light, roll up for storage and cost little, typically $100 to $400 for a full size, depending on the fill.
+          </p>
+        </div>
+
+        <div id="sleep" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Can You Sleep on a Futon Every Night?
+          </h2>
+
+          <p>
+            You can, if you choose the right futon. Many people in studios, dorms and small apartments sleep on a futon every night. The key is a thick enough mattress, usually 8 inches or more, with a supportive core such as foam or innersprings, on a sturdy frame.
+          </p>
+
+          <p>
+            The problems come from thin, all-cotton or all-fiber futon mattresses, which compress into a hard, lumpy layer within a year or two of nightly use, and from frames whose slats or hinges you can feel through the mattress. Side sleepers, who put the most pressure on the shoulder and hip, usually notice this first; our <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a> explain why they need more cushioning.
+          </p>
+
+          <p>
+            If your back aches after a night on the futon, try a 2 to 3-inch topper on top when it is in bed mode, or upgrade the mattress. Our <a href="/mattress-pad-vs-topper/">mattress pad vs topper comparison</a> explains which one helps. If the futon is your only bed and you sleep badly on it, a regular mattress is usually the better long-term buy.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Sitting versus sleeping</h3>
+
+          <p>
+            A futon that is used as a sofa all day and a bed at night wears faster than one used for either job alone. Sitting concentrates weight on the front edge of the seat, and folding and unfolding works the fill at the hinge line. Over time, that creates a dip at the seat and a ridge at the fold, both of which you feel when lying down. Flipping the mattress so the seat area moves to the back of the bed spreads that wear, and so does sitting in different spots. A futon kept mostly in bed mode, with a separate chair for sitting, lasts noticeably longer.
+          </p>
+        </div>
+
+        <div id="care" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. How to Care for a Futon Mattress
+          </h2>
+
+          <p>
+            Futon mattresses need more care than a regular mattress, because folding and sitting compress the fill unevenly. A few habits make a big difference.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Task</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How often</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Flip and rotate</td>
+                    <td class="px-4 py-4 text-gray-700">Every 1 to 2 weeks at first, then monthly</td>
+                    <td class="px-4 py-4 text-gray-700">Spreads wear; prevents dips where you sit</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Air it out</td>
+                    <td class="px-4 py-4 text-gray-700">Every few weeks, in sun if you can</td>
+                    <td class="px-4 py-4 text-gray-700">Dries moisture; keeps cotton fresh</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Beat or fluff cotton futons</td>
+                    <td class="px-4 py-4 text-gray-700">Monthly</td>
+                    <td class="px-4 py-4 text-gray-700">Redistributes compressed fill</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Use a cover</td>
+                    <td class="px-4 py-4 text-gray-700">Always</td>
+                    <td class="px-4 py-4 text-gray-700">Protects the mattress; covers wash easily</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Vacuum</td>
+                    <td class="px-4 py-4 text-gray-700">Monthly</td>
+                    <td class="px-4 py-4 text-gray-700">Removes dust and allergens</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Most futon mattresses cannot be machine washed, so a removable, washable cover is worth buying. For spills, blot and spot clean as you would any mattress; our guide on <a href="/how-to-clean-a-mattress/">how to clean a mattress</a> covers safe methods.
+          </p>
+        </div>
+
+        <div id="cost" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. How Much Does a Futon Mattress Cost?
+          </h2>
+
+          <p>
+            Futon mattresses cost much less than regular mattresses. These are typical prices for a full size.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical full futon price</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Lifespan with regular use</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Basic cotton or fiber, 6 in</td>
+                    <td class="px-4 py-4 text-gray-700">About $100 to $200</td>
+                    <td class="px-4 py-4 text-gray-700">About 2 to 4 years</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Cotton and foam, 6 to 8 in</td>
+                    <td class="px-4 py-4 text-gray-700">About $150 to $300</td>
+                    <td class="px-4 py-4 text-gray-700">About 4 to 6 years</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Memory foam or innerspring, 8 to 10 in</td>
+                    <td class="px-4 py-4 text-gray-700">About $250 to $500</td>
+                    <td class="px-4 py-4 text-gray-700">About 5 to 8 years</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Natural wool, latex or organic cotton</td>
+                    <td class="px-4 py-4 text-gray-700">About $400 to $900+</td>
+                    <td class="px-4 py-4 text-gray-700">About 7 to 10 years</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A futon set with a frame and mattress usually costs about $250 to $1,000. For a bed someone sleeps on every night, compare that against a regular mattress: our guide to <a href="/how-much-does-a-mattress-cost/">how much a mattress costs</a> shows that a good foam full can cost not much more than a premium futon mattress.
+          </p>
+        </div>
+
+        <div id="vs" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. Futon vs Sofa Bed vs Mattress
+          </h2>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Option</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Comfort as a bed</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Comfort as a sofa</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Cost</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Futon</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">$250 to $1,000</td>
+                    <td class="px-4 py-4 text-gray-700">Small spaces, dorms, budgets</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sofa bed</td>
+                    <td class="px-4 py-4 text-gray-700">Low to medium</td>
+                    <td class="px-4 py-4 text-gray-700">High</td>
+                    <td class="px-4 py-4 text-gray-700">$600 to $2,500</td>
+                    <td class="px-4 py-4 text-gray-700">Living rooms with occasional guests</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Murphy bed</td>
+                    <td class="px-4 py-4 text-gray-700">High</td>
+                    <td class="px-4 py-4 text-gray-700">None (unless combo)</td>
+                    <td class="px-4 py-4 text-gray-700">$1,000 to $5,000+</td>
+                    <td class="px-4 py-4 text-gray-700">Rooms that do two jobs</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Regular mattress</td>
+                    <td class="px-4 py-4 text-gray-700">High</td>
+                    <td class="px-4 py-4 text-gray-700">None</td>
+                    <td class="px-4 py-4 text-gray-700">$300 to $2,000+</td>
+                    <td class="px-4 py-4 text-gray-700">Anyone's main bed</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A futon is the cheapest flexible option and the best choice when the piece will be used as both a seat and a bed fairly often. A <a href="/murphy-bed/">Murphy bed</a> is more comfortable for sleeping and frees the floor completely, but costs more. For occasional guests, an <a href="/air-mattress/">air mattress</a> stored in a closet is cheaper still.
+          </p>
+        </div>
+
+        <div id="choosing" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            11. How to Choose a Futon Mattress
+          </h2>
+
+          <p>
+            Measure the frame first, and match the size. Then decide how it will be used. For mostly sitting, a 6 to 8-inch cotton-and-foam mattress folds well and keeps its shape. For regular sleeping, choose 8 inches or more with a foam or innerspring core. Check the frame's maximum thickness.
+          </p>
+
+          <p>
+            Buy a washable cover, plan to flip and rotate the mattress, and expect to replace a budget futon mattress every few years. If the futon will be someone's only bed for the long term, consider a regular mattress instead; our <a href="/top-rated-mattresses/">top rated mattresses of 2026</a> include budget picks that cost little more than a premium futon mattress, and our <a href="/top-rated-mattresses/">top rated mattresses</a> list the trial and warranty for each.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Quick Answer</p>
+            <p class="text-xl font-bold text-white mb-3">Choose 8+ inches for sleeping.</p>
+            <p class="text-gray-300 leading-relaxed m-0">A full futon mattress is 54 by 75 inches. For sitting, 6 to 8 inches of cotton and foam is fine; for nightly sleep, choose 8 to 10 inches with a foam or innerspring core, and flip it monthly.</p>
+          </div>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            12. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Putting a Regular Mattress on a Futon Frame</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Standard mattresses do not fold. Use a mattress made to bend with the frame.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying Too Thin for Nightly Sleep</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Under about 8 inches, most sleepers feel the frame. Go thicker for everyday use.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Never Flipping It</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Sitting compresses the same spot. Flip and rotate every few weeks.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring the Frame's Thickness Limit</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A too-thick mattress stops a bi-fold frame from closing.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Leaving a Floor Futon Down</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A futon on the floor traps moisture. Air it out or use a slatted base.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            13. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What size is a futon mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most futons are full size, 54 by 75 inches. Twin futons are about 39 by 75 and queen futons 60 by 80.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How thick should a futon mattress be?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                6 to 8 inches for regular sitting and occasional sleeping; 8 to 10 inches for sleeping every night.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you sleep on a futon every night?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, on a thick, supportive futon mattress with a foam or innerspring core and a sturdy frame. Thin cotton futons compress quickly with nightly use.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you use a regular mattress on a futon frame?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Not on a folding frame: regular mattresses are too stiff to bend. A thin foam mattress can work on a frame left flat.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is a Japanese futon?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A shikibuton: a thin cotton mattress, 2 to 4 inches thick, laid on the floor at night and folded away during the day.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does a futon mattress last?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                About 2 to 4 years for basic cotton and up to 7 to 10 years for wool, latex or good innerspring futon mattresses.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How do you make a futon more comfortable?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Add a 2 to 3 inch topper in bed mode, flip the mattress regularly, or upgrade to a thicker foam or innerspring futon mattress.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Bed Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/murphy-bed/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Murphy Bed Guide</h3>
+              <p class="text-gray-500 text-sm mt-2">A real mattress that folds into the wall.</p>
+            </a>
+            <a href="/mattress-sizes/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Size Chart</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress Sizes and Dimensions</h3>
+              <p class="text-gray-500 text-sm mt-2">Every US mattress size in inches and centimeters.</p>
+            </a>
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Eight picks for every sleeper and budget.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            A futon mattress has to fold, so it is built differently from a regular bed. The full size, 54 by 75 inches, is the most common. Choose 6 to 8 inches for a futon used mostly as a sofa, and 8 to 10 inches with a foam or innerspring core for nightly sleeping.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Match the mattress to the frame, use a washable cover, and flip it regularly. If a futon will be your only long-term bed, compare it with a budget mattress from our <a href="/top-rated-mattresses/">top rated mattresses</a>.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

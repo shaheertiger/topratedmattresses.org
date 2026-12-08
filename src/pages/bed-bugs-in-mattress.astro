@@ -1,0 +1,747 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "How to Clean a Mattress",
+    "url": "/how-to-clean-a-mattress/"
+  },
+  {
+    "title": "Do You Need a Mattress Protector?",
+    "url": "/do-you-need-a-mattress-protector/"
+  },
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Bed Bugs in a Mattress (2026): Signs, Bites and How to Get Rid of Them";
+const description =
+  "Bed bugs hide in mattress seams. Look for dark fecal spots, shed skins and apple-seed bugs, then wash on high heat, vacuum, steam, encase and call a pro.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Bed Bugs in a Mattress",
+          item: "https://www.topratedmattresses.org/bed-bugs-in-mattress/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What are the first signs of bed bugs in a mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Small dark brown or black spots along the seams, rust-colored stains on sheets, pale shed skins and tiny white eggs. Live bugs are flat, oval and reddish-brown, about 5 to 7 mm long."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do bed bug bites look like?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Small, raised, itchy red bumps, often in a line or cluster on skin exposed during sleep. Many people have no reaction at all, so bites alone cannot confirm bed bugs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How big are bed bugs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Adults are about 5 to 7 mm long, roughly the size of an apple seed. Nymphs are smaller and paler, and eggs are about 1 mm."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you get rid of bed bugs yourself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can control a small, early infestation with heat, vacuuming, steaming and an encasement, but most infestations need a licensed pest control company."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to throw out my mattress if I have bed bugs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. Treat the room, then vacuum, steam and encase the mattress. Replace it only if it is damaged or worn out."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long can bed bugs live without feeding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Adults can survive several months without a meal, longer in cool conditions, which is why encasements should stay on for at least a year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What kills bed bugs instantly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "High heat kills them on contact, such as a steam cleaner on the seams or a hot dryer for 30 minutes. Heat must reach every hiding place, which is why professional heat treatment works best."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to get rid of bed bugs in a mattress",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Confirm It Is Bed Bugs",
+          "text": "Find a live bug, eggs, shed skins or dark fecal spots in the mattress seams before you treat. Bites alone cannot confirm bed bugs."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Contain the Bedroom",
+          "text": "Do not move the mattress, bedding or furniture to other rooms. Bag items you need to wash in sealed plastic bags inside the room."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Wash and Dry Bedding on High Heat",
+          "text": "Wash sheets, pillowcases and blankets in hot water, then tumble dry on high for at least 30 minutes."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Vacuum and Steam the Mattress",
+          "text": "Vacuum seams, tufts and piping with a crevice tool, empty the vacuum outside, then steam slowly along seams to kill bugs and eggs on contact."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Encase the Mattress and Box Spring",
+          "text": "Fit a bed bug-proof, zippered encasement on the mattress and box spring and leave it on for at least a year so trapped bugs starve."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Isolate the Bed and Monitor",
+          "text": "Pull the bed away from walls, keep bedding off the floor and put interceptor cups under each leg to catch bugs and show whether they are still active."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 7,
+          "name": "Call a Professional",
+          "text": "For anything beyond a very early, small infestation, hire a licensed pest control company. Whole-room heat treatment is the most reliable method."
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "bed bugs",
+      "bed bugs in mattress",
+      "bed bug bites",
+      "how to get rid of bed bugs",
+      "signs of bed bugs",
+      "bed bug mattress encasement"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Top Rated Mattresses",
+    link: "/top-rated-mattresses/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            How-To
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Bed Bugs in a <span class="text-[#38BDF8]">Mattress</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          How to spot bed bugs in a mattress, what the bites look like, and the step-by-step way to get rid of them without throwing out your bed.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#signs"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See the Steps
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#signs" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Signs of Bed Bugs</a>
+          <a href="#check" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. How to Check a Mattress</a>
+          <a href="#bites" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Bed Bug Bites</a>
+          <a href="#steps" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Step by Step: Getting Rid of Them</a>
+          <a href="#table" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Problems and Fixes</a>
+          <a href="#throw" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Should You Throw It Out?</a>
+          <a href="#prevent" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Prevention</a>
+          <a href="#newbed" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Choosing a New Mattress</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          Bed bugs hide in mattress seams, piping and tufts, within inches of where you sleep. The surest signs are small dark fecal spots, pale shed skins and flat, reddish-brown bugs about the size of an apple seed; bites alone cannot confirm them. To get rid of them, wash and dry bedding on high heat, vacuum and steam the mattress, fit a bed bug-proof encasement for at least a year, and call a licensed pest control company for anything beyond a small infestation. Most mattresses can be saved. If yours cannot, our <a href="/top-rated-mattresses/">top rated mattresses</a> cover the best replacements.
+        </p>
+
+        <TopPick />
+
+        <div id="signs" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Signs of Bed Bugs in a Mattress
+          </h2>
+
+          <p>
+            Bed bugs are small, flat, reddish-brown insects that feed on human blood, usually at night. They do not live on people; they hide in cracks close to where people sleep, and a mattress is their favorite spot because the seams, piping and tufts give them dark crevices within inches of a sleeping host. The first step is to know what you are looking for.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Sign</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it looks like</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Where to look</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Adult bugs</td>
+                    <td class="px-4 py-4 text-gray-700">Flat, oval, reddish-brown, about 5 to 7 mm, the size of an apple seed</td>
+                    <td class="px-4 py-4 text-gray-700">Mattress seams, piping, under labels</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Nymphs (young)</td>
+                    <td class="px-4 py-4 text-gray-700">Smaller, pale or translucent, redder after feeding</td>
+                    <td class="px-4 py-4 text-gray-700">Same places as adults</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Eggs</td>
+                    <td class="px-4 py-4 text-gray-700">Tiny, pearly white, about 1 mm, often in clusters</td>
+                    <td class="px-4 py-4 text-gray-700">Deep in seams and crevices</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Fecal spots</td>
+                    <td class="px-4 py-4 text-gray-700">Small dark brown or black dots that smear like ink when wet</td>
+                    <td class="px-4 py-4 text-gray-700">Seams, sheets, box spring, headboard</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Shed skins</td>
+                    <td class="px-4 py-4 text-gray-700">Pale, empty bug-shaped shells</td>
+                    <td class="px-4 py-4 text-gray-700">Seams, under the mattress</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Blood stains</td>
+                    <td class="px-4 py-4 text-gray-700">Small rust-colored spots on sheets or pillowcases</td>
+                    <td class="px-4 py-4 text-gray-700">Bedding</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Odor</td>
+                    <td class="px-4 py-4 text-gray-700">A sweet, musty smell in heavy infestations</td>
+                    <td class="px-4 py-4 text-gray-700">Close to the bed</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Fecal spots are often the first sign people notice. They look like someone dotted the seams with a fine-tipped marker. If you are not sure, wipe a spot with a damp cloth: bed bug droppings are digested blood and smear reddish-brown.
+          </p>
+
+          <p>
+            Look beyond the mattress, too. Bed bugs also hide in box springs, bed frames, headboards, nightstands, behind loose wallpaper and in the folds of curtains near the bed. In a light infestation, you may find them only along one corner of the mattress or in the joints of the frame.
+          </p>
+        </div>
+
+        <div id="check" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. How to Check a Mattress for Bed Bugs
+          </h2>
+
+          <p>
+            A careful inspection takes about 20 minutes. Do it in daylight or with a bright flashlight, and wear gloves if you like.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What you need</h3>
+
+          <p>
+            A flashlight, a credit card or putty knife to scrape along seams, a magnifying glass, clear tape to collect samples, and a sealed bag or jar for anything you find. A photo of a suspected bug, clear enough to show its shape, is what a pest control company will want to see.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Where to look, in order</h3>
+
+          <p>
+            Strip the bed and check the sheets first for spots. Then work around the mattress: run the card along every seam and the piping on the top and bottom edges, lift and check under any labels and handles, and look into tufts or buttons. Flip the mattress and repeat on the underside. Then check the box spring, especially the fabric on the underside, which you may need to lift away from the frame. Finally, check the frame joints, the headboard and the nightstand.
+          </p>
+
+          <p>
+            If you find nothing but still suspect bed bugs, place interceptor cups under the bed legs and check them every few days. Bugs that travel to and from the bed get trapped in the outer well, which confirms an infestation and helps you track whether treatment is working.
+          </p>
+        </div>
+
+        <div id="bites" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Bed Bug Bites: What They Look Like
+          </h2>
+
+          <p>
+            Bed bug bites are often the reason people start looking, but they are the least reliable sign. Many people have no reaction at all, and the bites look a lot like mosquito, flea or spider bites, or like a skin rash.
+          </p>
+
+          <p>
+            When people do react, bites usually appear as small, raised, itchy red bumps, often in a line or a cluster of three or four on skin that is exposed during sleep: arms, shoulders, neck, face and legs. Reactions can appear hours or even days after the bite, which makes it hard to tell where you were bitten.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Important</p>
+            <p class="text-xl font-bold text-white mb-3">Bites alone cannot confirm bed bugs.</p>
+            <p class="text-gray-300 leading-relaxed m-0">Look for the physical signs in the mattress. Bed bugs are not known to spread disease, but scratching can lead to skin infections. If bites are severe, blister, or you have a strong allergic reaction, see a doctor or pharmacist.</p>
+          </div>
+
+          <p>
+            Because the bites are so variable, two people in the same bed can have very different experiences: one covered in bites, the other with none. That does not mean only one of them is being bitten.
+          </p>
+        </div>
+
+        <div id="steps" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. How to Get Rid of Bed Bugs in a Mattress: Step by Step
+          </h2>
+
+          <p>
+            Bed bugs are hard to eliminate, because they hide well, can survive for months without feeding and lay eggs that hatch after treatment. Most experts recommend combining several methods, known as integrated pest management. These steps are what you can do yourself; for most infestations, professional treatment is also needed.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Step 1: Confirm it is bed bugs</h3>
+
+          <p>
+            Before you throw anything away or spend money on treatment, confirm the problem. Find a live bug, eggs, shed skins or the dark fecal spots described above. Carpet beetles, bat bugs and booklice are sometimes mistaken for bed bugs. A pest control company or your local extension office can identify a specimen.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Step 2: Contain the bedroom</h3>
+
+          <p>
+            Do not start sleeping in another room or move the mattress, bedding or furniture around the house. Bed bugs follow people, and moving things spreads them. Put clothing and bedding you need to clean into sealed plastic bags inside the room, and carry the bags straight to the washer.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Step 3: Wash and dry bedding on high heat</h3>
+
+          <p>
+            Heat kills bed bugs and their eggs. Wash sheets, pillowcases, blankets and nearby clothing in hot water, then tumble dry on the highest safe setting for at least 30 minutes. Drying is the step that matters most; items that cannot be washed can often go straight into a hot dryer for 30 minutes.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Step 4: Vacuum and steam the mattress</h3>
+
+          <p>
+            Vacuum the mattress slowly with a crevice tool, pressing into seams, tufts and piping, then the box spring and frame. Empty the vacuum or remove the bag immediately, seal it in a plastic bag and put it in an outdoor trash can. Then go over the seams slowly with a steam cleaner that reaches high temperatures; steam kills bugs and eggs on contact, but only where it reaches, so move slowly, about an inch every few seconds, and let the mattress dry fully.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Step 5: Encase the mattress and box spring</h3>
+
+          <p>
+            Fit a zippered encasement labeled as bed bug-proof on the mattress and another on the box spring. Bugs inside are trapped and eventually die; new bugs cannot get in to hide; and the smooth surface makes any that remain easy to see. Leave the encasements on for at least a year, because adult bed bugs can survive many months without a meal. A standard <a href="/do-you-need-a-mattress-protector/">mattress protector</a> is not the same: it covers only the top and sides.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Step 6: Isolate the bed and monitor</h3>
+
+          <p>
+            Pull the bed a few inches away from the walls, tuck in or remove bed skirts so nothing touches the floor, and place interceptor cups under each leg. Bugs then cannot climb onto the bed except through the cups, where they are trapped. Check the cups weekly; empty cups for several weeks are a good sign.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Step 7: Call a professional</h3>
+
+          <p>
+            For anything but a very small, early infestation, hire a licensed pest control company. Professionals use whole-room heat treatment, which raises the room above the temperature bed bugs can survive, along with targeted insecticides and follow-up visits. Expect two or more visits; one treatment rarely gets every egg.
+          </p>
+        </div>
+
+        <div id="table" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Bed Bug Problems, Fixes and Why They Work
+          </h2>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Problem</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fix</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why it works</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bugs in sheets and clothing</td>
+                    <td class="px-4 py-4 text-gray-700">Hot wash, then high-heat dryer for 30+ minutes</td>
+                    <td class="px-4 py-4 text-gray-700">Bed bugs and eggs die at sustained high temperatures</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bugs in mattress seams</td>
+                    <td class="px-4 py-4 text-gray-700">Vacuum, then steam slowly along seams</td>
+                    <td class="px-4 py-4 text-gray-700">Removes bugs and kills those the steam reaches</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Eggs and hidden bugs remain</td>
+                    <td class="px-4 py-4 text-gray-700">Bed bug-proof encasement for a year or more</td>
+                    <td class="px-4 py-4 text-gray-700">Trapped bugs starve; new ones cannot hide inside</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bugs climbing onto the bed</td>
+                    <td class="px-4 py-4 text-gray-700">Interceptor cups and pull the bed from the wall</td>
+                    <td class="px-4 py-4 text-gray-700">Blocks the route and shows if bugs are active</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Infestation in the whole room</td>
+                    <td class="px-4 py-4 text-gray-700">Professional heat treatment</td>
+                    <td class="px-4 py-4 text-gray-700">Heats every crack and the furniture at once</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bugs coming back after treatment</td>
+                    <td class="px-4 py-4 text-gray-700">Follow-up visits and continued monitoring</td>
+                    <td class="px-4 py-4 text-gray-700">Catches nymphs that hatched after the first round</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Notice what is missing from this table. Foggers, or bug bombs, are not recommended for bed bugs: the spray does not reach the cracks where bugs hide, and it can scatter them into other rooms. Rubbing alcohol and other home sprays kill only the bugs they touch, and some are a fire hazard. Diatomaceous earth works slowly and only where bugs walk through it.
+          </p>
+        </div>
+
+        <div id="throw" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Should You Throw Out a Mattress With Bed Bugs?
+          </h2>
+
+          <p>
+            Usually not. A mattress with bed bugs can usually be saved with vacuuming, steaming and a bed bug-proof encasement, combined with professional treatment of the room. Throwing the mattress out does not get rid of bugs in the frame, the furniture and the walls, and a new mattress brought into an untreated room can be infested within weeks.
+          </p>
+
+          <p>
+            Replacement makes sense if the mattress is badly damaged, heavily stained, torn so an encasement will not seal, or old and worn out anyway. Our guide to <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a> covers the signs a mattress is past its best. If you do replace it, treat the room first, then encase the new mattress from day one.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Disposing of an infested mattress</h3>
+
+          <p>
+            If you throw a mattress out, wrap it fully in plastic and seal it with tape before you carry it through the house, so bugs do not fall off on the way. Label it clearly as having bed bugs, or damage it with a slash or spray paint, so no one takes it home. Check local rules: many cities have bulk pickup or mattress recycling programs, and some require special handling.
+          </p>
+        </div>
+
+        <div id="prevent" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. How to Prevent Bed Bugs
+          </h2>
+
+          <p>
+            Bed bugs are hitchhikers. They travel in luggage, used furniture, clothing and bags, and they are as common in expensive hotels as in cheap ones. Cleanliness does not cause or prevent them. These habits cut the risk.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Where</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to do</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hotels</td>
+                    <td class="px-4 py-4 text-gray-700">Check the mattress seams and headboard; keep luggage on a rack or in the bathroom</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Coming home</td>
+                    <td class="px-4 py-4 text-gray-700">Unpack directly into the washer; dry clothes on high heat; vacuum the suitcase</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Used furniture</td>
+                    <td class="px-4 py-4 text-gray-700">Inspect seams and joints carefully; avoid used mattresses and upholstered furniture</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Your bed</td>
+                    <td class="px-4 py-4 text-gray-700">Keep a bed bug-proof encasement on the mattress and box spring</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Shared buildings</td>
+                    <td class="px-4 py-4 text-gray-700">Seal cracks around baseboards and outlets; tell the landlord early</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            An encasement is the single best preventive step for the bed itself, and it doubles as protection for a new mattress. If you are buying a new bed, our <a href="/top-rated-mattresses/">top rated mattresses</a> list the trial and warranty terms for each pick; most warranties require the mattress to be kept clean, which an encasement helps with.
+          </p>
+        </div>
+
+        <div id="newbed" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Choosing a Mattress After a Bed Bug Problem
+          </h2>
+
+          <p>
+            If you replace your mattress, no mattress type is bed bug-proof. Bed bugs do not eat foam or springs; they hide in seams and crevices on the outside. All-foam mattresses with a smooth, tight cover have fewer hiding places than a tufted pillow top, but the encasement is what matters most.
+          </p>
+
+          <p>
+            Choose the new bed on comfort, as you would at any time. Side sleepers usually need a softer surface, which our <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a> cover; back sleepers and anyone with back pain usually do best on medium-firm. A mattress in a box arrives sealed in plastic, which means it has not been in a showroom or a delivery truck with other beds; see our <a href="/mattress-in-a-box/">mattress in a box guide</a>.
+          </p>
+
+          <p>
+            Whatever you buy, encase it before you put it on the treated frame, and keep monitoring with interceptor cups for a few months. Our <a href="/top-rated-mattresses/">top rated mattresses of 2026</a> cover the best options by sleeper type and budget, and our guide on <a href="/how-to-clean-a-mattress/">how to clean a mattress</a> covers routine care that helps you spot problems early.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Sleeping in Another Room</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Bed bugs follow you, so moving rooms spreads the infestation. Stay put and treat the bedroom.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using a Bug Bomb</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Foggers do not reach the cracks where bed bugs hide and can push them into other rooms.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Throwing Out the Mattress First</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Bugs in the frame and furniture will move into the new bed. Treat the room, then decide.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Taking the Encasement Off Too Soon</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Adults can survive many months without feeding. Leave the encasement on for at least a year.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Relying on Bites to Diagnose</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Many people do not react to bites. Confirm with physical signs in the mattress.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What are the first signs of bed bugs in a mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Small dark brown or black spots along the seams, rust-colored stains on sheets, pale shed skins and tiny white eggs. Live bugs are flat, oval and reddish-brown, about 5 to 7 mm long.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What do bed bug bites look like?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Small, raised, itchy red bumps, often in a line or cluster on skin exposed during sleep. Many people have no reaction at all, so bites alone cannot confirm bed bugs.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How big are bed bugs?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Adults are about 5 to 7 mm long, roughly the size of an apple seed. Nymphs are smaller and paler, and eggs are about 1 mm.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you get rid of bed bugs yourself?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                You can control a small, early infestation with heat, vacuuming, steaming and an encasement, but most infestations need a licensed pest control company.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do I need to throw out my mattress if I have bed bugs?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually not. Treat the room, then vacuum, steam and encase the mattress. Replace it only if it is damaged or worn out.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long can bed bugs live without feeding?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Adults can survive several months without a meal, longer in cool conditions, which is why encasements should stay on for at least a year.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What kills bed bugs instantly?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                High heat kills them on contact, such as a steam cleaner on the seams or a hot dryer for 30 minutes. Heat must reach every hiding place, which is why professional heat treatment works best.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Care Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/do-you-need-a-mattress-protector/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Do You Need a Mattress Protector?</h3>
+              <p class="text-gray-500 text-sm mt-2">Spills, sweat, allergens and warranties.</p>
+            </a>
+            <a href="/how-to-clean-a-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">How-To</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How to Clean a Mattress</h3>
+              <p class="text-gray-500 text-sm mt-2">Vacuum, spot clean, deodorize and dry.</p>
+            </a>
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Eight picks for every sleeper and budget.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Bed bugs hide in mattress seams, so look for dark fecal spots, shed skins, eggs and live bugs rather than relying on bites. Contain the room, wash and dry everything on high heat, vacuum and steam the mattress, and encase the mattress and box spring for at least a year.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Use interceptor cups to track progress, avoid foggers, and call a licensed pest control company for anything beyond a small infestation. Most mattresses can be saved; if yours cannot, treat the room first, then choose a replacement from our <a href="/top-rated-mattresses/">top rated mattresses</a> and encase it from day one.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

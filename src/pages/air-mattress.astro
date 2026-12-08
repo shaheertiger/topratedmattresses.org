@@ -1,0 +1,780 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Mattress Sizes and Dimensions",
+    "url": "/mattress-sizes/"
+  },
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "How Much Does a Mattress Cost?",
+    "url": "/how-much-does-a-mattress-cost/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Air Mattress (2026): Sizes, Leaks and Sleeping on One Every Night";
+const description =
+  "An air mattress is fine for guests for a few nights but not for every night. Sizes, why they lose air, how to fix leaks, how to make one comfortable and costs.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Air Mattress",
+          item: "https://www.topratedmattresses.org/air-mattress/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "Is it OK to sleep on an air mattress every night?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a few nights, yes. For weeks, most people find the uneven support, cold and air loss uncomfortable, and a budget foam mattress is a better choice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my air mattress lose air overnight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually because new vinyl stretches in the first few uses, or the room cools and the air contracts. If it keeps happening, check the valve and look for a leak."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you find a leak in an air mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inflate it, listen for hissing, then spray soapy water over the surface and seams. Bubbles show where air escapes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What size is a queen air mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually about 60 by 78 to 60 by 80 inches, slightly smaller than a standard queen in some brands."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you make an air mattress more comfortable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inflate it firm, top it up before bed, add a 2 to 3 inch foam topper, and insulate it from the floor with a blanket or rug."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a blow up mattress with a built-in pump better?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For home use, yes. A built-in electric pump makes setup and topping up fast and easy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a baby sleep on an air mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Infants should sleep only on a firm, flat crib or bassinet mattress, on their backs, with nothing else in the sleep space."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "air mattress",
+      "blow up mattress",
+      "inflatable mattress",
+      "air mattress with built-in pump",
+      "queen air mattress",
+      "sleeping on an air mattress every night"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Top Rated Mattresses",
+    link: "/top-rated-mattresses/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buying Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Air <span class="text-[#38BDF8]">Mattress</span> Guide
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Air mattress sizes and types, why they lose air overnight, how to fix a leak, how to make one comfortable, and whether you can sleep on one every night.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#what"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See the Guide
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#what" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. What an Air Mattress Is</a>
+          <a href="#sizes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Sizes</a>
+          <a href="#every-night" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Sleeping on One Every Night</a>
+          <a href="#losing-air" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Why It Loses Air</a>
+          <a href="#leak" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Finding and Fixing Leaks</a>
+          <a href="#comfort" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Making It Comfortable</a>
+          <a href="#safety" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Safety</a>
+          <a href="#cost" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Cost</a>
+          <a href="#choosing" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. How to Choose</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          An air mattress is an inflatable vinyl mattress, sold in twin to king sizes, that folds away when you do not need it. A raised queen with a built-in pump, about $80 to $150, is the best choice for houseguests. It is fine for a few nights, but it is not a good everyday bed: support is uneven, it feels cold and it loses air, especially in the first few nights as the vinyl stretches. If you need a bed for weeks, a budget foam mattress from our <a href="/top-rated-mattresses/">top rated mattresses</a> will serve you far better.
+        </p>
+
+        <TopPick />
+
+        <div id="what" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. What Is an Air Mattress?
+          </h2>
+
+          <p>
+            An air mattress, also called a blow-up or inflatable mattress, is a mattress filled with air instead of foam or springs. Most are made of PVC vinyl or a similar plastic, with internal chambers or coils of material that keep the surface flat when inflated. Deflated, they fold small enough to store in a closet or carry camping, which is why they are the most common answer to an unexpected houseguest.
+          </p>
+
+          <p>
+            Air mattresses come in two broad kinds. Low-profile air mattresses sit close to the floor, about 6 to 10 inches high, and are mostly used for camping. Raised or double-height air beds stand about 16 to 22 inches tall, roughly the height of a regular bed, which makes them much easier to get in and out of and more popular for guests at home.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Height</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Pump</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Low-profile</td>
+                    <td class="px-4 py-4 text-gray-700">About 6 to 10 in</td>
+                    <td class="px-4 py-4 text-gray-700">External or foot pump</td>
+                    <td class="px-4 py-4 text-gray-700">Camping, kids, sleepovers</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Raised (double-height)</td>
+                    <td class="px-4 py-4 text-gray-700">About 16 to 22 in</td>
+                    <td class="px-4 py-4 text-gray-700">Usually built-in electric</td>
+                    <td class="px-4 py-4 text-gray-700">Houseguests</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Self-inflating camping pad</td>
+                    <td class="px-4 py-4 text-gray-700">About 1 to 4 in</td>
+                    <td class="px-4 py-4 text-gray-700">Opens a valve; foam inside expands</td>
+                    <td class="px-4 py-4 text-gray-700">Backpacking, tents</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Adjustable air bed</td>
+                    <td class="px-4 py-4 text-gray-700">Like a regular mattress</td>
+                    <td class="px-4 py-4 text-gray-700">Built-in, with firmness control</td>
+                    <td class="px-4 py-4 text-gray-700">Everyday sleeping (a different product)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            That last row is important. Adjustable air beds, sometimes called smart beds, are permanent mattresses with air chambers under foam comfort layers, made for nightly sleep. This guide is about inflatable air mattresses for guests and camping. If you want a bed you can sleep on every night, start with our <a href="/top-rated-mattresses/">top rated mattresses</a> instead.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">Air Mattress at a Glance</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">$30-150</p>
+                <p class="text-gray-400 text-xs mt-1">Typical price</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">16-22 in</p>
+                <p class="text-gray-400 text-xs mt-1">Raised air bed height</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">A few nights</p>
+                <p class="text-gray-400 text-xs mt-1">What it is best for</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">Twin to king</p>
+                <p class="text-gray-400 text-xs mt-1">Available sizes</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sizes" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. Air Mattress Sizes
+          </h2>
+
+          <p>
+            Air mattresses are sold in the standard mattress sizes, though actual dimensions vary by a few inches between brands and are often slightly smaller than a regular mattress of the same name. Our <a href="/mattress-sizes/">mattress sizes chart</a> lists the standard sizes for comparison.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical inflated size (in)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Sleeps</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin</td>
+                    <td class="px-4 py-4 text-gray-700">About 39 x 74 to 39 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">One adult or child</td>
+                    <td class="px-4 py-4 text-gray-700">Fits small rooms and tents</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full</td>
+                    <td class="px-4 py-4 text-gray-700">About 54 x 74 to 54 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">One adult, or two kids</td>
+                    <td class="px-4 py-4 text-gray-700">Less common</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen</td>
+                    <td class="px-4 py-4 text-gray-700">About 60 x 78 to 60 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">Two adults</td>
+                    <td class="px-4 py-4 text-gray-700">The most popular size</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">King</td>
+                    <td class="px-4 py-4 text-gray-700">About 76 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">Two adults with room</td>
+                    <td class="px-4 py-4 text-gray-700">Needs a large floor space</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The queen air mattress is the most popular because it sleeps two adults and fits in most living rooms. Remember to measure the floor space with room to walk around it, just as you would for a real bed; our <a href="/queen-size-bed-dimensions/">queen size bed dimensions guide</a> covers the space a queen needs. A twin air mattress fits in a child's room or a home office for a single guest; see our <a href="/twin-bed-dimensions/">twin bed dimensions guide</a>.
+          </p>
+        </div>
+
+        <div id="every-night" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Is It OK to Sleep on an Air Mattress Every Night?
+          </h2>
+
+          <p>
+            For a few nights, yes. For weeks or months, it is not ideal. An air mattress is designed for temporary use, and most people find it less comfortable and less supportive than a regular mattress after more than a few nights in a row.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Why air mattresses fall short for nightly use</h3>
+
+          <p>
+            Support is uneven. Air moves away from the heaviest part of your body, so your hips sink while your shoulders and legs stay up, which can leave you stiff. If two people share it, the lighter person rolls toward the heavier one. Air pressure also changes through the night as the room cools, so a bed that felt right at bedtime may feel soft by morning.
+          </p>
+
+          <p>
+            Temperature is another problem. Air inside the mattress takes on the temperature of the room, and with no insulating layer between you and the air, an air mattress can feel cold in winter, especially on a cold floor. A blanket or a foam topper under the fitted sheet helps.
+          </p>
+
+          <p>
+            Durability is the third. Vinyl stretches, seams weaken and small leaks appear, so most air mattresses lose air faster and faster with heavy use. If you are sleeping on one for more than a couple of weeks, such as after a move, you will usually be more comfortable with a low-cost foam mattress. Our <a href="/mattress-in-a-box/">mattress in a box guide</a> covers budget options that ship in days.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Bottom Line</p>
+            <p class="text-xl font-bold text-white mb-3">Good for guests, not for every night.</p>
+            <p class="text-gray-300 leading-relaxed m-0">An air mattress is fine for a few nights. For weeks of use, a budget foam mattress will support you better, sleep warmer and last far longer.</p>
+          </div>
+        </div>
+
+        <div id="losing-air" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Why an Air Mattress Loses Air Overnight
+          </h2>
+
+          <p>
+            Nearly every air mattress owner has woken up on a saggy bed. There are three usual causes, and only one is a leak.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Cause</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What happens</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fix</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">New vinyl stretching</td>
+                    <td class="px-4 py-4 text-gray-700">In the first few uses, vinyl stretches and the bed seems to deflate</td>
+                    <td class="px-4 py-4 text-gray-700">Inflate fully and top up for the first 2 to 3 nights; it settles</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Temperature drop</td>
+                    <td class="px-4 py-4 text-gray-700">Air contracts as the room cools at night</td>
+                    <td class="px-4 py-4 text-gray-700">Inflate in the room it will be used; top up before bed</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A leak</td>
+                    <td class="px-4 py-4 text-gray-700">Air escapes through a hole, seam or valve</td>
+                    <td class="px-4 py-4 text-gray-700">Find and patch it, or replace a failed seam</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Valve not sealed</td>
+                    <td class="px-4 py-4 text-gray-700">The cap or plug is not fully closed</td>
+                    <td class="px-4 py-4 text-gray-700">Check and reseat the valve</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Stretching is the most common reason a new air mattress seems to deflate. It is normal for the first few nights, and it is not a defect. Temperature is the second: if you inflate the bed in a warm room in the afternoon and the room drops 10 degrees overnight, the air inside contracts and the bed softens. Built-in pumps make topping up easy, and some premium models have a secondary pump that tops up automatically.
+          </p>
+
+          <p>
+            Body weight plays a part too. When two adults lie on a queen air mattress, their weight pushes air toward the edges and the middle sinks, which can feel like air loss even when none has escaped. Inflating the bed firmer than feels right when you first press on it usually gives the best support once two people are lying on it. Over-inflating is a risk as well, though: stop when the surface is firm and taut, because overfilling strains the seams, especially in a warm room or one that warms up during the day.
+          </p>
+        </div>
+
+        <div id="leak" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. How to Find and Fix an Air Mattress Leak
+          </h2>
+
+          <p>
+            If the bed keeps losing air after the first few nights, look for a leak. Follow these steps in order.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Check the valve first</h3>
+
+          <p>
+            Many leaks are at the valve. Make sure the cap is fully closed and the seal is clean. Run a little soapy water around the valve and watch for bubbles.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Listen and feel</h3>
+
+          <p>
+            Inflate the bed firmly in a quiet room, press down on it, and listen for hissing. Pass a slightly damp hand over the surface; you may feel air escaping.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Use soapy water</h3>
+
+          <p>
+            Mix dish soap and water in a spray bottle and spray the bed one section at a time, especially along seams. A leak shows up as a stream of growing bubbles. Circle it with a marker once you find it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Patch it</h3>
+
+          <p>
+            Deflate the bed, clean and dry the area, and roughen it lightly if the surface is flocked. Apply the patch from the repair kit, or a vinyl repair patch, following its instructions, and press firmly. Let it cure for the time the kit says, often several hours, before inflating. Leaks along an internal seam or baffle usually cannot be repaired; if a bulge appears on the surface, an internal seam has failed and the mattress needs replacing.
+          </p>
+        </div>
+
+        <div id="comfort" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. How to Make an Air Mattress More Comfortable
+          </h2>
+
+          <p>
+            A few simple steps make an air mattress feel much more like a real bed.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Problem</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fix</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why it works</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Too soft or saggy</td>
+                    <td class="px-4 py-4 text-gray-700">Inflate firmer than you think; top up before bed</td>
+                    <td class="px-4 py-4 text-gray-700">Firmer air gives more even support</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Cold from below</td>
+                    <td class="px-4 py-4 text-gray-700">Put a blanket or rug under it; a blanket on top under the sheet</td>
+                    <td class="px-4 py-4 text-gray-700">Insulates you from the cold air and floor</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sliding around</td>
+                    <td class="px-4 py-4 text-gray-700">Place it on a rug or a non-slip pad</td>
+                    <td class="px-4 py-4 text-gray-700">Stops it moving on smooth floors</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hard or plasticky feel</td>
+                    <td class="px-4 py-4 text-gray-700">Add a 2 to 3 inch foam topper or a quilted pad</td>
+                    <td class="px-4 py-4 text-gray-700">Adds cushioning and a fabric surface</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sheets slip off</td>
+                    <td class="px-4 py-4 text-gray-700">Use deep-pocket sheets or sheet straps</td>
+                    <td class="px-4 py-4 text-gray-700">Air beds are taller than many mattresses</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Rolling toward your partner</td>
+                    <td class="px-4 py-4 text-gray-700">Inflate firm; choose a bed with internal coils</td>
+                    <td class="px-4 py-4 text-gray-700">Reduces the dip in the middle</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A topper makes the biggest difference. A 2 to 3-inch foam topper turns the slick vinyl into a cushioned surface and keeps you warmer. Our <a href="/mattress-pad-vs-topper/">mattress pad vs topper comparison</a> explains which one to choose, and our guide on whether <a href="/do-mattress-toppers-work/">mattress toppers work</a> covers thickness and materials.
+          </p>
+        </div>
+
+        <div id="safety" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Air Mattress Safety
+          </h2>
+
+          <p>
+            Air mattresses are safe for adults and older children, but they are not safe for babies. Infants should never sleep on an air mattress, an adult bed or any soft surface: a soft, uneven surface and gaps around the edges raise the risk of suffocation and entrapment. Babies should sleep on their backs on a firm, flat crib or bassinet mattress with nothing else in the sleep space.
+          </p>
+
+          <p>
+            For older guests, place the air mattress away from heaters, radiators and fireplaces, keep it off sharp objects, and use it on a flat surface. Raised air beds can tip if someone sits on the very edge, so get in and out near the middle. People with mobility problems may find even a raised air bed hard to get out of; a guest bed or a Murphy bed is easier.
+          </p>
+        </div>
+
+        <div id="cost" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. How Much Does an Air Mattress Cost?
+          </h2>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical price</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What you get</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Basic low-profile</td>
+                    <td class="px-4 py-4 text-gray-700">About $25 to $60</td>
+                    <td class="px-4 py-4 text-gray-700">External pump or none; camping and kids</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Raised queen with built-in pump</td>
+                    <td class="px-4 py-4 text-gray-700">About $60 to $150</td>
+                    <td class="px-4 py-4 text-gray-700">Most guest-room air beds</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Premium raised air bed</td>
+                    <td class="px-4 py-4 text-gray-700">About $150 to $300</td>
+                    <td class="px-4 py-4 text-gray-700">Auto top-up pump, thicker material, better warranty</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Camping sleeping pad</td>
+                    <td class="px-4 py-4 text-gray-700">About $40 to $200</td>
+                    <td class="px-4 py-4 text-gray-700">Light, packable, insulated</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A good raised queen air mattress with a built-in pump usually costs $80 to $150. By comparison, a budget foam queen mattress often starts around $250 to $400, and lasts years rather than months of nightly use; our guide to <a href="/how-much-does-a-mattress-cost/">how much a mattress costs</a> lists typical prices. If guests visit often, a <a href="/futon-mattress/">futon</a> or a <a href="/murphy-bed/">Murphy bed</a> with a real mattress may be the better long-term buy.
+          </p>
+        </div>
+
+        <div id="choosing" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. How to Choose an Air Mattress
+          </h2>
+
+          <p>
+            For houseguests, choose a raised queen air mattress with a built-in electric pump; it is the easiest to set up and the most comfortable to sleep on. Look for internal coil or beam construction, which keeps the surface flatter, a flocked top that stops sheets sliding, and puncture-resistant material. A secondary auto top-up pump is worth paying for if guests often stay several nights.
+          </p>
+
+          <p>
+            For camping, choose a low-profile mattress or a self-inflating pad that packs small and runs off a battery or foot pump, and add insulation underneath on cold ground. For anyone who will sleep on it for weeks, skip the air mattress and buy a budget foam mattress. Our <a href="/top-rated-mattresses/">top rated mattresses of 2026</a> include affordable picks, and the <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a> cover supportive options for anyone who wakes stiff.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Quick Answer</p>
+            <p class="text-xl font-bold text-white mb-3">Fine for guests; not for every night.</p>
+            <p class="text-gray-300 leading-relaxed m-0">A raised queen air mattress with a built-in pump costs about $80 to $150 and is good for a few nights. Top it up before bed, add a topper for comfort, and never let a baby sleep on one.</p>
+          </div>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using It as an Everyday Bed</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Air mattresses are made for a few nights. For weeks, a budget foam mattress supports you far better.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Assuming a New Bed Has a Leak</h3>
+              <p class="text-gray-700 text-sm m-0">
+                New vinyl stretches for the first 2 to 3 uses. Top it up before deciding it leaks.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Inflating in a Warm Room</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Air contracts as the room cools. Inflate where it will be used and top up before bed.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Letting a Baby Sleep on It</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Air mattresses are unsafe for infants. Babies need a firm, flat crib or bassinet mattress.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Skipping Insulation</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Cold floors make air beds cold. Put a blanket or rug underneath and a layer on top.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            11. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is it OK to sleep on an air mattress every night?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For a few nights, yes. For weeks, most people find the uneven support, cold and air loss uncomfortable, and a budget foam mattress is a better choice.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Why does my air mattress lose air overnight?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually because new vinyl stretches in the first few uses, or the room cools and the air contracts. If it keeps happening, check the valve and look for a leak.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How do you find a leak in an air mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Inflate it, listen for hissing, then spray soapy water over the surface and seams. Bubbles show where air escapes.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What size is a queen air mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually about 60 by 78 to 60 by 80 inches, slightly smaller than a standard queen in some brands.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How do you make an air mattress more comfortable?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Inflate it firm, top it up before bed, add a 2 to 3 inch foam topper, and insulate it from the floor with a blanket or rug.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a blow up mattress with a built-in pump better?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For home use, yes. A built-in electric pump makes setup and topping up fast and easy.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a baby sleep on an air mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. Infants should sleep only on a firm, flat crib or bassinet mattress, on their backs, with nothing else in the sleep space.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Bed Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/futon-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Buying Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Futon Mattress</h3>
+              <p class="text-gray-500 text-sm mt-2">Sizes, fills and how to choose one.</p>
+            </a>
+            <a href="/mattress-in-a-box/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buying Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress in a Box</h3>
+              <p class="text-gray-500 text-sm mt-2">Affordable beds that ship in days.</p>
+            </a>
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Eight picks for every sleeper and budget.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            An air mattress is a good, cheap answer for guests and camping. Choose a raised queen with a built-in pump for home use, expect it to soften in the first few nights as the vinyl stretches, and top it up before bed. A foam topper and a blanket underneath make it far more comfortable.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            It is not a good everyday bed, and it is never safe for a baby. If you need a bed for weeks, choose a budget mattress from our <a href="/top-rated-mattresses/">top rated mattresses</a>.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

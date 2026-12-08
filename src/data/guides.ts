@@ -68,6 +68,17 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       { title: "Do You Need a Mattress Protector?", description: "Yes for most people: a $30 to $100 mattress protector blocks spills, sweat and allergens and helps keep your warranty valid. See the types and how to choose.", badge: "Explainer", url: '/do-you-need-a-mattress-protector/' },
       { title: "Do You Need a Box Spring?", description: "Most foam and hybrid mattresses do not need a box spring: any solid or slatted base with gaps under about 3 inches works. Traditional innersprings may need one.", badge: "Explainer", url: '/do-you-need-a-box-spring/' },
       { title: "When to Buy a Mattress", description: "The best time to buy a mattress is a holiday sale: Presidents Day, Memorial Day, July 4, Labor Day or Black Friday. See the calendar and what a good price is.", badge: "Buying Guide", url: '/when-to-buy-a-mattress/' },
+      { title: "Bed Bugs in a Mattress", description: "Signs of bed bugs in a mattress, what the bites look like, and how to get rid of them: high-heat washing, vacuuming, steaming, encasements and professional treatment.", badge: "How-To", url: '/bed-bugs-in-mattress/' },
+    ],
+  },
+  {
+    name: 'Beds, Bases and Alternatives',
+    id: 'beds-and-bases',
+    guides: [
+      { title: "Adjustable Bed", description: "A motorized base that raises the head and feet of your mattress. A queen costs about $300 to $3,000. Positions, split kings and which mattresses work.", badge: "Explainer", url: '/adjustable-bed/' },
+      { title: "Murphy Bed", description: "A bed that folds into a wall cabinet. Types, twin to queen sizes, costs from about $1,000 to $5,000+, safe installation and which mattresses fit.", badge: "Explainer", url: '/murphy-bed/' },
+      { title: "Futon Mattress", description: "A full futon mattress is 54 by 75 inches. Choose 8 to 10 inches with a foam or innerspring core for nightly sleep. Sizes, fills, frames and care.", badge: "Buying Guide", url: '/futon-mattress/' },
+      { title: "Air Mattress", description: "Good for guests for a few nights, not for every night. Sizes, why air mattresses lose air, how to fix leaks and how to make one comfortable.", badge: "Buying Guide", url: '/air-mattress/' },
     ],
   },
 ];
