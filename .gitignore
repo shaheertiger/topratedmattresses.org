@@ -31,3 +31,7 @@ dist-ssr
 
 # Wrangler local state
 .wrangler
+
+# Intermediate output of npm run images:fetch:all (regenerated each run)
+scripts/all-products.json
+scripts/all-products-match-report.json
