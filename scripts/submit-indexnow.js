@@ -6,7 +6,7 @@ import { execSync } from 'node:child_process';
 
 const HOST = 'www.topratedmattresses.org';
 const SITE = `https://${HOST}`;
-const KEY = process.env.INDEXNOW_KEY || 'd2ac57b37c3929bec039fd4919fa7f72';
+const KEY = process.env.INDEXNOW_KEY || 'f0a9fac65f7142e1a8a2c3b6d1050e69';
 const KEY_LOCATION = `${SITE}/${KEY}.txt`;
 const ENDPOINT = 'https://api.indexnow.org/IndexNow';
 const DIST = join(process.cwd(), 'dist');
