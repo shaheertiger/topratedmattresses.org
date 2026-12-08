@@ -1,0 +1,4371 @@
+{
+ "do-mattress-toppers-work": {
+  "seed": "do mattress toppers work",
+  "related": [
+   {
+    "q": "mattress toppers",
+    "imp": 1986,
+    "broad": 9574
+   }
+  ]
+ },
+ "do-you-need-a-mattress-protector": {
+  "seed": "do you need a mattress protector",
+  "related": [
+   {
+    "q": "do you need a passport to go to puerto rico",
+    "imp": 1379,
+    "broad": 1379
+   },
+   {
+    "q": "do you need a passport to go to the bahamas",
+    "imp": 1164,
+    "broad": 1164
+   },
+   {
+    "q": "do you need a real id to fly",
+    "imp": 1108,
+    "broad": 1108
+   },
+   {
+    "q": "do you need a passport to go to canada",
+    "imp": 1052,
+    "broad": 1052
+   },
+   {
+    "q": "do you need a passport for bahamas",
+    "imp": 912,
+    "broad": 912
+   },
+   {
+    "q": "how often do you need a tetanus shot",
+    "imp": 796,
+    "broad": 796
+   },
+   {
+    "q": "do you need a passport for puerto rico",
+    "imp": 618,
+    "broad": 618
+   },
+   {
+    "q": "do you need a passport for a cruise",
+    "imp": 614,
+    "broad": 614
+   },
+   {
+    "q": "do you need a passport to go to mexico",
+    "imp": 548,
+    "broad": 548
+   },
+   {
+    "q": "how often do you need a pneumonia shot",
+    "imp": 548,
+    "broad": 548
+   },
+   {
+    "q": "do you need a passport to go on a cruise",
+    "imp": 492,
+    "broad": 492
+   },
+   {
+    "q": "how often do you need a shingles vaccine",
+    "imp": 391,
+    "broad": 391
+   },
+   {
+    "q": "do you need a visa for japan",
+    "imp": 371,
+    "broad": 371
+   },
+   {
+    "q": "how much fiber do you need a day",
+    "imp": 331,
+    "broad": 331
+   },
+   {
+    "q": "how often do you need a pneumonia vaccine",
+    "imp": 277,
+    "broad": 277
+   },
+   {
+    "q": "how much protein do you need a day",
+    "imp": 252,
+    "broad": 252
+   },
+   {
+    "q": "do you need a real id to fly domestic",
+    "imp": 218,
+    "broad": 218
+   },
+   {
+    "q": "do you need a masters to get a phd",
+    "imp": 217,
+    "broad": 217
+   },
+   {
+    "q": "do you need a visa for thailand",
+    "imp": 137,
+    "broad": 137
+   },
+   {
+    "q": "do you need a subscription for ring",
+    "imp": 121,
+    "broad": 121
+   },
+   {
+    "q": "how often do you need a measles vaccine",
+    "imp": 111,
+    "broad": 111
+   },
+   {
+    "q": "do you need a visa for china",
+    "imp": 105,
+    "broad": 105
+   },
+   {
+    "q": "do you need a ps5 for playstation portal",
+    "imp": 83,
+    "broad": 83
+   },
+   {
+    "q": "do you need a visa for vietnam",
+    "imp": 80,
+    "broad": 80
+   },
+   {
+    "q": "how often do you need a pap smear",
+    "imp": 45,
+    "broad": 45
+   },
+   {
+    "q": "do you need a visa for singapore",
+    "imp": 27,
+    "broad": 27
+   },
+   {
+    "q": "do you need a prescription for viagra",
+    "imp": 20,
+    "broad": 20
+   },
+   {
+    "q": "do you need a subscription for oura ring",
+    "imp": 19,
+    "broad": 19
+   },
+   {
+    "q": "do you need a playstation for ps portal",
+    "imp": 14,
+    "broad": 14
+   },
+   {
+    "q": "do you need a tv licence to watch netflix",
+    "imp": 1,
+    "broad": 1
+   }
+  ]
+ },
+ "firm-vs-medium-firm-mattress": {
+  "seed": "firm vs medium firm mattress",
+  "related": [
+   {
+    "q": "top rated mattresses",
+    "imp": 231148,
+    "broad": 445660
+   },
+   {
+    "q": "mattress deals",
+    "imp": 171740,
+    "broad": 187779
+   },
+   {
+    "q": "mattresses",
+    "imp": 113163,
+    "broad": 726338
+   },
+   {
+    "q": "mattress firm",
+    "imp": 110681,
+    "broad": 140074
+   },
+   {
+    "q": "mattress",
+    "imp": 106830,
+    "broad": 1084094
+   },
+   {
+    "q": "mattress stores near me",
+    "imp": 24331,
+    "broad": 26228
+   },
+   {
+    "q": "top rated mattress",
+    "imp": 13081,
+    "broad": 18277
+   },
+   {
+    "q": "dormeo mattress topper",
+    "imp": 7242,
+    "broad": 8134
+   },
+   {
+    "q": "mattress firm near me",
+    "imp": 6846,
+    "broad": 7034
+   },
+   {
+    "q": "mattress firm black friday 2026",
+    "imp": 6624,
+    "broad": 6646
+   },
+   {
+    "q": "mattresses for sale",
+    "imp": 6107,
+    "broad": 7460
+   },
+   {
+    "q": "mattress prices",
+    "imp": 5417,
+    "broad": 7589
+   },
+   {
+    "q": "mattress black friday deals 2026",
+    "imp": 4014,
+    "broad": 4014
+   },
+   {
+    "q": "mattress firm black friday sale 2026",
+    "imp": 2471,
+    "broad": 2471
+   },
+   {
+    "q": "mattress sales black friday 2026",
+    "imp": 2386,
+    "broad": 2386
+   },
+   {
+    "q": "mattress firm website",
+    "imp": 2323,
+    "broad": 2323
+   },
+   {
+    "q": "best rated mattresses",
+    "imp": 1952,
+    "broad": 5244
+   },
+   {
+    "q": "mattressfirm",
+    "imp": 1760,
+    "broad": 1760
+   },
+   {
+    "q": "sleep mattress",
+    "imp": 1515,
+    "broad": 3347
+   },
+   {
+    "q": "dormeo",
+    "imp": 1251,
+    "broad": 12072
+   },
+   {
+    "q": "tempur pedic black friday 2026",
+    "imp": 1235,
+    "broad": 1235
+   },
+   {
+    "q": "mattress deals black friday",
+    "imp": 1217,
+    "broad": 1346
+   },
+   {
+    "q": "mattress firm credit card synchrony",
+    "imp": 966,
+    "broad": 966
+   },
+   {
+    "q": "mattressfirm.com",
+    "imp": 933,
+    "broad": 954
+   },
+   {
+    "q": "best firm mattress",
+    "imp": 896,
+    "broad": 1453
+   },
+   {
+    "q": "firm mattress topper",
+    "imp": 845,
+    "broad": 1091
+   },
+   {
+    "q": "dormeo.com",
+    "imp": 836,
+    "broad": 1554
+   },
+   {
+    "q": "queen mattresses black friday 2026",
+    "imp": 795,
+    "broad": 795
+   },
+   {
+    "q": "dormeo.com mattress topper",
+    "imp": 718,
+    "broad": 718
+   },
+   {
+    "q": "mattress firm locations",
+    "imp": 555,
+    "broad": 918
+   },
+   {
+    "q": "matress firm",
+    "imp": 536,
+    "broad": 536
+   },
+   {
+    "q": "mattress firm official site",
+    "imp": 483,
+    "broad": 483
+   },
+   {
+    "q": "dormeo topper",
+    "imp": 468,
+    "broad": 2008
+   },
+   {
+    "q": "extra firm mattress",
+    "imp": 454,
+    "broad": 573
+   },
+   {
+    "q": "where to buy mattresses black friday 2026",
+    "imp": 434,
+    "broad": 434
+   },
+   {
+    "q": "best firm mattress 2026",
+    "imp": 407,
+    "broad": 407
+   },
+   {
+    "q": "mattress firm official website",
+    "imp": 383,
+    "broad": 383
+   },
+   {
+    "q": "firm mattress for back pain",
+    "imp": 365,
+    "broad": 444
+   },
+   {
+    "q": "firm mattresses",
+    "imp": 298,
+    "broad": 431
+   },
+   {
+    "q": "shop mattresses",
+    "imp": 233,
+    "broad": 233
+   },
+   {
+    "q": "dormeo mattress",
+    "imp": 231,
+    "broad": 8790
+   },
+   {
+    "q": "mattress firm online shopping",
+    "imp": 197,
+    "broad": 197
+   },
+   {
+    "q": "mattress firm.com",
+    "imp": 177,
+    "broad": 177
+   },
+   {
+    "q": "www.mattressfirm.com",
+    "imp": 160,
+    "broad": 160
+   },
+   {
+    "q": "medium firm mattress",
+    "imp": 157,
+    "broad": 157
+   },
+   {
+    "q": "mattress firm mattress sale",
+    "imp": 140,
+    "broad": 140
+   },
+   {
+    "q": "extra firm mattress topper",
+    "imp": 119,
+    "broad": 119
+   },
+   {
+    "q": "firm mattress topper for back pain",
+    "imp": 103,
+    "broad": 103
+   },
+   {
+    "q": "hard mattress",
+    "imp": 100,
+    "broad": 100
+   },
+   {
+    "q": "dorme",
+    "imp": 50,
+    "broad": 50
+   },
+   {
+    "q": "dormio",
+    "imp": 50,
+    "broad": 81
+   },
+   {
+    "q": "dormo",
+    "imp": 28,
+    "broad": 28
+   },
+   {
+    "q": "clash looming as pba stands firm vs titan threats",
+    "imp": 1,
+    "broad": 1
+   }
+  ]
+ },
+ "mattress-for-shoulder-pain": {
+  "seed": "mattress for shoulder pain",
+  "related": [
+   {
+    "q": "best mattress for back pain",
+    "imp": 5396,
+    "broad": 6359
+   },
+   {
+    "q": "best mattress for side sleepers",
+    "imp": 4255,
+    "broad": 6408
+   },
+   {
+    "q": "mattress for sale",
+    "imp": 1254,
+    "broad": 1633
+   },
+   {
+    "q": "best mattress for side sleepers 2026",
+    "imp": 1142,
+    "broad": 1142
+   },
+   {
+    "q": "icd 10 code for shoulder pain",
+    "imp": 694,
+    "broad": 694
+   },
+   {
+    "q": "best mattress for the money 2026",
+    "imp": 622,
+    "broad": 622
+   },
+   {
+    "q": "mattress for side sleepers",
+    "imp": 600,
+    "broad": 7480
+   },
+   {
+    "q": "mattress for back pain",
+    "imp": 597,
+    "broad": 7451
+   },
+   {
+    "q": "best mattress for seniors",
+    "imp": 496,
+    "broad": 520
+   },
+   {
+    "q": "best mattress for side sleepers with hip pain",
+    "imp": 475,
+    "broad": 475
+   },
+   {
+    "q": "best mattress for lower back pain",
+    "imp": 473,
+    "broad": 473
+   },
+   {
+    "q": "what is the best mattress for back pain",
+    "imp": 464,
+    "broad": 464
+   },
+   {
+    "q": "exercises for shoulder pain",
+    "imp": 381,
+    "broad": 468
+   },
+   {
+    "q": "firm mattress for back pain",
+    "imp": 365,
+    "broad": 444
+   },
+   {
+    "q": "mattress for sale near me",
+    "imp": 341,
+    "broad": 341
+   },
+   {
+    "q": "best mattress for heavy people",
+    "imp": 329,
+    "broad": 329
+   },
+   {
+    "q": "best affordable mattress for seniors",
+    "imp": 314,
+    "broad": 314
+   },
+   {
+    "q": "icd 10 for shoulder pain",
+    "imp": 297,
+    "broad": 297
+   },
+   {
+    "q": "best mattress for side sleepers with back pain",
+    "imp": 230,
+    "broad": 230
+   },
+   {
+    "q": "icd 10 code for shoulder pain unspecified",
+    "imp": 202,
+    "broad": 202
+   },
+   {
+    "q": "air mattress for hospital bed",
+    "imp": 201,
+    "broad": 201
+   },
+   {
+    "q": "best mattress for back pain 2026",
+    "imp": 172,
+    "broad": 172
+   },
+   {
+    "q": "best mattress for back sleepers",
+    "imp": 169,
+    "broad": 169
+   },
+   {
+    "q": "pillow for shoulder pain",
+    "imp": 154,
+    "broad": 281
+   },
+   {
+    "q": "cooling mattress for hot sleepers",
+    "imp": 151,
+    "broad": 151
+   },
+   {
+    "q": "filing a va claim for shoulder pain under presumptive conditions",
+    "imp": 131,
+    "broad": 131
+   },
+   {
+    "q": "physical therapy exercises for shoulder pain",
+    "imp": 87,
+    "broad": 87
+   },
+   {
+    "q": "heavy duty mattress for overweight people",
+    "imp": 69,
+    "broad": 69
+   },
+   {
+    "q": "best mattress for box springs",
+    "imp": 55,
+    "broad": 55
+   },
+   {
+    "q": "mattress for heavy people",
+    "imp": 51,
+    "broad": 380
+   },
+   {
+    "q": "best budget mattress for seniors 2026",
+    "imp": 42,
+    "broad": 42
+   },
+   {
+    "q": "foldable mattress for floor",
+    "imp": 29,
+    "broad": 29
+   },
+   {
+    "q": "red light therapy for shoulder pain",
+    "imp": 22,
+    "broad": 22
+   }
+  ]
+ },
+ "mattress-firmness-scale": {
+  "seed": "mattress firmness scale",
+  "related": []
+ },
+ "how-to-fix-a-sagging-mattress": {
+  "seed": "how to fix a sagging mattress",
+  "related": [
+   {
+    "q": "ifixit",
+    "imp": 18555,
+    "broad": 22041
+   },
+   {
+    "q": "how to fix a leaky faucet",
+    "imp": 5312,
+    "broad": 5312
+   },
+   {
+    "q": "how to fix",
+    "imp": 2548,
+    "broad": 180357
+   },
+   {
+    "q": "how to fix a running toilet",
+    "imp": 2515,
+    "broad": 2515
+   },
+   {
+    "q": "fixit",
+    "imp": 1897,
+    "broad": 3322
+   },
+   {
+    "q": "ifixit website",
+    "imp": 1817,
+    "broad": 1817
+   },
+   {
+    "q": "ifixit.com",
+    "imp": 1362,
+    "broad": 1974
+   },
+   {
+    "q": "fix it",
+    "imp": 1268,
+    "broad": 27859
+   },
+   {
+    "q": "how to fix this",
+    "imp": 994,
+    "broad": 2137
+   },
+   {
+    "q": "how do i fix this",
+    "imp": 942,
+    "broad": 1285
+   },
+   {
+    "q": "i fix it",
+    "imp": 796,
+    "broad": 6500
+   },
+   {
+    "q": "ifix",
+    "imp": 773,
+    "broad": 1493
+   },
+   {
+    "q": "how to fix a squeaky door",
+    "imp": 738,
+    "broad": 738
+   },
+   {
+    "q": "how to fix a zipper",
+    "imp": 720,
+    "broad": 1358
+   },
+   {
+    "q": "ifix it",
+    "imp": 526,
+    "broad": 526
+   },
+   {
+    "q": "how to fix a slow laptop",
+    "imp": 440,
+    "broad": 440
+   },
+   {
+    "q": "how to fix a broken zipper",
+    "imp": 430,
+    "broad": 430
+   },
+   {
+    "q": "fix my computer",
+    "imp": 388,
+    "broad": 411
+   },
+   {
+    "q": "how to fix a zipper that came off track",
+    "imp": 372,
+    "broad": 372
+   },
+   {
+    "q": "how to fix a hiatal hernia yourself",
+    "imp": 370,
+    "broad": 370
+   },
+   {
+    "q": "how to fix a leaking faucet",
+    "imp": 312,
+    "broad": 312
+   },
+   {
+    "q": "ifixit.com repair guides",
+    "imp": 309,
+    "broad": 309
+   },
+   {
+    "q": "how to repair",
+    "imp": 270,
+    "broad": 17631
+   },
+   {
+    "q": "how to fix a zipper that separates",
+    "imp": 266,
+    "broad": 266
+   },
+   {
+    "q": "how to fix a toilet that keeps running",
+    "imp": 252,
+    "broad": 252
+   },
+   {
+    "q": "fix.com",
+    "imp": 233,
+    "broad": 365
+   },
+   {
+    "q": "how to fix a dripping faucet",
+    "imp": 231,
+    "broad": 231
+   },
+   {
+    "q": "how to fix a sore throat",
+    "imp": 227,
+    "broad": 227
+   },
+   {
+    "q": "broken computer",
+    "imp": 221,
+    "broad": 1219
+   },
+   {
+    "q": "how to fix a pinched nerve",
+    "imp": 221,
+    "broad": 221
+   },
+   {
+    "q": "fix computer",
+    "imp": 188,
+    "broad": 871
+   },
+   {
+    "q": "how to fix a clogged toilet",
+    "imp": 182,
+    "broad": 182
+   },
+   {
+    "q": "how to fix a squeaky door hinge",
+    "imp": 158,
+    "broad": 158
+   },
+   {
+    "q": "how to fix a rubik's cube",
+    "imp": 155,
+    "broad": 155
+   },
+   {
+    "q": "how can i fix this",
+    "imp": 147,
+    "broad": 147
+   },
+   {
+    "q": "how to fix a fatty liver",
+    "imp": 146,
+    "broad": 146
+   },
+   {
+    "q": "how to fix a slow computer",
+    "imp": 129,
+    "broad": 129
+   },
+   {
+    "q": "how to fix a corrupted file",
+    "imp": 123,
+    "broad": 123
+   },
+   {
+    "q": "how to fix a printer that is offline",
+    "imp": 119,
+    "broad": 119
+   },
+   {
+    "q": "how to fix a flat tire",
+    "imp": 119,
+    "broad": 119
+   },
+   {
+    "q": "how to fix a stuck zipper",
+    "imp": 98,
+    "broad": 98
+   },
+   {
+    "q": "how to fix a popped squishy",
+    "imp": 94,
+    "broad": 94
+   },
+   {
+    "q": "how to fix a cracked phone screen",
+    "imp": 94,
+    "broad": 94
+   },
+   {
+    "q": "fix computer problems",
+    "imp": 91,
+    "broad": 91
+   },
+   {
+    "q": "how to fix a sciatic nerve",
+    "imp": 89,
+    "broad": 89
+   },
+   {
+    "q": "how to fix a row in excel",
+    "imp": 78,
+    "broad": 78
+   },
+   {
+    "q": "how to fix a clogged sink",
+    "imp": 72,
+    "broad": 72
+   },
+   {
+    "q": "repair your computer",
+    "imp": 59,
+    "broad": 59
+   },
+   {
+    "q": "how to fix a frozen computer",
+    "imp": 56,
+    "broad": 56
+   },
+   {
+    "q": "how to fix a column in excel",
+    "imp": 52,
+    "broad": 52
+   },
+   {
+    "q": "how to fix a squeaky garage door",
+    "imp": 36,
+    "broad": 36
+   },
+   {
+    "q": "how to fix a slow internet connection",
+    "imp": 34,
+    "broad": 34
+   },
+   {
+    "q": "how to fix a broken keyboard key",
+    "imp": 29,
+    "broad": 29
+   },
+   {
+    "q": "how to fix a ceiling light fixture",
+    "imp": 21,
+    "broad": 21
+   },
+   {
+    "q": "how to fix a slow macbook",
+    "imp": 18,
+    "broad": 18
+   },
+   {
+    "q": "how to fix a garbage disposal",
+    "imp": 15,
+    "broad": 15
+   },
+   {
+    "q": "how to fix a stiff neck",
+    "imp": 14,
+    "broad": 14
+   },
+   {
+    "q": "how to fix a bricked smartphone",
+    "imp": 13,
+    "broad": 13
+   },
+   {
+    "q": "how to fix a door that won't close properly",
+    "imp": 5,
+    "broad": 5
+   },
+   {
+    "q": "how to fix a laptop",
+    "imp": 3,
+    "broad": 7
+   },
+   {
+    "q": "how to fix a punctured bicycle tyre",
+    "imp": 2,
+    "broad": 2
+   },
+   {
+    "q": "how to fix a punctured car tyre",
+    "imp": 2,
+    "broad": 2
+   },
+   {
+    "q": "how to fix a torn fabric",
+    "imp": 2,
+    "broad": 2
+   }
+  ]
+ },
+ "latex-vs-memory-foam-mattress": {
+  "seed": "latex vs memory foam mattress",
+  "related": [
+   {
+    "q": "top rated mattresses",
+    "imp": 231148,
+    "broad": 445660
+   },
+   {
+    "q": "memory foam mattress",
+    "imp": 2824,
+    "broad": 5152
+   },
+   {
+    "q": "top-rated mattresses",
+    "imp": 2487,
+    "broad": 13113
+   },
+   {
+    "q": "find top rated mattresses",
+    "imp": 1790,
+    "broad": 38046
+   },
+   {
+    "q": "foam mattress",
+    "imp": 1232,
+    "broad": 7354
+   },
+   {
+    "q": "memory foam mattress topper",
+    "imp": 968,
+    "broad": 1134
+   },
+   {
+    "q": "memory foam",
+    "imp": 926,
+    "broad": 10558
+   },
+   {
+    "q": "foam mattress topper",
+    "imp": 583,
+    "broad": 1717
+   },
+   {
+    "q": "best memory foam mattress",
+    "imp": 530,
+    "broad": 718
+   },
+   {
+    "q": "memory foam mattresses",
+    "imp": 353,
+    "broad": 744
+   },
+   {
+    "q": "best memory foam mattresses",
+    "imp": 342,
+    "broad": 342
+   },
+   {
+    "q": "best foam mattress",
+    "imp": 296,
+    "broad": 296
+   },
+   {
+    "q": "nectar classic memory foam mattress side sleeper mattress",
+    "imp": 207,
+    "broad": 207
+   },
+   {
+    "q": "foam mattresses",
+    "imp": 159,
+    "broad": 1101
+   },
+   {
+    "q": "best memory foam mattress topper",
+    "imp": 118,
+    "broad": 118
+   },
+   {
+    "q": "casper cooling select 12 memory foam mattress",
+    "imp": 79,
+    "broad": 79
+   },
+   {
+    "q": "foam bed",
+    "imp": 63,
+    "broad": 103
+   },
+   {
+    "q": "nectar classic memory foam mattress",
+    "imp": 53,
+    "broad": 260
+   },
+   {
+    "q": "memory mattress",
+    "imp": 13,
+    "broad": 13
+   },
+   {
+    "q": "single foam mattress",
+    "imp": 8,
+    "broad": 8
+   }
+  ]
+ },
+ "how-long-does-a-mattress-last": {
+  "seed": "how long does a mattress last",
+  "related": [
+   {
+    "q": "how long does a cold last",
+    "imp": 2772,
+    "broad": 2772
+   },
+   {
+    "q": "how long does a colonoscopy take",
+    "imp": 1608,
+    "broad": 1608
+   },
+   {
+    "q": "how long does a wire transfer take",
+    "imp": 1231,
+    "broad": 1231
+   },
+   {
+    "q": "how long does a pet scan take",
+    "imp": 1167,
+    "broad": 1167
+   },
+   {
+    "q": "how long does a car battery last",
+    "imp": 999,
+    "broad": 999
+   },
+   {
+    "q": "how long does a root canal take",
+    "imp": 974,
+    "broad": 974
+   },
+   {
+    "q": "how long does a ct scan take",
+    "imp": 856,
+    "broad": 856
+   },
+   {
+    "q": "how long does a cold last in adults",
+    "imp": 723,
+    "broad": 723
+   },
+   {
+    "q": "how long does a passport last",
+    "imp": 663,
+    "broad": 663
+   },
+   {
+    "q": "how long does a background check take",
+    "imp": 628,
+    "broad": 628
+   },
+   {
+    "q": "how long does a colonoscopy procedure take",
+    "imp": 611,
+    "broad": 611
+   },
+   {
+    "q": "how long does a fly live",
+    "imp": 600,
+    "broad": 600
+   },
+   {
+    "q": "how long does a football game last",
+    "imp": 546,
+    "broad": 546
+   },
+   {
+    "q": "how long does a sore throat last",
+    "imp": 538,
+    "broad": 538
+   },
+   {
+    "q": "how long does a concussion last",
+    "imp": 533,
+    "broad": 533
+   },
+   {
+    "q": "how long does a stress test take",
+    "imp": 475,
+    "broad": 475
+   },
+   {
+    "q": "how long does a tetanus shot last",
+    "imp": 468,
+    "broad": 468
+   },
+   {
+    "q": "how long does a water heater last",
+    "imp": 439,
+    "broad": 439
+   },
+   {
+    "q": "how long does a period last",
+    "imp": 434,
+    "broad": 434
+   },
+   {
+    "q": "how long does a c section take",
+    "imp": 427,
+    "broad": 427
+   },
+   {
+    "q": "how long does a sprained ankle take to heal",
+    "imp": 426,
+    "broad": 426
+   },
+   {
+    "q": "how long does a bone density test take",
+    "imp": 425,
+    "broad": 425
+   },
+   {
+    "q": "how long does a dexa scan take",
+    "imp": 394,
+    "broad": 394
+   },
+   {
+    "q": "how long does a masters degree take",
+    "imp": 392,
+    "broad": 392
+   },
+   {
+    "q": "how long does a knee replacement last",
+    "imp": 371,
+    "broad": 371
+   },
+   {
+    "q": "how long does a tesla battery last",
+    "imp": 359,
+    "broad": 359
+   },
+   {
+    "q": "how long does a dog stay in heat",
+    "imp": 355,
+    "broad": 355
+   },
+   {
+    "q": "how long does a bachelors degree take",
+    "imp": 352,
+    "broad": 352
+   },
+   {
+    "q": "how long does a spray tan last",
+    "imp": 338,
+    "broad": 338
+   },
+   {
+    "q": "how long does a heart catheterization take",
+    "imp": 331,
+    "broad": 331
+   },
+   {
+    "q": "how long does a passport take to arrive",
+    "imp": 331,
+    "broad": 331
+   },
+   {
+    "q": "how long does a sinus infection last",
+    "imp": 331,
+    "broad": 331
+   },
+   {
+    "q": "how long does a sprained wrist take to heal",
+    "imp": 322,
+    "broad": 322
+   },
+   {
+    "q": "how long does a stye last",
+    "imp": 311,
+    "broad": 311
+   },
+   {
+    "q": "how long does a patent last",
+    "imp": 296,
+    "broad": 296
+   },
+   {
+    "q": "how long does a stomach bug last",
+    "imp": 294,
+    "broad": 294
+   },
+   {
+    "q": "how long does a roof last",
+    "imp": 292,
+    "broad": 292
+   },
+   {
+    "q": "how long does a hockey game last",
+    "imp": 292,
+    "broad": 292
+   },
+   {
+    "q": "how long does a root canal procedure take",
+    "imp": 292,
+    "broad": 292
+   },
+   {
+    "q": "how long does a hip replacement last",
+    "imp": 278,
+    "broad": 278
+   },
+   {
+    "q": "how long does a cpr certificate last",
+    "imp": 274,
+    "broad": 274
+   },
+   {
+    "q": "how long does a pulled muscle take to heal",
+    "imp": 258,
+    "broad": 258
+   },
+   {
+    "q": "how long does a lash lift last",
+    "imp": 253,
+    "broad": 253
+   },
+   {
+    "q": "how long does a brain mri take",
+    "imp": 253,
+    "broad": 253
+   },
+   {
+    "q": "how long does a broken ankle take to heal",
+    "imp": 242,
+    "broad": 242
+   },
+   {
+    "q": "how long does a phd take",
+    "imp": 239,
+    "broad": 239
+   },
+   {
+    "q": "how long does a nuclear stress test take",
+    "imp": 234,
+    "broad": 234
+   },
+   {
+    "q": "how long does a fever last",
+    "imp": 230,
+    "broad": 230
+   },
+   {
+    "q": "how long does a blood transfusion take",
+    "imp": 224,
+    "broad": 224
+   },
+   {
+    "q": "how long does a mri take",
+    "imp": 223,
+    "broad": 223
+   },
+   {
+    "q": "how long does a dui stay on your record",
+    "imp": 222,
+    "broad": 222
+   },
+   {
+    "q": "how long does a perm last",
+    "imp": 221,
+    "broad": 221
+   },
+   {
+    "q": "how long does a cat live",
+    "imp": 217,
+    "broad": 217
+   },
+   {
+    "q": "how long does a search for match for battle royal in warzone take",
+    "imp": 216,
+    "broad": 216
+   },
+   {
+    "q": "how long does a hysterectomy take",
+    "imp": 199,
+    "broad": 199
+   },
+   {
+    "q": "how long does a head cold last",
+    "imp": 198,
+    "broad": 198
+   },
+   {
+    "q": "how long does a steam refund take",
+    "imp": 191,
+    "broad": 191
+   },
+   {
+    "q": "how long does a nerve block last",
+    "imp": 191,
+    "broad": 191
+   },
+   {
+    "q": "how often should you replace your mattress",
+    "imp": 185,
+    "broad": 185
+   },
+   {
+    "q": "how often should you change your mattress",
+    "imp": 183,
+    "broad": 183
+   },
+   {
+    "q": "how long does a nose piercing take to heal",
+    "imp": 177,
+    "broad": 177
+   },
+   {
+    "q": "how long does a common cold last",
+    "imp": 171,
+    "broad": 171
+   },
+   {
+    "q": "how long does a tattoo take to heal",
+    "imp": 171,
+    "broad": 171
+   },
+   {
+    "q": "how long does a migraine last",
+    "imp": 163,
+    "broad": 163
+   },
+   {
+    "q": "how long does a flu last",
+    "imp": 163,
+    "broad": 163
+   },
+   {
+    "q": "how long does a uti last",
+    "imp": 153,
+    "broad": 153
+   },
+   {
+    "q": "how long does a cough last",
+    "imp": 148,
+    "broad": 148
+   },
+   {
+    "q": "how long does a basketball game last",
+    "imp": 141,
+    "broad": 141
+   },
+   {
+    "q": "how long does a hida scan take",
+    "imp": 131,
+    "broad": 131
+   },
+   {
+    "q": "how long does a laptop last",
+    "imp": 131,
+    "broad": 131
+   },
+   {
+    "q": "how long does a cystoscopy take",
+    "imp": 128,
+    "broad": 128
+   },
+   {
+    "q": "how long should a mattress last",
+    "imp": 117,
+    "broad": 117
+   },
+   {
+    "q": "how long does a heart attack last",
+    "imp": 114,
+    "broad": 114
+   },
+   {
+    "q": "how long does a hangover last",
+    "imp": 98,
+    "broad": 98
+   },
+   {
+    "q": "how long does a cortisone shot last",
+    "imp": 97,
+    "broad": 97
+   },
+   {
+    "q": "how long does a cat scan take",
+    "imp": 94,
+    "broad": 94
+   },
+   {
+    "q": "how long does a solar eclipse last",
+    "imp": 87,
+    "broad": 87
+   },
+   {
+    "q": "how long does a real christmas tree last",
+    "imp": 85,
+    "broad": 85
+   },
+   {
+    "q": "how long does a bone scan take",
+    "imp": 80,
+    "broad": 80
+   },
+   {
+    "q": "how long does a broken arm take to heal",
+    "imp": 77,
+    "broad": 77
+   },
+   {
+    "q": "how long does a college basketball game last",
+    "imp": 75,
+    "broad": 75
+   },
+   {
+    "q": "how long does a delusion last",
+    "imp": 66,
+    "broad": 66
+   },
+   {
+    "q": "how long does a wheel alignment take",
+    "imp": 66,
+    "broad": 66
+   },
+   {
+    "q": "how long does a yeast infection last",
+    "imp": 61,
+    "broad": 61
+   },
+   {
+    "q": "how long does a mammogram take",
+    "imp": 56,
+    "broad": 56
+   },
+   {
+    "q": "how long does a virus last",
+    "imp": 41,
+    "broad": 41
+   },
+   {
+    "q": "how long does a christmas tree last",
+    "imp": 41,
+    "broad": 41
+   },
+   {
+    "q": "how long does a tetanus vaccine last",
+    "imp": 38,
+    "broad": 38
+   },
+   {
+    "q": "how long does a torn meniscus take to heal",
+    "imp": 34,
+    "broad": 34
+   },
+   {
+    "q": "how long does a period last for a dog",
+    "imp": 33,
+    "broad": 33
+   },
+   {
+    "q": "how long does a dog stay pregnant",
+    "imp": 30,
+    "broad": 30
+   },
+   {
+    "q": "how long does a lunchbox pen take to charge",
+    "imp": 28,
+    "broad": 28
+   },
+   {
+    "q": "how long does a refund take to post on a credit card if it was refudned on november 27th",
+    "imp": 26,
+    "broad": 26
+   },
+   {
+    "q": "how long does a first aid certificate last",
+    "imp": 24,
+    "broad": 24
+   },
+   {
+    "q": "how long does a nail infection last",
+    "imp": 24,
+    "broad": 24
+   },
+   {
+    "q": "how long does a viral infection last",
+    "imp": 24,
+    "broad": 24
+   },
+   {
+    "q": "how long does a bone density scan take",
+    "imp": 21,
+    "broad": 21
+   },
+   {
+    "q": "how long does a kidney stone take to pass",
+    "imp": 17,
+    "broad": 17
+   },
+   {
+    "q": "how long does a ct scan take to complete",
+    "imp": 13,
+    "broad": 13
+   },
+   {
+    "q": "how long does a christmas tree take to grow",
+    "imp": 11,
+    "broad": 11
+   },
+   {
+    "q": "how long does a plastic bag take to decompose",
+    "imp": 8,
+    "broad": 8
+   },
+   {
+    "q": "how long does a bacs payment take uk",
+    "imp": 1,
+    "broad": 1
+   }
+  ]
+ },
+ "mattress-in-a-box": {
+  "seed": "mattress in a box",
+  "related": [
+   {
+    "q": "best mattress",
+    "imp": 13398,
+    "broad": 48484
+   },
+   {
+    "q": "bed in a box",
+    "imp": 1292,
+    "broad": 1643
+   },
+   {
+    "q": "star in a box",
+    "imp": 856,
+    "broad": 912
+   },
+   {
+    "q": "band in a box",
+    "imp": 629,
+    "broad": 805
+   },
+   {
+    "q": "mattresses in a box",
+    "imp": 617,
+    "broad": 617
+   },
+   {
+    "q": "dick in a box",
+    "imp": 538,
+    "broad": 737
+   },
+   {
+    "q": "business in a box",
+    "imp": 484,
+    "broad": 484
+   },
+   {
+    "q": "jack in a box",
+    "imp": 366,
+    "broad": 574
+   },
+   {
+    "q": "best mattress in a box",
+    "imp": 342,
+    "broad": 361
+   },
+   {
+    "q": "bed in a box mattress",
+    "imp": 332,
+    "broad": 332
+   },
+   {
+    "q": "mattress in a box queen",
+    "imp": 319,
+    "broad": 319
+   },
+   {
+    "q": "walmart mattress in a box",
+    "imp": 247,
+    "broad": 247
+   },
+   {
+    "q": "hug in a box",
+    "imp": 235,
+    "broad": 235
+   },
+   {
+    "q": "light in a box",
+    "imp": 211,
+    "broad": 239
+   },
+   {
+    "q": "jack in a box toy",
+    "imp": 208,
+    "broad": 208
+   },
+   {
+    "q": "ria in a box",
+    "imp": 207,
+    "broad": 207
+   },
+   {
+    "q": "mattress in a box reviews",
+    "imp": 197,
+    "broad": 247
+   },
+   {
+    "q": "cat in a box",
+    "imp": 197,
+    "broad": 197
+   },
+   {
+    "q": "gym in a box",
+    "imp": 173,
+    "broad": 173
+   },
+   {
+    "q": "couch in a box",
+    "imp": 165,
+    "broad": 165
+   },
+   {
+    "q": "queen mattress in a box",
+    "imp": 160,
+    "broad": 160
+   },
+   {
+    "q": "internet in a box",
+    "imp": 146,
+    "broad": 146
+   },
+   {
+    "q": "band in a box 2026",
+    "imp": 146,
+    "broad": 146
+   },
+   {
+    "q": "pixar in a box",
+    "imp": 140,
+    "broad": 140
+   },
+   {
+    "q": "escape room in a box",
+    "imp": 124,
+    "broad": 124
+   },
+   {
+    "q": "carrot in a box",
+    "imp": 123,
+    "broad": 130
+   },
+   {
+    "q": "particle in a box",
+    "imp": 122,
+    "broad": 122
+   },
+   {
+    "q": "box mattress",
+    "imp": 113,
+    "broad": 445
+   },
+   {
+    "q": "nebraska in a box",
+    "imp": 111,
+    "broad": 111
+   },
+   {
+    "q": "rpg in a box",
+    "imp": 103,
+    "broad": 103
+   },
+   {
+    "q": "kitchen in a box",
+    "imp": 100,
+    "broad": 118
+   },
+   {
+    "q": "fox in a box",
+    "imp": 84,
+    "broad": 126
+   },
+   {
+    "q": "party in a box",
+    "imp": 75,
+    "broad": 75
+   },
+   {
+    "q": "tournament in a box",
+    "imp": 75,
+    "broad": 75
+   },
+   {
+    "q": "cake in a box",
+    "imp": 70,
+    "broad": 70
+   },
+   {
+    "q": "how many graham crackers in a box",
+    "imp": 67,
+    "broad": 67
+   },
+   {
+    "q": "bed box",
+    "imp": 64,
+    "broad": 84
+   },
+   {
+    "q": "living in a box",
+    "imp": 62,
+    "broad": 77
+   },
+   {
+    "q": "drone in a box",
+    "imp": 57,
+    "broad": 57
+   },
+   {
+    "q": "fox in a box escape room",
+    "imp": 42,
+    "broad": 42
+   },
+   {
+    "q": "dick in a box snl episode year",
+    "imp": 37,
+    "broad": 37
+   },
+   {
+    "q": "mystery shirt in a box",
+    "imp": 32,
+    "broad": 32
+   },
+   {
+    "q": "ecosystem in a box",
+    "imp": 30,
+    "broad": 30
+   },
+   {
+    "q": "christmas in a box",
+    "imp": 27,
+    "broad": 27
+   },
+   {
+    "q": "shirt in a box",
+    "imp": 25,
+    "broad": 57
+   },
+   {
+    "q": "room in a box",
+    "imp": 22,
+    "broad": 146
+   },
+   {
+    "q": "living in a box song",
+    "imp": 15,
+    "broad": 15
+   },
+   {
+    "q": "how much play money comes in a box of classic monopoly",
+    "imp": 12,
+    "broad": 12
+   },
+   {
+    "q": "band in a box 2027",
+    "imp": 12,
+    "broad": 12
+   },
+   {
+    "q": "school in a box",
+    "imp": 9,
+    "broad": 9
+   },
+   {
+    "q": "christmas dinner in a box",
+    "imp": 6,
+    "broad": 11
+   },
+   {
+    "q": "mouse in a box",
+    "imp": 5,
+    "broad": 5
+   },
+   {
+    "q": "nursery in a box",
+    "imp": 5,
+    "broad": 5
+   },
+   {
+    "q": "jerky in a box",
+    "imp": 1,
+    "broad": 1
+   }
+  ]
+ },
+ "can-a-mattress-cause-back-pain": {
+  "seed": "can a mattress cause back pain",
+  "related": [
+   {
+    "q": "canva",
+    "imp": 13653560,
+    "broad": 15249416
+   },
+   {
+    "q": "canvas",
+    "imp": 2493412,
+    "broad": 11636206
+   },
+   {
+    "q": "canva login",
+    "imp": 793599,
+    "broad": 815800
+   },
+   {
+    "q": "cava",
+    "imp": 184152,
+    "broad": 309330
+   },
+   {
+    "q": "can",
+    "imp": 49436,
+    "broad": 3175050
+   },
+   {
+    "q": "how fast can a reindeer run at top speed",
+    "imp": 48955,
+    "broad": 48955
+   },
+   {
+    "q": "cana",
+    "imp": 34012,
+    "broad": 246708
+   },
+   {
+    "q": "design",
+    "imp": 13381,
+    "broad": 2018541
+   },
+   {
+    "q": "canva free online design tool",
+    "imp": 10700,
+    "broad": 10764
+   },
+   {
+    "q": "can you",
+    "imp": 5505,
+    "broad": 589644
+   },
+   {
+    "q": "can-am",
+    "imp": 3709,
+    "broad": 17336
+   },
+   {
+    "q": "canva official website",
+    "imp": 2956,
+    "broad": 3481
+   },
+   {
+    "q": "can'",
+    "imp": 1786,
+    "broad": 1918
+   },
+   {
+    "q": "canva's design",
+    "imp": 1342,
+    "broad": 1619
+   },
+   {
+    "q": "can a 401k company match be retro awareded when the employee returns to work after a maternity leave",
+    "imp": 1095,
+    "broad": 1095
+   },
+   {
+    "q": "how fast can a cheetah run",
+    "imp": 965,
+    "broad": 965
+   },
+   {
+    "q": "how many terms can a president serve",
+    "imp": 945,
+    "broad": 945
+   },
+   {
+    "q": "when can a derivative classifier determine that combining two unclassified facts results in a classified fact",
+    "imp": 928,
+    "broad": 928
+   },
+   {
+    "q": "how fast can a turkey run",
+    "imp": 847,
+    "broad": 847
+   },
+   {
+    "q": "can vegans have glyceril",
+    "imp": 813,
+    "broad": 813
+   },
+   {
+    "q": "can a president pardon himself",
+    "imp": 805,
+    "broad": 805
+   },
+   {
+    "q": "can constipation cause back pain",
+    "imp": 751,
+    "broad": 751
+   },
+   {
+    "q": "can a girl hit a boy",
+    "imp": 679,
+    "broad": 679
+   },
+   {
+    "q": "can a robot write a symphony",
+    "imp": 638,
+    "broad": 638
+   },
+   {
+    "q": "what enchantments can a mace have",
+    "imp": 634,
+    "broad": 634
+   },
+   {
+    "q": "canm",
+    "imp": 619,
+    "broad": 619
+   },
+   {
+    "q": "how fast can a human run",
+    "imp": 571,
+    "broad": 571
+   },
+   {
+    "q": "how long can a youtube short be",
+    "imp": 569,
+    "broad": 569
+   },
+   {
+    "q": "what can",
+    "imp": 539,
+    "broad": 78444
+   },
+   {
+    "q": "how many hours can a 16 year old work",
+    "imp": 496,
+    "broad": 496
+   },
+   {
+    "q": "can a felon vote",
+    "imp": 479,
+    "broad": 527
+   },
+   {
+    "q": "can a nurse practitioner prescribe medication",
+    "imp": 470,
+    "broad": 470
+   },
+   {
+    "q": "how fast can a hippo run",
+    "imp": 468,
+    "broad": 468
+   },
+   {
+    "q": "how long can a human go without food",
+    "imp": 466,
+    "broad": 466
+   },
+   {
+    "q": "can a resume be 2 pages",
+    "imp": 460,
+    "broad": 460
+   },
+   {
+    "q": "can a drone be flown in the howard beach area",
+    "imp": 460,
+    "broad": 460
+   },
+   {
+    "q": "can a grandparent open a trump account",
+    "imp": 448,
+    "broad": 448
+   },
+   {
+    "q": "'can",
+    "imp": 411,
+    "broad": 421
+   },
+   {
+    "q": "can a family member get paid for caregiving",
+    "imp": 409,
+    "broad": 409
+   },
+   {
+    "q": "can a psychologist prescribe medication",
+    "imp": 405,
+    "broad": 405
+   },
+   {
+    "q": "can.",
+    "imp": 396,
+    "broad": 416
+   },
+   {
+    "q": "can a chiropractor help with sciatica",
+    "imp": 386,
+    "broad": 386
+   },
+   {
+    "q": "how fast can a horse run",
+    "imp": 383,
+    "broad": 383
+   },
+   {
+    "q": "how much chocolate can a dog eat",
+    "imp": 345,
+    "broad": 345
+   },
+   {
+    "q": "what can a budget help you do",
+    "imp": 342,
+    "broad": 342
+   },
+   {
+    "q": "can a torn rotator cuff heal without surgery",
+    "imp": 318,
+    "broad": 318
+   },
+   {
+    "q": "how long can a human go without water",
+    "imp": 306,
+    "broad": 306
+   },
+   {
+    "q": "what enchantments can a trident have",
+    "imp": 289,
+    "broad": 289
+   },
+   {
+    "q": "can a felon get a passport",
+    "imp": 288,
+    "broad": 288
+   },
+   {
+    "q": "can a thesis be a question",
+    "imp": 282,
+    "broad": 282
+   },
+   {
+    "q": "how can a budget help you reach your financial goals",
+    "imp": 263,
+    "broad": 263
+   },
+   {
+    "q": "can a vasectomy be reversed",
+    "imp": 259,
+    "broad": 259
+   },
+   {
+    "q": "can a uti resolve on its own",
+    "imp": 254,
+    "broad": 254
+   },
+   {
+    "q": "who can a victim approach to file an official report of sexual assault",
+    "imp": 250,
+    "broad": 250
+   },
+   {
+    "q": "can a paragraph be 3 sentences",
+    "imp": 243,
+    "broad": 243
+   },
+   {
+    "q": "can a narcissist change",
+    "imp": 243,
+    "broad": 243
+   },
+   {
+    "q": "can a hernia heal itself",
+    "imp": 242,
+    "broad": 242
+   },
+   {
+    "q": "can a 14 year old get a job",
+    "imp": 234,
+    "broad": 234
+   },
+   {
+    "q": "how fast can a bear run",
+    "imp": 227,
+    "broad": 227
+   },
+   {
+    "q": "how much can a parent gift a child tax free",
+    "imp": 204,
+    "broad": 204
+   },
+   {
+    "q": "can meaning",
+    "imp": 194,
+    "broad": 279
+   },
+   {
+    "q": "can a slideshow",
+    "imp": 194,
+    "broad": 194
+   },
+   {
+    "q": "can definition",
+    "imp": 194,
+    "broad": 194
+   },
+   {
+    "q": "can a ct scan detect cancer",
+    "imp": 156,
+    "broad": 156
+   },
+   {
+    "q": "can a herniated disc heal without surgery",
+    "imp": 153,
+    "broad": 153
+   },
+   {
+    "q": "how fast can a greyhound run",
+    "imp": 151,
+    "broad": 151
+   },
+   {
+    "q": "can a thesis statement be 2 sentences",
+    "imp": 150,
+    "broad": 150
+   },
+   {
+    "q": "can a chiropractor help with a pinched nerve",
+    "imp": 143,
+    "broad": 143
+   },
+   {
+    "q": "can as",
+    "imp": 142,
+    "broad": 152
+   },
+   {
+    "q": "what is can",
+    "imp": 124,
+    "broad": 310
+   },
+   {
+    "q": "can a fatty liver be reversed",
+    "imp": 122,
+    "broad": 122
+   },
+   {
+    "q": "can a king take a queen in chess",
+    "imp": 121,
+    "broad": 121
+   },
+   {
+    "q": "how fast can a reindeer run",
+    "imp": 105,
+    "broad": 105
+   },
+   {
+    "q": "can a male overstretched bladder ever recover",
+    "imp": 99,
+    "broad": 99
+   },
+   {
+    "q": "can you buy silver in an ira",
+    "imp": 98,
+    "broad": 98
+   },
+   {
+    "q": "can a presidential pardon be overturned",
+    "imp": 98,
+    "broad": 98
+   },
+   {
+    "q": "can a rural carrier cash in their annual leave to collect money",
+    "imp": 91,
+    "broad": 91
+   },
+   {
+    "q": "does constipation cause back pain",
+    "imp": 89,
+    "broad": 89
+   },
+   {
+    "q": "can a square be a rectangle",
+    "imp": 80,
+    "broad": 80
+   },
+   {
+    "q": "can a girl get pregnant before her first period",
+    "imp": 77,
+    "broad": 77
+   },
+   {
+    "q": "how long can a cold last",
+    "imp": 76,
+    "broad": 76
+   },
+   {
+    "q": "how fast can a reindeer run at top speed 50 km/h 80 km/h 100 km/h",
+    "imp": 71,
+    "broad": 71
+   },
+   {
+    "q": "can a pointclickcare login",
+    "imp": 70,
+    "broad": 70
+   },
+   {
+    "q": "define can",
+    "imp": 67,
+    "broad": 67
+   },
+   {
+    "q": "how long can a supreme court justice serve",
+    "imp": 66,
+    "broad": 66
+   },
+   {
+    "q": "why can a small amount of nuclear fuel produce so much energy",
+    "imp": 65,
+    "broad": 65
+   },
+   {
+    "q": "can a supreme court justice be removed",
+    "imp": 63,
+    "broad": 63
+   },
+   {
+    "q": "what can a trump account be used for",
+    "imp": 44,
+    "broad": 44
+   },
+   {
+    "q": "how can a tripod improve nighttime photography",
+    "imp": 42,
+    "broad": 42
+   },
+   {
+    "q": "can a marble roll on hard surface",
+    "imp": 38,
+    "broad": 38
+   },
+   {
+    "q": "can a rectangle be a square",
+    "imp": 33,
+    "broad": 33
+   },
+   {
+    "q": "does kidney disease cause back pain",
+    "imp": 30,
+    "broad": 30
+   },
+   {
+    "q": "how many items can a block of coal smelt",
+    "imp": 30,
+    "broad": 30
+   },
+   {
+    "q": "can a triangle have two obtuse interior angles",
+    "imp": 28,
+    "broad": 28
+   },
+   {
+    "q": "can a displaced c2-c3 cause pain in face tingling in ear and blurred vission",
+    "imp": 28,
+    "broad": 28
+   },
+   {
+    "q": "what dangers can a hurricane cause",
+    "imp": 28,
+    "broad": 28
+   },
+   {
+    "q": "what can a 529 account be used for",
+    "imp": 27,
+    "broad": 27
+   },
+   {
+    "q": "how can a digital footprint affect your future",
+    "imp": 22,
+    "broad": 22
+   },
+   {
+    "q": "can you fix hearing loss",
+    "imp": 21,
+    "broad": 21
+   },
+   {
+    "q": "how far inland can a tsunami reach",
+    "imp": 20,
+    "broad": 20
+   },
+   {
+    "q": "can a sinus infection cause dizziness",
+    "imp": 18,
+    "broad": 18
+   },
+   {
+    "q": "can a paragraph be 2 sentences",
+    "imp": 18,
+    "broad": 18
+   },
+   {
+    "q": "can stress cause back pain",
+    "imp": 10,
+    "broad": 10
+   },
+   {
+    "q": "can a fly fly",
+    "imp": 8,
+    "broad": 8
+   }
+  ]
+ },
+ "california-king-vs-king": {
+  "seed": "california king vs king",
+  "related": [
+   {
+    "q": "california king tides",
+    "imp": 20191,
+    "broad": 20228
+   },
+   {
+    "q": "california king bed",
+    "imp": 1868,
+    "broad": 3630
+   },
+   {
+    "q": "california king mattress",
+    "imp": 916,
+    "broad": 1165
+   },
+   {
+    "q": "king vs california king",
+    "imp": 904,
+    "broad": 945
+   },
+   {
+    "q": "california king vs king size",
+    "imp": 878,
+    "broad": 878
+   },
+   {
+    "q": "california king bed frame",
+    "imp": 728,
+    "broad": 728
+   },
+   {
+    "q": "california king",
+    "imp": 642,
+    "broad": 30815
+   },
+   {
+    "q": "california king bed size",
+    "imp": 565,
+    "broad": 565
+   },
+   {
+    "q": "difference between king and california king",
+    "imp": 563,
+    "broad": 563
+   },
+   {
+    "q": "california king dimensions",
+    "imp": 518,
+    "broad": 518
+   },
+   {
+    "q": "cal king vs king",
+    "imp": 412,
+    "broad": 412
+   },
+   {
+    "q": "california king snake",
+    "imp": 389,
+    "broad": 389
+   },
+   {
+    "q": "california king sheets",
+    "imp": 344,
+    "broad": 344
+   },
+   {
+    "q": "california king snakes",
+    "imp": 341,
+    "broad": 341
+   },
+   {
+    "q": "california king comforter",
+    "imp": 296,
+    "broad": 316
+   },
+   {
+    "q": "california king size",
+    "imp": 283,
+    "broad": 348
+   },
+   {
+    "q": "cal king mattress",
+    "imp": 233,
+    "broad": 233
+   },
+   {
+    "q": "california king bed dimensions",
+    "imp": 221,
+    "broad": 221
+   },
+   {
+    "q": "california king mattress size",
+    "imp": 204,
+    "broad": 204
+   },
+   {
+    "q": "california king bed lyrics",
+    "imp": 143,
+    "broad": 148
+   },
+   {
+    "q": "cal king dimensions",
+    "imp": 138,
+    "broad": 138
+   },
+   {
+    "q": "difference between california king king bed",
+    "imp": 79,
+    "broad": 79
+   },
+   {
+    "q": "how big is a california king bed",
+    "imp": 57,
+    "broad": 57
+   },
+   {
+    "q": "california king waves",
+    "imp": 48,
+    "broad": 48
+   },
+   {
+    "q": "california king size bed dimensions",
+    "imp": 38,
+    "broad": 38
+   },
+   {
+    "q": "king vs cal king",
+    "imp": 21,
+    "broad": 21
+   }
+  ]
+ },
+ "memory-foam-vs-hybrid-mattress": {
+  "seed": "memory foam vs hybrid mattress",
+  "related": [
+   {
+    "q": "memory foam mattress",
+    "imp": 2824,
+    "broad": 5152
+   },
+   {
+    "q": "memory foam mattress topper",
+    "imp": 968,
+    "broad": 1134
+   },
+   {
+    "q": "memory foam pillow",
+    "imp": 840,
+    "broad": 1012
+   },
+   {
+    "q": "best memory foam mattress",
+    "imp": 530,
+    "broad": 718
+   },
+   {
+    "q": "cozy rest memory foam cervical pillow",
+    "imp": 489,
+    "broad": 489
+   },
+   {
+    "q": "memory foam mattresses",
+    "imp": 353,
+    "broad": 744
+   },
+   {
+    "q": "best memory foam mattresses",
+    "imp": 342,
+    "broad": 342
+   },
+   {
+    "q": "memory foam pillows",
+    "imp": 337,
+    "broad": 369
+   },
+   {
+    "q": "cozyrest memory foam cervical pillow",
+    "imp": 251,
+    "broad": 251
+   },
+   {
+    "q": "memory foam seat cushion",
+    "imp": 231,
+    "broad": 267
+   },
+   {
+    "q": "nectar classic memory foam mattress side sleeper mattress",
+    "imp": 207,
+    "broad": 207
+   },
+   {
+    "q": "skechers air cooled memory foam",
+    "imp": 182,
+    "broad": 182
+   },
+   {
+    "q": "memory foam topper",
+    "imp": 149,
+    "broad": 179
+   },
+   {
+    "q": "skechers memory foam",
+    "imp": 123,
+    "broad": 126
+   },
+   {
+    "q": "best memory foam mattress topper",
+    "imp": 118,
+    "broad": 118
+   },
+   {
+    "q": "what is memory foam",
+    "imp": 115,
+    "broad": 119
+   },
+   {
+    "q": "memory foam dog bed",
+    "imp": 92,
+    "broad": 92
+   },
+   {
+    "q": "best memory foam pillow",
+    "imp": 91,
+    "broad": 91
+   },
+   {
+    "q": "casper cooling select 12 memory foam mattress",
+    "imp": 79,
+    "broad": 79
+   },
+   {
+    "q": "memory foam slippers",
+    "imp": 73,
+    "broad": 89
+   },
+   {
+    "q": "nectar classic memory foam mattress",
+    "imp": 53,
+    "broad": 260
+   },
+   {
+    "q": "memory foam neck pillow",
+    "imp": 47,
+    "broad": 47
+   },
+   {
+    "q": "memory foam pillows for sleeping",
+    "imp": 32,
+    "broad": 32
+   },
+   {
+    "q": "cervical memory foam pillow",
+    "imp": 17,
+    "broad": 17
+   },
+   {
+    "q": "memory foam slippers for women",
+    "imp": 16,
+    "broad": 16
+   },
+   {
+    "q": "shredded memory foam pillow",
+    "imp": 15,
+    "broad": 15
+   },
+   {
+    "q": "mattress topper memory foam",
+    "imp": 10,
+    "broad": 10
+   }
+  ]
+ },
+ "do-you-need-a-box-spring": {
+  "seed": "do you need a box spring",
+  "related": [
+   {
+    "q": "do you need a passport to go to puerto rico",
+    "imp": 1379,
+    "broad": 1379
+   },
+   {
+    "q": "do you need a passport to go to the bahamas",
+    "imp": 1164,
+    "broad": 1164
+   },
+   {
+    "q": "do you need a real id to fly",
+    "imp": 1108,
+    "broad": 1108
+   },
+   {
+    "q": "do you need a passport to go to canada",
+    "imp": 1052,
+    "broad": 1052
+   },
+   {
+    "q": "do you need a passport for bahamas",
+    "imp": 912,
+    "broad": 912
+   },
+   {
+    "q": "how often do you need a tetanus shot",
+    "imp": 796,
+    "broad": 796
+   },
+   {
+    "q": "do you need a passport for puerto rico",
+    "imp": 618,
+    "broad": 618
+   },
+   {
+    "q": "do you need a passport for a cruise",
+    "imp": 614,
+    "broad": 614
+   },
+   {
+    "q": "do you need a passport to go to mexico",
+    "imp": 548,
+    "broad": 548
+   },
+   {
+    "q": "how often do you need a pneumonia shot",
+    "imp": 548,
+    "broad": 548
+   },
+   {
+    "q": "do you need a passport to go on a cruise",
+    "imp": 492,
+    "broad": 492
+   },
+   {
+    "q": "how often do you need a shingles vaccine",
+    "imp": 391,
+    "broad": 391
+   },
+   {
+    "q": "do you need a visa for japan",
+    "imp": 371,
+    "broad": 371
+   },
+   {
+    "q": "how much fiber do you need a day",
+    "imp": 331,
+    "broad": 331
+   },
+   {
+    "q": "how often do you need a pneumonia vaccine",
+    "imp": 277,
+    "broad": 277
+   },
+   {
+    "q": "how much protein do you need a day",
+    "imp": 252,
+    "broad": 252
+   },
+   {
+    "q": "do you need a real id to fly domestic",
+    "imp": 218,
+    "broad": 218
+   },
+   {
+    "q": "do you need a masters to get a phd",
+    "imp": 217,
+    "broad": 217
+   },
+   {
+    "q": "do you need a visa for thailand",
+    "imp": 137,
+    "broad": 137
+   },
+   {
+    "q": "do you need a subscription for ring",
+    "imp": 121,
+    "broad": 121
+   },
+   {
+    "q": "how often do you need a measles vaccine",
+    "imp": 111,
+    "broad": 111
+   },
+   {
+    "q": "do you need a visa for china",
+    "imp": 105,
+    "broad": 105
+   },
+   {
+    "q": "do you need a ps5 for playstation portal",
+    "imp": 83,
+    "broad": 83
+   },
+   {
+    "q": "do you need a visa for vietnam",
+    "imp": 80,
+    "broad": 80
+   },
+   {
+    "q": "how often do you need a pap smear",
+    "imp": 45,
+    "broad": 45
+   },
+   {
+    "q": "do you need a visa for singapore",
+    "imp": 27,
+    "broad": 27
+   },
+   {
+    "q": "do you need a prescription for viagra",
+    "imp": 20,
+    "broad": 20
+   },
+   {
+    "q": "do you need a subscription for oura ring",
+    "imp": 19,
+    "broad": 19
+   },
+   {
+    "q": "do you need a playstation for ps portal",
+    "imp": 14,
+    "broad": 14
+   },
+   {
+    "q": "do you need a tv licence to watch netflix",
+    "imp": 1,
+    "broad": 1
+   }
+  ]
+ },
+ "how-to-clean-a-mattress": {
+  "seed": "how to clean a mattress",
+  "related": [
+   {
+    "q": "how to clean a cast iron skillet",
+    "imp": 2300,
+    "broad": 2300
+   },
+   {
+    "q": "how to clean a keyboard",
+    "imp": 2208,
+    "broad": 2327
+   },
+   {
+    "q": "how to clean a dishwasher",
+    "imp": 2131,
+    "broad": 2453
+   },
+   {
+    "q": "how to clean a microwave",
+    "imp": 1829,
+    "broad": 1955
+   },
+   {
+    "q": "how to clean a keurig",
+    "imp": 1679,
+    "broad": 3296
+   },
+   {
+    "q": "how to clean a whiteboard",
+    "imp": 1519,
+    "broad": 1519
+   },
+   {
+    "q": "how to clean a keurig coffee maker",
+    "imp": 1396,
+    "broad": 1396
+   },
+   {
+    "q": "how to clean a cast iron pan",
+    "imp": 1142,
+    "broad": 1142
+   },
+   {
+    "q": "how to clean a shower head",
+    "imp": 652,
+    "broad": 652
+   },
+   {
+    "q": "how to clean a washing machine",
+    "imp": 492,
+    "broad": 492
+   },
+   {
+    "q": "how to clean a tv screen",
+    "imp": 475,
+    "broad": 475
+   },
+   {
+    "q": "how to clean a bathtub",
+    "imp": 441,
+    "broad": 459
+   },
+   {
+    "q": "how to clean a coffee maker",
+    "imp": 434,
+    "broad": 434
+   },
+   {
+    "q": "how to clean a computer screen",
+    "imp": 410,
+    "broad": 410
+   },
+   {
+    "q": "how to clean a mousepad",
+    "imp": 396,
+    "broad": 396
+   },
+   {
+    "q": "how to clean a laptop keyboard",
+    "imp": 383,
+    "broad": 383
+   },
+   {
+    "q": "how to clean a laptop screen",
+    "imp": 362,
+    "broad": 362
+   },
+   {
+    "q": "how to clean a carpet",
+    "imp": 335,
+    "broad": 378
+   },
+   {
+    "q": "how to clean a stainless steel sink",
+    "imp": 299,
+    "broad": 299
+   },
+   {
+    "q": "how to clean a dryer vent",
+    "imp": 295,
+    "broad": 295
+   },
+   {
+    "q": "how to clean a toilet bowl",
+    "imp": 290,
+    "broad": 290
+   },
+   {
+    "q": "how to clean a toilet",
+    "imp": 289,
+    "broad": 806
+   },
+   {
+    "q": "how to clean a bathroom sink",
+    "imp": 249,
+    "broad": 249
+   },
+   {
+    "q": "how to clean a flat screen tv",
+    "imp": 233,
+    "broad": 233
+   },
+   {
+    "q": "how to clean a toilet tank",
+    "imp": 227,
+    "broad": 227
+   },
+   {
+    "q": "how to clean a coffee maker with vinegar",
+    "imp": 226,
+    "broad": 226
+   },
+   {
+    "q": "how to clean a keurig with vinegar",
+    "imp": 221,
+    "broad": 221
+   },
+   {
+    "q": "how to clean a mouse pad",
+    "imp": 206,
+    "broad": 206
+   },
+   {
+    "q": "how to clean a computer keyboard",
+    "imp": 195,
+    "broad": 195
+   },
+   {
+    "q": "how to clean a bathroom floor",
+    "imp": 191,
+    "broad": 191
+   },
+   {
+    "q": "how to clean a dishwasher filter",
+    "imp": 175,
+    "broad": 175
+   },
+   {
+    "q": "how to clean a car windshield",
+    "imp": 152,
+    "broad": 152
+   },
+   {
+    "q": "how to clean a kitchen sink",
+    "imp": 150,
+    "broad": 150
+   },
+   {
+    "q": "how to clean a monitor",
+    "imp": 146,
+    "broad": 236
+   },
+   {
+    "q": "how to clean a fish tank",
+    "imp": 138,
+    "broad": 138
+   },
+   {
+    "q": "how to clean a laptop",
+    "imp": 138,
+    "broad": 883
+   },
+   {
+    "q": "how to clean a dishwasher with vinegar",
+    "imp": 128,
+    "broad": 128
+   },
+   {
+    "q": "how to clean a wooden floor",
+    "imp": 123,
+    "broad": 123
+   },
+   {
+    "q": "how to clean a tiled floor",
+    "imp": 105,
+    "broad": 105
+   },
+   {
+    "q": "how to clean a refrigerator",
+    "imp": 103,
+    "broad": 103
+   },
+   {
+    "q": "how to clean a mouse",
+    "imp": 101,
+    "broad": 307
+   },
+   {
+    "q": "how to clean a washing machine top loader",
+    "imp": 93,
+    "broad": 93
+   },
+   {
+    "q": "how to clean a monitor screen",
+    "imp": 90,
+    "broad": 90
+   },
+   {
+    "q": "how to clean a waterpik",
+    "imp": 90,
+    "broad": 90
+   },
+   {
+    "q": "how to clean a stainless steel pan",
+    "imp": 89,
+    "broad": 89
+   },
+   {
+    "q": "how to clean a dirty plate",
+    "imp": 87,
+    "broad": 87
+   },
+   {
+    "q": "how to clean a washing machine that stinks",
+    "imp": 78,
+    "broad": 78
+   },
+   {
+    "q": "how to clean a ninja coffee maker",
+    "imp": 76,
+    "broad": 76
+   },
+   {
+    "q": "how to clean a pc",
+    "imp": 73,
+    "broad": 73
+   },
+   {
+    "q": "how to clean a wooden table",
+    "imp": 72,
+    "broad": 72
+   },
+   {
+    "q": "how to clean a ceiling fan",
+    "imp": 68,
+    "broad": 68
+   },
+   {
+    "q": "how to clean a ps5",
+    "imp": 65,
+    "broad": 65
+   },
+   {
+    "q": "how to clean a keyboard properly",
+    "imp": 60,
+    "broad": 60
+   },
+   {
+    "q": "how to clean a car interior",
+    "imp": 52,
+    "broad": 52
+   },
+   {
+    "q": "how to clean a concrete floor",
+    "imp": 46,
+    "broad": 46
+   },
+   {
+    "q": "how to clean a rug",
+    "imp": 43,
+    "broad": 43
+   },
+   {
+    "q": "how to clean a washing machine drum",
+    "imp": 43,
+    "broad": 43
+   },
+   {
+    "q": "how to clean a tiled bathroom floor",
+    "imp": 37,
+    "broad": 37
+   },
+   {
+    "q": "how to clean a stained carpet",
+    "imp": 36,
+    "broad": 36
+   },
+   {
+    "q": "how to clean a penis",
+    "imp": 35,
+    "broad": 38
+   },
+   {
+    "q": "how to clean a backpack",
+    "imp": 34,
+    "broad": 34
+   },
+   {
+    "q": "how to clean a keyboard without removing keys",
+    "imp": 33,
+    "broad": 33
+   },
+   {
+    "q": "how to clean a stained concrete floor",
+    "imp": 33,
+    "broad": 33
+   },
+   {
+    "q": "how to clean a plastic bottle",
+    "imp": 30,
+    "broad": 30
+   },
+   {
+    "q": "how to clean a dirty floor",
+    "imp": 30,
+    "broad": 30
+   },
+   {
+    "q": "how to clean a stainless steel pan that burnt",
+    "imp": 28,
+    "broad": 28
+   },
+   {
+    "q": "how to clean a smartphone screen",
+    "imp": 28,
+    "broad": 28
+   },
+   {
+    "q": "how to clean a plastic water bottle",
+    "imp": 27,
+    "broad": 27
+   },
+   {
+    "q": "how to clean a carpeted floor",
+    "imp": 26,
+    "broad": 26
+   },
+   {
+    "q": "how to clean a cluttered room",
+    "imp": 23,
+    "broad": 23
+   },
+   {
+    "q": "how to clean a toothbrush",
+    "imp": 22,
+    "broad": 22
+   },
+   {
+    "q": "how to clean a stainless steel frying pan",
+    "imp": 20,
+    "broad": 20
+   },
+   {
+    "q": "how to clean a burnt stainless steel pan",
+    "imp": 16,
+    "broad": 16
+   },
+   {
+    "q": "how to clean a white wall",
+    "imp": 14,
+    "broad": 14
+   },
+   {
+    "q": "how to clean a plastic bucket",
+    "imp": 10,
+    "broad": 10
+   },
+   {
+    "q": "how to clean a keyboard that is sticky",
+    "imp": 9,
+    "broad": 9
+   },
+   {
+    "q": "how to clean a scorched stainless steel pan",
+    "imp": 9,
+    "broad": 9
+   },
+   {
+    "q": "how to clean a plastic bag",
+    "imp": 9,
+    "broad": 9
+   },
+   {
+    "q": "how to clean a metal spoon",
+    "imp": 8,
+    "broad": 8
+   },
+   {
+    "q": "how to clean a flat screen tv screen",
+    "imp": 6,
+    "broad": 6
+   },
+   {
+    "q": "how to clean a broom",
+    "imp": 5,
+    "broad": 5
+   },
+   {
+    "q": "how to clean a vacuum cleaner",
+    "imp": 5,
+    "broad": 5
+   },
+   {
+    "q": "how to clean a wooden desk",
+    "imp": 5,
+    "broad": 5
+   },
+   {
+    "q": "how to clean a plastic cup",
+    "imp": 3,
+    "broad": 3
+   },
+   {
+    "q": "how to clean a white tiled floor",
+    "imp": 2,
+    "broad": 2
+   }
+  ]
+ },
+ "mattress-for-hip-pain": {
+  "seed": "mattress for hip pain",
+  "related": [
+   {
+    "q": "best mattress for back pain",
+    "imp": 5396,
+    "broad": 6359
+   },
+   {
+    "q": "best mattress for side sleepers",
+    "imp": 4255,
+    "broad": 6408
+   },
+   {
+    "q": "mattress for sale",
+    "imp": 1254,
+    "broad": 1633
+   },
+   {
+    "q": "best mattress for side sleepers 2026",
+    "imp": 1142,
+    "broad": 1142
+   },
+   {
+    "q": "icd 10 code for hip pain",
+    "imp": 641,
+    "broad": 641
+   },
+   {
+    "q": "best mattress for the money 2026",
+    "imp": 622,
+    "broad": 622
+   },
+   {
+    "q": "mattress for side sleepers",
+    "imp": 600,
+    "broad": 7480
+   },
+   {
+    "q": "mattress for back pain",
+    "imp": 597,
+    "broad": 7451
+   },
+   {
+    "q": "best mattress for seniors",
+    "imp": 496,
+    "broad": 520
+   },
+   {
+    "q": "exercises for hip pain",
+    "imp": 481,
+    "broad": 949
+   },
+   {
+    "q": "best mattress for side sleepers with hip pain",
+    "imp": 475,
+    "broad": 475
+   },
+   {
+    "q": "best mattress for lower back pain",
+    "imp": 473,
+    "broad": 473
+   },
+   {
+    "q": "what is the best mattress for back pain",
+    "imp": 464,
+    "broad": 464
+   },
+   {
+    "q": "hip exercises for hip pain",
+    "imp": 439,
+    "broad": 439
+   },
+   {
+    "q": "firm mattress for back pain",
+    "imp": 365,
+    "broad": 444
+   },
+   {
+    "q": "mattress for sale near me",
+    "imp": 341,
+    "broad": 341
+   },
+   {
+    "q": "best mattress for heavy people",
+    "imp": 329,
+    "broad": 329
+   },
+   {
+    "q": "best affordable mattress for seniors",
+    "imp": 314,
+    "broad": 314
+   },
+   {
+    "q": "stretches for hip pain",
+    "imp": 280,
+    "broad": 280
+   },
+   {
+    "q": "best mattress for side sleepers with back pain",
+    "imp": 230,
+    "broad": 230
+   },
+   {
+    "q": "air mattress for hospital bed",
+    "imp": 201,
+    "broad": 201
+   },
+   {
+    "q": "icd 10 for hip pain",
+    "imp": 179,
+    "broad": 179
+   },
+   {
+    "q": "best mattress for back pain 2026",
+    "imp": 172,
+    "broad": 172
+   },
+   {
+    "q": "best mattress for back sleepers",
+    "imp": 169,
+    "broad": 169
+   },
+   {
+    "q": "cooling mattress for hot sleepers",
+    "imp": 151,
+    "broad": 151
+   },
+   {
+    "q": "heavy duty mattress for overweight people",
+    "imp": 69,
+    "broad": 69
+   },
+   {
+    "q": "best mattress for box springs",
+    "imp": 55,
+    "broad": 55
+   },
+   {
+    "q": "mattress for heavy people",
+    "imp": 51,
+    "broad": 380
+   },
+   {
+    "q": "exercise for hip pain",
+    "imp": 49,
+    "broad": 49
+   },
+   {
+    "q": "best budget mattress for seniors 2026",
+    "imp": 42,
+    "broad": 42
+   },
+   {
+    "q": "foldable mattress for floor",
+    "imp": 29,
+    "broad": 29
+   }
+  ]
+ },
+ "pillow-top-mattress": {
+  "seed": "pillow top mattress",
+  "related": [
+   {
+    "q": "top rated mattresses",
+    "imp": 231148,
+    "broad": 445660
+   },
+   {
+    "q": "top rated mattresses at great prices",
+    "imp": 150978,
+    "broad": 150978
+   },
+   {
+    "q": "mattresses",
+    "imp": 113163,
+    "broad": 726338
+   },
+   {
+    "q": "mattress",
+    "imp": 106830,
+    "broad": 1084094
+   },
+   {
+    "q": "find top rated mattresses at great prices",
+    "imp": 33396,
+    "broad": 33396
+   },
+   {
+    "q": "best mattresses 2026",
+    "imp": 33032,
+    "broad": 34665
+   },
+   {
+    "q": "best mattresses",
+    "imp": 19043,
+    "broad": 59570
+   },
+   {
+    "q": "best mattress",
+    "imp": 13398,
+    "broad": 48484
+   },
+   {
+    "q": "top rated mattress",
+    "imp": 13081,
+    "broad": 18277
+   },
+   {
+    "q": "top mattresses",
+    "imp": 11226,
+    "broad": 14867
+   },
+   {
+    "q": "mattress topper",
+    "imp": 6636,
+    "broad": 42640
+   },
+   {
+    "q": "pillow",
+    "imp": 5884,
+    "broad": 320574
+   },
+   {
+    "q": "top-rated mattresses at great prices",
+    "imp": 5243,
+    "broad": 10553
+   },
+   {
+    "q": "top rated mattresses 2026",
+    "imp": 3593,
+    "broad": 3831
+   },
+   {
+    "q": "new mattress",
+    "imp": 3578,
+    "broad": 3675
+   },
+   {
+    "q": "top-rated mattresses",
+    "imp": 2487,
+    "broad": 13113
+   },
+   {
+    "q": "best rated mattresses 2026",
+    "imp": 2462,
+    "broad": 2483
+   },
+   {
+    "q": "top mattresses 2026",
+    "imp": 2322,
+    "broad": 2322
+   },
+   {
+    "q": "best mattress toppers",
+    "imp": 2093,
+    "broad": 3185
+   },
+   {
+    "q": "mattress toppers",
+    "imp": 1986,
+    "broad": 9574
+   },
+   {
+    "q": "best rated mattresses",
+    "imp": 1952,
+    "broad": 5244
+   },
+   {
+    "q": "find top rated mattresses",
+    "imp": 1790,
+    "broad": 38046
+   },
+   {
+    "q": "best mattress topper",
+    "imp": 1660,
+    "broad": 2977
+   },
+   {
+    "q": "sleep better mattress",
+    "imp": 1346,
+    "broad": 1346
+   },
+   {
+    "q": "best mattress 2026",
+    "imp": 1321,
+    "broad": 1388
+   },
+   {
+    "q": "good mattresses",
+    "imp": 1243,
+    "broad": 1364
+   },
+   {
+    "q": "great mattresses",
+    "imp": 1188,
+    "broad": 1188
+   },
+   {
+    "q": "top rated mattresses at great prices 2026",
+    "imp": 1072,
+    "broad": 1072
+   },
+   {
+    "q": "good mattress",
+    "imp": 1032,
+    "broad": 1359
+   },
+   {
+    "q": "mattress brands",
+    "imp": 997,
+    "broad": 2717
+   },
+   {
+    "q": "rated mattresses",
+    "imp": 963,
+    "broad": 452923
+   },
+   {
+    "q": "search for top rated mattresses",
+    "imp": 925,
+    "broad": 951
+   },
+   {
+    "q": "best mattress toppers 2026",
+    "imp": 839,
+    "broad": 839
+   },
+   {
+    "q": "what is the best mattress",
+    "imp": 660,
+    "broad": 1562
+   },
+   {
+    "q": "top mattress brands",
+    "imp": 583,
+    "broad": 583
+   },
+   {
+    "q": "top rated mattresses at great price",
+    "imp": 575,
+    "broad": 575
+   },
+   {
+    "q": "top rated mattresses at great prices bing",
+    "imp": 561,
+    "broad": 561
+   },
+   {
+    "q": "better mattress",
+    "imp": 561,
+    "broad": 1907
+   },
+   {
+    "q": "best rated mattress",
+    "imp": 515,
+    "broad": 515
+   },
+   {
+    "q": "best beds",
+    "imp": 481,
+    "broad": 619
+   },
+   {
+    "q": "too rated mattresses",
+    "imp": 348,
+    "broad": 348
+   },
+   {
+    "q": "bed topper",
+    "imp": 338,
+    "broad": 470
+   },
+   {
+    "q": "pillow top mattress topper",
+    "imp": 333,
+    "broad": 333
+   },
+   {
+    "q": "best sleep mattress",
+    "imp": 327,
+    "broad": 327
+   },
+   {
+    "q": "what is the top rated mattress",
+    "imp": 293,
+    "broad": 293
+   },
+   {
+    "q": "top-rated mattresses at great prices near me",
+    "imp": 287,
+    "broad": 287
+   },
+   {
+    "q": "bed toppers",
+    "imp": 223,
+    "broad": 505
+   },
+   {
+    "q": "most comfortable mattress 2026",
+    "imp": 209,
+    "broad": 209
+   },
+   {
+    "q": "amazon mattress topper",
+    "imp": 206,
+    "broad": 206
+   },
+   {
+    "q": "find top rated mattress",
+    "imp": 199,
+    "broad": 614
+   },
+   {
+    "q": "to rated mattresses",
+    "imp": 194,
+    "broad": 194
+   },
+   {
+    "q": "best mattress toppers consumer reports",
+    "imp": 181,
+    "broad": 181
+   },
+   {
+    "q": "what is the best mattress to buy",
+    "imp": 177,
+    "broad": 177
+   },
+   {
+    "q": "best mattress topper 2026",
+    "imp": 150,
+    "broad": 150
+   },
+   {
+    "q": "top rated mattresses.",
+    "imp": 140,
+    "broad": 140
+   },
+   {
+    "q": "best mattress under 50",
+    "imp": 129,
+    "broad": 129
+   },
+   {
+    "q": "top mattress deals",
+    "imp": 92,
+    "broad": 126
+   },
+   {
+    "q": "best mattresses consumer reports",
+    "imp": 85,
+    "broad": 211
+   },
+   {
+    "q": "best mattress to buy",
+    "imp": 84,
+    "broad": 261
+   },
+   {
+    "q": "pillow top",
+    "imp": 74,
+    "broad": 1064
+   },
+   {
+    "q": "best bed toppers for mattress",
+    "imp": 72,
+    "broad": 72
+   },
+   {
+    "q": "mattress topper reviews",
+    "imp": 67,
+    "broad": 3015
+   },
+   {
+    "q": "mattress top",
+    "imp": 62,
+    "broad": 359
+   },
+   {
+    "q": "top rated mattresses at great pr",
+    "imp": 50,
+    "broad": 50
+   },
+   {
+    "q": "top mattress deals black friday 2025",
+    "imp": 34,
+    "broad": 34
+   },
+   {
+    "q": "find top-rated mattresses",
+    "imp": 31,
+    "broad": 5054
+   },
+   {
+    "q": "pillow top queen",
+    "imp": 7,
+    "broad": 7
+   }
+  ]
+ },
+ "soft-vs-firm-mattress": {
+  "seed": "soft vs firm mattress",
+  "related": [
+   {
+    "q": "top rated mattresses",
+    "imp": 231148,
+    "broad": 445660
+   },
+   {
+    "q": "mattress deals",
+    "imp": 171740,
+    "broad": 187779
+   },
+   {
+    "q": "mattresses",
+    "imp": 113163,
+    "broad": 726338
+   },
+   {
+    "q": "mattress firm",
+    "imp": 110681,
+    "broad": 140074
+   },
+   {
+    "q": "mattress",
+    "imp": 106830,
+    "broad": 1084094
+   },
+   {
+    "q": "mattress stores near me",
+    "imp": 24331,
+    "broad": 26228
+   },
+   {
+    "q": "top rated mattress",
+    "imp": 13081,
+    "broad": 18277
+   },
+   {
+    "q": "dormeo mattress topper",
+    "imp": 7242,
+    "broad": 8134
+   },
+   {
+    "q": "mattress firm near me",
+    "imp": 6846,
+    "broad": 7034
+   },
+   {
+    "q": "mattress firm black friday 2026",
+    "imp": 6624,
+    "broad": 6646
+   },
+   {
+    "q": "mattresses for sale",
+    "imp": 6107,
+    "broad": 7460
+   },
+   {
+    "q": "mattress prices",
+    "imp": 5417,
+    "broad": 7589
+   },
+   {
+    "q": "mattress black friday deals 2026",
+    "imp": 4014,
+    "broad": 4014
+   },
+   {
+    "q": "mattress firm black friday sale 2026",
+    "imp": 2471,
+    "broad": 2471
+   },
+   {
+    "q": "mattress sales black friday 2026",
+    "imp": 2386,
+    "broad": 2386
+   },
+   {
+    "q": "mattress firm website",
+    "imp": 2323,
+    "broad": 2323
+   },
+   {
+    "q": "best rated mattresses",
+    "imp": 1952,
+    "broad": 5244
+   },
+   {
+    "q": "mattressfirm",
+    "imp": 1760,
+    "broad": 1760
+   },
+   {
+    "q": "sleep mattress",
+    "imp": 1515,
+    "broad": 3347
+   },
+   {
+    "q": "dormeo",
+    "imp": 1251,
+    "broad": 12072
+   },
+   {
+    "q": "tempur pedic black friday 2026",
+    "imp": 1235,
+    "broad": 1235
+   },
+   {
+    "q": "mattress deals black friday",
+    "imp": 1217,
+    "broad": 1346
+   },
+   {
+    "q": "mattress firm credit card synchrony",
+    "imp": 966,
+    "broad": 966
+   },
+   {
+    "q": "mattressfirm.com",
+    "imp": 933,
+    "broad": 954
+   },
+   {
+    "q": "best firm mattress",
+    "imp": 896,
+    "broad": 1453
+   },
+   {
+    "q": "firm mattress topper",
+    "imp": 845,
+    "broad": 1091
+   },
+   {
+    "q": "dormeo.com",
+    "imp": 836,
+    "broad": 1554
+   },
+   {
+    "q": "queen mattresses black friday 2026",
+    "imp": 795,
+    "broad": 795
+   },
+   {
+    "q": "dormeo.com mattress topper",
+    "imp": 718,
+    "broad": 718
+   },
+   {
+    "q": "mattress firm locations",
+    "imp": 555,
+    "broad": 918
+   },
+   {
+    "q": "matress firm",
+    "imp": 536,
+    "broad": 536
+   },
+   {
+    "q": "mattress firm official site",
+    "imp": 483,
+    "broad": 483
+   },
+   {
+    "q": "dormeo topper",
+    "imp": 468,
+    "broad": 2008
+   },
+   {
+    "q": "extra firm mattress",
+    "imp": 454,
+    "broad": 573
+   },
+   {
+    "q": "where to buy mattresses black friday 2026",
+    "imp": 434,
+    "broad": 434
+   },
+   {
+    "q": "best firm mattress 2026",
+    "imp": 407,
+    "broad": 407
+   },
+   {
+    "q": "mattress firm official website",
+    "imp": 383,
+    "broad": 383
+   },
+   {
+    "q": "firm mattress for back pain",
+    "imp": 365,
+    "broad": 444
+   },
+   {
+    "q": "soft vs hard skills",
+    "imp": 350,
+    "broad": 350
+   },
+   {
+    "q": "firm mattresses",
+    "imp": 298,
+    "broad": 431
+   },
+   {
+    "q": "shop mattresses",
+    "imp": 233,
+    "broad": 233
+   },
+   {
+    "q": "dormeo mattress",
+    "imp": 231,
+    "broad": 8790
+   },
+   {
+    "q": "mattress firm online shopping",
+    "imp": 197,
+    "broad": 197
+   },
+   {
+    "q": "mattress firm.com",
+    "imp": 177,
+    "broad": 177
+   },
+   {
+    "q": "www.mattressfirm.com",
+    "imp": 160,
+    "broad": 160
+   },
+   {
+    "q": "medium firm mattress",
+    "imp": 157,
+    "broad": 157
+   },
+   {
+    "q": "mattress firm mattress sale",
+    "imp": 140,
+    "broad": 140
+   },
+   {
+    "q": "extra firm mattress topper",
+    "imp": 119,
+    "broad": 119
+   },
+   {
+    "q": "firm mattress topper for back pain",
+    "imp": 103,
+    "broad": 103
+   },
+   {
+    "q": "hard mattress",
+    "imp": 100,
+    "broad": 100
+   },
+   {
+    "q": "dormio",
+    "imp": 50,
+    "broad": 81
+   },
+   {
+    "q": "dorme",
+    "imp": 50,
+    "broad": 50
+   },
+   {
+    "q": "dormo",
+    "imp": 28,
+    "broad": 28
+   }
+  ]
+ },
+ "what-is-a-hybrid-mattress": {
+  "seed": "what is a hybrid mattress",
+  "related": [
+   {
+    "q": "hybrid",
+    "imp": 7814,
+    "broad": 434761
+   },
+   {
+    "q": "what is a hybrid car",
+    "imp": 3836,
+    "broad": 3987
+   },
+   {
+    "q": "hybrid meaning",
+    "imp": 2402,
+    "broad": 2744
+   },
+   {
+    "q": "what does hybrid mean",
+    "imp": 952,
+    "broad": 1485
+   },
+   {
+    "q": "how does a hybrid car work",
+    "imp": 751,
+    "broad": 751
+   },
+   {
+    "q": "what is a hybrid vehicle",
+    "imp": 743,
+    "broad": 743
+   },
+   {
+    "q": "hybrid definition",
+    "imp": 676,
+    "broad": 742
+   },
+   {
+    "q": "how do hybrid cars work",
+    "imp": 571,
+    "broad": 571
+   },
+   {
+    "q": "hybrid car",
+    "imp": 540,
+    "broad": 6711
+   },
+   {
+    "q": "turbid meaning",
+    "imp": 509,
+    "broad": 509
+   },
+   {
+    "q": "hybrids",
+    "imp": 423,
+    "broad": 9815
+   },
+   {
+    "q": "hybrid car pros and cons",
+    "imp": 339,
+    "broad": 339
+   },
+   {
+    "q": "hybrid cars meaning",
+    "imp": 334,
+    "broad": 334
+   },
+   {
+    "q": "hybrid cars pros and cons",
+    "imp": 310,
+    "broad": 324
+   },
+   {
+    "q": "hybrid mattress meaning",
+    "imp": 300,
+    "broad": 300
+   },
+   {
+    "q": "what is hybrid",
+    "imp": 287,
+    "broad": 1598
+   },
+   {
+    "q": "how does a hybrid vehicle work",
+    "imp": 285,
+    "broad": 285
+   },
+   {
+    "q": "what does hybrid mean in a car",
+    "imp": 265,
+    "broad": 265
+   },
+   {
+    "q": "what is a hybrid job",
+    "imp": 254,
+    "broad": 254
+   },
+   {
+    "q": "what is hybrid car",
+    "imp": 253,
+    "broad": 253
+   },
+   {
+    "q": "define hybrid",
+    "imp": 222,
+    "broad": 222
+   },
+   {
+    "q": "what is a hybrid bike",
+    "imp": 217,
+    "broad": 217
+   },
+   {
+    "q": "hybrid car meaning",
+    "imp": 214,
+    "broad": 214
+   },
+   {
+    "q": "are hybrid cars worth it",
+    "imp": 210,
+    "broad": 210
+   },
+   {
+    "q": "hybrid vehicle benefits",
+    "imp": 162,
+    "broad": 494
+   },
+   {
+    "q": "what are hybrid cars",
+    "imp": 134,
+    "broad": 134
+   },
+   {
+    "q": "hybrid mattresses pros and cons",
+    "imp": 131,
+    "broad": 131
+   },
+   {
+    "q": "what is a hybrid attack",
+    "imp": 130,
+    "broad": 130
+   },
+   {
+    "q": "what is a hybrid mattress definition",
+    "imp": 123,
+    "broad": 123
+   },
+   {
+    "q": "hybrid electric vehicle",
+    "imp": 115,
+    "broad": 115
+   },
+   {
+    "q": "hybrid engine",
+    "imp": 68,
+    "broad": 115
+   },
+   {
+    "q": "hybrid means",
+    "imp": 67,
+    "broad": 67
+   },
+   {
+    "q": "meaning of hybrid",
+    "imp": 64,
+    "broad": 64
+   },
+   {
+    "q": "hybride",
+    "imp": 61,
+    "broad": 133
+   },
+   {
+    "q": "exclusive hybrid vehicle benefits",
+    "imp": 43,
+    "broad": 43
+   },
+   {
+    "q": "amazing hybrid vehicle benefits",
+    "imp": 33,
+    "broad": 33
+   },
+   {
+    "q": "viral hybrid vehicle benefits",
+    "imp": 30,
+    "broad": 30
+   },
+   {
+    "q": "what is hybrid vehicle benefits",
+    "imp": 27,
+    "broad": 27
+   },
+   {
+    "q": "hybrid car advantages",
+    "imp": 5,
+    "broad": 5
+   }
+  ]
+ },
+ "when-to-buy-a-mattress": {
+  "seed": "best time to buy a mattress",
+  "related": [
+   {
+    "q": "when is the best time to buy a car",
+    "imp": 981,
+    "broad": 981
+   },
+   {
+    "q": "best time to buy a car",
+    "imp": 950,
+    "broad": 950
+   },
+   {
+    "q": "when is the best time to buy a tv",
+    "imp": 789,
+    "broad": 789
+   },
+   {
+    "q": "best time to buy airline tickets",
+    "imp": 666,
+    "broad": 666
+   },
+   {
+    "q": "when is the best time to buy airline tickets",
+    "imp": 542,
+    "broad": 542
+   },
+   {
+    "q": "when is the best time to buy a new car",
+    "imp": 345,
+    "broad": 345
+   },
+   {
+    "q": "best time to buy flights",
+    "imp": 328,
+    "broad": 328
+   },
+   {
+    "q": "best time to buy plane tickets",
+    "imp": 213,
+    "broad": 213
+   },
+   {
+    "q": "best time to buy a tv",
+    "imp": 196,
+    "broad": 196
+   },
+   {
+    "q": "when is the best time to buy a mattress",
+    "imp": 121,
+    "broad": 121
+   },
+   {
+    "q": "when is the best time to buy a used car",
+    "imp": 95,
+    "broad": 95
+   },
+   {
+    "q": "best time to buy appliances",
+    "imp": 89,
+    "broad": 160
+   },
+   {
+    "q": "when is the best time to buy a laptop",
+    "imp": 77,
+    "broad": 77
+   },
+   {
+    "q": "when is the best time to buy appliances",
+    "imp": 71,
+    "broad": 71
+   },
+   {
+    "q": "when is the best time to buy a house",
+    "imp": 60,
+    "broad": 60
+   },
+   {
+    "q": "best time to buy a house",
+    "imp": 60,
+    "broad": 60
+   },
+   {
+    "q": "when is the best time to buy furniture",
+    "imp": 48,
+    "broad": 48
+   },
+   {
+    "q": "best time to buy a laptop",
+    "imp": 44,
+    "broad": 44
+   },
+   {
+    "q": "best time to buy furniture during the year",
+    "imp": 41,
+    "broad": 41
+   },
+   {
+    "q": "best time to buy tv",
+    "imp": 38,
+    "broad": 38
+   },
+   {
+    "q": "when is the best time to buy a refrigerator",
+    "imp": 22,
+    "broad": 22
+   }
+  ]
+ },
+ "twin-vs-twin-xl": {
+  "seed": "twin vs twin xl",
+  "related": [
+   {
+    "q": "twin xl mattress",
+    "imp": 1658,
+    "broad": 2458
+   },
+   {
+    "q": "twin xl bed frame",
+    "imp": 815,
+    "broad": 815
+   },
+   {
+    "q": "twin xl size",
+    "imp": 650,
+    "broad": 650
+   },
+   {
+    "q": "twin xl sheets",
+    "imp": 649,
+    "broad": 671
+   },
+   {
+    "q": "twin xl dimensions",
+    "imp": 521,
+    "broad": 521
+   },
+   {
+    "q": "twin xl mattress size",
+    "imp": 500,
+    "broad": 500
+   },
+   {
+    "q": "twin xl",
+    "imp": 352,
+    "broad": 6992
+   },
+   {
+    "q": "twin vs full bed size",
+    "imp": 348,
+    "broad": 348
+   },
+   {
+    "q": "mattress topper twin xl",
+    "imp": 318,
+    "broad": 318
+   },
+   {
+    "q": "twin xl bed",
+    "imp": 255,
+    "broad": 1116
+   },
+   {
+    "q": "xl twin mattress",
+    "imp": 253,
+    "broad": 253
+   },
+   {
+    "q": "twin xl mattress dimensions",
+    "imp": 239,
+    "broad": 239
+   },
+   {
+    "q": "twin xl comforter",
+    "imp": 176,
+    "broad": 176
+   },
+   {
+    "q": "difference between twin and twin xl",
+    "imp": 114,
+    "broad": 114
+   },
+   {
+    "q": "twin xl vs twin",
+    "imp": 18,
+    "broad": 18
+   }
+  ]
+ }
+}

@@ -1,0 +1,822 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "What Is a Hybrid Mattress?",
+    "url": "/what-is-a-hybrid-mattress/"
+  },
+  {
+    "title": "Mattress in a Box",
+    "url": "/mattress-in-a-box/"
+  },
+  {
+    "title": "How to Fix a Sagging Mattress",
+    "url": "/how-to-fix-a-sagging-mattress/"
+  },
+  {
+    "title": "California King vs King",
+    "url": "/california-king-vs-king/"
+  },
+  {
+    "title": "How Long Does a Mattress Last?",
+    "url": "/how-long-does-a-mattress-last/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Do You Need a Box Spring? (2026): What Your Mattress Needs";
+const description =
+  "Most foam and hybrid mattresses do not need a box spring: any solid or slatted base with gaps under about 3 inches works. Traditional innersprings may need one.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Do You Need a Box Spring?",
+          item: "https://www.topratedmattresses.org/do-you-need-a-box-spring/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "Can you put a memory foam mattress on a box spring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can if the box spring is in good condition and the warranty allows it, but most brands recommend a rigid foundation or platform instead. A bunkie board on top of the box spring is a simple way to add a firm surface. An old, sagging box spring should not be used."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you need a box spring with a platform bed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A platform bed has a built-in solid or slatted deck, so the mattress goes directly on top. Adding a box spring would make the bed taller without improving support."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can I use instead of a box spring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A platform bed, a slatted frame with close slats, a foundation, a bunkie board on slats, or an adjustable base. Any of these gives a modern mattress the flat, firm support it needs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a foundation the same as a box spring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not quite. A foundation has a rigid deck with no springs, while a true box spring has coils inside. They look similar and are the same height, which is why the names get mixed up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a hybrid mattress need a box spring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. A hybrid already has a coil layer, so it does best on a firm platform or foundation. Check your brand's instructions, since a few allow a box spring in good condition."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a box spring last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Roughly as long as a mattress, which is about 7 to 10 years, though it depends on quality and use. Many people replace the base along with the mattress so both start fresh, and every bed on our <a href=\"/top-rated-mattresses/\">top-rated list</a> pairs well with a new foundation or platform."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my box spring sold in two pieces?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "King and California king bases are usually split into two halves so they fit through doors and up stairs. Once side by side on the frame, they support the mattress just like a single piece."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "do you need a box spring",
+      "box spring vs foundation",
+      "box spring for memory foam mattress",
+      "platform bed vs box spring",
+      "mattress foundation",
+      "bunkie board"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Top Rated Mattresses",
+    link: "/top-rated-mattresses/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Explainer
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Do You Need a Box Spring? <span class="text-[#38BDF8]">Usually Not</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Most modern mattresses do not need a box spring at all. What they need is firm, even support underneath, and a platform bed, slatted frame or foundation usually does that better.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#quick-answer"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Quick Answer
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#quick-answer" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Quick Answer</a>
+          <a href="#what-is" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Box Spring vs Foundation</a>
+          <a href="#by-mattress" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Which Mattresses Need One</a>
+          <a href="#base-options" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Your Base Options</a>
+          <a href="#warranty" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Warranty Requirements</a>
+          <a href="#when-yes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. When a Box Spring Makes Sense</a>
+          <a href="#height-size" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Height, Size and Moving</a>
+          <a href="#check-base" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Is Your Old Base Still Good?</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          You probably do not need a box spring. Memory foam, latex and most hybrid mattresses, including nearly every bed-in-a-box, are designed for a solid or slatted base with slats no more than about 3 inches apart, and a springy box spring can actually let them sag. A traditional innerspring mattress is the main exception, because many are built to pair with one. Before you buy any base, check what your mattress warranty requires, since the wrong support can void it. Every pick on our <a href="/top-rated-mattresses/">top rated mattresses list</a> works on a platform bed or a sturdy slatted frame.
+        </p>
+
+        <TopPick />
+
+        <div id="quick-answer" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Quick Answer: Most Modern Mattresses Do Not Need One
+          </h2>
+
+          <p>
+            If you are buying a foam or hybrid mattress, skip the box spring. These beds need a flat, rigid surface, and a platform bed, slatted frame or modern foundation gives them that. A true box spring, which has its own springs inside, adds give that a foam mattress was not designed for.
+          </p>
+
+          <p>
+            A box spring still has a place under traditional innerspring mattresses, especially older or two-sided ones, and under some bed frames that only have side rails. The rule is simple: match the base to what the mattress maker specifies.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Your mattress</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Needs a box spring?</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best base</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                    <td class="px-4 py-4 text-gray-700">Platform bed, slatted frame (gaps under about 3 inches) or foundation</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Usually no</td>
+                    <td class="px-4 py-4 text-gray-700">Platform bed, slatted frame or foundation</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                    <td class="px-4 py-4 text-gray-700">Platform bed or slatted frame with good airflow</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mattress in a box</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                    <td class="px-4 py-4 text-gray-700">Any firm, flat base; check the brand's slat spacing</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Traditional innerspring</td>
+                    <td class="px-4 py-4 text-gray-700">Often yes</td>
+                    <td class="px-4 py-4 text-gray-700">Matching box spring or foundation, per the warranty</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Any mattress on an adjustable base</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                    <td class="px-4 py-4 text-gray-700">The adjustable base replaces the box spring</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The 3 inch slat gap comes up again and again in warranties for a reason. Wider gaps let foam push down between the slats, which creates dips over time. If your frame's slats are farther apart, you can add a few slats or lay a bunkie board across them.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Bottom line</p>
+            <p class="text-xl font-bold text-white mb-3">Support matters, springs do not</p>
+            <p class="text-gray-300 leading-relaxed m-0">A foam or hybrid mattress already has its support system built in. What it needs underneath is something flat and firm that will not flex. A box spring is optional at best, and an old, sagging one can make a new mattress feel worn out within months.</p>
+          </div>
+
+          <p>
+            Read the rest of this guide if you are unsure whether you have a box spring or a foundation, if you are keeping an old base, or if you need to raise the bed's height. If you are still choosing the mattress itself, start with our <a href="/top-rated-mattresses/">top-rated picks for 2026</a>.
+          </p>
+        </div>
+
+        <div id="what-is" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. Box Spring vs Foundation: What Is the Difference?
+          </h2>
+
+          <p>
+            A box spring is a wooden frame with metal springs or coils inside, covered in fabric. A foundation looks almost the same from the outside but has a rigid wooden or metal deck with no springs. Many products sold as box springs today are really foundations.
+          </p>
+
+          <p>
+            Box springs were invented to work with innerspring mattresses. The coils in the box spring absorbed some of the shock and wear on the mattress coils above, and raised the bed to a comfortable height. For decades, a mattress and box spring were sold as a matched set.
+          </p>
+
+          <p>
+            Modern foam and hybrid mattresses changed that. They are thicker, heavier and built with their own support core, either dense base foam or a layer of individually wrapped coils. Put one on a bouncy surface and the support core cannot do its job evenly. That is why most brands now recommend a foundation or platform instead.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feature</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Box spring</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Foundation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Inside</td>
+                    <td class="px-4 py-4 text-gray-700">Metal springs or coils in a wood frame</td>
+                    <td class="px-4 py-4 text-gray-700">Solid deck or closely spaced wood slats</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Feel</td>
+                    <td class="px-4 py-4 text-gray-700">Slight give and bounce</td>
+                    <td class="px-4 py-4 text-gray-700">Rigid and flat</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Best for</td>
+                    <td class="px-4 py-4 text-gray-700">Traditional innerspring mattresses</td>
+                    <td class="px-4 py-4 text-gray-700">Foam, hybrid and latex mattresses</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Typical height</td>
+                    <td class="px-4 py-4 text-gray-700">About 9 inches (low-profile about 5)</td>
+                    <td class="px-4 py-4 text-gray-700">About 9 inches (low-profile about 5)</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sold as</td>
+                    <td class="px-4 py-4 text-gray-700">Often a set with an innerspring</td>
+                    <td class="px-4 py-4 text-gray-700">Often sold alongside online mattresses</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How to tell which one you have</h3>
+
+          <p>
+            Press firmly on the top with your palm. If it springs back and you can feel coils, it is a box spring. If it feels hard and flat, it is a foundation. You can also unzip or lift the thin dust cover on the underside and look: springs are obvious, while a foundation shows wooden slats or a solid board.
+          </p>
+
+          <p>
+            The name on the label is not reliable. Retailers often use "box spring" for any fabric-covered base, so go by what is inside, not what the receipt says.
+          </p>
+        </div>
+
+        <div id="by-mattress" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Which Mattresses Need a Box Spring?
+          </h2>
+
+          <p>
+            Only traditional innerspring mattresses commonly call for a box spring, and even many of them work on a foundation. Memory foam, latex, hybrid and boxed mattresses do not need one.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Memory foam</h3>
+
+          <p>
+            Memory foam needs even, rigid support. On a box spring, the springs below can let the foam dip under your hips and shoulders, which works against the alignment you bought it for. Use a platform bed, a solid foundation or slats spaced about 3 inches apart or less.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Hybrid</h3>
+
+          <p>
+            A hybrid has a layer of wrapped coils under foam or latex comfort layers, so it already has springs. Adding a box spring stacks another layer of give underneath, which most brands do not recommend. Our guide on <a href="/what-is-a-hybrid-mattress/">what a hybrid mattress is</a> explains how that coil layer works and why it wants a firm base.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Latex</h3>
+
+          <p>
+            Latex is heavy and dense. It does best on a slatted base or a platform with ventilation, because airflow helps it stay cool and dry. Weak or widely spaced slats can bow under its weight.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Mattress in a box</h3>
+
+          <p>
+            Nearly all boxed mattresses are foam or hybrids, and they are designed to go straight onto a platform, foundation or even a sturdy slatted frame. Our guide to <a href="/mattress-in-a-box/">buying a mattress in a box</a> covers setup, including what base each type typically calls for.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Traditional innerspring</h3>
+
+          <p>
+            Many traditional innerspring mattresses, particularly two-sided models and those from showroom brands, are engineered to pair with a matching box spring. Some warranties require the matching base. If you buy an innerspring, ask the retailer directly and get the answer in writing.
+          </p>
+
+          <p>
+            If you are still choosing between materials, our <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid comparison</a> goes deeper on how each feels and what each needs underneath. Whichever you pick, the base matters as much as the mattress for how long it holds its shape.
+          </p>
+        </div>
+
+        <div id="base-options" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Your Base Options Instead of a Box Spring
+          </h2>
+
+          <p>
+            A platform bed is the simplest replacement for a box spring and works with almost every modern mattress. A slatted metal or wood frame, a foundation, a bunkie board or an adjustable base are the other common choices.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Base</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How it works</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Good to know</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Platform bed</td>
+                    <td class="px-4 py-4 text-gray-700">Built-in solid deck or close slats; mattress sits directly on top</td>
+                    <td class="px-4 py-4 text-gray-700">No extra base needed; look for a center support rail on queen and larger</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Slatted frame</td>
+                    <td class="px-4 py-4 text-gray-700">Wood or metal slats across side rails</td>
+                    <td class="px-4 py-4 text-gray-700">Slats should be about 3 inches apart or less and not bow</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Foundation</td>
+                    <td class="px-4 py-4 text-gray-700">Rigid, fabric-covered base on a standard metal frame</td>
+                    <td class="px-4 py-4 text-gray-700">Same look and height as a box spring, without the springs</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bunkie board</td>
+                    <td class="px-4 py-4 text-gray-700">Thin (about 1 to 3 inches) solid board laid on slats</td>
+                    <td class="px-4 py-4 text-gray-700">Fixes wide slat gaps; adds little height</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Adjustable base</td>
+                    <td class="px-4 py-4 text-gray-700">Motorized base that raises head and feet</td>
+                    <td class="px-4 py-4 text-gray-700">Works with most foam and many hybrids; check compatibility</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Floor</td>
+                    <td class="px-4 py-4 text-gray-700">Mattress directly on the floor</td>
+                    <td class="px-4 py-4 text-gray-700">Fine short term; poor airflow can trap moisture and may void some warranties</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A platform bed is the cleanest option. It looks finished, needs no extra pieces and gives foam the flat support it is built for. For queen and larger sizes, make sure the frame has a center rail with legs that reach the floor, because a long span of slats without center support can sag.
+          </p>
+
+          <p>
+            If you already own a metal frame with only side rails, a foundation is the easy fix. It sits where a box spring would, at the same height, and gives you a rigid surface.
+          </p>
+
+          <p>
+            Bunkie boards are useful if your frame's slats are too far apart. They are thin, so they will not raise the bed much, and they turn a gappy slat system into a solid deck.
+          </p>
+
+          <p>
+            Adjustable bases have become popular, and they replace both the frame and the box spring. Most foam mattresses and many hybrids are flexible enough to bend with them, while traditional innersprings usually are not. Check the mattress brand's compatibility notes before you buy, and remember that an adjustable base will add meaningfully to your budget, as our <a href="/how-much-does-a-mattress-cost/">mattress cost guide</a> points out.
+          </p>
+        </div>
+
+        <div id="warranty" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Check Your Warranty Before You Choose a Base
+          </h2>
+
+          <p>
+            Your warranty is the first thing to check, because the wrong base can void it. Most mattress warranties spell out what support is acceptable, and many exclude damage caused by an improper foundation.
+          </p>
+
+          <p>
+            Common requirements include a solid or slatted base, slats no more than a set distance apart (often around 3 inches), a center support for queen and larger sizes, and a base that is not sagging or broken. Some brands say a box spring is fine if it is in good condition; others say only a foundation or platform.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Why manufacturers care</h3>
+
+          <p>
+            A mattress can only hold its shape if what is underneath stays flat. If a box spring sags or slats bow, the mattress follows it down, and over time that dip can become permanent. When you file a sagging claim, many brands will ask what base you used and may ask for photos of it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What to look for in the fine print</h3>
+
+          <p>
+            Search the warranty or care page for words like foundation, support, slats and frame. Note any maximum slat gap, whether a center rail is required, and whether the floor or a box spring is acceptable. Save a copy with your receipt.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Quick tip</p>
+            <p class="text-xl font-bold text-white mb-3">Photograph your setup</p>
+            <p class="text-gray-300 leading-relaxed m-0">When your new mattress arrives, take a quick photo of the base and the slats before you put it on. If you ever need to make a warranty claim, that photo shows you followed the support requirements from day one.</p>
+          </div>
+
+          <p>
+            This applies to every bed, from budget foam to premium hybrids. The brands on our <a href="/top-rated-mattresses/">list of top rated mattresses</a> all publish their support requirements, and reading them before you shop for a frame can save you from buying something twice.
+          </p>
+
+          <p>
+            If you already own a base you want to reuse, check it against the requirements now rather than after a problem shows up. The next sections cover when a box spring is the right call and how to inspect an older one.
+          </p>
+        </div>
+
+        <div id="when-yes" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. When a Box Spring Still Makes Sense
+          </h2>
+
+          <p>
+            A box spring makes sense when your mattress maker recommends one, when your frame was designed to hold one, or when you want to raise a low bed. Outside of those cases, a foundation does the same job with better support.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Your mattress calls for it</h3>
+
+          <p>
+            Some traditional innerspring mattresses are designed and warrantied as a set with a box spring. Using the matched base keeps the feel the maker intended and keeps your coverage intact. This is most common with mattresses bought in showrooms.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Your frame has no slats</h3>
+
+          <p>
+            Many traditional metal bed frames and some headboard-and-footboard sets have only side rails and a center bar. They expect a box spring or foundation to bridge the gap. Here you need something on top of the frame; a foundation is usually the better choice for foam and hybrids, while a box spring suits innersprings.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">You want more height</h3>
+
+          <p>
+            Modern mattresses are often 10 to 14 inches thick, but some people still prefer a taller bed that is easier to get in and out of. A standard 9 inch foundation or box spring adds height; a low-profile 5 inch version adds less. Easy entry can matter for older sleepers and anyone with joint or back pain, and our <a href="/best-mattress-for-back-pain/">guide to mattresses for back pain</a> also covers how edge support affects getting up.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">You already own a good one</h3>
+
+          <p>
+            If you have a box spring that is solid, flat and in good repair, and your new mattress's warranty allows it, there is no need to throw it out. Lay a bunkie board on top if you want to make sure foam gets a rigid surface.
+          </p>
+
+          <p>
+            What does not make sense is buying a new box spring just because it is how beds used to be sold. For most people shopping today, that money is better spent on the mattress itself or on a good protector. If you are deciding between models now, our <a href="/top-rated-mattresses/">top rated mattresses</a> are all designed to work without one.
+          </p>
+        </div>
+
+        <div id="height-size" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Height, Sizes and Getting It Into the Room
+          </h2>
+
+          <p>
+            Box springs and foundations come in two common heights and in the same sizes as mattresses. They must match your mattress size exactly, and larger sizes usually come in two pieces so they fit through doors and up stairs.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">By the numbers</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">~3 in</p>
+                <p class="text-gray-400 text-xs mt-1">Maximum slat gap many warranties allow</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">9 in</p>
+                <p class="text-gray-400 text-xs mt-1">Standard box spring height</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">5 in</p>
+                <p class="text-gray-400 text-xs mt-1">Low-profile height</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">2 pieces</p>
+                <p class="text-gray-400 text-xs mt-1">Typical king box spring (split)</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Choosing a height</h3>
+
+          <p>
+            Total bed height is the frame, plus the base, plus the mattress. A comfortable height for most adults puts the top of the mattress near the back of the knee when standing beside the bed. If your new mattress is much thicker than your old one, a low-profile foundation may keep the height about the same and keep sheets easy to fit.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Matching the size</h3>
+
+          <p>
+            A base should match the mattress dimensions exactly. A queen base will not support a king, and king and California king bases are different shapes: a king is 76 by 80 inches and a California king is 72 by 84. Our <a href="/mattress-sizes/">mattress size chart</a> lists every standard dimension. Our comparison of <a href="/california-king-vs-king/">California king vs king</a> explains why their accessories are not interchangeable.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Split bases for big beds</h3>
+
+          <p>
+            King and California king box springs and foundations are usually sold as two halves, often called a split. A one-piece king base is about 6 feet wide and stiff, and it often cannot turn up a staircase or through a bedroom door. Two halves are easier to move and work just as well once they sit side by side on the frame.
+          </p>
+
+          <p>
+            Before you buy, measure doorways, hallways and any tight turns on the stairs. A boxed mattress arrives compressed and is easy to carry in, but a base does not shrink. Some foundations ship flat and assemble in the room, which solves the problem neatly.
+          </p>
+        </div>
+
+        <div id="check-base" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Is Your Old Box Spring Still Good?
+          </h2>
+
+          <p>
+            An old box spring is still usable if it is flat, quiet and solid. If it sags, creaks, has broken slats or springs, or is older than the mattress it held, replace it rather than putting a new mattress on top.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">A quick inspection</h3>
+
+          <p>
+            Take the mattress off and look across the top of the box spring at eye level. You want a flat surface with no dips. Press along the middle and the edges: any spot that gives more than the rest is a weak point. Listen for squeaks, and check the underside for cracked wood or loose staples.
+          </p>
+
+          <p>
+            Next, lay a long straightedge, such as a level or a broom handle, across the surface in a few directions. A visible gap under the middle means the base has started to sag, and a new mattress will follow it down.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">When the base is the real problem</h3>
+
+          <p>
+            Sometimes a mattress that seems worn out is actually sitting on a worn base. If your bed dips in the middle, test it on the floor for a night or two. If it feels noticeably flatter and firmer there, the base is to blame. Our guide to <a href="/how-to-fix-a-sagging-mattress/">fixing a sagging mattress</a> walks through this and other fixes worth trying before you replace the mattress.
+          </p>
+
+          <p>
+            A worn base also shortens the life of the mattress on top of it. Most mattresses last about 7 to 10 years, and our guide to <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a> covers why poor support is one of the fastest ways to cut that short.
+          </p>
+
+          <p>
+            If you do need a new base, a platform bed or a slatted foundation is the simplest long-term choice. Side sleepers who want a plush feel should get softness from the mattress itself, not a bouncy base underneath, as our <a href="/best-mattress-for-side-sleepers/">side sleeper guide</a> explains.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Putting a new foam mattress on an old box spring</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A worn box spring lets foam sag and can void the warranty. Inspect it first, and use a foundation or platform if there is any doubt.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring slat spacing</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Slats more than about 3 inches apart let foam push through and create dips. Add slats or a bunkie board to close the gaps.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Skipping center support on big beds</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Queen, king and California king frames need a center rail with legs to the floor. Without it, the middle of the bed can bow over time.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying the wrong size base</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A king base will not fit a California king, and the reverse. Check the dimensions on our <a href="/mattress-sizes/">mattress size chart</a> before ordering.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Leaving the mattress on the floor long term</h3>
+              <p class="text-gray-700 text-sm m-0">
+                With no airflow underneath, moisture can build up and lead to mildew. It may also fall outside some warranties' support requirements.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you put a memory foam mattress on a box spring?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                You can if the box spring is in good condition and the warranty allows it, but most brands recommend a rigid foundation or platform instead. A bunkie board on top of the box spring is a simple way to add a firm surface. An old, sagging box spring should not be used.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do you need a box spring with a platform bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. A platform bed has a built-in solid or slatted deck, so the mattress goes directly on top. Adding a box spring would make the bed taller without improving support.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What can I use instead of a box spring?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A platform bed, a slatted frame with close slats, a foundation, a bunkie board on slats, or an adjustable base. Any of these gives a modern mattress the flat, firm support it needs.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a foundation the same as a box spring?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Not quite. A foundation has a rigid deck with no springs, while a true box spring has coils inside. They look similar and are the same height, which is why the names get mixed up.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Does a hybrid mattress need a box spring?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually not. A hybrid already has a coil layer, so it does best on a firm platform or foundation. Check your brand's instructions, since a few allow a box spring in good condition.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does a box spring last?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Roughly as long as a mattress, which is about 7 to 10 years, though it depends on quality and use. Many people replace the base along with the mattress so both start fresh, and every bed on our <a href="/top-rated-mattresses/">top-rated list</a> pairs well with a new foundation or platform.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Why is my box spring sold in two pieces?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                King and California king bases are usually split into two halves so they fit through doors and up stairs. Once side by side on the frame, they support the mattress just like a single piece.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Our research-based shortlist for every sleeper and budget.</p>
+            </a>
+            <a href="/mattress-in-a-box/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Buying Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress in a Box</h3>
+              <p class="text-gray-500 text-sm mt-2">How boxed mattresses ship, unbox and set up on your base.</p>
+            </a>
+            <a href="/how-to-fix-a-sagging-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">How-To</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How to Fix a Sagging Mattress</h3>
+              <p class="text-gray-500 text-sm mt-2">Check the base first, then the fixes worth trying.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Most people shopping today do not need a box spring. If your mattress is foam, latex, hybrid or came in a box, put it on a platform bed, a foundation or a slatted frame with slats about 3 inches apart or less, with center support for queen and larger. Check your warranty's support rules, and if you are still choosing the mattress, start with our <a href="/top-rated-mattresses/">top rated mattresses</a>.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Keep a box spring only if your innerspring mattress calls for one, your frame needs it, or you already own one that is flat and solid. In every other case, firm and flat beats springy underneath.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

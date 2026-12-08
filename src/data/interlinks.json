@@ -1,9 +1,27 @@
 {
   "pillarOf": {
+    "can-a-mattress-cause-back-pain": "best-mattress-for-back-pain",
+    "do-mattress-toppers-work": "best-mattress-for-back-pain",
+    "firm-vs-medium-firm-mattress": "best-mattress-for-back-pain",
+    "how-to-fix-a-sagging-mattress": "best-mattress-for-back-pain",
+    "latex-vs-memory-foam-mattress": "best-mattress-for-side-sleepers",
+    "mattress-for-hip-pain": "best-mattress-for-back-pain",
+    "mattress-for-shoulder-pain": "best-mattress-for-side-sleepers",
+    "memory-foam-vs-hybrid-mattress": "best-mattress-for-side-sleepers",
+    "pillow-top-mattress": "best-mattress-for-side-sleepers",
+    "soft-vs-firm-mattress": "best-mattress-for-side-sleepers",
     "top-rated-mattresses": "best-mattress-for-side-sleepers"
   },
   "more": {
     "best-mattress-for-back-pain": [
+      {
+        "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
+        "url": "/firm-vs-medium-firm-mattress/"
+      },
+      {
+        "title": "Can a Mattress Cause Back Pain?",
+        "url": "/can-a-mattress-cause-back-pain/"
+      },
       {
         "title": "Top Rated Mattresses of 2026",
         "url": "/top-rated-mattresses/"
@@ -15,9 +33,21 @@
       {
         "title": "Mattress Sizes and Dimensions",
         "url": "/mattress-sizes/"
+      },
+      {
+        "title": "Mattress for Hip Pain",
+        "url": "/mattress-for-hip-pain/"
       }
     ],
     "best-mattress-for-side-sleepers": [
+      {
+        "title": "Mattress for Shoulder Pain",
+        "url": "/mattress-for-shoulder-pain/"
+      },
+      {
+        "title": "Mattress for Hip Pain",
+        "url": "/mattress-for-hip-pain/"
+      },
       {
         "title": "Top Rated Mattresses of 2026",
         "url": "/top-rated-mattresses/"
@@ -29,6 +59,188 @@
       {
         "title": "How Much Does a Mattress Cost?",
         "url": "/how-much-does-a-mattress-cost/"
+      }
+    ],
+    "california-king-vs-king": [
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Mattress Sizes and Dimensions Chart",
+        "url": "/mattress-sizes/"
+      },
+      {
+        "title": "Twin vs Twin XL",
+        "url": "/twin-vs-twin-xl/"
+      },
+      {
+        "title": "Do You Need a Box Spring?",
+        "url": "/do-you-need-a-box-spring/"
+      },
+      {
+        "title": "Memory Foam vs Hybrid Mattress",
+        "url": "/memory-foam-vs-hybrid-mattress/"
+      },
+      {
+        "title": "When Is the Best Time to Buy a Mattress?",
+        "url": "/when-to-buy-a-mattress/"
+      }
+    ],
+    "can-a-mattress-cause-back-pain": [
+      {
+        "title": "7 Best Mattresses for Back Pain",
+        "url": "/best-mattress-for-back-pain/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Firm vs Medium-Firm Mattress",
+        "url": "/firm-vs-medium-firm-mattress/"
+      },
+      {
+        "title": "How to Fix a Sagging Mattress",
+        "url": "/how-to-fix-a-sagging-mattress/"
+      },
+      {
+        "title": "Mattress for Hip Pain",
+        "url": "/mattress-for-hip-pain/"
+      },
+      {
+        "title": "Do Mattress Toppers Work?",
+        "url": "/do-mattress-toppers-work/"
+      }
+    ],
+    "do-mattress-toppers-work": [
+      {
+        "title": "7 Best Mattresses for Back Pain",
+        "url": "/best-mattress-for-back-pain/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "How to Fix a Sagging Mattress",
+        "url": "/how-to-fix-a-sagging-mattress/"
+      },
+      {
+        "title": "Can a Mattress Cause Back Pain?",
+        "url": "/can-a-mattress-cause-back-pain/"
+      },
+      {
+        "title": "Firm vs Medium-Firm Mattress",
+        "url": "/firm-vs-medium-firm-mattress/"
+      },
+      {
+        "title": "How Long Does a Mattress Last?",
+        "url": "/how-long-does-a-mattress-last/"
+      }
+    ],
+    "do-you-need-a-box-spring": [
+      {
+        "title": "Mattress in a Box",
+        "url": "/mattress-in-a-box/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "What Is a Hybrid Mattress?",
+        "url": "/what-is-a-hybrid-mattress/"
+      },
+      {
+        "title": "How to Fix a Sagging Mattress",
+        "url": "/how-to-fix-a-sagging-mattress/"
+      },
+      {
+        "title": "California King vs King",
+        "url": "/california-king-vs-king/"
+      },
+      {
+        "title": "How Long Does a Mattress Last?",
+        "url": "/how-long-does-a-mattress-last/"
+      }
+    ],
+    "do-you-need-a-mattress-protector": [
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "How Much Does a Mattress Cost?",
+        "url": "/how-much-does-a-mattress-cost/"
+      },
+      {
+        "title": "How to Clean a Mattress",
+        "url": "/how-to-clean-a-mattress/"
+      },
+      {
+        "title": "How Long Does a Mattress Last?",
+        "url": "/how-long-does-a-mattress-last/"
+      },
+      {
+        "title": "Do Mattress Toppers Work?",
+        "url": "/do-mattress-toppers-work/"
+      },
+      {
+        "title": "When Is the Best Time to Buy a Mattress?",
+        "url": "/when-to-buy-a-mattress/"
+      }
+    ],
+    "firm-vs-medium-firm-mattress": [
+      {
+        "title": "7 Best Mattresses for Back Pain",
+        "url": "/best-mattress-for-back-pain/"
+      },
+      {
+        "title": "Soft vs Firm Mattress",
+        "url": "/soft-vs-firm-mattress/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Mattress Firmness Scale",
+        "url": "/mattress-firmness-scale/"
+      },
+      {
+        "title": "Can a Mattress Cause Back Pain?",
+        "url": "/can-a-mattress-cause-back-pain/"
+      },
+      {
+        "title": "Mattress for Hip Pain",
+        "url": "/mattress-for-hip-pain/"
+      }
+    ],
+    "how-long-does-a-mattress-last": [
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "How Much Does a Mattress Cost?",
+        "url": "/how-much-does-a-mattress-cost/"
+      },
+      {
+        "title": "How to Fix a Sagging Mattress",
+        "url": "/how-to-fix-a-sagging-mattress/"
+      },
+      {
+        "title": "When Is the Best Time to Buy a Mattress?",
+        "url": "/when-to-buy-a-mattress/"
+      },
+      {
+        "title": "Do You Need a Mattress Protector?",
+        "url": "/do-you-need-a-mattress-protector/"
+      },
+      {
+        "title": "How to Clean a Mattress",
+        "url": "/how-to-clean-a-mattress/"
       }
     ],
     "how-much-does-a-mattress-cost": [
@@ -45,6 +257,196 @@
         "url": "/best-mattress-for-side-sleepers/"
       }
     ],
+    "how-to-clean-a-mattress": [
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Memory Foam vs Hybrid Mattress",
+        "url": "/memory-foam-vs-hybrid-mattress/"
+      },
+      {
+        "title": "Do You Need a Mattress Protector?",
+        "url": "/do-you-need-a-mattress-protector/"
+      },
+      {
+        "title": "How Long Does a Mattress Last?",
+        "url": "/how-long-does-a-mattress-last/"
+      },
+      {
+        "title": "How to Fix a Sagging Mattress",
+        "url": "/how-to-fix-a-sagging-mattress/"
+      },
+      {
+        "title": "Mattress in a Box",
+        "url": "/mattress-in-a-box/"
+      }
+    ],
+    "how-to-fix-a-sagging-mattress": [
+      {
+        "title": "7 Best Mattresses for Back Pain",
+        "url": "/best-mattress-for-back-pain/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "How Long Does a Mattress Last?",
+        "url": "/how-long-does-a-mattress-last/"
+      },
+      {
+        "title": "Do Mattress Toppers Work?",
+        "url": "/do-mattress-toppers-work/"
+      },
+      {
+        "title": "Do You Need a Box Spring?",
+        "url": "/do-you-need-a-box-spring/"
+      },
+      {
+        "title": "Can a Mattress Cause Back Pain?",
+        "url": "/can-a-mattress-cause-back-pain/"
+      }
+    ],
+    "latex-vs-memory-foam-mattress": [
+      {
+        "title": "Best Mattress for Side Sleepers",
+        "url": "/best-mattress-for-side-sleepers/"
+      },
+      {
+        "title": "Memory Foam vs Hybrid Mattress",
+        "url": "/memory-foam-vs-hybrid-mattress/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "What Is a Hybrid Mattress?",
+        "url": "/what-is-a-hybrid-mattress/"
+      },
+      {
+        "title": "How Long Does a Mattress Last?",
+        "url": "/how-long-does-a-mattress-last/"
+      },
+      {
+        "title": "Do Mattress Toppers Work?",
+        "url": "/do-mattress-toppers-work/"
+      },
+      {
+        "title": "Pillow Top Mattress",
+        "url": "/pillow-top-mattress/"
+      }
+    ],
+    "mattress-firmness-scale": [
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "7 Best Mattresses for Back Pain",
+        "url": "/best-mattress-for-back-pain/"
+      },
+      {
+        "title": "Firm vs Medium-Firm Mattress",
+        "url": "/firm-vs-medium-firm-mattress/"
+      },
+      {
+        "title": "Soft vs Firm Mattress",
+        "url": "/soft-vs-firm-mattress/"
+      },
+      {
+        "title": "Memory Foam vs Hybrid Mattress",
+        "url": "/memory-foam-vs-hybrid-mattress/"
+      },
+      {
+        "title": "Do Mattress Toppers Work?",
+        "url": "/do-mattress-toppers-work/"
+      }
+    ],
+    "mattress-for-hip-pain": [
+      {
+        "title": "7 Best Mattresses for Back Pain",
+        "url": "/best-mattress-for-back-pain/"
+      },
+      {
+        "title": "6 Best Mattresses for Side Sleepers",
+        "url": "/best-mattress-for-side-sleepers/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Mattress for Shoulder Pain",
+        "url": "/mattress-for-shoulder-pain/"
+      },
+      {
+        "title": "Do Mattress Toppers Work?",
+        "url": "/do-mattress-toppers-work/"
+      },
+      {
+        "title": "Firm vs Medium-Firm Mattress",
+        "url": "/firm-vs-medium-firm-mattress/"
+      },
+      {
+        "title": "Latex vs Memory Foam Mattress",
+        "url": "/latex-vs-memory-foam-mattress/"
+      }
+    ],
+    "mattress-for-shoulder-pain": [
+      {
+        "title": "6 Best Mattresses for Side Sleepers",
+        "url": "/best-mattress-for-side-sleepers/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Mattress for Hip Pain",
+        "url": "/mattress-for-hip-pain/"
+      },
+      {
+        "title": "Soft vs Firm Mattress",
+        "url": "/soft-vs-firm-mattress/"
+      },
+      {
+        "title": "Memory Foam vs Hybrid Mattress",
+        "url": "/memory-foam-vs-hybrid-mattress/"
+      },
+      {
+        "title": "Pillow Top Mattress",
+        "url": "/pillow-top-mattress/"
+      }
+    ],
+    "mattress-in-a-box": [
+      {
+        "title": "Do You Need a Box Spring?",
+        "url": "/do-you-need-a-box-spring/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "How Much Does a Mattress Cost?",
+        "url": "/how-much-does-a-mattress-cost/"
+      },
+      {
+        "title": "What Is a Hybrid Mattress?",
+        "url": "/what-is-a-hybrid-mattress/"
+      },
+      {
+        "title": "When Is the Best Time to Buy a Mattress?",
+        "url": "/when-to-buy-a-mattress/"
+      },
+      {
+        "title": "Mattress Firmness Scale",
+        "url": "/mattress-firmness-scale/"
+      }
+    ],
     "mattress-sizes": [
       {
         "title": "Top Rated Mattresses of 2026",
@@ -57,6 +459,96 @@
       {
         "title": "Best Mattress for Back Pain",
         "url": "/best-mattress-for-back-pain/"
+      },
+      {
+        "title": "California King vs King: Which Is Better?",
+        "url": "/california-king-vs-king/"
+      }
+    ],
+    "memory-foam-vs-hybrid-mattress": [
+      {
+        "title": "Best Mattress for Side Sleepers",
+        "url": "/best-mattress-for-side-sleepers/"
+      },
+      {
+        "title": "Latex vs Memory Foam Mattress",
+        "url": "/latex-vs-memory-foam-mattress/"
+      },
+      {
+        "title": "What Is a Hybrid Mattress?",
+        "url": "/what-is-a-hybrid-mattress/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Mattress in a Box",
+        "url": "/mattress-in-a-box/"
+      },
+      {
+        "title": "Mattress Firmness Scale",
+        "url": "/mattress-firmness-scale/"
+      }
+    ],
+    "pillow-top-mattress": [
+      {
+        "title": "6 Best Mattresses for Side Sleepers",
+        "url": "/best-mattress-for-side-sleepers/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "What Is a Hybrid Mattress?",
+        "url": "/what-is-a-hybrid-mattress/"
+      },
+      {
+        "title": "Soft vs Firm Mattress",
+        "url": "/soft-vs-firm-mattress/"
+      },
+      {
+        "title": "Do Mattress Toppers Work?",
+        "url": "/do-mattress-toppers-work/"
+      },
+      {
+        "title": "How Long Does a Mattress Last?",
+        "url": "/how-long-does-a-mattress-last/"
+      },
+      {
+        "title": "Latex vs Memory Foam Mattress: Which Is Better?",
+        "url": "/latex-vs-memory-foam-mattress/"
+      }
+    ],
+    "soft-vs-firm-mattress": [
+      {
+        "title": "6 Best Mattresses for Side Sleepers",
+        "url": "/best-mattress-for-side-sleepers/"
+      },
+      {
+        "title": "Firm vs Medium-Firm Mattress",
+        "url": "/firm-vs-medium-firm-mattress/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Mattress Firmness Scale",
+        "url": "/mattress-firmness-scale/"
+      },
+      {
+        "title": "Mattress for Shoulder Pain",
+        "url": "/mattress-for-shoulder-pain/"
+      },
+      {
+        "title": "Pillow Top Mattress",
+        "url": "/pillow-top-mattress/"
+      },
+      {
+        "title": "Memory Foam vs Hybrid Mattress: Which Is Better?",
+        "url": "/memory-foam-vs-hybrid-mattress/"
       }
     ],
     "top-rated-mattresses": [
@@ -75,6 +567,84 @@
       {
         "title": "How Much Does a Mattress Cost?",
         "url": "/how-much-does-a-mattress-cost/"
+      }
+    ],
+    "twin-vs-twin-xl": [
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Mattress Sizes and Dimensions Chart",
+        "url": "/mattress-sizes/"
+      },
+      {
+        "title": "California King vs King",
+        "url": "/california-king-vs-king/"
+      },
+      {
+        "title": "Do You Need a Box Spring?",
+        "url": "/do-you-need-a-box-spring/"
+      },
+      {
+        "title": "Mattress in a Box",
+        "url": "/mattress-in-a-box/"
+      },
+      {
+        "title": "When Is the Best Time to Buy a Mattress?",
+        "url": "/when-to-buy-a-mattress/"
+      }
+    ],
+    "what-is-a-hybrid-mattress": [
+      {
+        "title": "Memory Foam vs Hybrid Mattress",
+        "url": "/memory-foam-vs-hybrid-mattress/"
+      },
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Best Mattress for Side Sleepers",
+        "url": "/best-mattress-for-side-sleepers/"
+      },
+      {
+        "title": "Latex vs Memory Foam Mattress",
+        "url": "/latex-vs-memory-foam-mattress/"
+      },
+      {
+        "title": "Pillow Top Mattress",
+        "url": "/pillow-top-mattress/"
+      },
+      {
+        "title": "Do You Need a Box Spring?",
+        "url": "/do-you-need-a-box-spring/"
+      }
+    ],
+    "when-to-buy-a-mattress": [
+      {
+        "title": "Top Rated Mattresses of 2026",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "How Much Does a Mattress Cost?",
+        "url": "/how-much-does-a-mattress-cost/"
+      },
+      {
+        "title": "How Long Does a Mattress Last?",
+        "url": "/how-long-does-a-mattress-last/"
+      },
+      {
+        "title": "Mattress in a Box",
+        "url": "/mattress-in-a-box/"
+      },
+      {
+        "title": "Do You Need a Box Spring?",
+        "url": "/do-you-need-a-box-spring/"
+      },
+      {
+        "title": "Do You Need a Mattress Protector?",
+        "url": "/do-you-need-a-mattress-protector/"
       }
     ]
   },

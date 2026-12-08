@@ -1,0 +1,889 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Mattress for Side Sleepers",
+    "url": "/best-mattress-for-side-sleepers/"
+  },
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "What Is a Hybrid Mattress?",
+    "url": "/what-is-a-hybrid-mattress/"
+  },
+  {
+    "title": "Latex vs Memory Foam Mattress",
+    "url": "/latex-vs-memory-foam-mattress/"
+  },
+  {
+    "title": "Mattress in a Box",
+    "url": "/mattress-in-a-box/"
+  },
+  {
+    "title": "Mattress Firmness Scale",
+    "url": "/mattress-firmness-scale/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Memory Foam vs Hybrid Mattress: Which Is Better in 2026?";
+const description =
+  "Memory foam vs hybrid: a hybrid suits most side, heavier and hot sleepers; all-foam wins on price ($200-1,200 queen) and motion isolation for couples.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Memory Foam vs Hybrid",
+          item: "https://www.topratedmattresses.org/memory-foam-vs-hybrid-mattress/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "Is a hybrid mattress better than memory foam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For most people, yes, because a hybrid combines the pressure relief of foam with the support, bounce and airflow of coils. Memory foam is better if motion isolation and price matter most. The <a href=\"/best-mattress-for-side-sleepers/\">side sleeper picks</a> include strong options of both types."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which lasts longer, memory foam or hybrid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Durability depends more on material quality than on type. A hybrid with dense foams and good coils usually holds its shape longer than a budget all-foam bed, but a high-density memory foam mattress can last just as long. Most mattresses of either type last about 7 to 10 years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is memory foam or hybrid better for side sleepers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both work if the comfort layer is deep and soft enough to cushion the shoulder and hip. Hybrids usually suit average and heavier side sleepers better, while lighter side sleepers often love memory foam. Medium to medium-soft is the usual target."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is memory foam or hybrid better for back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Either type can help if it is medium-firm and keeps your spine level. A 2003 randomized trial in The Lancet found medium-firm mattresses beat firm ones for chronic low back pain. Either way, see a doctor for severe, new or worsening pain."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do hybrid mattresses sleep cooler than memory foam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually, yes. Coils leave open space for air to move, while dense memory foam traps body heat. Gel, copper or graphite infusions help foam a little, but a hybrid core is the bigger difference."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a hybrid mattress come in a box?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Most online hybrids ship compressed and rolled, just like foam beds, although they are heavier to carry. Plan on two people to carry and unbox a queen hybrid."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are hybrid mattresses worth the extra cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For side sleepers, heavier people and hot sleepers, usually yes. A queen hybrid typically costs $800 to $2,500 versus $200 to $1,200 for all-foam, and the extra buys support, edges and airflow. If none of those matter to you, a good foam bed is better value."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "memory foam vs hybrid mattress",
+      "hybrid vs memory foam",
+      "is a hybrid mattress better than memory foam",
+      "memory foam or hybrid for side sleepers",
+      "all-foam vs hybrid mattress"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Best Mattresses for Side Sleepers",
+    link: "/best-mattress-for-side-sleepers/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Comparison
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Memory Foam vs Hybrid: <span class="text-[#38BDF8]">Which Bed Fits You</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          For most people, a hybrid is the better all-round mattress. Memory foam is the smarter buy if you share a bed with a restless partner, sleep cool and want to spend less.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#quick-answer"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Quick Answer
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#quick-answer" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Quick Answer</a>
+          <a href="#construction" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. How Each Is Built</a>
+          <a href="#feel" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Feel and Pressure Relief</a>
+          <a href="#support" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Support and Edges</a>
+          <a href="#heat-motion" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Heat and Motion</a>
+          <a href="#price-durability" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Price and Durability</a>
+          <a href="#who-should-buy" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Which One Fits You</a>
+          <a href="#how-to-choose" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. How to Choose</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          A hybrid mattress (foam or latex over pocketed coils) is the better pick for most side sleepers, heavier sleepers and anyone who sleeps hot. An all-foam memory foam mattress costs less, isolates motion better and gives a deeper hug, which suits couples and lighter sleepers. Both can be excellent, and the right one depends on your weight, your sleep position and your budget. If you sleep on your side, our <a href="/best-mattress-for-side-sleepers/">guide to the best mattresses for side sleepers</a> shows both types at their best.
+        </p>
+
+        <TopPick />
+
+        <div id="quick-answer" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Quick Answer: Hybrid for Most, Foam for Couples on a Budget
+          </h2>
+
+          <p>
+            Pick a hybrid if you sleep on your side, weigh more than about 230 pounds, sleep hot or want a bed that is easy to move on. Pick memory foam if you share a bed with a restless partner, want a close hug and want to keep the cost of a queen under about $1,000. That is the short version, and the table below shows where each type wins.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Factor</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Memory foam (all-foam)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Hybrid</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Feel</td>
+                    <td class="px-4 py-4 text-gray-700">Slow, deep contouring hug</td>
+                    <td class="px-4 py-4 text-gray-700">Cushioned top with springy support</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pressure relief</td>
+                    <td class="px-4 py-4 text-gray-700">Excellent</td>
+                    <td class="px-4 py-4 text-gray-700">Very good to excellent</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Support for heavier bodies</td>
+                    <td class="px-4 py-4 text-gray-700">Fair to good</td>
+                    <td class="px-4 py-4 text-gray-700">Good to excellent</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Temperature</td>
+                    <td class="px-4 py-4 text-gray-700">Warmer</td>
+                    <td class="px-4 py-4 text-gray-700">Cooler, thanks to airflow through coils</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Motion isolation</td>
+                    <td class="px-4 py-4 text-gray-700">Excellent</td>
+                    <td class="px-4 py-4 text-gray-700">Good</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Edge support</td>
+                    <td class="px-4 py-4 text-gray-700">Fair</td>
+                    <td class="px-4 py-4 text-gray-700">Good</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen price</td>
+                    <td class="px-4 py-4 text-gray-700">$200 to $1,200</td>
+                    <td class="px-4 py-4 text-gray-700">$800 to $2,500</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Weight and moving</td>
+                    <td class="px-4 py-4 text-gray-700">Lighter, easier to move</td>
+                    <td class="px-4 py-4 text-gray-700">Heavier, harder to move</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Neither type is automatically better. A well-made memory foam mattress will beat a cheap hybrid with thin foam over low-grade coils, and the reverse is also true. What matters is how the materials fit your body, which is why the <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a> include both all-foam and hybrid picks.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Bottom line</p>
+            <p class="text-xl font-bold text-white mb-3">Hybrid is the safer default; foam is the better value for couples</p>
+            <p class="text-gray-300 leading-relaxed m-0">If you are unsure, a medium hybrid is the most forgiving choice for the widest range of sleepers. If you sleep cool, share a bed and want to spend less, a medium-firm memory foam bed such as the Nectar Classic, our best overall pick, is hard to beat.</p>
+          </div>
+
+          <p>
+            The rest of this guide explains why, covering construction, feel, support, temperature, price and durability. It ends with a sleeper-by-sleeper breakdown so you can match a type to your own habits.
+          </p>
+        </div>
+
+        <div id="construction" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. How Memory Foam and Hybrid Mattresses Are Built
+          </h2>
+
+          <p>
+            The difference is what sits under the comfort layers: a memory foam mattress is foam all the way down, while a hybrid replaces the foam base with a core of springs. Everything else about how the two feel follows from that one choice.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Memory foam (all-foam) construction</h3>
+
+          <p>
+            A typical all-foam mattress has two to four layers. On top sits memory foam, a viscoelastic polyurethane foam that softens with heat and pressure and slowly molds to your shape. Below that there is often a transition foam that stops you sinking straight through. At the bottom is a dense, firm polyurethane support foam that does the job springs do in other beds.
+          </p>
+
+          <p>
+            Memory foam was developed in the 1960s under a NASA contract and moved into mattresses in the decades after. Today most budget and mid-range mattresses sold online are all-foam because foam is cheaper to make and easy to compress and ship.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Hybrid construction</h3>
+
+          <p>
+            A hybrid keeps a comfort section of foam, latex or both, usually a few inches deep, and puts it over a core of pocketed coils. Each coil is wrapped in its own fabric sleeve so it moves on its own. That matters for couples, since one sleeper moving does not drag the whole surface along as old innerspring beds did.
+          </p>
+
+          <p>
+            There is no legal definition of a hybrid, so quality varies widely. A good one has a meaningful comfort layer and hundreds of individually wrapped coils in a queen, sometimes with firmer coils around the edge or zoned coils that are softer at the shoulders. Our <a href="/what-is-a-hybrid-mattress/">full explainer on hybrid mattresses</a> goes deeper on coil types and layer depth.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Layer</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical all-foam</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical hybrid</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Comfort layer</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam or adaptive foam</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam, poly foam, latex or a mix</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Transition layer</td>
+                    <td class="px-4 py-4 text-gray-700">Firmer poly foam</td>
+                    <td class="px-4 py-4 text-gray-700">Firmer foam (sometimes micro-coils)</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Support core</td>
+                    <td class="px-4 py-4 text-gray-700">High-density poly foam</td>
+                    <td class="px-4 py-4 text-gray-700">Pocketed steel coils</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Base</td>
+                    <td class="px-4 py-4 text-gray-700">Foam</td>
+                    <td class="px-4 py-4 text-gray-700">Thin foam base under the coils</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you want a third option, latex sits between the two: it is bouncier than memory foam but still all-foam in structure. Our <a href="/latex-vs-memory-foam-mattress/">latex vs memory foam comparison</a> covers it.
+          </p>
+        </div>
+
+        <div id="feel" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Feel and Pressure Relief: Why Side Sleepers Care Most
+          </h2>
+
+          <p>
+            Memory foam gives the deepest, most even pressure relief, while a hybrid gives slightly less hug but more lift and easier movement. For side sleepers, both can work well as long as the comfort layer is deep enough to let the shoulder and hip sink in.
+          </p>
+
+          <p>
+            When you lie on your side, your weight concentrates on two narrow points: the shoulder and the hip. A mattress that does not give at those points pushes back hard, which can cause numb arms, shoulder aches and tossing and turning. That is why our <a href="/best-mattress-for-side-sleepers/">side sleeper mattress guide</a> focuses so much on comfort layer depth and softness.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The memory foam feel</h3>
+
+          <p>
+            Memory foam responds slowly. You sink in gradually and the foam fills in around your curves, spreading your weight over a larger area. Owners often describe it as being held or hugged. The downside is that the foam takes a moment to recover when you move, so turning over can feel like climbing out of a dent.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The hybrid feel</h3>
+
+          <p>
+            A hybrid feels more like a traditional bed with a cushioned top. The comfort layers relieve pressure, but the coils underneath push back with a springy lift. You sleep more on the mattress than in it. Combination sleepers who switch positions often prefer this, because there is no slow sink to fight.
+          </p>
+
+          <p>
+            Lighter side sleepers, roughly under 130 pounds, often find memory foam relieves pressure better because they do not weigh enough to compress a hybrid's comfort layers fully. Average and heavier side sleepers tend to do well on a medium hybrid, which cushions the shoulder without letting the hips sag.
+          </p>
+
+          <p>
+            Firmness matters more than type for pressure relief. A firm memory foam bed can feel harder at the shoulder than a medium hybrid. Most side sleepers do best around 4 to 6 on the 10-point scale, and our <a href="/mattress-firmness-scale/">mattress firmness scale</a> explains how to read brand ratings. The Helix Midnight hybrid, the top pick for side sleepers in our rankings, sits in that medium range.
+          </p>
+        </div>
+
+        <div id="support" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Support, Edge Strength and Heavier Sleepers
+          </h2>
+
+          <p>
+            Hybrids generally give stronger support and firmer edges, especially for people over about 230 pounds. Good memory foam beds support average-weight sleepers well, but foam is more likely to let heavier hips sink too far over time.
+          </p>
+
+          <p>
+            Support means keeping your spine in a neutral line. The heaviest part of most bodies is the hips, so a mattress that sags there bends the lower back. Coils resist that sag because each spring pushes back harder the more it is compressed. Dense support foam does the same job, but softer and cheaper foams give way more easily.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">If you weigh more than average</h3>
+
+          <p>
+            Heavier sleepers press through comfort layers faster and put more load on the support core. Hybrids, especially those sold in a firm version such as the Brooklyn Bedding Signature Hybrid, are the usual recommendation. Owners of budget all-foam beds in heavier households report body impressions sooner, which matches how lower-density foam wears.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Edge support</h3>
+
+          <p>
+            Many hybrids reinforce the perimeter with firmer coils or a foam rail. That gives you a stable edge to sit on when you put on socks and lets you sleep closer to the side without feeling like you will roll off. All-foam beds compress more at the edge, which matters most on smaller sizes such as a full shared by two people. Our <a href="/mattress-sizes/">mattress size chart</a> shows how little room a full leaves each sleeper.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Back pain</h3>
+
+          <p>
+            For back pain, firmness matters more than type. A 2003 randomized trial published in The Lancet found that people with chronic low back pain did better on medium-firm mattresses than on firm ones. Both a medium-firm foam bed and a medium-firm hybrid can deliver that, and our <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a> include both. A mattress can help comfort, but see a doctor if pain is severe, new or getting worse.
+          </p>
+
+          <p>
+            If support is your top concern, start with a hybrid. If you are light to average weight and sleep on your back, a medium-firm memory foam mattress will support you well for less money.
+          </p>
+        </div>
+
+        <div id="heat-motion" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Temperature and Motion Isolation
+          </h2>
+
+          <p>
+            Hybrids sleep cooler, and memory foam isolates motion better. These two trade-offs decide the choice for many couples, so it is worth knowing why each happens.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Why memory foam sleeps warmer</h3>
+
+          <p>
+            Memory foam is dense and closes in around your body, which leaves little room for air to circulate. It also softens with warmth, so you sink deeper as you heat up, wrapping more of your body in foam. Manufacturers fight this with gel beads, copper, graphite and open-cell foam. These help somewhat, but owners of all-foam beds still report sleeping warm more often than hybrid owners.
+          </p>
+
+          <p>
+            A hybrid's coil core is mostly open space. Air moves through it each time you shift, carrying heat away from the comfort layers. If you already wake up hot, a hybrid or a grid-topped design such as the Purple Mattress, which we rank for hot sleepers in our <a href="/top-rated-mattresses/">top rated mattress rankings</a>, is the better starting point.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Why memory foam isolates motion better</h3>
+
+          <p>
+            Memory foam absorbs energy instead of returning it, so when a partner rolls over or gets up, the movement dies out close to where it started. That is the main reason couples with different schedules pick foam. Pocketed coils isolate motion far better than old connected innersprings, but they still carry a little bounce across the bed.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Situation</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Better choice</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">You sleep hot</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Coils let air move through the core</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Partner tosses and turns</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Foam absorbs movement</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Both of the above</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid with a thick foam top</td>
+                    <td class="px-4 py-4 text-gray-700">Balances airflow and motion control</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">You sleep cool and alone</td>
+                    <td class="px-4 py-4 text-gray-700">Either</td>
+                    <td class="px-4 py-4 text-gray-700">Choose on feel and price</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you need both cool sleep and quiet motion, look for a hybrid with a thick memory foam comfort layer. It will not isolate motion quite as well as all-foam, but it gets close while sleeping cooler.
+          </p>
+        </div>
+
+        <div id="price-durability" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Price and Durability Compared
+          </h2>
+
+          <p>
+            Memory foam is cheaper, and the gap is real: a queen all-foam bed costs about $200 to $1,200, while a queen hybrid costs about $800 to $2,500. Durability depends more on material quality than on type, though good hybrids tend to hold up better for heavier sleepers.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Tier</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">All-foam queen</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Hybrid queen</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What you get</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Budget</td>
+                    <td class="px-4 py-4 text-gray-700">$200 to $500</td>
+                    <td class="px-4 py-4 text-gray-700">Around $800 and up</td>
+                    <td class="px-4 py-4 text-gray-700">Thinner, lower-density foams</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mid-range</td>
+                    <td class="px-4 py-4 text-gray-700">$500 to $1,200</td>
+                    <td class="px-4 py-4 text-gray-700">$800 to $1,500</td>
+                    <td class="px-4 py-4 text-gray-700">Denser foams, better coils, longer trials</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Premium</td>
+                    <td class="px-4 py-4 text-gray-700">Up to about $1,200</td>
+                    <td class="px-4 py-4 text-gray-700">$1,500 to $2,500</td>
+                    <td class="px-4 py-4 text-gray-700">Zoning, latex, pillow tops</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            These ranges match our <a href="/how-much-does-a-mattress-cost/">mattress cost guide</a>, and they are sale prices. Most online brands run discounts most of the year, so you should rarely pay list price. Most good queen mattresses of either type land between $700 and $1,500 on sale.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">By the numbers</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">$200-1,200</p>
+                <p class="text-gray-400 text-xs mt-1">Queen all-foam price range</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">$800-2,500</p>
+                <p class="text-gray-400 text-xs mt-1">Queen hybrid price range</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">7-10 yrs</p>
+                <p class="text-gray-400 text-xs mt-1">Typical mattress lifespan</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">2003</p>
+                <p class="text-gray-400 text-xs mt-1">Lancet trial favoring medium-firm</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How long each type lasts</h3>
+
+          <p>
+            Most mattresses last about 7 to 10 years. The biggest factor in foam durability is density: higher-density foams resist body impressions longer, and budget foams soften sooner. In a hybrid, the coils rarely fail first. It is usually the foam comfort layers that wear, so a hybrid with cheap foam on top can soften as quickly as a cheap foam bed.
+          </p>
+
+          <p>
+            Heavier sleepers put more strain on any mattress, and coils tend to cope with that load better than foam. If you weigh more than average, a hybrid is usually the more durable buy. Our <a href="/how-long-does-a-mattress-last/">guide to how long a mattress lasts</a> covers the signs that it is time to replace one.
+          </p>
+
+          <p>
+            Read the warranty too. Most cover body impressions only past a set depth, often between about 0.75 and 1.5 inches, and they can be voided by an unsupportive base. A long warranty on a budget bed means less than the foam density behind it.
+          </p>
+        </div>
+
+        <div id="who-should-buy" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Which Type Fits Your Sleep Style
+          </h2>
+
+          <p>
+            Match the type to your sleep position, weight and priorities. The table below gives a starting point for each kind of sleeper, then adjust for the specifics of your own body and bed.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">You are...</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Firmness to aim for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A light side sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-soft to medium</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">An average side sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid or memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A heavier side sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Medium to medium-firm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A back sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Either</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A stomach sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid or firm foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm to firm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A hot sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Any, based on position</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A couple with a restless partner</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam or foam-heavy hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Medium to medium-firm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">On a tight budget</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Side sleepers have the most to gain from the right type because they put the most pressure on the smallest area. If that is you, start with our <a href="/best-mattress-for-side-sleepers/">ranked list of mattresses for side sleepers</a>, which explains which picks suit lighter and heavier bodies.
+          </p>
+
+          <p>
+            Stomach sleepers need firm support so the hips do not sink and arch the lower back. A firm hybrid or a firmer foam bed such as the Tuft & Needle Original both work. Soft memory foam is usually the wrong choice.
+          </p>
+
+          <p>
+            Combination sleepers who change position often tend to prefer hybrids because there is no slow sink to fight. If you are switching between back and side several times a night, the responsiveness of coils makes a real difference.
+          </p>
+
+          <p>
+            Not sure about firmness? Our <a href="/soft-vs-firm-mattress/">soft vs firm mattress guide</a> walks through how firmness and sleep position interact, including what to do when two partners want different feels.
+          </p>
+        </div>
+
+        <div id="how-to-choose" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. How to Choose and Buy With Confidence
+          </h2>
+
+          <p>
+            Narrow it down with three questions, then let a home trial settle it. Do you sleep hot? Do you share a bed with someone who moves a lot? Do you weigh more than about 230 pounds? A yes to the first or third points to a hybrid, and a yes to the second points to memory foam.
+          </p>
+
+          <p>
+            Next, set a budget. If your ceiling for a queen is under about $700, you are mostly looking at all-foam beds, and a well-reviewed medium-firm model from an established maker is a better buy than the cheapest hybrid you can find. Above that, both types are open to you.
+          </p>
+
+          <p>
+            Then check the terms. A long home trial matters more than any spec, because no description can tell you how a mattress will feel to your body. Nectar offers a 365-night trial on its memory foam Classic, and many hybrid brands offer 100 nights or more. Our <a href="/how-we-test/">review method</a> explains why we weigh trials and warranties so heavily.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Shipping and setup</h3>
+
+          <p>
+            Both types usually ship compressed in a box. Foam beds are lighter and easier to carry upstairs, while a queen hybrid can be a two-person job. Give either type time to expand fully before you judge it, and expect a short-lived new-foam smell. Our <a href="/mattress-in-a-box/">guide to boxed mattresses</a> covers unboxing step by step.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Your foundation</h3>
+
+          <p>
+            Use a solid or slatted base that the manufacturer approves. Slats too far apart can let foam sag between them and may void the warranty. A box spring is rarely needed for either type.
+          </p>
+
+          <p>
+            Finally, give the mattress at least 30 nights. Your body needs time to adjust, especially if you are switching from an old innerspring to memory foam. If it still is not right after a month, use the trial. Then look again at our wider <a href="/top-rated-mattresses/">top rated picks</a> for a better match.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">The verdict</p>
+            <p class="text-xl font-bold text-white mb-3">Pick Memory Foam or Hybrid Mattress?</p>
+            <p class="text-gray-300 leading-relaxed m-0">Pick a hybrid if you sleep hot, weigh more than about 230 pounds, want strong edges or change position often. Pick memory foam if your partner's movement wakes you, you want the deepest pressure relief, or your budget is under about $800 for a queen.</p>
+          </div>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Assuming hybrid always means better</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A cheap hybrid with a thin comfort layer can feel harsher and wear faster than a well-made foam bed. Compare comfort layer depth, foam density and trial terms, not just the word hybrid on the label.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring your body weight</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Weight changes how both types feel. Lighter sleepers often find hybrids firm, and people over about 230 pounds can bottom out on soft all-foam. Factor your weight in when you read a brand's firmness rating.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying memory foam if you already sleep hot</h3>
+              <p class="text-gray-700 text-sm m-0">
+                If you wake up sweaty now, a dense memory foam bed will rarely fix that. Look at hybrids or a breathable alternative such as the <a href="/top-rated-mattresses/">Purple Mattress on our top rated list</a>.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Skipping the trial fine print</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Some brands require you to sleep on a mattress for a minimum number of nights before a return, and some charge a fee. Read the return terms before you order, especially for a heavy hybrid.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Choosing for the showroom, not the night</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A few minutes on a soft memory foam bed feels luxurious, but you need to judge support after weeks. Give any new mattress at least 30 nights before deciding.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a hybrid mattress better than memory foam?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most people, yes, because a hybrid combines the pressure relief of foam with the support, bounce and airflow of coils. Memory foam is better if motion isolation and price matter most. The <a href="/best-mattress-for-side-sleepers/">side sleeper picks</a> include strong options of both types.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Which lasts longer, memory foam or hybrid?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Durability depends more on material quality than on type. A hybrid with dense foams and good coils usually holds its shape longer than a budget all-foam bed, but a high-density memory foam mattress can last just as long. Most mattresses of either type last about 7 to 10 years.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is memory foam or hybrid better for side sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Both work if the comfort layer is deep and soft enough to cushion the shoulder and hip. Hybrids usually suit average and heavier side sleepers better, while lighter side sleepers often love memory foam. Medium to medium-soft is the usual target.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is memory foam or hybrid better for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Either type can help if it is medium-firm and keeps your spine level. A 2003 randomized trial in The Lancet found medium-firm mattresses beat firm ones for chronic low back pain. Either way, see a doctor for severe, new or worsening pain.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do hybrid mattresses sleep cooler than memory foam?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually, yes. Coils leave open space for air to move, while dense memory foam traps body heat. Gel, copper or graphite infusions help foam a little, but a hybrid core is the bigger difference.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a hybrid mattress come in a box?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes. Most online hybrids ship compressed and rolled, just like foam beds, although they are heavier to carry. Plan on two people to carry and unbox a queen hybrid.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Are hybrid mattresses worth the extra cost?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For side sleepers, heavier people and hot sleepers, usually yes. A queen hybrid typically costs $800 to $2,500 versus $200 to $1,200 for all-foam, and the extra buys support, edges and airflow. If none of those matter to you, a good foam bed is better value.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-mattress-for-side-sleepers/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">6 Best Mattresses for Side Sleepers</h3>
+              <p class="text-gray-500 text-sm mt-2">Foam and hybrid picks matched to shoulder and hip pressure.</p>
+            </a>
+            <a href="/what-is-a-hybrid-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">What Is a Hybrid Mattress?</h3>
+              <p class="text-gray-500 text-sm mt-2">How coils and comfort layers work together, and who should buy one.</p>
+            </a>
+            <a href="/latex-vs-memory-foam-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Comparison</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Latex vs Memory Foam Mattress</h3>
+              <p class="text-gray-500 text-sm mt-2">Bounce versus hug, durability and price compared.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Choose a hybrid if you sleep on your side, weigh more than average, sleep hot or want firm edges and easy movement. Choose memory foam if you share a bed with a restless partner, love a deep hug, sleep cool and want the best price. Our <a href="/best-mattress-for-side-sleepers/">side sleeper mattress picks</a> show the best of both types.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Whichever you pick, buy from a brand with a long home trial and give the mattress at least a month. Your body will tell you more in 30 nights than any spec sheet can.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,824 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "7 Best Mattresses for Back Pain",
+    "url": "/best-mattress-for-back-pain/"
+  },
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "Mattress for Shoulder Pain",
+    "url": "/mattress-for-shoulder-pain/"
+  },
+  {
+    "title": "Do Mattress Toppers Work?",
+    "url": "/do-mattress-toppers-work/"
+  },
+  {
+    "title": "Firm vs Medium-Firm Mattress",
+    "url": "/firm-vs-medium-firm-mattress/"
+  },
+  {
+    "title": "Latex vs Memory Foam Mattress",
+    "url": "/latex-vs-memory-foam-mattress/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Mattress for Hip Pain (2026): Firmness, Materials, Tips";
+const description =
+  "Side sleepers with hip pain usually do best on a medium-soft to medium mattress (4 to 6 out of 10) with a thick comfort layer. What helps and what to avoid.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Mattress for Hip Pain",
+          item: "https://www.topratedmattresses.org/mattress-for-hip-pain/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What is the best mattress for side sleepers with hip pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Side sleepers with hip pain usually do best on a medium-soft to medium mattress with a thick foam or latex comfort layer over supportive coils, so the hip sinks in while the waist stays level. Our <a href=\"/best-mattress-for-side-sleepers/\">best mattresses for side sleepers</a> guide ranks specific models."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What type of mattress is best for hip pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A medium to medium-firm hybrid or foam mattress with a thick, pressure-relieving top layer works best for most people. Side sleepers should lean softer and heavier sleepers firmer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a firm or soft mattress better for hip pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually neither extreme. Firm beds press on the hip bone, and soft beds let the hips sink and twist the spine. Medium to medium-firm, about 5 to 7 out of 10, suits most people."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a mattress cause hip pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can contribute. A mattress that is too firm creates pressure on the outer hip, and one that is too soft or sagging lets the pelvis tilt. If your hip hurts most on waking and eases as you move, your bed may be part of the problem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is memory foam good for hip pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, memory foam is one of the best materials for relieving hip pressure because it contours closely. If turning over is painful, a hybrid or latex bed may feel easier because it responds faster."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How thick should a mattress topper be for hip pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two to three inches is the usual sweet spot. Thinner toppers may not add enough cushion, and thicker ones can make you sink too far and lose support."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best sleeping position for hip pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Back sleeping takes direct pressure off both hips, and a pillow under the knees helps. If you sleep on your side, use a firm pillow between your knees and try sleeping on the less painful side."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the same mattress help hip and back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often, yes. Both need a cushioning top and a supportive core that keeps the spine level, which is why many picks in our <a href=\"/best-mattress-for-back-pain/\">back pain guide</a> also suit people with sore hips."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "mattress for hip pain",
+      "best mattress for hip pain",
+      "hip pain side sleeper mattress",
+      "mattress firmness for hip pain",
+      "mattress topper for hip pain"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Best Mattresses for Back Pain",
+    link: "/best-mattress-for-back-pain/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buying Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Mattress for Hip Pain: <span class="text-[#38BDF8]">Soft on Top, Supportive Below</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          For hip pain, choose a medium to medium-firm mattress with a thick, pressure-relieving comfort layer and solid support underneath. Side sleepers usually need the softer end of that range.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#quick-answer"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Quick Answer
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#quick-answer" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Quick Answer</a>
+          <a href="#why-hips-hurt" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. How a Mattress Affects Hip Pain</a>
+          <a href="#firmness" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Best Firmness for Hip Pain</a>
+          <a href="#materials" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Best Materials for Hip Pain</a>
+          <a href="#sleep-position" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Sleep Position and Pillows</a>
+          <a href="#features" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Features to Look For</a>
+          <a href="#toppers" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Can a Topper Fix Hip Pain?</a>
+          <a href="#buying" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. What to Buy and What It Costs</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best mattress for hip pain is usually medium to medium-firm, with a few inches of pressure-relieving foam, latex or a polymer grid on top and firm support below. That combination lets your hip sink in far enough to take pressure off the joint while keeping your spine level. Side sleepers, who press the most weight into the hip, should lean toward medium; back and stomach sleepers can go a little firmer. Many of the same beds suit hip and lower back pain, which is why our guide to the <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a> is a good place to start shopping.
+        </p>
+
+        <TopPick />
+
+        <div id="quick-answer" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Quick Answer: Medium to Medium-Firm With Real Cushion
+          </h2>
+
+          <p>
+            Look for a mattress that is soft enough on top for your hip to sink in and supportive enough underneath to stop your waist from sagging. For most people with hip pain, that means a medium to medium-firm hybrid or foam bed with a comfort layer at least 2 to 3 inches thick.
+          </p>
+
+          <p>
+            The right point in that range depends mostly on how you sleep and how much you weigh. Side sleepers put the most pressure on the hip and usually need the softer end. Heavier people need more support so the hip does not sink too far. Back sleepers sit somewhere in between, since lying flat spreads weight more evenly across the bed.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Your situation</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Firmness</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Good mattress type</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Side sleeper, under about 230 lbs</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid or memory foam with a thick top</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Side sleeper, over about 230 lbs</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid with sturdy coils and a thick top</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Back sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Medium to medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid, memory foam or latex</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Stomach sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid or responsive foam</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Trouble turning over</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Latex, polymer grid or responsive hybrid</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Avoid both extremes. A very firm bed pushes back hard on the hip bone, and a very soft or sagging bed lets the hips drop and twists the lower back. Many of the medium hybrids in our <a href="/best-mattress-for-back-pain/">back pain mattress picks</a> strike this balance.
+          </p>
+
+          <p>
+            One caution before you shop: a mattress can make hip pain more comfortable at night, but it cannot treat the cause. Pain that is severe, new, getting worse or keeping you up most nights should be checked by a doctor. Once you know the cause, the advice below helps you pick a bed that keeps you comfortable while you treat it.
+          </p>
+        </div>
+
+        <div id="why-hips-hurt" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. How a Mattress Affects Hip Pain
+          </h2>
+
+          <p>
+            A mattress affects hip pain in two ways: pressure and alignment. Get either one wrong and the hip can ache by morning, even if the bed felt fine when you lay down.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Pressure</h3>
+
+          <p>
+            When you lie on your side, a large share of your weight rests on a small area around the outer hip. On a firm mattress, that point presses into the surface and the surface presses back. The result can be an ache over the outside of the hip, and many side sleepers report waking because of it. A softer top layer spreads that load over a larger area.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Alignment</h3>
+
+          <p>
+            The hips are the heaviest part of most bodies, so they sink deepest. On a bed that is too soft or has sagged, the hips drop lower than the shoulders and the pelvis tilts. That twist can strain the hip, lower back and the muscles around both. This is the same failure that links an old mattress to lower back pain, which our article on whether <a href="/can-a-mattress-cause-back-pain/">a mattress can cause back pain</a> explains in detail.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Why both matter together</h3>
+
+          <p>
+            The tricky part is that fixing one can break the other. Go much softer to relieve pressure and you may lose alignment; go much firmer for alignment and you add pressure. The answer is a bed with two distinct layers: a cushioning top that lets the hip in and a supportive core that stops it from going too far.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Not medical advice</p>
+            <p class="text-xl font-bold text-white mb-3">A mattress is for comfort, not treatment</p>
+            <p class="text-gray-300 leading-relaxed m-0">Hip pain has many causes, including bursitis, arthritis, tendon problems and referred pain from the lower back. A better mattress can ease nighttime discomfort, but see a doctor for pain that is severe, new, worsening, follows a fall, or comes with swelling, fever or trouble bearing weight.</p>
+          </div>
+        </div>
+
+        <div id="firmness" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Best Firmness for Hip Pain
+          </h2>
+
+          <p>
+            Medium to medium-firm, roughly 5 to 7 on the informal 1 to 10 firmness scale, suits most people with hip pain. Within that range, side sleepers and lighter people should go softer, and heavier people and stomach sleepers firmer.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Body weight</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Side sleeper</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Back sleeper</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Stomach sleeper</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Under about 130 lbs</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-soft to medium (4 to 5)</td>
+                    <td class="px-4 py-4 text-gray-700">Medium (5)</td>
+                    <td class="px-4 py-4 text-gray-700">Medium to medium-firm (5 to 6)</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">130 to 230 lbs</td>
+                    <td class="px-4 py-4 text-gray-700">Medium (5 to 6)</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm (6 to 7)</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm (6 to 7)</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Over about 230 lbs</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm (6 to 7)</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm to firm (7)</td>
+                    <td class="px-4 py-4 text-gray-700">Firm (7 to 8)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Why not just go soft? Because soft beds tend to fail on support. The hip sinks, the spine bends and the pain can move from the side of the hip to the lower back. Very soft mattresses also wear out faster in the hip zone, the exact spot you need to stay level.
+          </p>
+
+          <p>
+            Why not firm? Research on back pain favors medium-firm over firm: a 2003 randomized trial published in The Lancet found medium-firm beds led to better outcomes for chronic low back pain. For hips, the case against very firm is even simpler, since a hard surface concentrates pressure on the joint.
+          </p>
+
+          <p>
+            If you are weighing the top of this range against something firmer, our comparison of <a href="/firm-vs-medium-firm-mattress/">firm vs medium-firm mattresses</a> walks through who each suits. Remember that firmness labels are not standardized, so read owner reviews from people with your weight and sleep position before trusting a number.
+          </p>
+
+          <p>
+            Heavier side sleepers face the hardest balance. You need enough cushion for the hip and shoulder, but more support than a lighter person to stop the middle of your body sinking. A medium-firm hybrid with a thick comfort layer over sturdy coils is usually the most reliable answer.
+          </p>
+        </div>
+
+        <div id="materials" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Best Materials for Hip Pain
+          </h2>
+
+          <p>
+            Memory foam, latex, polymer grids and hybrids that combine them with coils all work well for hip pain. Traditional innersprings with thin tops are the weakest choice, because they offer little pressure relief.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Material</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Pressure relief at the hip</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Watch out for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Excellent, contours closely</td>
+                    <td class="px-4 py-4 text-gray-700">Slow to respond, can sleep warm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Very good, buoyant</td>
+                    <td class="px-4 py-4 text-gray-700">Costs more, feels springier</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Polymer grid (e.g. Purple)</td>
+                    <td class="px-4 py-4 text-gray-700">Very good, buckles under the hip</td>
+                    <td class="px-4 py-4 text-gray-700">Unusual feel, heavy</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hybrid (foam or latex over coils)</td>
+                    <td class="px-4 py-4 text-gray-700">Good to very good, depends on top layer</td>
+                    <td class="px-4 py-4 text-gray-700">Thin tops on cheaper models</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Traditional innerspring</td>
+                    <td class="px-4 py-4 text-gray-700">Limited</td>
+                    <td class="px-4 py-4 text-gray-700">Pressure points, sagging</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Memory foam is the classic choice because it softens under body heat and pressure and molds around the hip. The trade-off is that it responds slowly, so turning over can feel like climbing out of a hollow, which a sore hip may not enjoy.
+          </p>
+
+          <p>
+            Latex and polymer grids relieve pressure without that slow sink. Purple's GelFlex Grid, per the manufacturer, buckles under the heaviest points like the hip and shoulder while staying firmer elsewhere, and it springs back instantly. For the latex side of that choice, see our comparison of <a href="/latex-vs-memory-foam-mattress/">latex vs memory foam</a>.
+          </p>
+
+          <p>
+            Hybrids often give the best overall result, because the coils add durable support and airflow under a cushioning top. Look closely at the comfort layer: a hybrid with only an inch or two of foam can still feel hard at the hip. Manufacturers usually list layer thicknesses on the product page, and owner reviews from side sleepers will tell you quickly whether the top is thick enough.
+          </p>
+
+          <p>
+            Temperature is worth a thought too. Dense memory foam holds heat, and people who wake hot tend to shift more often, which means more movement on a sore joint. If you sleep warm, a hybrid, latex or grid top is usually the cooler option.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">By the numbers</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">5-7</p>
+                <p class="text-gray-400 text-xs mt-1">Firmness range that suits most hip pain</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">2-3 in</p>
+                <p class="text-gray-400 text-xs mt-1">Minimum comfort layer to look for</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">2003</p>
+                <p class="text-gray-400 text-xs mt-1">Year of the Lancet medium-firm trial</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">7-10</p>
+                <p class="text-gray-400 text-xs mt-1">Years most mattresses last</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sleep-position" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Sleep Position and Pillows
+          </h2>
+
+          <p>
+            How you lie matters as much as what you lie on. Small changes to position and pillows can ease hip pain on almost any reasonable mattress.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Side sleeping</h3>
+
+          <p>
+            Side sleeping is the most common position and the hardest on the hip below you. Place a firm pillow between your knees so your top leg does not pull your pelvis forward and twist the hip. Some people find it helps to sleep on the less painful side, or to bend the knees slightly rather than curling up tightly. Our guide to the <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a> focuses on beds with extra give at the hip and shoulder.
+          </p>
+
+          <p>
+            Side sleepers with hip pain often have shoulder pain too, since both joints carry the load. Our guide to choosing a <a href="/mattress-for-shoulder-pain/">mattress for shoulder pain</a> covers the upper half of the same problem.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Back sleeping</h3>
+
+          <p>
+            Back sleeping takes direct pressure off both hips, so many people with hip pain find it the most comfortable. A pillow under the knees reduces strain on the hips and lower back. A medium to medium-firm mattress keeps the pelvis level.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Stomach sleeping</h3>
+
+          <p>
+            Stomach sleeping can tilt the pelvis forward and strain the hips and lower back, especially on a soft bed. If you cannot change position, a firmer mattress and a thin pillow under the hips can reduce the arch.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Getting in and out of bed</h3>
+
+          <p>
+            Bed height and edge support matter more than people expect. A bed that is too low makes standing up harder on a sore hip, and a soft edge can tip you as you sit. Many people find it easiest when the mattress top is roughly at knee height.
+          </p>
+        </div>
+
+        <div id="features" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Features to Look For
+          </h2>
+
+          <p>
+            Beyond firmness and material, a few specific features make a mattress friendlier to sore hips. Look for these in product specs and owner reviews.
+          </p>
+
+          <p>
+            <strong>A thick comfort layer.</strong> Two to three inches of foam, latex or grid above the support core is a sensible minimum for side sleepers with hip pain. Thinner tops let the hip reach the firm layer below.
+          </p>
+
+          <p>
+            <strong>Zoned support.</strong> Some mattresses are firmer under the hips and lower back and softer at the shoulders. The Casper Original Hybrid uses this design, per Casper, and it leads our <a href="/best-mattress-for-back-pain/">back pain rankings</a>. Zoning can help keep the pelvis level without making the whole bed harder.
+          </p>
+
+          <p>
+            <strong>Pocketed coils.</strong> Individually wrapped coils respond to each part of your body, support heavier areas better than continuous springs and resist sagging longer than cheap foam.
+          </p>
+
+          <p>
+            <strong>Responsiveness.</strong> If turning over hurts, choose a bed that bounces back quickly, such as latex, a polymer grid or a hybrid with a thinner memory foam layer.
+          </p>
+
+          <p>
+            <strong>Edge support.</strong> Firm edges make it easier to sit and stand, which matters when the hip is stiff in the morning.
+          </p>
+
+          <p>
+            <strong>A long trial.</strong> Hip pain is personal, so a long home trial is worth a lot. Nectar offers a 365-night trial, per Nectar, and many brands offer 100 nights or more. Give a new bed about 30 nights before judging.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Checklist</p>
+            <p class="text-xl font-bold text-white mb-3">Thick top, solid core, easy to move on</p>
+            <p class="text-gray-300 leading-relaxed m-0">If a mattress gives your hip at least 2 to 3 inches of cushion, keeps your waist from sagging, lets you turn over without effort and comes with a generous trial, it ticks the boxes that matter most for hip pain.</p>
+          </div>
+        </div>
+
+        <div id="toppers" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Can a Topper Fix Hip Pain?
+          </h2>
+
+          <p>
+            Often, yes, if the problem is a mattress that is too firm. A 2 to 3 inch memory foam or latex topper adds the cushioning your hip needs without the cost of a new bed. It cannot fix a mattress that sags, though.
+          </p>
+
+          <p>
+            Toppers work by adding a new comfort layer. If your mattress still has good support but presses hard on your hip, a topper can be the cheapest fix available, and it lets you test whether more cushion actually helps before you replace the whole bed. Our guide on whether <a href="/do-mattress-toppers-work/">mattress toppers work</a> compares materials and thicknesses.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Topper</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Limits</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">2 in memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Slightly firm beds, lighter sleepers</td>
+                    <td class="px-4 py-4 text-gray-700">Can sleep warm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">3 in memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Firm beds, side sleepers with hip pain</td>
+                    <td class="px-4 py-4 text-gray-700">Slow to move on</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">2 to 3 in latex</td>
+                    <td class="px-4 py-4 text-gray-700">Firm beds, people who change position</td>
+                    <td class="px-4 py-4 text-gray-700">Costs more</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Fiber or feather</td>
+                    <td class="px-4 py-4 text-gray-700">Adding a soft surface feel</td>
+                    <td class="px-4 py-4 text-gray-700">Flattens quickly, little pressure relief</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A topper will not help if your hip pain comes from sinking rather than pressure. On a sagging or overly soft bed, a topper simply follows the dip, and you are still lying with your hips low. In that case, firm up the base, use the warranty if the dip is deep enough, or replace the mattress.
+          </p>
+
+          <p>
+            Before you buy one, try a simple test: fold a thick comforter in half and sleep on it for a few nights. If your hip feels better, a proper topper is likely to help too. If it makes no difference, or your lower back feels worse, the problem is probably support rather than pressure, and a topper is unlikely to be money well spent.
+          </p>
+        </div>
+
+        <div id="buying" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. What to Buy and What It Costs
+          </h2>
+
+          <p>
+            For most people with hip pain, a medium hybrid with a thick comfort layer is the safest buy. All-foam beds suit those who want maximum contouring and quiet, and latex or a polymer grid suits those who want pressure relief without the sinking feel.
+          </p>
+
+          <p>
+            From the beds on our main list, the Helix Midnight, which Helix designs for side sleepers, and Purple, with its pressure-relieving grid, are common choices for sore hips. The Nectar Classic is a lower-priced memory foam option with a long trial. You can compare them alongside other leading beds in the <a href="/top-rated-mattresses/">top rated mattresses of 2026</a>.
+          </p>
+
+          <p>
+            Budget realistically. In a queen, budget foam costs about $200 to $500, mid-range foam $500 to $1,200, hybrids $800 to $2,500 and latex $1,200 to $3,000 or more. Most good queens sell for $700 to $1,500 at sale prices. Our <a href="/how-much-does-a-mattress-cost/">mattress cost guide</a> explains what you get at each level.
+          </p>
+
+          <p>
+            Spending a bit more often buys exactly what hips need: thicker, higher-density comfort layers and better coils that keep their shape. Cheap beds tend to cut back on both, and owners report they soften in the hip zone sooner.
+          </p>
+
+          <p>
+            When you shop, read reviews from side sleepers and from people of your weight. A bed praised by lighter back sleepers may feel very different for a heavier side sleeper. If you are also comparing beds for lower back pain, the medium-firm picks in our <a href="/best-mattress-for-back-pain/">guide to mattresses for back pain</a> overlap heavily with what works for hips.
+          </p>
+
+          <p>
+            If you would rather start from a short, research-based list, the <a href="/top-rated-mattresses/">best-rated mattresses this year</a> page groups beds by sleeper type.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying the firmest bed available</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A very firm mattress concentrates pressure on the outer hip, especially for side sleepers. Medium to medium-firm is a better fit for most people with hip pain.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Going too soft to make up for it</h3>
+              <p class="text-gray-700 text-sm m-0">
+                An overly soft or sagging bed lets the hips sink and twists the lower back. You want a soft top over a supportive core, not softness all the way down.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Skipping the knee pillow</h3>
+              <p class="text-gray-700 text-sm m-0">
+                For side sleepers, a firm pillow between the knees keeps the pelvis level and can ease hip pain on almost any mattress. It costs little and is worth trying first.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Putting a topper on a sagging mattress</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A topper adds cushion but cannot fix lost support. If the bed has a dip, address the base or replace the mattress instead.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Expecting a mattress to treat the cause</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A mattress can make nights more comfortable, but conditions like bursitis or arthritis need medical care. See a doctor for severe, new or worsening hip pain.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best mattress for side sleepers with hip pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Side sleepers with hip pain usually do best on a medium-soft to medium mattress with a thick foam or latex comfort layer over supportive coils, so the hip sinks in while the waist stays level. Our <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a> guide ranks specific models.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What type of mattress is best for hip pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A medium to medium-firm hybrid or foam mattress with a thick, pressure-relieving top layer works best for most people. Side sleepers should lean softer and heavier sleepers firmer.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a firm or soft mattress better for hip pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually neither extreme. Firm beds press on the hip bone, and soft beds let the hips sink and twist the spine. Medium to medium-firm, about 5 to 7 out of 10, suits most people.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a mattress cause hip pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It can contribute. A mattress that is too firm creates pressure on the outer hip, and one that is too soft or sagging lets the pelvis tilt. If your hip hurts most on waking and eases as you move, your bed may be part of the problem.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is memory foam good for hip pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, memory foam is one of the best materials for relieving hip pressure because it contours closely. If turning over is painful, a hybrid or latex bed may feel easier because it responds faster.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How thick should a mattress topper be for hip pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Two to three inches is the usual sweet spot. Thinner toppers may not add enough cushion, and thicker ones can make you sink too far and lose support.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best sleeping position for hip pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Back sleeping takes direct pressure off both hips, and a pillow under the knees helps. If you sleep on your side, use a firm pillow between your knees and try sleeping on the less painful side.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Does the same mattress help hip and back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Often, yes. Both need a cushioning top and a supportive core that keeps the spine level, which is why many picks in our <a href="/best-mattress-for-back-pain/">back pain guide</a> also suit people with sore hips.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-mattress-for-back-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">7 Best Mattresses for Back Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">Medium and medium-firm picks that also suit sore hips.</p>
+            </a>
+            <a href="/mattress-for-shoulder-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Buying Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress for Shoulder Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">The upper half of the side sleeper pressure problem.</p>
+            </a>
+            <a href="/do-mattress-toppers-work/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Do Mattress Toppers Work?</h3>
+              <p class="text-gray-500 text-sm mt-2">When a topper can soften a firm bed, and when it cannot.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            For hip pain, the winning formula is a soft enough top for your hip to sink in and a supportive enough core to keep your spine level. For most people that means a medium to medium-firm hybrid or foam bed, with side sleepers leaning softer. Many beds in our <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a> guide fit that description.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Add a pillow between your knees, give a new bed about 30 nights and use the trial if it is not working. And remember that a mattress is for comfort: if your hip pain is severe, new or getting worse, see a doctor.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

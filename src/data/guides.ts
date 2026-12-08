@@ -21,6 +21,50 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       { title: 'How Much Does a Mattress Cost?', description: 'Typical queen prices by type, from $300 foam to $2,500+ latex, what drives the price, and how to pay less.', badge: 'Cost Guide', url: '/how-much-does-a-mattress-cost/' },
     ],
   },
+  {
+    name: 'Mattress Firmness and Pain',
+    id: 'firmness-and-pain',
+    guides: [
+      { title: "Can a Mattress Cause Back Pain?", description: "Yes. A mattress that sags, is too soft or too firm for your body can contribute to back pain. Learn the 7 signs, quick fixes and when to replace it.", badge: "Explainer", url: '/can-a-mattress-cause-back-pain/' },
+      { title: "Firm vs Medium-Firm Mattress", description: "Medium-firm suits most sleepers and beat firm for chronic low back pain in a Lancet trial. Firm is better for stomach sleepers and people over 230 pounds.", badge: "Comparison", url: '/firm-vs-medium-firm-mattress/' },
+      { title: "Soft vs Firm Mattress", description: "Side sleepers usually need soft to medium (3 to 6 out of 10), stomach sleepers firm (6 to 8), back sleepers medium-firm. How to choose by position and weight.", badge: "Comparison", url: '/soft-vs-firm-mattress/' },
+      { title: "Mattress Firmness Scale", description: "Most mattresses rate 4 to 7 on the 1 to 10 firmness scale, and medium-firm (6 to 7) suits most sleepers. See the right firmness by position, weight and type.", badge: "Explainer", url: '/mattress-firmness-scale/' },
+      { title: "Mattress for Hip Pain", description: "Side sleepers with hip pain usually do best on a medium-soft to medium mattress (4 to 6 out of 10) with a thick comfort layer. What helps and what to avoid.", badge: "Buying Guide", url: '/mattress-for-hip-pain/' },
+      { title: "Mattress for Shoulder Pain", description: "For shoulder pain, most side sleepers need a soft to medium mattress (about 3 to 6 out of 10) that lets the shoulder sink in. Firmness, types and fixes.", badge: "Buying Guide", url: '/mattress-for-shoulder-pain/' },
+    ],
+  },
+  {
+    name: 'Mattress Types Compared',
+    id: 'mattress-types',
+    guides: [
+      { title: "What Is a Hybrid Mattress?", description: "A hybrid mattress puts foam or latex comfort layers over pocketed coils. It suits side, heavier and hot sleepers; a queen costs about $800 to $2,500.", badge: "Explainer", url: '/what-is-a-hybrid-mattress/' },
+      { title: "Memory Foam vs Hybrid", description: "Memory foam vs hybrid: a hybrid suits most side, heavier and hot sleepers; all-foam wins on price ($200-1,200 queen) and motion isolation for couples.", badge: "Comparison", url: '/memory-foam-vs-hybrid-mattress/' },
+      { title: "Latex vs Memory Foam", description: "Latex vs memory foam: latex is bouncier, cooler and longer-lasting ($1,200-3,000+ queen); memory foam hugs closer and costs less. Here is who should buy each.", badge: "Comparison", url: '/latex-vs-memory-foam-mattress/' },
+      { title: "Pillow Top Mattress", description: "A pillow top adds 2 to 4 inches of plush padding sewn on top of the mattress. It suits side sleepers and lighter people but can compress sooner. Pros and cons.", badge: "Explainer", url: '/pillow-top-mattress/' },
+      { title: "Mattress in a Box", description: "A mattress in a box is a foam or hybrid bed shipped compressed. Good ones match store beds for less: most good queens cost $700-1,500 with 100+ night trials.", badge: "Buying Guide", url: '/mattress-in-a-box/' },
+    ],
+  },
+  {
+    name: 'Mattress Sizes',
+    id: 'sizes',
+    guides: [
+      { title: "Twin vs Twin XL", description: "A twin is 38 by 75 inches and a twin XL is 38 by 80: same width, 5 inches longer. Pick a twin XL for teens, dorms and anyone taller than about 5 feet 10.", badge: "Size Guide", url: '/twin-vs-twin-xl/' },
+      { title: "California King vs King", description: "A king is 76 by 80 inches and a California king is 72 by 84. The king is 4 inches wider; the Cal king is 4 inches longer. Pick by height and room shape.", badge: "Comparison", url: '/california-king-vs-king/' },
+    ],
+  },
+  {
+    name: 'Mattress Care and Accessories',
+    id: 'care',
+    guides: [
+      { title: "How Long Does a Mattress Last?", description: "Most mattresses last 7 to 10 years. Latex can reach 15, while budget foam may last only 3 to 5. See lifespans by type, signs to replace and how to make it last.", badge: "Explainer", url: '/how-long-does-a-mattress-last/' },
+      { title: "How to Fix a Sagging Mattress", description: "Check the base, rotate the mattress, add plywood or a firm topper, and file a warranty claim if the dip is deep. Past about 1.5 inches, replacement is best.", badge: "How-To", url: '/how-to-fix-a-sagging-mattress/' },
+      { title: "How to Clean a Mattress", description: "To clean a mattress, vacuum it, blot stains with mild soap or enzyme cleaner, leave baking soda on for 4+ hours, then let it dry fully before making the bed.", badge: "How-To", url: '/how-to-clean-a-mattress/' },
+      { title: "Do Mattress Toppers Work?", description: "Yes, for comfort: a 2 to 3 inch topper can soften a firm bed and ease pressure points. No topper fixes sagging or a worn-out mattress. Here's how to choose one.", badge: "Explainer", url: '/do-mattress-toppers-work/' },
+      { title: "Do You Need a Mattress Protector?", description: "Yes for most people: a $30 to $100 mattress protector blocks spills, sweat and allergens and helps keep your warranty valid. See the types and how to choose.", badge: "Explainer", url: '/do-you-need-a-mattress-protector/' },
+      { title: "Do You Need a Box Spring?", description: "Most foam and hybrid mattresses do not need a box spring: any solid or slatted base with gaps under about 3 inches works. Traditional innersprings may need one.", badge: "Explainer", url: '/do-you-need-a-box-spring/' },
+      { title: "When to Buy a Mattress", description: "The best time to buy a mattress is a holiday sale: Presidents Day, Memorial Day, July 4, Labor Day or Black Friday. See the calendar and what a good price is.", badge: "Buying Guide", url: '/when-to-buy-a-mattress/' },
+    ],
+  },
 ];
 
 export const ALL_GUIDES = GUIDE_SECTIONS.flatMap((s) => s.guides);

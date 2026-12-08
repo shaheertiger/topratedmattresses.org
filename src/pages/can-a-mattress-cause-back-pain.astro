@@ -1,0 +1,844 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "7 Best Mattresses for Back Pain",
+    "url": "/best-mattress-for-back-pain/"
+  },
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "Firm vs Medium-Firm Mattress",
+    "url": "/firm-vs-medium-firm-mattress/"
+  },
+  {
+    "title": "How to Fix a Sagging Mattress",
+    "url": "/how-to-fix-a-sagging-mattress/"
+  },
+  {
+    "title": "Mattress for Hip Pain",
+    "url": "/mattress-for-hip-pain/"
+  },
+  {
+    "title": "Do Mattress Toppers Work?",
+    "url": "/do-mattress-toppers-work/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Can a Mattress Cause Back Pain? (2026): Signs and Fixes";
+const description =
+  "Yes. A mattress that sags, is too soft or too firm for your body can contribute to back pain. Learn the 7 signs, quick fixes and when to replace it.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Can a Mattress Cause Back Pain?",
+          item: "https://www.topratedmattresses.org/can-a-mattress-cause-back-pain/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "Can a mattress that is too soft cause back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A soft or sagging mattress lets your hips sink below your shoulders, which bends the lower back for hours. It is the most common way a mattress contributes to back pain, especially for heavier sleepers and stomach sleepers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a new mattress cause back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can for the first few weeks while your body adjusts to a different surface. If the pain continues past about 30 nights, the firmness is probably wrong for you, so use the home trial to exchange or return it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take for back pain to go away after changing mattresses?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many owners report less morning stiffness within two to four weeks on a better-suited bed. If there is no change after a month, the mattress may not have been the main cause."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it better to sleep on a firm or soft mattress for back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually neither extreme. Medium-firm is the best starting point for most people, with heavier sleepers going firmer and side sleepers a little softer. Our <a href=\"/best-mattress-for-back-pain/\">back pain mattress picks</a> are sorted by those needs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know if my mattress is causing my lower back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Look for pain that is worst when you wake and eases within half an hour, better sleep away from home, and a visible dip where you lie. Three or more of those signs make the mattress a likely contributor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can sleeping on an old mattress cause back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Most mattresses last about 7 to 10 years, and as the support layers wear out they let the hips sink. An old bed that looks fine can still be holding your spine out of line."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I sleep on the floor for back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A few nights on the floor or a firm guest bed is a useful test of whether your mattress is the problem. As a long-term solution, it is too hard for most people, especially side sleepers."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "can a mattress cause back pain",
+      "mattress back pain",
+      "bad mattress back pain",
+      "signs your mattress is causing back pain",
+      "mattress too soft back pain"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Best Mattresses for Back Pain",
+    link: "/best-mattress-for-back-pain/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Explainer
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Can a Mattress Cause Back Pain? <span class="text-[#38BDF8]">Yes, Here Is How to Tell</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Yes, the wrong mattress can contribute to back pain, usually by letting your hips sink or by pushing back too hard. Here is how to tell whether your bed is the problem, and what to do about it.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#quick-answer"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Quick Answer
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#quick-answer" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Quick Answer</a>
+          <a href="#how-it-happens" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. How a Mattress Causes Back Pain</a>
+          <a href="#signs" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. 7 Signs Your Mattress Is the Problem</a>
+          <a href="#too-soft-or-too-firm" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Too Soft or Too Firm?</a>
+          <a href="#sleep-position" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Your Sleep Position Matters</a>
+          <a href="#age-and-sagging" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Old and Sagging Mattresses</a>
+          <a href="#fixes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. What to Try Before You Buy</a>
+          <a href="#choosing" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Choosing a Mattress That Helps</a>
+          <a href="#not-the-mattress" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. When It Is Not the Mattress</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          Yes, a mattress can cause or worsen back pain, though it is rarely the only cause. The usual culprit is a bed that lets your hips sink below your shoulders, either because it is too soft for your weight or because it has sagged with age. A bed that is too firm can do the opposite and leave your lower back unsupported. If your back is stiff when you wake and loosens up within half an hour, your mattress is a strong suspect, and our guide to the <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a> shows what to replace it with.
+        </p>
+
+        <TopPick />
+
+        <div id="quick-answer" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Quick Answer: Yes, but Check the Pattern First
+          </h2>
+
+          <p>
+            A mattress can cause back pain, and the clearest clue is timing. Pain that is worst when you get up and fades as you move around points to your bed. Pain that builds through the day, or that stays the same wherever you sleep, points somewhere else.
+          </p>
+
+          <p>
+            Mattresses cause trouble in two main ways. A bed that is too soft or sagging lets the heaviest part of your body, the hips, sink lower than the rest, which bends the spine for hours at a time. A bed that is too firm pushes hard on your shoulders and hips and leaves a gap under the waist, so the muscles of the lower back never fully relax.
+          </p>
+
+          <p>
+            Research supports a middle path. A 2003 randomized trial published in The Lancet found that people with chronic low back pain did better on medium-firm mattresses than on firm ones. That is why most picks in our <a href="/best-mattress-for-back-pain/">back pain mattress guide</a> sit in the medium to medium-firm range.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What you notice</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it suggests</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Stiff on waking, better within 30 minutes</td>
+                    <td class="px-4 py-4 text-gray-700">Mattress is a likely contributor</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">You sleep better at a hotel or on a guest bed</td>
+                    <td class="px-4 py-4 text-gray-700">Your own mattress is a likely contributor</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Visible dip where you sleep</td>
+                    <td class="px-4 py-4 text-gray-700">Sagging support, a common cause</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pain worse by evening, fine in the morning</td>
+                    <td class="px-4 py-4 text-gray-700">Posture, work or activity is more likely</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pain with numbness, fever or weakness</td>
+                    <td class="px-4 py-4 text-gray-700">See a doctor; not a mattress issue</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Use the table as a starting point, not a diagnosis. A mattress can help comfort, but new, severe or worsening back pain needs a doctor, not a shopping trip.
+          </p>
+        </div>
+
+        <div id="how-it-happens" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. How a Mattress Causes Back Pain
+          </h2>
+
+          <p>
+            A mattress causes back pain by holding your spine out of its neutral shape for hours. When you stand well, your spine has gentle natural curves. A good mattress keeps roughly that shape while you lie down; a poor one bends it.
+          </p>
+
+          <p>
+            Think about where your weight goes. The hips and pelvis are the heaviest part of most bodies, so they press deepest into a mattress. On a bed with weak support, the middle of your body drops like a hammock, and the lower back stretches or arches to follow. Hold that position for seven or eight hours and stiffness the next morning is no surprise.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Support versus comfort</h3>
+
+          <p>
+            It helps to separate two jobs a mattress does. <strong>Support</strong> is the deeper layer (coils or dense foam) that keeps your hips from sinking too far. <strong>Comfort</strong> is the top few inches that cushion your shoulders and hips. Back pain usually comes from a support failure, even when the comfort layer still feels fine to the touch.
+          </p>
+
+          <p>
+            That is why firmness alone does not tell the whole story. A soft-feeling mattress can still have strong support underneath, and a hard mattress can still let your hips drop if its core is worn out. A firmness rating describes how a bed feels on top, not how well it holds you up underneath.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Pressure and muscle tension</h3>
+
+          <p>
+            Too much firmness causes a different problem. If the surface does not give at the shoulder and hip, those points carry most of your weight, and your waist hangs unsupported in between. Many people respond by shifting and tensing through the night, and the muscles along the spine never get a full rest.
+          </p>
+
+          <p>
+            Neither problem damages your spine in a single night. The effect is cumulative: thousands of hours in a poor position add up, and the morning stiffness grows slowly enough that many people blame age rather than the bed.
+          </p>
+        </div>
+
+        <div id="signs" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. 7 Signs Your Mattress Is the Problem
+          </h2>
+
+          <p>
+            If several of these sound familiar, your mattress is probably playing a part. One sign alone is weaker evidence; three or more is a pattern worth acting on. Run through the list with your partner too, since they may notice things you sleep through, such as how often you shift during the night.
+          </p>
+
+          <p>
+            <strong>1. Morning pain that fades.</strong> Stiffness that peaks when you wake and eases within 15 to 30 minutes of moving is the classic mattress pattern. Your back is recovering from the night, not from the day.
+          </p>
+
+          <p>
+            <strong>2. Better sleep away from home.</strong> If you wake up feeling better after a few nights at a hotel or a friend's house, your own bed is the most obvious difference.
+          </p>
+
+          <p>
+            <strong>3. A visible dip.</strong> Stretch a string or broom handle across the bed while it is empty. A gap of more than about an inch under it where you sleep means the support has worn down. Our guide on <a href="/how-to-fix-a-sagging-mattress/">how to fix a sagging mattress</a> covers how to measure it properly.
+          </p>
+
+          <p>
+            <strong>4. Rolling toward the middle or the edge.</strong> If you or a partner keep drifting into the same hollow, the bed is no longer level.
+          </p>
+
+          <p>
+            <strong>5. Tossing and turning.</strong> Frequent position changes can mean pressure points are building up, a sign the surface is too firm or uneven.
+          </p>
+
+          <p>
+            <strong>6. Age.</strong> Most mattresses last about 7 to 10 years. Past that, support layers have usually softened even if the bed looks fine.
+          </p>
+
+          <p>
+            <strong>7. Noisy or lumpy springs.</strong> Creaks, lumps and coils you can feel are signs the internal structure is breaking down.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">By the numbers</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">7-10</p>
+                <p class="text-gray-400 text-xs mt-1">Typical mattress lifespan, in years</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">2003</p>
+                <p class="text-gray-400 text-xs mt-1">Year The Lancet published the medium-firm trial</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">30</p>
+                <p class="text-gray-400 text-xs mt-1">Nights to give a new mattress before judging</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">$700-1,500</p>
+                <p class="text-gray-400 text-xs mt-1">Most good queens at sale prices</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="too-soft-or-too-firm" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Too Soft or Too Firm: Which Is Hurting You?
+          </h2>
+
+          <p>
+            For most people with back pain, the bed is too soft, not too firm. Softness is the more common failure because mattresses soften as they age and because heavier bodies sink further than the firmness label suggests. Still, an overly firm bed is a real cause too, especially for side sleepers.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Clue</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Too soft or sagging</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Too firm</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Where it hurts</td>
+                    <td class="px-4 py-4 text-gray-700">Lower back, often a dull ache</td>
+                    <td class="px-4 py-4 text-gray-700">Shoulders, hips, mid-back</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">How you feel in bed</td>
+                    <td class="px-4 py-4 text-gray-700">Sinking, hips lower than shoulders</td>
+                    <td class="px-4 py-4 text-gray-700">Lying on top, pressure at hip and shoulder</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Worst position</td>
+                    <td class="px-4 py-4 text-gray-700">Stomach and back</td>
+                    <td class="px-4 py-4 text-gray-700">Side</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Who it affects most</td>
+                    <td class="px-4 py-4 text-gray-700">Heavier sleepers, older beds</td>
+                    <td class="px-4 py-4 text-gray-700">Lighter sleepers, side sleepers</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Quick fix</td>
+                    <td class="px-4 py-4 text-gray-700">Plywood under the bed or a firm topper</td>
+                    <td class="px-4 py-4 text-gray-700">Soft topper, 2 to 3 inches</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Long-term fix</td>
+                    <td class="px-4 py-4 text-gray-700">Firmer or newer mattress</td>
+                    <td class="px-4 py-4 text-gray-700">Medium or medium-firm mattress</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The Lancet trial mentioned above is worth remembering here. For years people with back pain were told to sleep on the hardest mattress they could find. The study compared firm and medium-firm beds and found the medium-firm group reported less pain and disability. Very firm was not better.
+          </p>
+
+          <p>
+            Body weight shifts where the line falls. A person around 130 pounds barely compresses the comfort layers, so a firm bed can feel like a floor. Someone over 230 pounds pushes through those layers, so a medium-firm bed can feel soft. If you are in the heavier group, the <a href="/best-mattress-for-back-pain/">firm hybrid picks for back pain</a> are the ones to look at.
+          </p>
+
+          <p>
+            For a direct side-by-side of the two firmness levels people argue about most, see <a href="/firm-vs-medium-firm-mattress/">firm vs medium-firm mattresses</a>. It covers which body types and sleep positions suit each.
+          </p>
+        </div>
+
+        <div id="sleep-position" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Your Sleep Position Changes the Answer
+          </h2>
+
+          <p>
+            The same mattress can help one sleeper and hurt another, and position is the biggest reason. What you need is a bed that keeps your spine level in the position you actually sleep in.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Back sleepers</h3>
+
+          <p>
+            Back sleepers usually do best on medium-firm. You need enough give for the surface to fill the curve of your lower back, and enough support to keep your hips from dropping. A pillow under the knees can take extra strain off the lower back.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Side sleepers</h3>
+
+          <p>
+            Side sleepers need more softness than most people expect. Your shoulder and hip are the widest points, and they need to sink in so the spine stays straight from neck to tailbone. On a bed that is too firm, the waist sags toward the mattress and the spine curves. Our guide to the <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a> focuses on beds with that extra give.
+          </p>
+
+          <p>
+            If your side sleeping comes with sore hips as well as a sore back, the guide to choosing a <a href="/mattress-for-hip-pain/">mattress for hip pain</a> explains how to balance pressure relief with support.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Stomach sleepers</h3>
+
+          <p>
+            Stomach sleeping is the hardest position on the lower back. Face down, your hips sit in the middle of the bed, and on a soft mattress they sink and pull the lower back into an arch. Stomach sleepers usually need a firmer, flatter surface than anyone else, and a thin pillow or none at all.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Combination sleepers</h3>
+
+          <p>
+            If you change positions through the night, look for a medium to medium-firm bed with a responsive feel. Slow memory foam can make turning over feel like climbing out of a hollow, which a sore back does not appreciate.
+          </p>
+        </div>
+
+        <div id="age-and-sagging" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Old and Sagging Mattresses
+          </h2>
+
+          <p>
+            An old mattress is the most common way a once-good bed starts causing back pain. Foams soften and coils lose tension over time, and the wear concentrates where you sleep. The result is a body-shaped dip that holds your hips lower than your shoulders.
+          </p>
+
+          <p>
+            Most mattresses last about 7 to 10 years, but the range is wide. Budget all-foam beds with low-density foam can soften noticeably in a few years, while latex and well-built hybrids often last longer. For a breakdown by type, see <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a>.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical lifespan</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How it usually fails</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Budget all-foam</td>
+                    <td class="px-4 py-4 text-gray-700">4 to 7 years</td>
+                    <td class="px-4 py-4 text-gray-700">Comfort foam softens, body impressions</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mid-range memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">6 to 9 years</td>
+                    <td class="px-4 py-4 text-gray-700">Impressions in the hip zone</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Innerspring</td>
+                    <td class="px-4 py-4 text-gray-700">5 to 8 years</td>
+                    <td class="px-4 py-4 text-gray-700">Coils lose tension, sagging, noise</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">7 to 10 years</td>
+                    <td class="px-4 py-4 text-gray-700">Comfort layers soften over coils</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">10 years or more</td>
+                    <td class="px-4 py-4 text-gray-700">Slow, even softening</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Sagging also has a cause that has nothing to do with the mattress itself: a weak base. A slatted frame with wide gaps, a broken center support or an old box spring can let the middle of even a new mattress drop. Check the foundation before you blame the bed, and replace a box spring that creaks, dips or has broken slats.
+          </p>
+
+          <p>
+            Many warranties cover sagging beyond a stated depth, often somewhere between about 0.75 and 1.5 inches, measured with no one on the bed. If yours is newer than its warranty period and dips past that line, a claim may get you a replacement for little or nothing.
+          </p>
+        </div>
+
+        <div id="fixes" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. What to Try Before You Buy
+          </h2>
+
+          <p>
+            You can often ease mattress-related back pain for a few weeks or months without buying a new bed. These fixes will not restore a worn-out core, but they can confirm whether the mattress is the cause and buy you time to shop.
+          </p>
+
+          <p>
+            <strong>Rotate the mattress.</strong> Turning it 180 degrees moves the worn hip zone to where your feet were. Most modern one-sided mattresses can be rotated but not flipped.
+          </p>
+
+          <p>
+            <strong>Check the base.</strong> Slats should be close together, usually no more than about 3 inches apart for foam beds, and the center support should touch the floor.
+          </p>
+
+          <p>
+            <strong>Try plywood for a soft bed.</strong> A sheet of plywood between the mattress and an old box spring firms up a bed that is too soft. It is a test, not a long-term fix.
+          </p>
+
+          <p>
+            <strong>Add a topper for a firm bed.</strong> A 2 to 3 inch foam or latex topper can soften a bed that is too firm. It cannot fix sagging, because it simply follows the dip underneath. Our guide to whether <a href="/do-mattress-toppers-work/">mattress toppers actually work</a> explains which problems they can and cannot solve.
+          </p>
+
+          <p>
+            <strong>Use pillows to hold position.</strong> A pillow under the knees for back sleepers, or between the knees for side sleepers, takes strain off the lower back on almost any mattress.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Quick test</p>
+            <p class="text-xl font-bold text-white mb-3">Try the floor or a guest bed for three nights</p>
+            <p class="text-gray-300 leading-relaxed m-0">If your morning back pain clearly improves on a different, firmer surface, your mattress is very likely part of the problem. If nothing changes, look at other causes before spending money on a new bed.</p>
+          </div>
+        </div>
+
+        <div id="choosing" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Choosing a Mattress That Helps
+          </h2>
+
+          <p>
+            If your mattress is the problem, the replacement should be medium-firm with strong support in the middle third of the bed. That matches the research and the experience of most owners with back pain. Your weight and sleep position fine-tune the exact firmness, and the table below is a reasonable starting point.
+          </p>
+
+          <p>
+            Hybrids (foam over pocketed coils) are often the safest choice for back pain. The coils give durable support and edge strength, and the foam layers relieve pressure. Some, like the Casper Original Hybrid, add zoned support that is firmer under the hips and softer at the shoulders, per the manufacturer. That design is why it leads our <a href="/best-mattress-for-back-pain/">ranking of mattresses for back pain</a>.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Your situation</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Firmness to look for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Type to consider</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Back sleeper, average weight</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid or memory foam</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Side sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid with a softer top</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Stomach sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm to firm</td>
+                    <td class="px-4 py-4 text-gray-700">Firmer foam or hybrid</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Over about 230 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid with strong coils</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Trouble turning over</td>
+                    <td class="px-4 py-4 text-gray-700">Medium to medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Responsive foam, latex or hybrid</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Budget matters, but you do not need a luxury bed. Most good queen mattresses cost $700 to $1,500 at sale prices, and hybrids run roughly $800 to $2,500. Our <a href="/how-much-does-a-mattress-cost/">mattress cost guide</a> breaks that down by type.
+          </p>
+
+          <p>
+            Whatever you buy, use the home trial. Your body can take a few weeks to adjust to a new surface, so give it at least 30 nights before judging. Keep the receipt, note the trial end date and read the return rules before you buy, because some brands require a minimum number of nights or charge a pickup fee. If you want a short list across all needs, start with the <a href="/top-rated-mattresses/">top rated mattresses of 2026</a>.
+          </p>
+        </div>
+
+        <div id="not-the-mattress" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. When It Is Not the Mattress
+          </h2>
+
+          <p>
+            Plenty of back pain has nothing to do with your bed. If the pain is the same no matter where you sleep, or it is worse in the evening than in the morning, the mattress is unlikely to be the main cause.
+          </p>
+
+          <p>
+            Common causes outside the bedroom include long hours sitting, lifting with poor form, weak core muscles, a recent strain and stress. Pillows matter too: one that is too high or too flat twists the neck and upper back. Changing the mattress will not fix any of these, and buying one in hope can be an expensive way to rule things out.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Not medical advice</p>
+            <p class="text-xl font-bold text-white mb-3">See a doctor for new, severe or worsening pain</p>
+            <p class="text-gray-300 leading-relaxed m-0">A mattress can make you more comfortable, but it cannot treat an injury or condition. Get medical help promptly for back pain with numbness or weakness in the legs, loss of bladder or bowel control, fever, unexplained weight loss, or pain after a fall or accident.</p>
+          </div>
+
+          <p>
+            If you are under treatment, ask your doctor or physical therapist which sleep positions to favor. That answer then guides the mattress choice, because a bed that keeps you aligned in the recommended position is the right one for you.
+          </p>
+
+          <p>
+            It is also worth knowing how we reach our recommendations. We do not sleep-test mattresses ourselves; we compare manufacturer specifications, published research and long-term owner reports, as explained on <a href="/how-we-test/">how we review mattresses</a>. That approach is built to filter out beds owners report sagging early, which is the failure that matters most for back pain.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying the firmest mattress you can find</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Very firm is not better for most backs. A randomized trial in The Lancet found medium-firm beds beat firm ones for chronic low back pain, and side sleepers in particular need some give at the shoulder and hip.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Putting a topper on a sagging bed</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A topper follows the shape underneath, so it sinks into the same dip. If the support has failed, the fix is a firmer base or a new mattress, as the <a href="/how-to-fix-a-sagging-mattress/">sagging mattress guide</a> explains.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Judging a new bed after one night</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Your body needs time to adjust, and new foams soften slightly in the first weeks. Give a new mattress about 30 nights before deciding it is wrong for your back.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring the foundation</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A broken center support or slats that are too far apart can make a good mattress sag in the middle. Check the base before replacing the bed.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Treating a mattress as medical care</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A better mattress can ease morning stiffness, but it will not treat an injury or condition. Persistent, severe or new pain needs a doctor.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            11. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a mattress that is too soft cause back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes. A soft or sagging mattress lets your hips sink below your shoulders, which bends the lower back for hours. It is the most common way a mattress contributes to back pain, especially for heavier sleepers and stomach sleepers.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a new mattress cause back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It can for the first few weeks while your body adjusts to a different surface. If the pain continues past about 30 nights, the firmness is probably wrong for you, so use the home trial to exchange or return it.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does it take for back pain to go away after changing mattresses?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Many owners report less morning stiffness within two to four weeks on a better-suited bed. If there is no change after a month, the mattress may not have been the main cause.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is it better to sleep on a firm or soft mattress for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually neither extreme. Medium-firm is the best starting point for most people, with heavier sleepers going firmer and side sleepers a little softer. Our <a href="/best-mattress-for-back-pain/">back pain mattress picks</a> are sorted by those needs.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How do I know if my mattress is causing my lower back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Look for pain that is worst when you wake and eases within half an hour, better sleep away from home, and a visible dip where you lie. Three or more of those signs make the mattress a likely contributor.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can sleeping on an old mattress cause back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes. Most mattresses last about 7 to 10 years, and as the support layers wear out they let the hips sink. An old bed that looks fine can still be holding your spine out of line.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Should I sleep on the floor for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A few nights on the floor or a firm guest bed is a useful test of whether your mattress is the problem. As a long-term solution, it is too hard for most people, especially side sleepers.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-mattress-for-back-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">7 Best Mattresses for Back Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">Medium-firm and zoned picks for every sleep position.</p>
+            </a>
+            <a href="/firm-vs-medium-firm-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Comparison</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Firm vs Medium-Firm Mattress</h3>
+              <p class="text-gray-500 text-sm mt-2">Which firmness suits your weight and position.</p>
+            </a>
+            <a href="/how-to-fix-a-sagging-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">How-To</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How to Fix a Sagging Mattress</h3>
+              <p class="text-gray-500 text-sm mt-2">Measure the dip, try the fixes, know when to replace.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            A mattress can cause back pain, most often by sagging or by being too soft for your body, and sometimes by being too firm for side sleeping. If your pain is worst in the morning and eases as you move, start with the fixes above, then look at the <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a> if your bed is past saving.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Aim for medium-firm support, adjust for your weight and sleep position, and use the full home trial. If you want to compare beyond back pain, the <a href="/top-rated-mattresses/">top rated mattresses list</a> covers every sleeper type. And if the pain is severe, new or getting worse, see a doctor first.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

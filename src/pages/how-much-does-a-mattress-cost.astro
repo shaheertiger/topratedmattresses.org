@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
 import AuthorBio from "../components/AuthorBio.astro";
 import { authorSchema, authorName } from "../data/authors";
 import AuthorAvatar from "../components/AuthorAvatar.astro";
@@ -237,7 +238,7 @@ const schema = {
     <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
       <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
         <p class="text-2xl font-medium text-gray-900 mb-8 italic">
-          A new queen mattress usually costs between about $300 and $2,500 at sale prices: $200 to $500 for budget foam, $500 to $1,200 for mid-range foam, $800 to $2,500 for a hybrid, and $1,200 or more for latex. Most people buying from a well-known brand pay around $700 to $1,500. Budget another $100 to $500 for a base, a protector and sheets.
+          A new queen mattress usually costs between about $300 and $2,500 at <a href="/when-to-buy-a-mattress/">sale prices</a>: $200 to $500 for budget foam, $500 to $1,200 for mid-range foam, $800 to $2,500 for a hybrid, and $1,200 or more for latex. Most people buying from a well-known brand pay around $700 to $1,500. Budget another $100 to $500 for a base, a protector and sheets.
         </p>
 
         <TopPick />
@@ -248,7 +249,7 @@ const schema = {
           </h2>
 
           <p>
-            A new queen mattress typically costs about $300 to $2,500 at the prices people actually pay, which are usually sale prices. Budget foam beds sit at the bottom of that range, mid-range foam and innerspring beds in the middle, and hybrids and latex at the top. Most shoppers buying a mid-range mattress from a well-known brand pay somewhere around $700 to $1,500 for a queen.
+            A new queen mattress typically costs about $300 to $2,500 at the prices people actually pay, which are usually sale prices. Budget foam beds sit at the bottom of that range, mid-range foam and innerspring beds in the middle, and hybrids and <a href="/latex-vs-memory-foam-mattress/">latex</a> at the top. Most shoppers buying a mid-range mattress from a well-known brand pay somewhere around $700 to $1,500 for a queen.
           </p>
 
           <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
@@ -264,7 +265,7 @@ const schema = {
               </div>
               <div>
                 <p class="text-3xl font-black text-white">$800-2,500</p>
-                <p class="text-gray-400 text-xs mt-1">Hybrid</p>
+                <p class="text-gray-400 text-xs mt-1"><a href="/what-is-a-hybrid-mattress/">Hybrid</a></p>
               </div>
               <div>
                 <p class="text-3xl font-black text-[#38BDF8]">$1,200-3,000+</p>
@@ -528,7 +529,7 @@ const schema = {
           </div>
 
           <p>
-            The base is the one people most often forget. Putting a new mattress on a sagging box spring, or on slats more than about three inches apart, can make it feel soft and sag early, and many warranties require proper support. Check what your mattress's warranty asks for before you reuse an old base.
+            The base is the one people most often forget. Putting a new mattress on a sagging <a href="/do-you-need-a-box-spring/">box spring</a>, or on slats more than about three inches apart, can make it feel soft and sag early, and many warranties require proper support. Check what your mattress's warranty asks for before you reuse an old base.
           </p>
         </div>
 
@@ -664,7 +665,7 @@ const schema = {
           </h2>
 
           <p>
-            The same quality of mattress often costs less online than in a showroom, mostly because online brands do not pay for stores and commissioned sales staff, and because foam and many hybrids can be compressed and shipped in a box. Online brands also tend to offer longer home trials, because you cannot lie on the mattress before you buy.
+            The same quality of mattress often costs less online than in a showroom, mostly because online brands do not pay for stores and commissioned sales staff, and because foam and many hybrids can be compressed and shipped <a href="/mattress-in-a-box/">in a box</a>. Online brands also tend to offer longer home trials, because you cannot lie on the mattress before you buy.
           </p>
 
           <p>
@@ -706,7 +707,7 @@ const schema = {
           <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Negotiate in Showrooms</h3>
 
           <p>
-            In mattress stores, prices are often negotiable, especially near the end of a month or a sales weekend. Ask for free delivery, old mattress removal or a protector if the price will not move.
+            In mattress stores, prices are often negotiable, especially near the end of a month or a sales weekend. Ask for free delivery, old mattress removal or a <a href="/do-you-need-a-mattress-protector/">protector</a> if the price will not move.
           </p>
 
           <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Look at Floor Models and Last Year's Version</h3>
@@ -847,6 +848,8 @@ const schema = {
             For most people, the best value is a mid-range foam or hybrid mattress from an established brand, bought on a holiday sale with a long trial. Add $100 to $500 for a base, protector and sheets, and compare cost per year rather than price alone.
           </p>
         </div>
+
+        <EverythingElse />
 
         <MoreInCategory category="Mattresses" links={moreInCategory} />
 

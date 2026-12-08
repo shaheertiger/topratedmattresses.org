@@ -1,0 +1,943 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Mattress for Side Sleepers",
+    "url": "/best-mattress-for-side-sleepers/"
+  },
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "Memory Foam vs Hybrid Mattress",
+    "url": "/memory-foam-vs-hybrid-mattress/"
+  },
+  {
+    "title": "What Is a Hybrid Mattress?",
+    "url": "/what-is-a-hybrid-mattress/"
+  },
+  {
+    "title": "How Long Does a Mattress Last?",
+    "url": "/how-long-does-a-mattress-last/"
+  },
+  {
+    "title": "Do Mattress Toppers Work?",
+    "url": "/do-mattress-toppers-work/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Latex vs Memory Foam Mattress: Which Is Better in 2026?";
+const description =
+  "Latex vs memory foam: latex is bouncier, cooler and longer-lasting ($1,200-3,000+ queen); memory foam hugs closer and costs less. Here is who should buy each.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Latex vs Memory Foam",
+          item: "https://www.topratedmattresses.org/latex-vs-memory-foam-mattress/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "Is latex better than memory foam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Neither is better for everyone. Latex is more responsive, sleeps cooler and usually lasts longer, while memory foam gives a closer hug, better motion isolation and a lower price. Your sleep position and budget decide it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is latex or memory foam better for side sleepers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both work if the comfort layer is soft enough. Lighter side sleepers often prefer memory foam for its deep cushioning, while average and heavier side sleepers who move a lot often like latex. Our <a href=\"/best-mattress-for-side-sleepers/\">side sleeper mattress rankings</a> explain which picks suit which bodies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does latex sleep cooler than memory foam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Generally, yes. Latex does not soften with body heat, so you sleep more on top of it, and many latex layers are pinholed to let air through. Memory foam traps more heat, even with gel or graphite infusions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a latex mattress last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Latex is one of the most durable mattress materials, and good latex beds often outlast foam beds. Most mattresses last about 7 to 10 years, and quality latex is often at or past the top of that range. Check the warranty length as a rough signal of the maker's confidence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are latex mattresses so expensive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Natural latex comes from rubber tree sap and takes more processing than poly foams, and latex is dense, so a mattress uses a lot of material. A queen latex bed usually costs $1,200 to $3,000 or more, compared with $200 to $1,200 for memory foam."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does memory foam or latex smell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "New memory foam often has a chemical smell for a few days after unboxing, which fades with airflow. Natural latex can have a mild, sweet rubber smell at first. Neither should linger for weeks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is latex good for back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can be, if it is medium-firm. A 2003 randomized trial in The Lancet found medium-firm mattresses helped chronic low back pain more than firm ones, and latex holds that support well over time. See a doctor for severe, new or worsening pain."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get a latex topper instead of a new mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if your mattress is still supportive and you just want a different feel on top. A topper cannot fix a sagging base. Our <a href=\"/do-mattress-toppers-work/\">guide to mattress toppers</a> explains when they help."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "latex vs memory foam mattress",
+      "latex or memory foam",
+      "is latex better than memory foam",
+      "latex mattress pros and cons",
+      "memory foam vs latex for side sleepers"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Best Mattresses for Side Sleepers",
+    link: "/best-mattress-for-side-sleepers/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Comparison
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Latex vs Memory Foam: <span class="text-[#38BDF8]">Bounce or Hug?</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Latex is the bouncier, cooler and longer-lasting material. Memory foam hugs closer, isolates motion better and costs far less, so the right pick comes down to feel and budget.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#quick-answer"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Quick Answer
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#quick-answer" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Quick Answer</a>
+          <a href="#what-is-latex" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. What Latex Is</a>
+          <a href="#what-is-memory-foam" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. What Memory Foam Is</a>
+          <a href="#feel-pressure" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Feel and Pressure Relief</a>
+          <a href="#heat-motion" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Heat and Motion</a>
+          <a href="#price-durability" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Price and Durability</a>
+          <a href="#health-certs" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Smell, Allergies and Certifications</a>
+          <a href="#who-should-buy" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Who Should Buy Each</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          Choose latex if you want a responsive, buoyant feel, sleep hot and are willing to pay more for a mattress that tends to last longer. Choose memory foam if you want deep, slow contouring, share a bed with a restless partner or need to keep a queen under about $1,000. Both relieve pressure well, which is why both show up among the <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a>. The details below will tell you which one suits your body.
+        </p>
+
+        <TopPick />
+
+        <div id="quick-answer" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Quick Answer: Latex for Bounce and Lifespan, Memory Foam for Hug and Price
+          </h2>
+
+          <p>
+            Latex is the better choice if you sleep hot, change position often or want a mattress built to last. Memory foam is the better choice if you want deep pressure relief, share a bed with a restless partner or are working with a smaller budget. Here is how the two compare at a glance.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Factor</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Latex</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Memory foam</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Feel</td>
+                    <td class="px-4 py-4 text-gray-700">Buoyant, springy, quick to rebound</td>
+                    <td class="px-4 py-4 text-gray-700">Slow sink, close contouring hug</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pressure relief</td>
+                    <td class="px-4 py-4 text-gray-700">Very good</td>
+                    <td class="px-4 py-4 text-gray-700">Excellent</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Temperature</td>
+                    <td class="px-4 py-4 text-gray-700">Cooler</td>
+                    <td class="px-4 py-4 text-gray-700">Warmer</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Motion isolation</td>
+                    <td class="px-4 py-4 text-gray-700">Good</td>
+                    <td class="px-4 py-4 text-gray-700">Excellent</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Ease of moving on it</td>
+                    <td class="px-4 py-4 text-gray-700">Easy</td>
+                    <td class="px-4 py-4 text-gray-700">Harder (slow response)</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Durability</td>
+                    <td class="px-4 py-4 text-gray-700">Very high</td>
+                    <td class="px-4 py-4 text-gray-700">Moderate to high, depends on density</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen price</td>
+                    <td class="px-4 py-4 text-gray-700">$1,200 to $3,000+</td>
+                    <td class="px-4 py-4 text-gray-700">$200 to $1,200</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Weight</td>
+                    <td class="px-4 py-4 text-gray-700">Very heavy</td>
+                    <td class="px-4 py-4 text-gray-700">Light to moderate</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Bottom line</p>
+            <p class="text-xl font-bold text-white mb-3">Most people will be happy on either; price usually decides it</p>
+            <p class="text-gray-300 leading-relaxed m-0">If your budget stretches past about $1,200 for a queen and you dislike feeling stuck in foam, latex is worth it. If not, a well-made medium-firm memory foam bed like the Nectar Classic, our best overall pick, gives you excellent pressure relief and a 365-night trial to be sure.</p>
+          </div>
+
+          <p>
+            Side sleepers are the group most affected by this choice, because they need a soft enough surface at the shoulder and hip. Both materials can deliver that, and the <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a> include memory foam and latex-topped options. The sections below explain the trade-offs in detail so you can weigh them against your own habits.
+          </p>
+
+          <p>
+            One more note before you read on: many of the best mattresses today are not purely one or the other. Latex hybrids and memory foam hybrids put these materials on top of coils, which we cover in a separate section below.
+          </p>
+        </div>
+
+        <div id="what-is-latex" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Is a Latex Mattress?
+          </h2>
+
+          <p>
+            A latex mattress uses foam made from rubber, either natural latex from the sap of rubber trees, synthetic latex made from petrochemicals or a blend of both. The result is a dense, elastic foam that pushes back as soon as you press into it.
+          </p>
+
+          <p>
+            An all-latex mattress uses latex for every layer, often a firmer latex core under a softer latex comfort layer. Many more mattresses use latex only in the comfort layers, over a foam base or a core of pocketed coils. Those latex hybrids are popular because they give the latex feel at a lower price than solid latex.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Dunlop vs Talalay latex</h3>
+
+          <p>
+            There are two main ways to make latex foam. The Dunlop process pours liquid latex into a mold and bakes it, producing a denser, firmer foam that is often used in support cores. The Talalay process adds vacuum and flash-freezing steps, producing a lighter, more consistent foam that is often used in comfort layers.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How it is made</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical feel</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Common use</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Dunlop</td>
+                    <td class="px-4 py-4 text-gray-700">Poured into a mold and baked</td>
+                    <td class="px-4 py-4 text-gray-700">Denser, firmer</td>
+                    <td class="px-4 py-4 text-gray-700">Support cores, firmer comfort layers</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Talalay</td>
+                    <td class="px-4 py-4 text-gray-700">Vacuum-expanded and flash-frozen before curing</td>
+                    <td class="px-4 py-4 text-gray-700">Lighter, softer, more even</td>
+                    <td class="px-4 py-4 text-gray-700">Comfort layers, toppers</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Synthetic</td>
+                    <td class="px-4 py-4 text-gray-700">Made from petroleum-based rubber</td>
+                    <td class="px-4 py-4 text-gray-700">Similar but usually less durable</td>
+                    <td class="px-4 py-4 text-gray-700">Lower-cost latex beds</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Blended</td>
+                    <td class="px-4 py-4 text-gray-700">Mix of natural and synthetic</td>
+                    <td class="px-4 py-4 text-gray-700">Between the two</td>
+                    <td class="px-4 py-4 text-gray-700">Mid-priced latex beds</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If natural or organic materials are part of why you want latex, read the listing closely. Look for the percentage of natural latex and third-party certification such as the Global Organic Latex Standard (GOLS) for organic latex. A vague description like latex foam without detail often means a blend or synthetic latex.
+          </p>
+
+          <p>
+            Latex is also used in toppers. If your current mattress still supports you well, a latex topper can add a springier, cooler surface for far less than a new bed.
+          </p>
+        </div>
+
+        <div id="what-is-memory-foam" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. What Is a Memory Foam Mattress?
+          </h2>
+
+          <p>
+            Memory foam is a viscoelastic polyurethane foam that softens with body heat and pressure, then slowly returns to shape when you move. It was developed in the 1960s under a NASA contract and has been a mainstream mattress material for decades.
+          </p>
+
+          <p>
+            A typical memory foam mattress puts one or two inches or more of memory foam on top, a firmer transition foam below it and a dense poly foam support core at the bottom. Because foam is cheaper to make than latex and easy to compress and roll, memory foam beds dominate the budget and mid-range market. Most of the lower-priced picks on our <a href="/top-rated-mattresses/">list of top rated mattresses</a>, including the Nectar Classic, Siena and Zinus Green Tea, are all-foam.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Density and quality</h3>
+
+          <p>
+            Not all memory foam is equal. Higher-density foams use more material per cubic foot, which generally means they hold their shape longer and resist body impressions. Budget beds often use lower-density foams that feel fine at first but soften sooner. Brands do not always publish density, but a long warranty and a long trial from an established maker are reasonable signs of confidence.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Variations you will see</h3>
+
+          <p>
+            Manufacturers have added many tweaks to classic memory foam. Gel-infused foam, copper or graphite infusions and open-cell foams all aim to reduce heat. Adaptive or responsive foams, like the one in the Tuft & Needle Original, contour less and spring back faster, so they feel closer to latex without its price.
+          </p>
+
+          <p>
+            Most memory foam sold in the US carries CertiPUR-US certification, which covers polyurethane foams made without certain flame retardants, ozone depleters, heavy metals and formaldehyde, and tested for low emissions. It applies to foam, not to latex, which uses different certifications.
+          </p>
+
+          <p>
+            The bottom line on memory foam is that the material ranges from excellent to disposable. Paying for a reputable mid-range bed buys much of the durability gap back.
+          </p>
+        </div>
+
+        <div id="feel-pressure" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Feel and Pressure Relief for Side Sleepers
+          </h2>
+
+          <p>
+            Memory foam gives the deepest, most enveloping pressure relief, while latex gives slightly less sink but a lifting, buoyant feel. For most side sleepers, both relieve shoulder and hip pressure well when the comfort layer is soft enough.
+          </p>
+
+          <p>
+            When you lie on your side, your shoulder and hip carry most of your weight on a small area. The comfort layer needs to let them sink far enough that your spine stays straight. That is the core test we apply in our <a href="/best-mattress-for-side-sleepers/">side sleeper mattress guide</a>, and both materials can pass it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How memory foam feels</h3>
+
+          <p>
+            Memory foam conforms slowly. As it warms, it fills in around your waist and shoulder, spreading weight across a larger area. Owners often say it feels like being cradled. The catch is the slow rebound: when you roll over, the foam takes a moment to recover, and some people feel stuck.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How latex feels</h3>
+
+          <p>
+            Latex compresses under pressure points too, but it pushes back immediately. You sink in less, and when you move, the surface follows you. Owners often describe the feel as floating on the bed rather than sinking into it. Combination sleepers who switch between back and side tend to like this.
+          </p>
+
+          <p>
+            Body weight shifts the picture. Lighter side sleepers, under about 130 pounds, often find latex too firm because they do not compress it enough, and memory foam suits them better. Heavier side sleepers often find soft memory foam lets their hips sink too far, while latex holds them up. If you are unsure where you fall, our <a href="/mattress-firmness-scale/">mattress firmness scale guide</a> explains how weight changes perceived firmness.
+          </p>
+
+          <p>
+            For back sleepers and people with back pain, both materials can work in a medium-firm build. Our <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a> guide explains why medium-firm is the usual target. A mattress can help comfort, but see a doctor if pain is severe, new or getting worse.
+          </p>
+        </div>
+
+        <div id="heat-motion" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Temperature, Motion Isolation and Responsiveness
+          </h2>
+
+          <p>
+            Latex sleeps cooler and feels more responsive; memory foam isolates motion better. Those three traits often decide the choice for couples and hot sleepers.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Temperature</h3>
+
+          <p>
+            Memory foam softens with warmth, so you sink deeper as you heat up and more of your body sits in contact with dense foam. Heat has fewer places to escape. Latex does not depend on heat to soften, so you sleep more on top of it, and many latex layers are pinholed, with small holes running through the foam that help air circulate. Natural latex mattresses also often use breathable covers such as cotton or wool.
+          </p>
+
+          <p>
+            Memory foam makers have closed some of the gap with gel, graphite and open-cell foams, but owners of all-foam memory foam beds still report sleeping warm more often. If you run hot, latex or a hybrid is the better bet, and our <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid comparison</a> covers how coils help even more.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Motion isolation</h3>
+
+          <p>
+            Memory foam absorbs energy rather than returning it. When a partner turns over or gets out of bed, the movement fades quickly. Latex is springier, so it carries a little more motion across the surface, although far less than an old connected innerspring. Couples with very different schedules often favor memory foam for this reason.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">You care most about...</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Better choice</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sleeping cool</td>
+                    <td class="px-4 py-4 text-gray-700">Latex</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Not feeling a partner move</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Changing position easily</td>
+                    <td class="px-4 py-4 text-gray-700">Latex</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A deep, cradling feel</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Quiet, no squeaks</td>
+                    <td class="px-4 py-4 text-gray-700">Either (both are silent)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you want both cooler sleep and good motion control, a hybrid with a latex or memory foam top over pocketed coils is a common middle ground. Our explainer on <a href="/what-is-a-hybrid-mattress/">what a hybrid mattress is</a> covers how those builds balance the trade-offs.
+          </p>
+        </div>
+
+        <div id="price-durability" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Price, Durability and Value
+          </h2>
+
+          <p>
+            Latex costs considerably more up front, about $1,200 to $3,000 or more for a queen, against $200 to $1,200 for memory foam. Latex usually lasts longer, which narrows the gap over the life of the bed but rarely closes it for budget shoppers.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Category</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical queen price</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What drives the price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Budget memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">$200 to $500</td>
+                    <td class="px-4 py-4 text-gray-700">Thinner layers, lower-density foam</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mid-range memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">$500 to $1,200</td>
+                    <td class="px-4 py-4 text-gray-700">Denser foams, better covers, longer trials</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">$1,200 to $2,500</td>
+                    <td class="px-4 py-4 text-gray-700">Latex comfort layers over coils</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">All-latex</td>
+                    <td class="px-4 py-4 text-gray-700">$1,500 to $3,000+</td>
+                    <td class="px-4 py-4 text-gray-700">Solid latex, natural or organic materials</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            These figures line up with our <a href="/how-much-does-a-mattress-cost/">full mattress cost breakdown</a> and reflect typical sale prices. Most good queen mattresses sell for $700 to $1,500 once discounts are applied, and many online brands run sales most of the year.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">By the numbers</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">$1,200-3,000+</p>
+                <p class="text-gray-400 text-xs mt-1">Queen latex price range</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">$200-1,200</p>
+                <p class="text-gray-400 text-xs mt-1">Queen memory foam price range</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">2</p>
+                <p class="text-gray-400 text-xs mt-1">Main latex processes: Dunlop and Talalay</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">7-10 yrs</p>
+                <p class="text-gray-400 text-xs mt-1">Typical mattress lifespan</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Why latex tends to last longer</h3>
+
+          <p>
+            Latex is highly elastic and resists permanent compression, so it is slower to form body impressions than most foams. Memory foam durability varies with density: a high-density memory foam bed from a reputable maker can last a long time, while low-density budget foam may soften noticeably within a few years.
+          </p>
+
+          <p>
+            Most mattresses last about 7 to 10 years. Well-made latex often sits at the top of that range or beyond it, which is why many latex makers offer long warranties. Our guide on <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a> lists the signs that any mattress needs replacing.
+          </p>
+
+          <p>
+            If durability matters most and you can afford it, latex is good value over time. If you expect to move, are furnishing a guest room or need a bed now on a tight budget, memory foam makes more sense.
+          </p>
+        </div>
+
+        <div id="health-certs" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Smell, Allergies and Certifications
+          </h2>
+
+          <p>
+            Both materials can be made to strict safety standards, but they use different certifications, and latex brings one extra consideration: latex allergy. Here is what to check before you buy.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Off-gassing and smell</h3>
+
+          <p>
+            New memory foam often gives off a chemical smell when unboxed. That is the release of volatile organic compounds from the foam, and it usually fades within a few days with good ventilation. Natural latex has a milder, sweeter rubber smell that also fades. If smell is a big concern, unbox the mattress in a ventilated room and leave it for a day or two before putting sheets on. Our <a href="/mattress-in-a-box/">mattress in a box guide</a> covers the unboxing steps.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Latex allergy</h3>
+
+          <p>
+            Natural latex comes from rubber tree sap, the same source as latex gloves. Mattress latex is usually washed and sealed inside a cover, so you do not touch it directly, but if you have a known latex allergy, talk to your doctor before buying a latex bed. Memory foam and poly foam contain no natural rubber.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Dust mites</h3>
+
+          <p>
+            Latex and memory foam are both dense foams that leave little room for dust mites compared with fiber-filled mattresses. A washable protector still helps keep any mattress clean, whatever it is made of.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Certifications to look for</h3>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Certification</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Applies to</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it signals</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">CertiPUR-US</td>
+                    <td class="px-4 py-4 text-gray-700">Polyurethane foams, including memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Made without certain harmful chemicals, tested for low emissions</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">GOLS</td>
+                    <td class="px-4 py-4 text-gray-700">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Organic latex content</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">OEKO-TEX Standard 100</td>
+                    <td class="px-4 py-4 text-gray-700">Textiles and materials</td>
+                    <td class="px-4 py-4 text-gray-700">Tested for harmful substances</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">GOTS</td>
+                    <td class="px-4 py-4 text-gray-700">Cotton and wool covers</td>
+                    <td class="px-4 py-4 text-gray-700">Organic textile content</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A certification does not make a mattress comfortable, but it does tell you a third party has checked the materials. Treat unverified claims such as all-natural or eco with caution unless a certification backs them up.
+          </p>
+        </div>
+
+        <div id="who-should-buy" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Who Should Buy Latex and Who Should Buy Memory Foam
+          </h2>
+
+          <p>
+            Match the material to your priorities. The table below sums up who each one suits best, and the notes that follow cover the most common situations.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">You are...</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Better pick</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A light side sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Sinks enough to cushion the shoulder</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">An average or heavier side sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Latex or latex hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Cushions without letting hips sag</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A combination sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Easy to move on</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A hot sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Sleeps cooler</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sharing with a restless partner</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Best motion isolation</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">On a tight budget</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Far lower price</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Wanting natural materials</td>
+                    <td class="px-4 py-4 text-gray-700">Natural or organic latex</td>
+                    <td class="px-4 py-4 text-gray-700">Certified plant-based rubber</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Buying for the long haul</td>
+                    <td class="px-4 py-4 text-gray-700">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Most durable</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Side sleepers should focus on the comfort layer first and the material second. A medium to medium-soft surface of either material usually works, and our <a href="/best-mattress-for-side-sleepers/">ranked side sleeper picks</a> show how the top options differ for lighter and heavier bodies.
+          </p>
+
+          <p>
+            Stomach sleepers usually need a firmer surface so the hips do not sink. A firm latex mattress or a medium-firm foam such as the Tuft & Needle Original both work, and soft memory foam usually does not.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Our take</p>
+            <p class="text-xl font-bold text-white mb-3">Try both feels if you can</p>
+            <p class="text-gray-300 leading-relaxed m-0">Feel is personal, and people who love memory foam often dislike latex, and vice versa. If you have never slept on latex, buy from a brand with a long home trial so you can return it if the bounce is not for you.</p>
+          </div>
+
+          <p>
+            Finally, check the home trial and the return terms. Our <a href="/how-we-test/">review method</a> explains why we weigh trials so heavily: no description can tell you for certain how a mattress will feel to your body. If you still cannot decide, our <a href="/top-rated-mattresses/">top rated mattress rankings</a> list proven picks of every type.
+          </p>
+
+          <p>
+            Whichever you choose, give it at least 30 nights before judging. Your body needs time to adjust to a new surface.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">The verdict</p>
+            <p class="text-xl font-bold text-white mb-3">Pick Latex or Memory Foam Mattress?</p>
+            <p class="text-gray-300 leading-relaxed m-0">Pick latex if you sleep hot, want a buoyant, responsive feel, prefer natural materials and want a mattress that lasts longer for the money. Pick memory foam if you want deep, hugging pressure relief, share a bed with a restless partner and want to spend less up front.</p>
+          </div>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Assuming all latex is natural</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Synthetic and blended latex are common and cheaper. If natural or organic matters to you, look for the exact latex type and third-party certification on the listing, not just the word latex.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Choosing memory foam when you change position a lot</h3>
+              <p class="text-gray-700 text-sm m-0">
+                The slow response of memory foam can leave combination sleepers feeling stuck. If you turn over several times a night, latex or a coil hybrid will feel much easier to move on.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring a latex allergy</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Most latex mattresses keep the latex inside a cover, but if you have a known latex allergy, talk to your doctor before buying one. Memory foam and poly foam contain no natural rubber.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Paying latex prices for a thin latex layer</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Some mattresses advertise latex but use only a thin layer over cheap foam. Check how many inches of latex the bed contains and where it sits before paying a premium.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Forgetting how heavy latex is</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Latex is dense, and an all-latex queen is much heavier than foam. Plan for two people to move it, and check that your <a href="/top-rated-mattresses/">chosen mattress</a> ships with setup help if stairs are a problem.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is latex better than memory foam?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Neither is better for everyone. Latex is more responsive, sleeps cooler and usually lasts longer, while memory foam gives a closer hug, better motion isolation and a lower price. Your sleep position and budget decide it.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is latex or memory foam better for side sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Both work if the comfort layer is soft enough. Lighter side sleepers often prefer memory foam for its deep cushioning, while average and heavier side sleepers who move a lot often like latex. Our <a href="/best-mattress-for-side-sleepers/">side sleeper mattress rankings</a> explain which picks suit which bodies.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Does latex sleep cooler than memory foam?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Generally, yes. Latex does not soften with body heat, so you sleep more on top of it, and many latex layers are pinholed to let air through. Memory foam traps more heat, even with gel or graphite infusions.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does a latex mattress last?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Latex is one of the most durable mattress materials, and good latex beds often outlast foam beds. Most mattresses last about 7 to 10 years, and quality latex is often at or past the top of that range. Check the warranty length as a rough signal of the maker's confidence.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Why are latex mattresses so expensive?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Natural latex comes from rubber tree sap and takes more processing than poly foams, and latex is dense, so a mattress uses a lot of material. A queen latex bed usually costs $1,200 to $3,000 or more, compared with $200 to $1,200 for memory foam.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Does memory foam or latex smell?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                New memory foam often has a chemical smell for a few days after unboxing, which fades with airflow. Natural latex can have a mild, sweet rubber smell at first. Neither should linger for weeks.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is latex good for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It can be, if it is medium-firm. A 2003 randomized trial in The Lancet found medium-firm mattresses helped chronic low back pain more than firm ones, and latex holds that support well over time. See a doctor for severe, new or worsening pain.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can I get a latex topper instead of a new mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, if your mattress is still supportive and you just want a different feel on top. A topper cannot fix a sagging base. Our <a href="/do-mattress-toppers-work/">guide to mattress toppers</a> explains when they help.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-mattress-for-side-sleepers/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">6 Best Mattresses for Side Sleepers</h3>
+              <p class="text-gray-500 text-sm mt-2">Pressure-relieving picks for the shoulder and hip, ranked.</p>
+            </a>
+            <a href="/memory-foam-vs-hybrid-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Comparison</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Memory Foam vs Hybrid Mattress</h3>
+              <p class="text-gray-500 text-sm mt-2">All-foam against coils on feel, heat, support and price.</p>
+            </a>
+            <a href="/what-is-a-hybrid-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">What Is a Hybrid Mattress?</h3>
+              <p class="text-gray-500 text-sm mt-2">How latex and foam hybrids are built and who they suit.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Buy latex if you want a buoyant, cooler and long-lasting bed and can spend $1,200 or more on a queen. Buy memory foam if you want a deep hug, quiet motion and a lower price. Either can be a great choice for side sleepers, and our <a href="/best-mattress-for-side-sleepers/">side sleeper guide</a> ranks the best of both.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Whatever you choose, check the exact materials, buy from a brand with a long home trial and give your body a month to adjust before you decide.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,853 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "7 Best Mattresses for Back Pain",
+    "url": "/best-mattress-for-back-pain/"
+  },
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "Mattress Firmness Scale",
+    "url": "/mattress-firmness-scale/"
+  },
+  {
+    "title": "Soft vs Firm Mattress",
+    "url": "/soft-vs-firm-mattress/"
+  },
+  {
+    "title": "Can a Mattress Cause Back Pain?",
+    "url": "/can-a-mattress-cause-back-pain/"
+  },
+  {
+    "title": "Mattress for Hip Pain",
+    "url": "/mattress-for-hip-pain/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Firm vs Medium-Firm Mattress: Which Is Better in 2026?";
+const description =
+  "Medium-firm suits most sleepers and beat firm for chronic low back pain in a Lancet trial. Firm is better for stomach sleepers and people over 230 pounds.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Firm vs Medium-Firm Mattress",
+          item: "https://www.topratedmattresses.org/firm-vs-medium-firm-mattress/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "Is medium-firm or firm better for back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Medium-firm, for most people. A 2003 randomized trial in The Lancet found medium-firm mattresses led to better outcomes for chronic low back pain than firm ones. Heavier sleepers and stomach sleepers may still do better on firm."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What number is medium-firm on the firmness scale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Medium-firm is usually about 6 to 7 on a 1 to 10 scale, and firm is about 7 to 8 or higher. There is no official standard, so ratings vary by brand."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a firm mattress good for side sleepers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. Side sleepers need the shoulder and hip to sink in to keep the spine straight, and a firm bed creates pressure at those points. Medium-firm or medium is a better fit for most."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a firm mattress get softer over time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Somewhat. Most mattresses soften a little in the first few weeks and continue to soften slowly with age. A firm bed will not become medium-firm overnight, though, so choose the firmness you want now."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I make a firm mattress softer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A 2 to 3 inch memory foam or latex topper is the simplest way to soften a firm mattress. It works well when the bed underneath is still supportive and not sagging."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What firmness is best for heavy people?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Firm, in most cases, ideally in a hybrid with sturdy pocketed coils. People over about 230 pounds sink further into any bed, so medium-firm can feel soft and let the hips drop. Our <a href=\"/best-mattress-for-back-pain/\">back pain guide</a> includes a firm hybrid pick for heavier sleepers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is medium-firm good for couples?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, it is usually the best compromise for couples with different sleep positions. If one partner is much heavier or lighter, a split-firmness bed or a topper on one side can help."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "firm vs medium firm mattress",
+      "medium firm mattress",
+      "firm mattress",
+      "medium firm vs firm for back pain",
+      "is a firm mattress better for your back"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Best Mattresses for Back Pain",
+    link: "/best-mattress-for-back-pain/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Comparison
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Firm vs Medium-Firm Mattress: <span class="text-[#38BDF8]">Which One Fits You?</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Medium-firm is the better choice for most people, including most people with back pain. Firm wins for stomach sleepers and heavier bodies that sink too far into anything softer.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#quick-answer"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Quick Answer
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#quick-answer" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Quick Answer</a>
+          <a href="#what-they-mean" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. What Firm and Medium-Firm Mean</a>
+          <a href="#research" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. What the Research Says</a>
+          <a href="#sleep-position" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. By Sleep Position</a>
+          <a href="#body-weight" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. By Body Weight</a>
+          <a href="#materials" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. How Materials Change the Feel</a>
+          <a href="#pros-cons" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Pros and Cons</a>
+          <a href="#how-to-choose" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. How to Choose</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          Medium-firm is the right choice for most sleepers, and it is the firmness most often linked to less back pain. A 2003 randomized trial published in The Lancet found people with chronic low back pain did better on medium-firm mattresses than on firm ones. Firm is still the better pick if you sleep on your stomach or weigh more than about 230 pounds, because those bodies sink further into softer beds. Below we compare the two by sleep position, weight and material, and our guide to the <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a> lists specific beds in both firmness levels.
+        </p>
+
+        <TopPick />
+
+        <div id="quick-answer" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Quick Answer: Medium-Firm for Most, Firm for a Few
+          </h2>
+
+          <p>
+            Choose medium-firm unless you have a clear reason to go firmer. It gives enough cushion for your shoulders and hips and enough support to keep your spine level, which is why it is the most common firmness sold and the most widely recommended.
+          </p>
+
+          <p>
+            Firm makes sense in two main cases: you sleep mostly on your stomach, or you are heavy enough that medium-firm feels soft and lets your hips sink. Some back sleepers simply prefer the feel of lying on top of a bed rather than in it, and that is a fine reason too.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm"></th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Medium-firm</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Firm</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Typical 1-10 rating</td>
+                    <td class="px-4 py-4 text-gray-700">About 6 to 7</td>
+                    <td class="px-4 py-4 text-gray-700">About 7 to 8 or higher</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Best for</td>
+                    <td class="px-4 py-4 text-gray-700">Back and combination sleepers, most people with back pain</td>
+                    <td class="px-4 py-4 text-gray-700">Stomach sleepers, people over about 230 pounds</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Feel</td>
+                    <td class="px-4 py-4 text-gray-700">Slight sink, then support</td>
+                    <td class="px-4 py-4 text-gray-700">On top of the bed, little sink</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pressure relief</td>
+                    <td class="px-4 py-4 text-gray-700">Good</td>
+                    <td class="px-4 py-4 text-gray-700">Limited, especially on your side</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Spinal support</td>
+                    <td class="px-4 py-4 text-gray-700">Strong for most weights</td>
+                    <td class="px-4 py-4 text-gray-700">Strongest for heavy bodies</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Main risk</td>
+                    <td class="px-4 py-4 text-gray-700">Too soft for heavier sleepers</td>
+                    <td class="px-4 py-4 text-gray-700">Pressure points for side sleepers</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If back pain is why you are reading this, start with medium-firm and adjust from there. The picks in our <a href="/best-mattress-for-back-pain/">back pain mattress guide</a> follow that rule, with one firm hybrid for heavier people.
+          </p>
+
+          <p>
+            Remember that the label is only half the story. Your weight, the materials and the age of the bed all change how firm a mattress feels, so read the sections on sleep position and body weight below before you settle on a number. A firm rating on a cheap foam bed and a firm rating on a coil hybrid can feel like two different products.
+          </p>
+        </div>
+
+        <div id="what-they-mean" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Firm and Medium-Firm Actually Mean
+          </h2>
+
+          <p>
+            Firmness describes how hard a mattress feels when you lie on it. The industry uses an informal 1 to 10 scale, where 1 is very soft and 10 is very firm. There is no official standard, so one brand's medium-firm can feel like another's firm.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Rating</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Label</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How it feels</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">1 to 2</td>
+                    <td class="px-4 py-4 text-gray-700">Very soft</td>
+                    <td class="px-4 py-4 text-gray-700">Deep sink, rarely sold</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">3 to 4</td>
+                    <td class="px-4 py-4 text-gray-700">Soft</td>
+                    <td class="px-4 py-4 text-gray-700">Noticeable hug, body sinks in</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">5</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Balanced cushion and support</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">6 to 7</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Light sink, then firm support</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">7 to 8</td>
+                    <td class="px-4 py-4 text-gray-700">Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Little sink, you lie on top</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">9 to 10</td>
+                    <td class="px-4 py-4 text-gray-700">Very firm</td>
+                    <td class="px-4 py-4 text-gray-700">Hard, close to a floor feel</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Our <a href="/mattress-firmness-scale/">full guide to the mattress firmness scale</a> explains each step in more detail. The key point for this comparison is that the gap between medium-firm and firm is about one point, and that point matters most at your shoulders and hips.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Firmness is not support</h3>
+
+          <p>
+            Firmness is the surface feel. Support is how well the deeper layers keep your hips from sinking below your shoulders. A medium-firm hybrid with strong coils can support your spine better than a firm mattress made of cheap foam that softens within a year or two.
+          </p>
+
+          <p>
+            That is why two people can lie on the same bed and disagree about whether it is firm. A lighter person barely compresses the top layers and feels the firm core underneath. A heavier person pushes through and feels mostly the support layers. Manufacturers usually rate firmness for an average-weight sleeper, so treat the label as a starting point rather than a promise.
+          </p>
+        </div>
+
+        <div id="research" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. What the Research Says About Back Pain
+          </h2>
+
+          <p>
+            The best-known evidence favors medium-firm. In a 2003 randomized trial published in The Lancet, people with chronic low back pain were assigned either a firm or a medium-firm mattress. After about three months, the medium-firm group reported better results for pain in bed, pain on rising and disability.
+          </p>
+
+          <p>
+            That finding overturned a long-standing piece of advice. For decades, people with back pain were told to sleep on the hardest surface they could find, sometimes a board under the mattress. The trial suggested that very firm is not better, at least for chronic low back pain in typical adults.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">By the numbers</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">2003</p>
+                <p class="text-gray-400 text-xs mt-1">Year The Lancet published the trial</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">6-7</p>
+                <p class="text-gray-400 text-xs mt-1">Typical medium-firm rating out of 10</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">7-8</p>
+                <p class="text-gray-400 text-xs mt-1">Typical firm rating out of 10</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">7-10</p>
+                <p class="text-gray-400 text-xs mt-1">Years most mattresses last</p>
+              </div>
+            </div>
+          </div>
+
+          <p>
+            Research since then has pointed in the same general direction: medium-firm surfaces tend to do better for comfort and sleep quality than very soft or very firm ones. Individual results still vary a lot, so the evidence is best read as a sensible default, not a rule that fits every body.
+          </p>
+
+          <p>
+            It is also worth being clear about what the research does not say. It does not show that a mattress can cure back pain, and it does not compare every type of bed. If your bed is old or sagging, the problem may be wear rather than firmness, which our article on whether <a href="/can-a-mattress-cause-back-pain/">a mattress can cause back pain</a> covers in depth.
+          </p>
+
+          <p>
+            What the trial does offer is a reasonable place to start. If you have chronic low back pain and no strong reason to go firmer, medium-firm has the best evidence behind it. If you have tried medium-firm and still wake with your hips feeling low, moving one step firmer is a sensible next experiment rather than a contradiction of the research.
+          </p>
+
+          <p>
+            And a mattress is comfort, not treatment. Severe, new or worsening back pain needs a doctor, whatever you sleep on.
+          </p>
+        </div>
+
+        <div id="sleep-position" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Firm vs Medium-Firm by Sleep Position
+          </h2>
+
+          <p>
+            Your sleep position is the biggest factor after body weight. The goal in every position is the same: keep your spine roughly as straight as it is when you stand well.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Position</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Better choice</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Back</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Fills the curve of the lower back while holding the hips level</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Side</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm or softer</td>
+                    <td class="px-4 py-4 text-gray-700">Shoulder and hip need to sink in so the spine stays straight</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Stomach</td>
+                    <td class="px-4 py-4 text-gray-700">Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Keeps the hips from sinking and arching the lower back</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Combination</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Works in every position, easier to move on</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Back sleepers</h3>
+
+          <p>
+            Medium-firm is the usual fit. A firm bed can leave a gap under your lower back, while a medium-firm surface gives just enough to fill it. Heavier back sleepers may need firm to stop the hips dropping.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Side sleepers</h3>
+
+          <p>
+            Firm is the riskiest choice here. Your shoulder and hip carry most of your weight on your side, and a hard surface pushes back on them, causing numb arms and sore hips. Most side sleepers do best at medium or medium-firm, and our guide to the <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a> leans even softer. If your hips are already sore, see our advice on choosing a <a href="/mattress-for-hip-pain/">mattress for hip pain</a>.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Stomach sleepers</h3>
+
+          <p>
+            Firm usually wins. Face down, your hips are the lowest point, and on anything soft they sink and bend your lower back into an arch. A firm or firm-leaning medium-firm bed keeps you flat. Owners who sleep on their stomach often report less morning stiffness after switching to firmer beds.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Combination sleepers</h3>
+
+          <p>
+            Medium-firm is the safe middle, and a responsive surface (latex, hybrid or responsive foam) makes switching positions easier.
+          </p>
+        </div>
+
+        <div id="body-weight" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Firm vs Medium-Firm by Body Weight
+          </h2>
+
+          <p>
+            Body weight changes how firm any mattress feels, so it should shift your choice by about one step. The same bed feels firmer to a lighter person and softer to a heavier one.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Body weight</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Medium-firm feels</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Usually better</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Under about 130 lbs</td>
+                    <td class="px-4 py-4 text-gray-700">Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Medium or medium-firm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">130 to 230 lbs</td>
+                    <td class="px-4 py-4 text-gray-700">As labeled</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Over about 230 lbs</td>
+                    <td class="px-4 py-4 text-gray-700">Soft to medium</td>
+                    <td class="px-4 py-4 text-gray-700">Firm, ideally a hybrid</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Lighter sleepers</h3>
+
+          <p>
+            If you weigh under about 130 pounds, you may not sink far enough into a firm bed to get any pressure relief. A firm mattress can feel like lying on a board, especially on your side. Medium-firm or even medium is usually a better match.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Average weight</h3>
+
+          <p>
+            Most mattress ratings assume a sleeper in this range, so medium-firm should feel close to its label. This is the group the Lancet trial result most clearly applies to.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Heavier sleepers</h3>
+
+          <p>
+            If you weigh more than about 230 pounds, a medium-firm bed may feel noticeably soft, and your hips can sink far enough to bend your spine. A firm hybrid with sturdy pocketed coils is usually the best answer, because coils resist sagging better than foam alone. The Brooklyn Bedding Signature Hybrid in Firm is the pick for heavier people in our <a href="/best-mattress-for-back-pain/">back pain rankings</a>.
+          </p>
+
+          <p>
+            Couples with a large weight difference face a harder choice. Options include a medium-firm hybrid as a compromise, a split-firmness model where one is offered, or a topper on the lighter partner's side. Our guide on whether <a href="/do-mattress-toppers-work/">mattress toppers work</a> explains how much one can soften a firm bed.
+          </p>
+        </div>
+
+        <div id="materials" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. How Materials Change the Feel
+          </h2>
+
+          <p>
+            Two mattresses with the same firmness rating can feel very different because of what they are made of. Material affects how quickly a bed responds, how much it hugs you and how it holds up over time.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Memory foam</h3>
+
+          <p>
+            Memory foam softens slowly under heat and pressure, so a medium-firm memory foam bed often feels softer after a few minutes than it did at first touch. It hugs closely and isolates motion well, but it can make turning over feel slow. A firm memory foam bed feels less hard than a firm innerspring.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Hybrid</h3>
+
+          <p>
+            Hybrids put foam or latex comfort layers over pocketed coils. The coils give strong support and better airflow, which is why medium-firm hybrids are often the best balance for back pain. Firm hybrids are the usual pick for heavier sleepers.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Latex</h3>
+
+          <p>
+            Latex is buoyant and responsive, so you sit on top of it rather than sinking. A medium-firm latex bed can feel firmer than a medium-firm memory foam bed. It is also one of the most durable materials, though it costs more.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Innerspring</h3>
+
+          <p>
+            Traditional innersprings with thin comfort layers tend to feel firm whatever the label says. They offer little pressure relief, which suits some stomach sleepers but few side sleepers.
+          </p>
+
+          <p>
+            If you are deciding between materials as well as firmness, the hybrid route is the safest for back pain, which is why most picks in our <a href="/best-mattress-for-back-pain/">guide to mattresses for back pain</a> use coils. Price follows material: in a queen, mid-range foam usually costs $500 to $1,200, hybrids $800 to $2,500 and latex $1,200 to $3,000 or more, as our <a href="/how-much-does-a-mattress-cost/">mattress price guide</a> shows.
+          </p>
+        </div>
+
+        <div id="pros-cons" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Pros and Cons of Each
+          </h2>
+
+          <p>
+            Both firmness levels have clear strengths. The right one depends on which trade-offs matter most to you.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm"></th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Medium-firm</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Firm</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pros</td>
+                    <td class="px-4 py-4 text-gray-700">Fits most sleepers; good pressure relief and support; best evidence for back pain; easier for couples to share</td>
+                    <td class="px-4 py-4 text-gray-700">Strongest support for heavy bodies; keeps stomach sleepers flat; easy to move on; often sleeps a little cooler</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Cons</td>
+                    <td class="px-4 py-4 text-gray-700">Can feel soft to people over about 230 lbs; may let stomach sleepers' hips sink</td>
+                    <td class="px-4 py-4 text-gray-700">Pressure on shoulders and hips; hard on side sleepers; may leave a gap under the lower back</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Ease of fixing</td>
+                    <td class="px-4 py-4 text-gray-700">Add a firm topper or plywood if too soft (short term)</td>
+                    <td class="px-4 py-4 text-gray-700">Add a 2 to 3 inch soft topper if too hard</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Who regrets it</td>
+                    <td class="px-4 py-4 text-gray-700">Heavier stomach sleepers</td>
+                    <td class="px-4 py-4 text-gray-700">Lighter side sleepers</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            One practical point: it is easier to soften a firm mattress than to firm up a soft one. A good topper can take the edge off a firm bed for years, while a firm topper on a soft or sagging mattress tends to sink into the same dips. If you are truly torn between the two, a firmer bed plus a topper is the more fixable mistake.
+          </p>
+
+          <p>
+            Durability is roughly a wash. Firmness does not decide how long a bed lasts; materials and foam density do. A firm bed made with low-density foam will soften sooner than a medium-firm hybrid with good coils. Most mattresses last about 7 to 10 years either way. If durability is a priority, look for pocketed coils, high-density support foam or latex rather than chasing a particular firmness number.
+          </p>
+
+          <p>
+            For people with back pain, the most common regret is going too firm. People buy the hardest bed in the store expecting relief and end up with sore shoulders and hips instead. Unless you sleep on your stomach or are heavier, medium-firm is the safer bet.
+          </p>
+        </div>
+
+        <div id="how-to-choose" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. How to Choose Between Firm and Medium-Firm
+          </h2>
+
+          <p>
+            Start with medium-firm, then move one step firmer for each of these that applies: you sleep on your stomach, you weigh more than about 230 pounds, or you have tried medium-firm and felt your hips sink. Move softer if you sleep on your side and weigh under about 130 pounds.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Rule of thumb</p>
+            <p class="text-xl font-bold text-white mb-3">Medium-firm unless you are a heavier or stomach sleeper</p>
+            <p class="text-gray-300 leading-relaxed m-0">That single rule covers most buyers. Back and combination sleepers of average weight should choose medium-firm, side sleepers medium-firm or medium, and stomach sleepers or people over about 230 pounds firm.</p>
+          </div>
+
+          <p>
+            Next, look at how a brand defines its firmness. Read the manufacturer's rating, and read owner reviews from people with your body type and sleep position. Comments like "too soft for me at 250 pounds" or "great for side sleeping" are more useful than a number. Look for patterns across many reviews rather than a single strong opinion, and give more weight to reviews written after several months of use, when the bed has finished breaking in.
+          </p>
+
+          <p>
+            Some brands sell the same model in several firmness levels, which makes the choice less risky. The Brooklyn Bedding Signature Hybrid comes in soft, medium and firm, per the brand. If you want a shortlist of beds across firmness levels, start with our <a href="/top-rated-mattresses/">top rated mattresses of 2026</a>.
+          </p>
+
+          <p>
+            Finally, protect yourself with the trial. Buy from a brand with at least a 100-night home trial, give the bed about 30 nights to break in, and return or exchange it if you are still waking sore. You can learn more about how we judge firmness claims on our <a href="/how-we-test/">how we review page</a>.
+          </p>
+
+          <p>
+            If you are still unsure, compare a wider range of options in our <a href="/soft-vs-firm-mattress/">soft vs firm mattress guide</a>, which covers the softer end of the scale as well.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">The verdict</p>
+            <p class="text-xl font-bold text-white mb-3">Pick Firm or Medium-Firm Mattress?</p>
+            <p class="text-gray-300 leading-relaxed m-0">Pick medium-firm if you sleep on your back or switch positions, have lower back pain, or weigh between about 130 and 230 pounds. Pick firm if you sleep on your stomach, weigh more than about 230 pounds, or have always slept best on a hard surface.</p>
+          </div>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Assuming firmer is always better for your back</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A randomized trial in The Lancet found medium-firm beat firm for chronic low back pain. Very firm beds often trade one problem for another, especially pressure at the shoulders and hips.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring your body weight</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Firmness ratings assume an average-weight sleeper. If you weigh over about 230 pounds, medium-firm can feel soft; under about 130 pounds, firm can feel like a floor.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying firm as a side sleeper</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Side sleepers need the shoulder and hip to sink in. A firm bed pushes back, bends the spine and often causes numb arms and sore hips.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Comparing ratings across brands</h3>
+              <p class="text-gray-700 text-sm m-0">
+                There is no official firmness standard, so one brand's 7 can be another's 6. Read owner reviews from people with your weight and sleep position before you trust a number.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using a topper to fix a sagging bed</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A firm topper cannot hold up a mattress that has lost its support. If the bed has a visible dip, deal with the sag (or replace the mattress) before buying more layers.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is medium-firm or firm better for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Medium-firm, for most people. A 2003 randomized trial in The Lancet found medium-firm mattresses led to better outcomes for chronic low back pain than firm ones. Heavier sleepers and stomach sleepers may still do better on firm.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What number is medium-firm on the firmness scale?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Medium-firm is usually about 6 to 7 on a 1 to 10 scale, and firm is about 7 to 8 or higher. There is no official standard, so ratings vary by brand.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a firm mattress good for side sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually not. Side sleepers need the shoulder and hip to sink in to keep the spine straight, and a firm bed creates pressure at those points. Medium-firm or medium is a better fit for most.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Will a firm mattress get softer over time?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Somewhat. Most mattresses soften a little in the first few weeks and continue to soften slowly with age. A firm bed will not become medium-firm overnight, though, so choose the firmness you want now.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can I make a firm mattress softer?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes. A 2 to 3 inch memory foam or latex topper is the simplest way to soften a firm mattress. It works well when the bed underneath is still supportive and not sagging.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What firmness is best for heavy people?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Firm, in most cases, ideally in a hybrid with sturdy pocketed coils. People over about 230 pounds sink further into any bed, so medium-firm can feel soft and let the hips drop. Our <a href="/best-mattress-for-back-pain/">back pain guide</a> includes a firm hybrid pick for heavier sleepers.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is medium-firm good for couples?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, it is usually the best compromise for couples with different sleep positions. If one partner is much heavier or lighter, a split-firmness bed or a topper on one side can help.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-mattress-for-back-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">7 Best Mattresses for Back Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">Medium-firm and firm picks for every sleep position.</p>
+            </a>
+            <a href="/mattress-firmness-scale/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress Firmness Scale</h3>
+              <p class="text-gray-500 text-sm mt-2">What each number from 1 to 10 really feels like.</p>
+            </a>
+            <a href="/soft-vs-firm-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Comparison</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Soft vs Firm Mattress</h3>
+              <p class="text-gray-500 text-sm mt-2">The two ends of the scale compared.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Medium-firm is the right firmness for most people and the best-supported choice for back pain. Firm is the better pick for stomach sleepers and people over about 230 pounds, and side sleepers should rarely go above medium-firm. Our <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a> list covers both, with picks sorted by position and weight.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Whichever you choose, read owner reviews from people built like you and use the full home trial. If you want to compare the leading beds across every firmness, see the <a href="/top-rated-mattresses/">top rated mattresses</a>. And if your back pain is severe, new or worsening, talk to a doctor before you spend money on a new bed.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,967 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "How Much Does a Mattress Cost?",
+    "url": "/how-much-does-a-mattress-cost/"
+  },
+  {
+    "title": "Do You Need a Box Spring?",
+    "url": "/do-you-need-a-box-spring/"
+  },
+  {
+    "title": "What Is a Hybrid Mattress?",
+    "url": "/what-is-a-hybrid-mattress/"
+  },
+  {
+    "title": "When Is the Best Time to Buy a Mattress?",
+    "url": "/when-to-buy-a-mattress/"
+  },
+  {
+    "title": "Mattress Firmness Scale",
+    "url": "/mattress-firmness-scale/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Mattress in a Box (2026): Are They Good and Worth Buying?";
+const description =
+  "A mattress in a box is a foam or hybrid bed shipped compressed. Good ones match store beds for less: most good queens cost $700-1,500 with 100+ night trials.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Mattress in a Box",
+          item: "https://www.topratedmattresses.org/mattress-in-a-box/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "Is a bed in a box mattress good?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, many are. A bed in a box is simply a mattress compressed and rolled for shipping, and the method is used for budget and premium foam, hybrid and some latex beds. Quality depends on the materials, not the box, so compare foam density, trial length and warranty, as in our <a href=\"/top-rated-mattresses/\">top rated mattresses</a> guide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are mattresses in a box good quality?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many are. Established brands use the same kinds of foams and pocketed coils found in store mattresses, and some, like Nectar and Casper, back them with long trials and warranties. Very cheap boxed beds often use lower-density foam that wears faster."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a mattress in a box take to expand?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most expand to near full size within a few hours, and makers usually say full expansion takes 24 to 72 hours. Hybrids often recover faster than all-foam beds. Cold rooms can slow expansion."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you sleep on a mattress in a box the first night?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually, yes. Most brands say you can sleep on it within a few hours, even if it is not fully expanded. Check the manufacturer's instructions for your model."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do bed in a box mattresses last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About as long as any mattress of similar materials, typically 7 to 10 years for a well-made bed. Budget all-foam beds may wear sooner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a mattress in a box need a box spring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. Most boxed mattresses are designed for a platform bed, a slatted base with narrow gaps or a solid foundation. If you do reuse an old box spring, make sure it is flat, firm and not sagging, or the new mattress will sag with it. Slats more than about 3 inches apart can let foam dip between them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the smell from a new boxed mattress harmful?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The new-foam smell comes from volatile organic compounds released as the foam unpacks, and it usually fades within a few days with ventilation. Choosing CertiPUR-US certified foam helps, since that program tests for low emissions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a hybrid mattress come in a box?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Most online hybrids ship compressed and rolled despite the coils, although they are heavier to carry. Expect a queen hybrid box to be a two-person carry, and check whether the brand offers in-home setup for an extra fee."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "mattress in a box",
+      "are bed in a box mattresses good",
+      "how long does a mattress in a box take to expand",
+      "best mattress in a box",
+      "boxed mattress pros and cons",
+      "bed in a box",
+      "mattresses in a box"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Top Rated Mattresses",
+    link: "/top-rated-mattresses/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buying Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Mattress in a Box: <span class="text-[#38BDF8]">Is It Worth It?</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Yes, a good mattress in a box is as comfortable and durable as a store-bought bed, often for less money. The catch is that you buy it unseen, so the home trial does the work a showroom used to.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#quick-answer"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Quick Answer
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#quick-answer" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Quick Answer</a>
+          <a href="#how-it-works" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. How It Works</a>
+          <a href="#pros-cons" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Pros and Cons</a>
+          <a href="#unboxing" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Unboxing and Setup</a>
+          <a href="#smell-safety" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Smell and Safety</a>
+          <a href="#trials-returns" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Trials and Returns</a>
+          <a href="#online-vs-store" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Online vs In-Store</a>
+          <a href="#how-to-choose" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. How to Choose One</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          A mattress in a box is a foam or hybrid mattress that is compressed, rolled and shipped to your door, then expands to full size within hours of unboxing. The best ones use the same materials as showroom mattresses and usually cost less, with most good queens selling for $700 to $1,500. You cannot lie on it first, so a long home trial and easy returns matter more than any spec. Most of the picks on our <a href="/top-rated-mattresses/">top rated mattresses list</a> ship this way.
+        </p>
+
+        <TopPick />
+
+        <div id="quick-answer" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Quick Answer: Are Mattresses in a Box Any Good?
+          </h2>
+
+          <p>
+            Yes. A mattress in a box from an established brand is a real mattress, built from the same foams and coils as many showroom beds, and it is usually cheaper. The main difference is how it reaches you: compressed, rolled and shipped, rather than delivered flat on a truck.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Question</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Short answer</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">What is it?</td>
+                    <td class="px-4 py-4 text-gray-700">A foam or hybrid mattress shipped compressed in a box</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Is it good quality?</td>
+                    <td class="px-4 py-4 text-gray-700">From established brands, yes; very cheap ones wear faster</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">How long to expand?</td>
+                    <td class="px-4 py-4 text-gray-700">A few hours to use, 24 to 72 hours fully, per makers</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Can I try it first?</td>
+                    <td class="px-4 py-4 text-gray-700">Not in a store, but most offer home trials of 100 to 365 nights</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Typical queen price</td>
+                    <td class="px-4 py-4 text-gray-700">$200 to $2,500; most good queens $700 to $1,500 on sale</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Do I need a box spring?</td>
+                    <td class="px-4 py-4 text-gray-700">Usually not; a platform or slatted base works</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Bottom line</p>
+            <p class="text-xl font-bold text-white mb-3">Buy the trial as much as the mattress</p>
+            <p class="text-gray-300 leading-relaxed m-0">Because you cannot test a boxed bed in person, choose one from a brand with a long home trial, free or low-cost returns and a clear warranty. The Nectar Classic, our best overall pick, comes with a 365-night trial.</p>
+          </div>
+
+          <p>
+            Most of the best mattresses sold today ship this way, including every pick on our <a href="/top-rated-mattresses/">ranked list of top rated mattresses</a>, from the $300 Zinus Green Tea to premium hybrids. Boxed shipping is no longer a sign of a budget bed. It is just how most direct-to-consumer brands deliver.
+          </p>
+
+          <p>
+            The rest of this guide explains how compression works, the honest pros and cons, how to unbox and set one up, what to expect from the smell, how trials and returns work and how to pick the right one for your body.
+          </p>
+        </div>
+
+        <div id="how-it-works" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. How a Mattress Gets Into a Box
+          </h2>
+
+          <p>
+            The mattress is built at full size, then squeezed flat by a hydraulic press, sealed in airtight plastic, rolled tightly and packed into a box roughly the size of a mini fridge. When you cut the plastic, air rushes back into the foam and it returns to its original shape.
+          </p>
+
+          <p>
+            Foam takes compression well because it is mostly air. Pressing it flat pushes the air out, and the open-cell structure springs back once air can return. That is why all-foam mattresses were the first to ship this way, and why brands like Tuft & Needle, one of the early mattress-in-a-box companies, built their business on it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Hybrids ship in boxes too</h3>
+
+          <p>
+            Pocketed coils can also be compressed, because each coil is wrapped separately and can be pressed flat and rolled with the foam around it. Most online hybrids now ship in a box, including the Helix Midnight and Brooklyn Bedding Signature Hybrid. They are heavier, so plan for two people. If you are deciding between types, our <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid comparison</a> lays out the trade-offs.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What does not ship in a box</h3>
+
+          <p>
+            Traditional innerspring beds with connected coils, very thick pillow-top beds and some all-latex mattresses are harder to compress and may still ship flat. Latex is dense and heavy, so some latex beds arrive in several boxed layers you assemble at home.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Ships in a box?</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">All-foam</td>
+                    <td class="px-4 py-4 text-gray-700">Almost always</td>
+                    <td class="px-4 py-4 text-gray-700">Light, easy to carry</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hybrid (pocketed coils)</td>
+                    <td class="px-4 py-4 text-gray-700">Usually</td>
+                    <td class="px-4 py-4 text-gray-700">Heavy; two people recommended</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Sometimes</td>
+                    <td class="px-4 py-4 text-gray-700">Heavy; may arrive in layers</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Traditional innerspring</td>
+                    <td class="px-4 py-4 text-gray-700">Rarely</td>
+                    <td class="px-4 py-4 text-gray-700">Usually delivered flat</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Compression does not damage a well-made mattress, provided you unbox it within the window the maker gives.
+          </p>
+        </div>
+
+        <div id="pros-cons" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Pros and Cons of a Mattress in a Box
+          </h2>
+
+          <p>
+            The big advantages are price, convenience and long home trials. The big disadvantage is that you cannot try it before it arrives. For most people, the trial makes that trade worth it.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Pros</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Cons</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Usually cheaper than comparable store beds</td>
+                    <td class="px-4 py-4 text-gray-700">Cannot lie on it before buying</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Delivered to your door, easy to move into a room</td>
+                    <td class="px-4 py-4 text-gray-700">Heavy boxes, especially hybrids</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Long home trials, often 100 to 365 nights</td>
+                    <td class="px-4 py-4 text-gray-700">Returns can involve pickup scheduling or fees</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Wide choice of brands, types and firmness</td>
+                    <td class="px-4 py-4 text-gray-700">New-foam smell for a few days</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Frequent online sales</td>
+                    <td class="px-4 py-4 text-gray-700">Very cheap boxed beds can wear fast</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Fits up narrow stairs and through tight doors</td>
+                    <td class="px-4 py-4 text-gray-700">Needs time to fully expand</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Why they usually cost less</h3>
+
+          <p>
+            Direct-to-consumer brands skip the showroom and the retailer markup, and shipping a compact box costs less than sending a flat mattress on a truck. Those savings show up in the price. A mid-range boxed queen typically sells for $700 to $1,500 on sale, as our <a href="/how-much-does-a-mattress-cost/">mattress cost guide</a> shows.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The real risk</h3>
+
+          <p>
+            Not being able to test the mattress is the genuine downside. Firmness labels are not standardized between brands, so a medium from one maker can feel firmer than a medium from another. That is why the home trial matters so much. Treat the first month as your showroom test, only longer and more realistic than ten minutes in a store.
+          </p>
+
+          <p>
+            The other risk is buying on price alone. The cheapest boxed beds use thinner, lower-density foams, which owner reviews show soften sooner. They are fine for a guest room or a child's bed, but not the best choice for a primary bed you want to last.
+          </p>
+        </div>
+
+        <div id="unboxing" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. How to Unbox and Set Up a Mattress in a Box
+          </h2>
+
+          <p>
+            Get the box into the bedroom before you open it, set the base up first, then cut the plastic and let the mattress expand. The whole job usually takes 15 to 30 minutes for two people.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Step</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to do</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">1. Prepare the base</td>
+                    <td class="px-4 py-4 text-gray-700">Assemble the frame or foundation in the bedroom first</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">2. Move the box</td>
+                    <td class="px-4 py-4 text-gray-700">Carry or slide it to the bedroom; hybrids need two people</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">3. Position the roll</td>
+                    <td class="px-4 py-4 text-gray-700">Place it on the base with the head end at the headboard</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">4. Cut the outer plastic</td>
+                    <td class="px-4 py-4 text-gray-700">Cut slowly, away from the fabric, using the included tool if there is one</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">5. Unroll and release</td>
+                    <td class="px-4 py-4 text-gray-700">Unroll, then cut the inner vacuum seal; the mattress will start to expand</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">6. Let it breathe</td>
+                    <td class="px-4 py-4 text-gray-700">Leave it uncovered in a ventilated room for a few hours</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">7. Make the bed</td>
+                    <td class="px-4 py-4 text-gray-700">Add a protector and sheets once it looks near full size</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">By the numbers</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">24-72 hrs</p>
+                <p class="text-gray-400 text-xs mt-1">Typical full expansion, per makers</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">100-365</p>
+                <p class="text-gray-400 text-xs mt-1">Common home trial length in nights</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">$700-1,500</p>
+                <p class="text-gray-400 text-xs mt-1">Most good queens at sale prices</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">7-10 yrs</p>
+                <p class="text-gray-400 text-xs mt-1">Typical mattress lifespan</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How long until it is fully expanded</h3>
+
+          <p>
+            Most mattresses look nearly full size within a few hours, and manufacturers typically say full expansion takes 24 to 72 hours. Hybrids often bounce back faster than all-foam. Cold temperatures slow foam recovery, so a mattress delivered in winter may need a warm room and extra time.
+          </p>
+
+          <p>
+            You can usually sleep on it the first night. A protector is worth adding from day one, since spills and stains can void a warranty; our guide on <a href="/do-you-need-a-mattress-protector/">whether you need a mattress protector</a> explains what to buy.
+          </p>
+
+          <p>
+            If one corner or edge has not filled out after three days, contact the brand. Most will advise you or treat it as a defect.
+          </p>
+        </div>
+
+        <div id="smell-safety" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Off-Gassing: The New Mattress Smell
+          </h2>
+
+          <p>
+            Most boxed foam mattresses have a noticeable smell when first opened. It is called off-gassing, it usually fades within a few days with ventilation and it is not unique to boxed beds: store mattresses with foam do it too, you just smell it less because they have aired out in a warehouse.
+          </p>
+
+          <p>
+            The smell comes from volatile organic compounds, or VOCs, released by new foams and adhesives. Compression and sealing trap them, so they all come out at once when you open the plastic. That is why the first few hours are the strongest.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How to reduce it</h3>
+
+          <p>
+            Unbox in the bedroom with a window open and a fan running if you can. Leave the mattress uncovered for several hours, or a full day if the smell is strong. Many owners report the smell is barely noticeable after two or three days. If you are sensitive to odors, sleep in another room for the first night or two.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Certifications to look for</h3>
+
+          <p>
+            CertiPUR-US is the most common certification for foam mattresses. It covers polyurethane foams made without certain flame retardants, ozone depleters, heavy metals and formaldehyde, and tests them for low VOC emissions. Nectar, Siena and Zinus all say their foams are CertiPUR-US certified.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Certification</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it covers</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">CertiPUR-US</td>
+                    <td class="px-4 py-4 text-gray-700">Polyurethane foams: content limits and low emissions</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">OEKO-TEX Standard 100</td>
+                    <td class="px-4 py-4 text-gray-700">Textiles and materials tested for harmful substances</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">GOLS</td>
+                    <td class="px-4 py-4 text-gray-700">Organic latex content</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">GREENGUARD Gold</td>
+                    <td class="px-4 py-4 text-gray-700">Low chemical emissions for indoor products</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Certification covers materials, not comfort, but it gives you a third-party check on what you will be breathing for the first few nights. If a listing makes vague eco claims without naming a certification, treat them with caution.
+          </p>
+        </div>
+
+        <div id="trials-returns" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Home Trials, Returns and Warranties
+          </h2>
+
+          <p>
+            A home trial lets you sleep on the mattress for a set number of nights and return it for a refund if it is not right. For a boxed mattress, it is the single most important feature to compare, because it replaces the showroom test.
+          </p>
+
+          <p>
+            Trial lengths usually run from about 100 nights to a full year. Nectar offers 365 nights on its Classic, which is one reason it ranks first on our <a href="/top-rated-mattresses/">top rated mattresses list</a>. Longer is better, since it gives you time to adjust and to notice any early sagging.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Fine print to check</h3>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Term</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to look for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Trial length</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights is common; up to 365 on some</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Break-in period</td>
+                    <td class="px-4 py-4 text-gray-700">Some brands require around 30 nights before a return</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Return cost</td>
+                    <td class="px-4 py-4 text-gray-700">Free pickup is best; some charge a fee</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Exclusions</td>
+                    <td class="px-4 py-4 text-gray-700">Sale, floor or final-sale items may not qualify</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Exchanges</td>
+                    <td class="px-4 py-4 text-gray-700">Some brands limit you to one return or exchange</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Third-party sellers</td>
+                    <td class="px-4 py-4 text-gray-700">Trials may not apply to orders from other retailers</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How returns work</h3>
+
+          <p>
+            You usually cannot reroll a mattress into its box. Instead, most brands arrange a pickup and donate or recycle the bed, then refund you. Some ask you to arrange the donation yourself and send a receipt. Check this before buying, especially for a heavy hybrid.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Warranties</h3>
+
+          <p>
+            Warranties often run 10 years or longer, and Nectar offers what it calls a Forever Warranty. Most cover sagging only beyond a set depth, and most require a supportive base. Our <a href="/how-we-test/">review method</a> explains why we weigh trial and warranty terms when ranking mattresses.
+          </p>
+
+          <p>
+            If you buy on Amazon or from another retailer, check whether the brand's own trial still applies or whether the retailer's return policy replaces it. The difference can be large.
+          </p>
+        </div>
+
+        <div id="online-vs-store" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Mattress in a Box vs Buying in a Store
+          </h2>
+
+          <p>
+            Buying online usually gets you a lower price and a longer trial, while a store lets you try before you buy and often includes white-glove delivery. For most people, a long online trial is the better test, because ten minutes in a showroom tells you little about eight hours a night for years.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Factor</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress in a box</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress store</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Price</td>
+                    <td class="px-4 py-4 text-gray-700">Usually lower; frequent sales</td>
+                    <td class="px-4 py-4 text-gray-700">Higher list prices; room to negotiate</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Try before buying</td>
+                    <td class="px-4 py-4 text-gray-700">No, but long home trials</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, briefly</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Delivery</td>
+                    <td class="px-4 py-4 text-gray-700">Box to your door</td>
+                    <td class="px-4 py-4 text-gray-700">Truck delivery, often with setup and removal</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Old mattress removal</td>
+                    <td class="px-4 py-4 text-gray-700">Usually extra or not offered</td>
+                    <td class="px-4 py-4 text-gray-700">Often included or offered</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Choice</td>
+                    <td class="px-4 py-4 text-gray-700">Many brands online</td>
+                    <td class="px-4 py-4 text-gray-700">Limited to what is on the floor</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Returns</td>
+                    <td class="px-4 py-4 text-gray-700">Pickup or donation within trial</td>
+                    <td class="px-4 py-4 text-gray-700">Varies; comfort exchanges common</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you want to feel a few types before ordering, visiting a store to learn whether you prefer memory foam, latex or a hybrid can still help. Then buy online if the price and trial are better. Firmness ratings are not standardized, so note how each feels relative to a rating; our <a href="/mattress-firmness-scale/">mattress firmness scale</a> helps translate brand labels.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Timing your purchase</h3>
+
+          <p>
+            Online mattress brands discount most of the year, but the biggest sales tend to land around major holiday weekends. Our guide on <a href="/when-to-buy-a-mattress/">the best time to buy a mattress</a> lists the periods worth waiting for. Never pay full list price for a boxed mattress.
+          </p>
+
+          <p>
+            Old mattress removal is the one area where stores usually win. If you need the old bed hauled away, check whether the online brand offers it, and what it costs, before you order.
+          </p>
+        </div>
+
+        <div id="how-to-choose" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. How to Choose the Right Mattress in a Box
+          </h2>
+
+          <p>
+            Choose in this order: type, firmness, size, then brand and trial. Getting type and firmness right for your body matters far more than any brand name or feature list.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">1. Pick a type</h3>
+
+          <p>
+            All-foam beds cost less, isolate motion well and suit couples and lighter sleepers. Hybrids sleep cooler, support heavier bodies better and are easier to move on. Our explainer on <a href="/what-is-a-hybrid-mattress/">hybrid mattresses</a> covers what the coils add.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">2. Pick a firmness</h3>
+
+          <p>
+            Side sleepers usually want medium to medium-soft for shoulder and hip relief, and our <a href="/best-mattress-for-side-sleepers/">side sleeper mattress guide</a> ranks the best options. Back sleepers usually do best around medium-firm, and stomach sleepers need firmer still. Heavier people should go a step firmer than their position suggests.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">3. Pick a size and base</h3>
+
+          <p>
+            Measure your room and think about who sleeps in the bed, including kids and pets. Then check the base. Most boxed mattresses need a platform, a slatted base with narrow gaps or a solid foundation, not a traditional box spring; our <a href="/do-you-need-a-box-spring/">guide to box springs</a> explains the options.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">4. Compare the terms</h3>
+
+          <p>
+            Look for a long trial, free returns and a clear warranty from a company with a track record. Check owner reviews for patterns, such as sagging after a year, rather than single complaints. A brand that publishes its layer list, foam certifications and full return terms is giving you the information you need to compare it fairly.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Your situation</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Good starting point</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Best all-round value</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm memory foam (Nectar Classic)</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Side sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Medium hybrid (Helix Midnight)</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hot sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Grid or hybrid (Purple)</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Tight budget or guest room</td>
+                    <td class="px-4 py-4 text-gray-700">Budget foam (Siena, Zinus Green Tea)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Each of those picks is covered in detail on our <a href="/top-rated-mattresses/">top rated mattresses of 2026</a>, with pros, cons and who should buy something else.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Leaving it rolled too long</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Many makers warn that a mattress left compressed for months may not expand fully and may lose warranty coverage. Unbox it within the window the brand specifies.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Judging it on the first night</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A boxed mattress may still be expanding and your body is still adjusting. Give it at least 30 nights before deciding, which most trials allow.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using a knife carelessly on the plastic</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A sharp blade can slice the cover. Use the cutter some brands include, or cut slowly along the edge with scissors pointing away from the fabric.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Skipping the return fine print</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Some trials require a minimum break-in period, charge a pickup fee or exclude sale items. Read the terms before ordering, and compare them across the brands on our <a href="/top-rated-mattresses/">ranked mattress list</a>.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Choosing the size by habit</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Shipping is the same hassle for a queen or a king, so size for the room and the sleepers. Our <a href="/mattress-sizes/">chart of mattress dimensions</a> compares every size.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a bed in a box mattress good?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, many are. A bed in a box is simply a mattress compressed and rolled for shipping, and the method is used for budget and premium foam, hybrid and some latex beds. Quality depends on the materials, not the box, so compare foam density, trial length and warranty, as in our <a href="/top-rated-mattresses/">top rated mattresses</a> guide.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Are mattresses in a box good quality?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Many are. Established brands use the same kinds of foams and pocketed coils found in store mattresses, and some, like Nectar and Casper, back them with long trials and warranties. Very cheap boxed beds often use lower-density foam that wears faster.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does a mattress in a box take to expand?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most expand to near full size within a few hours, and makers usually say full expansion takes 24 to 72 hours. Hybrids often recover faster than all-foam beds. Cold rooms can slow expansion.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you sleep on a mattress in a box the first night?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually, yes. Most brands say you can sleep on it within a few hours, even if it is not fully expanded. Check the manufacturer's instructions for your model.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long do bed in a box mattresses last?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                About as long as any mattress of similar materials, typically 7 to 10 years for a well-made bed. Budget all-foam beds may wear sooner.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Does a mattress in a box need a box spring?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually not. Most boxed mattresses are designed for a platform bed, a slatted base with narrow gaps or a solid foundation. If you do reuse an old box spring, make sure it is flat, firm and not sagging, or the new mattress will sag with it. Slats more than about 3 inches apart can let foam dip between them.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is the smell from a new boxed mattress harmful?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The new-foam smell comes from volatile organic compounds released as the foam unpacks, and it usually fades within a few days with ventilation. Choosing CertiPUR-US certified foam helps, since that program tests for low emissions.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a hybrid mattress come in a box?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes. Most online hybrids ship compressed and rolled despite the coils, although they are heavier to carry. Expect a queen hybrid box to be a two-person carry, and check whether the brand offers in-home setup for an extra fee.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Best Of</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Eight boxed and hybrid picks, ranked for every sleeper.</p>
+            </a>
+            <a href="/do-you-need-a-box-spring/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Do You Need a Box Spring?</h3>
+              <p class="text-gray-500 text-sm mt-2">Which bases suit foam and hybrid mattresses.</p>
+            </a>
+            <a href="/when-to-buy-a-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buying Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">When Is the Best Time to Buy a Mattress?</h3>
+              <p class="text-gray-500 text-sm mt-2">The sale periods that save the most.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            A mattress in a box is a normal mattress that takes a different route to your bedroom. Buy from an established brand, choose the type and firmness for how you sleep, and lean on a long home trial instead of a showroom test. Our <a href="/top-rated-mattresses/">top rated mattresses of 2026</a> are a good shortlist to start from.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Unbox it promptly, let it air out and give it a month. If it is not right by then, the trial is there for exactly that reason.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

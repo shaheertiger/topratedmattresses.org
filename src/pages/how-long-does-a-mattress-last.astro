@@ -1,0 +1,918 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "How Much Does a Mattress Cost?",
+    "url": "/how-much-does-a-mattress-cost/"
+  },
+  {
+    "title": "How to Fix a Sagging Mattress",
+    "url": "/how-to-fix-a-sagging-mattress/"
+  },
+  {
+    "title": "When Is the Best Time to Buy a Mattress?",
+    "url": "/when-to-buy-a-mattress/"
+  },
+  {
+    "title": "Do You Need a Mattress Protector?",
+    "url": "/do-you-need-a-mattress-protector/"
+  },
+  {
+    "title": "How to Clean a Mattress",
+    "url": "/how-to-clean-a-mattress/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "How Long Does a Mattress Last? (2026): 7 to 10 Years by Type";
+const description =
+  "Most mattresses last 7 to 10 years. Latex can reach 15, while budget foam may last only 3 to 5. See lifespans by type, signs to replace and how to make it last.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "How Long Does a Mattress Last?",
+          item: "https://www.topratedmattresses.org/how-long-does-a-mattress-last/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "How often should you change your mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Plan to change your mattress about every 7 to 10 years, sooner if it has visible sagging or you wake up stiff. Use the signs in this guide rather than the calendar alone: a well-made latex or hybrid bed can outlast the average, and a budget foam bed often will not."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should a mattress last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most mattresses should last about 7 to 10 years. Latex often lasts longer, often 10 years or more, while budget foam can soften noticeably in 5 to 7. Replace it sooner if it sags, you wake up sore, or you sleep better on other beds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should you replace your mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About every 7 to 10 years for most mattresses, but replace yours sooner if it sags, you wake up sore, or you sleep better elsewhere. Latex can last longer, and budget foam often lasts less."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a mattress last 20 years?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is uncommon. Some high-quality latex mattresses can last 15 years or more, but most mattresses lose comfort and support well before 20 years, even if they look fine. Older layers also collect dust mites, skin cells and moisture over that time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a memory foam mattress last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A quality memory foam mattress usually lasts 7 to 10 years. Budget foam beds with lower-density foams may soften and develop impressions in 3 to 5 years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a hybrid mattress last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most hybrids last about 7 to 10 years. The pocketed coils usually hold up well, so the foam or latex comfort layers on top tend to decide how long the bed stays comfortable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I flip my mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if it is designed to be flipped. Most modern mattresses are one-sided, so rotate them head to foot every 3 to 6 months instead. Check the label or the brand's care instructions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it bad to sleep on an old mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An old, sagging mattress can contribute to stiffness and poor sleep, and older layers collect allergens. Our guide on <a href=\"/best-mattress-for-side-sleepers/\">mattresses for side sleepers</a> is worth a look if shoulder or hip pressure is part of the problem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to an old mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many brands and retailers will haul it away when they deliver your new one, sometimes for a fee. Some states run mattress recycling programs funded by a small fee on new mattresses, and local waste services often have bulk pickup rules for mattresses."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a mattress protector make a mattress last longer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It helps. A protector keeps sweat, oils and spills out of the foam, which slows breakdown and keeps the mattress clean enough for a warranty claim."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "how long does a mattress last",
+      "mattress lifespan",
+      "when to replace a mattress",
+      "how often should you replace your mattress",
+      "signs you need a new mattress",
+      "how long do memory foam mattresses last"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Top Rated Mattresses",
+    link: "/top-rated-mattresses/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Explainer
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          How Long Does a Mattress Last? <span class="text-[#38BDF8]">7 to 10 Years, Usually</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Most mattresses last about 7 to 10 years, but the real range runs from 3 years for budget foam to 15 or more for latex. Here is what to expect from each type and how to tell when yours is done.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#quick-answer"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Quick Answer
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#quick-answer" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Quick Answer</a>
+          <a href="#by-type" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Lifespan by Type</a>
+          <a href="#what-shortens-it" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. What Shortens a Mattress's Life</a>
+          <a href="#signs" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Signs You Need a New Mattress</a>
+          <a href="#sagging-and-warranty" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Sagging and Warranties</a>
+          <a href="#make-it-last" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. How to Make It Last</a>
+          <a href="#cost-per-year" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Cost Per Year</a>
+          <a href="#replace-or-fix" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Replace or Fix?</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          Most mattresses last about 7 to 10 years. Latex is the most durable common type and can last 10 to 15 years or more, hybrids and quality memory foam usually last 7 to 10, traditional innersprings about 5 to 7, and budget foam beds may need replacing in 3 to 5. How long yours lasts depends on its materials, your body weight, your base and how you care for it. The clearest sign it is done is not its age but how you sleep: if it sags or you wake up sore, it is time to look at our <a href="/top-rated-mattresses/">top rated mattresses</a>.
+        </p>
+
+        <TopPick />
+
+        <div id="quick-answer" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Quick Answer: Mattress Lifespan by Type
+          </h2>
+
+          <p>
+            Plan on replacing a mattress about every 7 to 10 years, sooner if it is a budget model or shows sagging. The table below shows typical comfortable lifespans, which are often shorter than the warranty. Comfortable lifespan means how long the bed keeps supporting you well, not how long it holds together.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical lifespan</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What wears out first</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Budget all-foam</td>
+                    <td class="px-4 py-4 text-gray-700">3 to 5 years</td>
+                    <td class="px-4 py-4 text-gray-700">Low-density foam softens and develops body impressions</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mid-range memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">7 to 10 years</td>
+                    <td class="px-4 py-4 text-gray-700">Comfort layers soften slowly</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Innerspring</td>
+                    <td class="px-4 py-4 text-gray-700">5 to 7 years</td>
+                    <td class="px-4 py-4 text-gray-700">Thin padding compresses; coils lose support</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">7 to 10 years</td>
+                    <td class="px-4 py-4 text-gray-700">Top foam layers soften before the coils</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">10 to 15+ years</td>
+                    <td class="px-4 py-4 text-gray-700">Very slow softening; covers often wear first</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Adjustable air</td>
+                    <td class="px-4 py-4 text-gray-700">About 8 to 10 years</td>
+                    <td class="px-4 py-4 text-gray-700">Pumps and air chambers, which can often be replaced</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            These are typical ranges from manufacturer guidance and owner reports, not guarantees. A well-made mattress used by one light sleeper on a solid base can beat its range, while a cheap bed shared by two heavier sleepers can fall short of it. Light, occasional use in a guest room can stretch any of these numbers well past the top of the range. Durability is one of the things we weigh when choosing the picks in our <a href="/top-rated-mattresses/">list of the best mattresses of 2026</a>.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Bottom line</p>
+            <p class="text-xl font-bold text-white mb-3">Age is a guide; your sleep is the test</p>
+            <p class="text-gray-300 leading-relaxed m-0">If your mattress is under 7 years old but sagging or making you sore, it is worn out. If it is 10 years old and still comfortable and flat, you do not have to replace it yet.</p>
+          </div>
+        </div>
+
+        <div id="by-type" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. How Long Each Type of Mattress Lasts
+          </h2>
+
+          <p>
+            Materials decide most of a mattress's lifespan. Dense foams, latex and well-built coil units resist sagging longest, while thin, low-density foam is the first to break down.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Memory foam and all-foam</h3>
+
+          <p>
+            A quality memory foam mattress usually lasts 7 to 10 years. The key is foam density: denser foams resist body impressions longer. Budget all-foam beds use lighter foams to keep costs down, which is why they may need replacing in 3 to 5 years if used every night.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Innerspring</h3>
+
+          <p>
+            Traditional innerspring mattresses tend to wear out fastest among full-price beds, often in 5 to 7 years. The coils can lose tension, and the thin padding on top compresses, so you start to feel the springs and develop dips where you sleep.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Hybrid</h3>
+
+          <p>
+            Hybrids combine pocketed coils with foam or latex comfort layers and usually last 7 to 10 years. Pocketed coils tend to hold up well, so the comfort foam on top usually decides how long the bed stays comfortable.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Latex</h3>
+
+          <p>
+            Natural latex is the most durable common material, and a latex mattress can last 10 to 15 years or more. It resists body impressions and softens very slowly, which helps offset its higher price. Our <a href="/latex-vs-memory-foam-mattress/">latex vs memory foam comparison</a> covers how the two materials age and feel.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Airbeds</h3>
+
+          <p>
+            Adjustable airbeds often last about 8 to 10 years. Their advantage is that individual parts, such as pumps, chambers and comfort layers, can often be replaced, which can extend the life of the bed. Innerspring and hybrid beds rarely offer that option, so when their coils or foams wear out, the whole mattress usually has to go.
+          </p>
+        </div>
+
+        <div id="what-shortens-it" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. What Makes a Mattress Wear Out Faster
+          </h2>
+
+          <p>
+            Body weight, the number of people using the bed, the base underneath and the quality of the foam are the biggest factors. A mattress carrying more weight every night, or sitting on poor support, wears out faster.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Factor</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Effect on lifespan</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to do</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Body weight</td>
+                    <td class="px-4 py-4 text-gray-700">Heavier sleepers compress layers faster</td>
+                    <td class="px-4 py-4 text-gray-700">Choose a thicker hybrid or latex bed with dense foams</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Two sleepers</td>
+                    <td class="px-4 py-4 text-gray-700">More total load and wear</td>
+                    <td class="px-4 py-4 text-gray-700">Pick a sturdy model and rotate it regularly</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Weak or worn base</td>
+                    <td class="px-4 py-4 text-gray-700">Uneven support leads to early sagging</td>
+                    <td class="px-4 py-4 text-gray-700">Use a solid foundation or closely spaced slats</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Low-density foam</td>
+                    <td class="px-4 py-4 text-gray-700">Softens and dips sooner</td>
+                    <td class="px-4 py-4 text-gray-700">Check density specs where brands list them</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Kids and pets</td>
+                    <td class="px-4 py-4 text-gray-700">Jumping, spills and accidents</td>
+                    <td class="px-4 py-4 text-gray-700">Use a protector; discourage jumping</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">No rotation</td>
+                    <td class="px-4 py-4 text-gray-700">Wear concentrates in one spot</td>
+                    <td class="px-4 py-4 text-gray-700">Rotate head to foot every 3 to 6 months</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Foam density is the spec most closely linked to durability. As a general guide, polyfoam of around 1.8 pounds per cubic foot or more and memory foam of around 4 pounds or more are considered higher density. Many brands do not publish density, so long warranties and owner reports of sagging are useful clues.
+          </p>
+
+          <p>
+            The base matters more than many people think. Slats spaced too far apart, often more than about three inches, let a mattress dip between them, and an old box spring can sag under a new bed. Our guide on <a href="/do-you-need-a-box-spring/">whether you need a box spring</a> explains which bases suit which mattresses.
+          </p>
+
+          <p>
+            Heat and moisture also play a role. Sweat and body oils soak into the top layers over the years, and spills that reach the foam can damage it and void a warranty. A protector keeps most of that out.
+          </p>
+        </div>
+
+        <div id="signs" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Signs It Is Time to Replace Your Mattress
+          </h2>
+
+          <p>
+            Replace your mattress when it sags, when you wake up stiff or sore, or when you consistently sleep better somewhere else. Those signs matter more than the number of years you have owned it.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Sign</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it usually means</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Visible dip or body impression where you sleep</td>
+                    <td class="px-4 py-4 text-gray-700">The support core or comfort layers are breaking down</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Waking stiff or sore, easing within 15 to 30 minutes</td>
+                    <td class="px-4 py-4 text-gray-700">The bed is no longer holding your spine in line</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sleeping better in hotels or guest beds</td>
+                    <td class="px-4 py-4 text-gray-700">Your own mattress is the likely problem</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">You roll toward the middle or your partner</td>
+                    <td class="px-4 py-4 text-gray-700">Sagging in the center or along your sleep spots</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Squeaks, creaks or coils you can feel</td>
+                    <td class="px-4 py-4 text-gray-700">Springs or padding are worn out</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">More allergy symptoms at night</td>
+                    <td class="px-4 py-4 text-gray-700">Dust mites and allergens building up in older layers</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Your needs changed</td>
+                    <td class="px-4 py-4 text-gray-700">Weight change, pregnancy, injury or a new partner</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Back and joint pain are the signs people notice most. A worn mattress lets the hips sink and leaves the lower back unsupported. If that sounds familiar, our <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a> list beds that hold their support. A mattress can help comfort, but see a doctor for pain that is severe, new or worsening.
+          </p>
+
+          <p>
+            Sagging is not always easy to see. Lay a straight edge, such as a broom handle, across the mattress where you sleep, and measure the gap at the lowest point. A dip of more than about an inch is usually enough to affect comfort.
+          </p>
+
+          <p>
+            If your mattress shows several of these signs, start comparing replacements now. Our <a href="/top-rated-mattresses/">mattress rankings for 2026</a> focus on beds with strong owner reports for durability.
+          </p>
+        </div>
+
+        <div id="sagging-and-warranty" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Sagging, Body Impressions and Your Warranty
+          </h2>
+
+          <p>
+            A mattress warranty covers manufacturing defects, including sagging beyond a set depth, but it does not promise the bed will stay comfortable for the full term. A 10-year warranty does not mean a 10-year comfortable lifespan.
+          </p>
+
+          <p>
+            Most warranties set a minimum depth for body impressions before they count as a defect, often somewhere around an inch to an inch and a half. Dips shallower than that are treated as normal wear, even if you can feel them. Check your own warranty for the exact number and how it must be measured.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Warranty term</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it usually covers</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it usually excludes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Non-prorated period</td>
+                    <td class="px-4 py-4 text-gray-700">Repair or replacement at little or no cost</td>
+                    <td class="px-4 py-4 text-gray-700">Normal softening and shallow impressions</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Prorated period</td>
+                    <td class="px-4 py-4 text-gray-700">Replacement with you paying a share of the price</td>
+                    <td class="px-4 py-4 text-gray-700">Damage from stains, spills or poor support</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Common conditions</td>
+                    <td class="px-4 py-4 text-gray-700">Proper base, clean mattress, proof of purchase</td>
+                    <td class="px-4 py-4 text-gray-700">Mattresses used on unsuitable bases</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Stains are the most common reason claims are refused. Many manufacturers will not inspect a soiled mattress, which is one of the strongest reasons to use a protector from the first night. Keep your receipt and the law tag, too.
+          </p>
+
+          <p>
+            If your mattress is sagging but out of warranty, a few fixes can buy time. Rotating it, firming up the base, or adding a topper can help mild dips. Our guide on <a href="/how-to-fix-a-sagging-mattress/">how to fix a sagging mattress</a> explains what works and when replacement is the only real answer.
+          </p>
+
+          <p>
+            Do not confuse break-in with sagging. Most new mattresses soften slightly and show light impressions in the first few months as the foams settle. That is normal and usually levels off.
+          </p>
+        </div>
+
+        <div id="make-it-last" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. How to Make Your Mattress Last Longer
+          </h2>
+
+          <p>
+            Use a protector, rotate the mattress, keep it on a solid base and clean it regularly. These habits cost little and can add years to a mattress's comfortable life.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Use a protector from day one</h3>
+
+          <p>
+            A protector blocks sweat, spills, body oils and dust mites, all of which break down foams and can void a warranty. It usually costs about $30 to $100. Our guide on <a href="/do-you-need-a-mattress-protector/">whether you need a mattress protector</a> covers the types that do not trap heat.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Rotate every 3 to 6 months</h3>
+
+          <p>
+            Turning the mattress head to foot spreads wear across the surface. Most modern mattresses are one-sided and should not be flipped, so check the label first. Zoned mattresses may need to stay in one orientation.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Keep it on proper support</h3>
+
+          <p>
+            Follow the brand's base requirements. Use a solid platform, a sturdy foundation, or slats close enough together that the mattress cannot dip between them. Add a center support leg for queen and larger sizes if your frame lacks one.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Clean it and let it breathe</h3>
+
+          <p>
+            Vacuum the surface every few months and spot clean spills quickly with minimal water. Our guide on <a href="/how-to-clean-a-mattress/">how to clean a mattress</a> walks through stains, odors and deep cleaning. Avoid letting kids jump on the bed, and do not sit on the same edge every day.
+          </p>
+
+          <p>
+            Move it with care, too. Bending a coil mattress or dragging it by its handles can damage the springs and the cover, and handles on many mattresses are meant for positioning, not carrying. Keep a foam mattress flat and supported if you store it.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">By the numbers</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">7 to 10</p>
+                <p class="text-gray-400 text-xs mt-1">Years most mattresses last</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">10 to 15+</p>
+                <p class="text-gray-400 text-xs mt-1">Years for latex</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">3 to 6</p>
+                <p class="text-gray-400 text-xs mt-1">Months between rotations</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">$30 to $100</p>
+                <p class="text-gray-400 text-xs mt-1">Typical protector cost</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cost-per-year" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Cost Per Year: Why Lifespan Matters When You Buy
+          </h2>
+
+          <p>
+            A longer-lasting mattress can cost less per year than a cheap one. Divide the price by the years of comfortable use you can expect, and the gap between budget and mid-range beds often shrinks or disappears.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress (queen)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Example price</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical comfortable life</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Rough cost per year</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Budget foam</td>
+                    <td class="px-4 py-4 text-gray-700">$350</td>
+                    <td class="px-4 py-4 text-gray-700">3 to 5 years</td>
+                    <td class="px-4 py-4 text-gray-700">About $70 to $120</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mid-range foam</td>
+                    <td class="px-4 py-4 text-gray-700">$800</td>
+                    <td class="px-4 py-4 text-gray-700">7 to 10 years</td>
+                    <td class="px-4 py-4 text-gray-700">About $80 to $115</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">$1,300</td>
+                    <td class="px-4 py-4 text-gray-700">7 to 10 years</td>
+                    <td class="px-4 py-4 text-gray-700">About $130 to $185</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">$2,000</td>
+                    <td class="px-4 py-4 text-gray-700">10 to 15 years</td>
+                    <td class="px-4 py-4 text-gray-700">About $130 to $200</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            These example prices sit inside the ranges in our <a href="/how-much-does-a-mattress-cost/">mattress cost guide</a>: budget foam $200 to $500, mid-range foam $500 to $1,200, hybrids $800 to $2,500 and latex $1,200 to $3,000 or more. Real lifespans vary, so treat the math as a rough guide. A budget bed in a guest room that is used a few nights a month can last far longer than these figures suggest.
+          </p>
+
+          <p>
+            Cost per year is not the whole story. Hybrids and latex often sleep cooler and support heavier people better, which matters if a budget bed would wear out even faster for you. And replacing a mattress more often means more delivery hassle and more mattresses headed for disposal.
+          </p>
+
+          <p>
+            For most people, a mid-range mattress in the $700 to $1,500 range offers the best balance of price and lifespan. Our <a href="/top-rated-mattresses/">guide to the best mattresses</a> focuses on that range, with budget picks such as Siena and Zinus Green Tea for guest rooms and tighter budgets. Check the trial length and warranty on any bed you shortlist, since both say something about how long a brand expects it to last.
+          </p>
+        </div>
+
+        <div id="replace-or-fix" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Should You Replace or Fix Your Mattress?
+          </h2>
+
+          <p>
+            Fix the base or add a topper if the mattress is fairly young and the problem is mild. Replace it if the core is sagging, it is past about 7 to 10 years, or it is causing pain.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Situation</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best move</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Under 5 years, mild softness, no dips</td>
+                    <td class="px-4 py-4 text-gray-700">Add a topper or rotate</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sagging on a worn box spring or wide slats</td>
+                    <td class="px-4 py-4 text-gray-700">Fix or replace the base first</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Body impressions past the warranty threshold</td>
+                    <td class="px-4 py-4 text-gray-700">File a warranty claim</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Over 7 to 10 years with dips or pain</td>
+                    <td class="px-4 py-4 text-gray-700">Replace the mattress</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Comfortable but you want a different feel</td>
+                    <td class="px-4 py-4 text-gray-700">Try a topper before buying new</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A topper can change how a mattress feels, but it cannot restore support. If the core is sagging, a topper simply follows the dip, so you end up in the same hole on a softer surface.
+          </p>
+
+          <p>
+            When you do replace it, timing can save money. Our guide on <a href="/when-to-buy-a-mattress/">the best time to buy a mattress</a> lists the holiday sales that bring the best prices. If your bed is hurting your sleep, though, do not wait months for a sale. Ask about old mattress removal when you order, since many brands and stores offer it for free or a small fee.
+          </p>
+
+          <p>
+            Use what you learned from your old mattress. If it sagged early, choose a denser or coil-based bed. If it felt too firm or too soft, adjust your target firmness. Then shortlist a model from our <a href="/top-rated-mattresses/">top rated mattress picks</a> and buy one with a long trial so you can confirm the fit at home.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Replacing by the calendar alone</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Age is a guide, not a rule. A flat, comfortable 10-year-old latex bed may have years left, while a sagging 4-year-old foam bed is already done.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Assuming the warranty equals the lifespan</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Warranties cover defects such as deep sagging, not comfort. A mattress can be uncomfortable for years before it qualifies for a claim.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Skipping the protector</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Stains often void warranties, and sweat and spills break down foam faster. A $30 to $100 protector is cheap insurance.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Putting a new mattress on an old base</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A worn box spring or widely spaced slats can make a new mattress sag early and may affect your warranty. Check the base before the new bed arrives.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying the cheapest bed for daily use</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Budget foam can need replacing in 3 to 5 years. For an everyday bed, compare cost per year using our <a href="/how-much-does-a-mattress-cost/">guide to mattress prices</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How often should you change your mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Plan to change your mattress about every 7 to 10 years, sooner if it has visible sagging or you wake up stiff. Use the signs in this guide rather than the calendar alone: a well-made latex or hybrid bed can outlast the average, and a budget foam bed often will not.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long should a mattress last?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most mattresses should last about 7 to 10 years. Latex often lasts longer, often 10 years or more, while budget foam can soften noticeably in 5 to 7. Replace it sooner if it sags, you wake up sore, or you sleep better on other beds.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How often should you replace your mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                About every 7 to 10 years for most mattresses, but replace yours sooner if it sags, you wake up sore, or you sleep better elsewhere. Latex can last longer, and budget foam often lasts less.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a mattress last 20 years?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It is uncommon. Some high-quality latex mattresses can last 15 years or more, but most mattresses lose comfort and support well before 20 years, even if they look fine. Older layers also collect dust mites, skin cells and moisture over that time.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does a memory foam mattress last?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A quality memory foam mattress usually lasts 7 to 10 years. Budget foam beds with lower-density foams may soften and develop impressions in 3 to 5 years.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does a hybrid mattress last?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most hybrids last about 7 to 10 years. The pocketed coils usually hold up well, so the foam or latex comfort layers on top tend to decide how long the bed stays comfortable.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Should I flip my mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Only if it is designed to be flipped. Most modern mattresses are one-sided, so rotate them head to foot every 3 to 6 months instead. Check the label or the brand's care instructions.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is it bad to sleep on an old mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                An old, sagging mattress can contribute to stiffness and poor sleep, and older layers collect allergens. Our guide on <a href="/best-mattress-for-side-sleepers/">mattresses for side sleepers</a> is worth a look if shoulder or hip pressure is part of the problem.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What happens to an old mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Many brands and retailers will haul it away when they deliver your new one, sometimes for a fee. Some states run mattress recycling programs funded by a small fee on new mattresses, and local waste services often have bulk pickup rules for mattresses.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Does a mattress protector make a mattress last longer?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It helps. A protector keeps sweat, oils and spills out of the foam, which slows breakdown and keeps the mattress clean enough for a warranty claim.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Durable picks for every sleeper and budget.</p>
+            </a>
+            <a href="/how-to-fix-a-sagging-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">How-To</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How to Fix a Sagging Mattress</h3>
+              <p class="text-gray-500 text-sm mt-2">Short-term fixes and when to replace instead.</p>
+            </a>
+            <a href="/when-to-buy-a-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buying Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">When Is the Best Time to Buy a Mattress?</h3>
+              <p class="text-gray-500 text-sm mt-2">The sale calendar for your replacement.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Most mattresses last 7 to 10 years, with latex at the long end and budget foam at the short end. Let your sleep, not the calendar, tell you when to replace yours, and when the time comes, start with our <a href="/top-rated-mattresses/">top rated mattresses</a> and pick a bed with dense materials, a long trial and a solid warranty.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Whatever you buy, protect it from day one, rotate it a few times a year and keep it on a proper base. Those small habits are the cheapest way to get the full lifespan you paid for.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

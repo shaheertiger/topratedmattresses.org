@@ -3,5 +3,50 @@
     "best-mattress-for-back-pain": "7 Best Mattresses for Back Pain",
     "best-mattress-for-side-sleepers": "6 Best Mattresses for Side Sleepers"
   },
-  "questions": {}
+  "questions": {
+    "best-mattress-for-back-pain": [
+      {
+        "slug": "firm-vs-medium-firm-mattress",
+        "title": "Firm vs Medium-Firm Mattress: Which Is Better in 2026?"
+      },
+      {
+        "slug": "can-a-mattress-cause-back-pain",
+        "title": "Can a Mattress Cause Back Pain?"
+      },
+      {
+        "slug": "do-mattress-toppers-work",
+        "title": "Do Mattress Toppers Work?"
+      },
+      {
+        "slug": "how-to-fix-a-sagging-mattress",
+        "title": "How to Fix a Sagging Mattress"
+      },
+      {
+        "slug": "mattress-for-hip-pain",
+        "title": "Mattress for Hip Pain"
+      }
+    ],
+    "best-mattress-for-side-sleepers": [
+      {
+        "slug": "latex-vs-memory-foam-mattress",
+        "title": "Latex vs Memory Foam Mattress: Which Is Better in 2026?"
+      },
+      {
+        "slug": "memory-foam-vs-hybrid-mattress",
+        "title": "Memory Foam vs Hybrid Mattress: Which Is Better in 2026?"
+      },
+      {
+        "slug": "soft-vs-firm-mattress",
+        "title": "Soft vs Firm Mattress: Which Is Better in 2026?"
+      },
+      {
+        "slug": "mattress-for-shoulder-pain",
+        "title": "Mattress for Shoulder Pain"
+      },
+      {
+        "slug": "pillow-top-mattress",
+        "title": "Pillow Top Mattress"
+      }
+    ]
+  }
 }

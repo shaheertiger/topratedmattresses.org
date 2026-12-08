@@ -1,0 +1,909 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "7 Best Mattresses for Back Pain",
+    "url": "/best-mattress-for-back-pain/"
+  },
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "How Long Does a Mattress Last?",
+    "url": "/how-long-does-a-mattress-last/"
+  },
+  {
+    "title": "Do Mattress Toppers Work?",
+    "url": "/do-mattress-toppers-work/"
+  },
+  {
+    "title": "Do You Need a Box Spring?",
+    "url": "/do-you-need-a-box-spring/"
+  },
+  {
+    "title": "Can a Mattress Cause Back Pain?",
+    "url": "/can-a-mattress-cause-back-pain/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "How to Fix a Sagging Mattress (2026): 7 Fixes That Work";
+const description =
+  "Check the base, rotate the mattress, add plywood or a firm topper, and file a warranty claim if the dip is deep. Past about 1.5 inches, replacement is best.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "How to Fix a Sagging Mattress",
+          item: "https://www.topratedmattresses.org/how-to-fix-a-sagging-mattress/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "Can you fix a sagging mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can improve a mildly sagging mattress by fixing the base, rotating it, adding plywood or a firm topper, and filling the dip with a pillow. A deep sag means the internal support has worn out, and only a warranty replacement or a new mattress truly fixes it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much sag is normal in a mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Body impressions of about an inch or less are common in many foam and pillow-top beds and often not a defect. Many warranties cover sagging beyond about 0.75 to 1.5 inches, so check your own terms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does putting plywood under a mattress help?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can, if the sag comes from a soft box spring or widely spaced slats. Plywood does little for a mattress whose foam has broken down, and it can reduce airflow, so treat it as a short-term fix."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a mattress topper fix sagging?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only mild sagging. A firm 2 to 3 inch topper can level out shallow body impressions, but on a deep sag it just follows the dip. Soft toppers usually make sagging feel worse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my mattress sagging in the middle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The most common cause is a missing or weak center support on a queen or larger frame. Couples sleeping toward the center and older box springs can also cause it. Check the base before blaming the mattress."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a sagging mattress cause back pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can contribute. A sag lets your hips sink lower than your shoulders, which bends the spine for hours. Our <a href=\"/best-mattress-for-back-pain/\">back pain mattress guide</a> covers what to look for in a supportive replacement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I rotate my mattress to prevent sagging?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every 3 to 6 months is a common guideline, and more often in the first year. Most one-sided mattresses should be rotated end to end, not flipped."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to fix a sagging mattress",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Fix the Base First",
+          "text": "Check the foundation before you touch the mattress, because a failing base is the most fixable cause of sagging. If the base was the problem, fixing it can restore a mattress that seemed worn out."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Rotate or Flip the Mattress",
+          "text": "Rotating the mattress 180 degrees is the simplest free fix. It moves the worn hip zone to where your feet were and gives you a fresher surface to lie on."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Plywood and Pillows",
+          "text": "A sheet of plywood under the mattress can firm up a bed that sags over a soft box spring or widely spaced slats. It is a cheap test and a reasonable short-term patch, not a permanent repair."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Add a Firm Topper",
+          "text": "A firm topper helps with mild softening and shallow body impressions, but it cannot fix a deep sag. Toppers add a new surface; they do not add support underneath, so on a badly sagging bed they simply follow the dip."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Use the Warranty",
+          "text": "If your mattress is still under warranty and the sag passes the stated depth, file a claim. Sagging beyond the threshold is one of the most common defects warranties cover, and a successful claim can get you a repair, a replacement or a prorated credit."
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "how to fix a sagging mattress",
+      "sagging mattress",
+      "mattress sagging in the middle",
+      "mattress body impressions",
+      "mattress sag warranty"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Best Mattresses for Back Pain",
+    link: "/best-mattress-for-back-pain/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            How-To
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          How to Fix a Sagging Mattress: <span class="text-[#38BDF8]">7 Fixes, Cheapest First</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Start with the base, then rotate, then shore it up with plywood or a topper. If the dip is deeper than about an inch and a half, those fixes only buy time, and the warranty or a new bed is the real answer.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#quick-answer"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Quick Answer
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#quick-answer" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Quick Answer</a>
+          <a href="#why-mattresses-sag" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Why Mattresses Sag</a>
+          <a href="#measure" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. How to Measure the Sag</a>
+          <a href="#fix-the-base" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Method 1: Fix the Base First</a>
+          <a href="#rotate-flip" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Method 2: Rotate or Flip the Mattress</a>
+          <a href="#plywood-pillows" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Method 3: Plywood and Pillows</a>
+          <a href="#toppers" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Method 4: Add a Firm Topper</a>
+          <a href="#warranty" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Method 5: Use the Warranty</a>
+          <a href="#replace" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. When to Replace It</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          You can fix a sagging mattress for a while by checking the base, rotating the mattress, adding plywood underneath or a firm topper on top, and using pillows to fill the dip. If the sag is deep, though, those are short-term patches: the support inside the mattress has worn out, and only a warranty claim or a replacement truly fixes it. Sagging matters because it lets your hips sink below your shoulders, a common reason people wake with a stiff back. If you end up replacing the bed, our guide to the <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a> covers the most supportive options.
+        </p>
+
+        <TopPick />
+
+        <div id="quick-answer" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Quick Answer: Fix the Cause, Then Patch the Dip
+          </h2>
+
+          <p>
+            Work through the fixes in order of cost. Start by making sure the bed frame or foundation is not the real problem, since a weak base causes many sags that look like mattress failure. Then rotate the mattress, firm it up with plywood or a topper, and check whether the dip is deep enough for a warranty claim.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fix</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Cost</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How long it helps</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Repair or replace the base</td>
+                    <td class="px-4 py-4 text-gray-700">$0 to $300</td>
+                    <td class="px-4 py-4 text-gray-700">Sag in the middle, broken slats or legs</td>
+                    <td class="px-4 py-4 text-gray-700">Permanent if the base was the cause</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Rotate 180 degrees</td>
+                    <td class="px-4 py-4 text-gray-700">Free</td>
+                    <td class="px-4 py-4 text-gray-700">Body impressions on one side or end</td>
+                    <td class="px-4 py-4 text-gray-700">A few months</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Plywood under the mattress</td>
+                    <td class="px-4 py-4 text-gray-700">$30 to $60</td>
+                    <td class="px-4 py-4 text-gray-700">Soft sag over a box spring or wide slats</td>
+                    <td class="px-4 py-4 text-gray-700">Weeks to months</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pillow or folded towel under the dip</td>
+                    <td class="px-4 py-4 text-gray-700">Free</td>
+                    <td class="px-4 py-4 text-gray-700">Small, local dips</td>
+                    <td class="px-4 py-4 text-gray-700">Nights to weeks</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Firm topper</td>
+                    <td class="px-4 py-4 text-gray-700">$100 to $300</td>
+                    <td class="px-4 py-4 text-gray-700">Mild softening, surface impressions</td>
+                    <td class="px-4 py-4 text-gray-700">Months to a year or two</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Warranty claim</td>
+                    <td class="px-4 py-4 text-gray-700">Often free, sometimes a fee</td>
+                    <td class="px-4 py-4 text-gray-700">Deep sag within the warranty period</td>
+                    <td class="px-4 py-4 text-gray-700">New or repaired mattress</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Replace the mattress</td>
+                    <td class="px-4 py-4 text-gray-700">$700 to $1,500 for most good queens</td>
+                    <td class="px-4 py-4 text-gray-700">Deep sag, old bed, ongoing pain</td>
+                    <td class="px-4 py-4 text-gray-700">7 to 10 years</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you wake with a sore back, treat the patches as a way to sleep better while you sort out a permanent answer. Our article on whether <a href="/can-a-mattress-cause-back-pain/">a mattress can cause back pain</a> explains how to tell if the sag is behind it.
+          </p>
+
+          <p>
+            A short rule helps: if the dip is under about an inch, try the free and cheap fixes first. Over about an inch and a half, focus on the warranty or replacement.
+          </p>
+        </div>
+
+        <div id="why-mattresses-sag" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. Why Mattresses Sag
+          </h2>
+
+          <p>
+            Mattresses sag because their materials slowly compress and lose their ability to spring back. The wear concentrates where you sleep, especially under the hips, which carry the most weight. The base underneath can also give way and make a healthy mattress look worn out.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Foam softening</h3>
+
+          <p>
+            Every foam softens over time as its cells break down. Low-density foams soften fastest, which is why budget all-foam beds often develop body impressions within a few years. Higher-density memory foam and latex hold up longer.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Coil fatigue</h3>
+
+          <p>
+            In innerspring and hybrid beds, coils gradually lose tension. Pocketed coils usually hold up better than older connected spring designs, but the foam layers above them still soften.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">A weak or wrong base</h3>
+
+          <p>
+            Slats that are too far apart, a missing center support or an old box spring with broken parts can all let the middle of a mattress drop. A foam mattress on a base it was not designed for can sag within months. Our guide on <a href="/do-you-need-a-box-spring/">whether you need a box spring</a> explains which bases suit which mattresses.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Age and use</h3>
+
+          <p>
+            Most mattresses last about 7 to 10 years, but heavier use shortens that. Two people, heavier body weights, kids jumping on the bed and always sleeping in the same spot all speed up wear. For a breakdown by type, see <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a>.
+          </p>
+
+          <p>
+            A little softening is normal and expected, especially in the first weeks as new foams break in. Body impressions of about an inch or less are common in many foam and pillow-top beds and are often not a defect. A deeper dip that holds its shape when the bed is empty is real sagging.
+          </p>
+        </div>
+
+        <div id="measure" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How to Measure the Sag
+          </h2>
+
+          <p>
+            Measure the sag with the bed empty and the sheets off. This tells you how bad the problem is and whether a warranty claim is worth filing.
+          </p>
+
+          <p>
+            <strong>Step 1.</strong> Strip the bed and let it rest for an hour so the foams recover as much as they will.
+          </p>
+
+          <p>
+            <strong>Step 2.</strong> Lay a straight edge across the mattress where you sleep. A broom handle, a long level or a taut string tied to both sides all work.
+          </p>
+
+          <p>
+            <strong>Step 3.</strong> Measure from the bottom of the straight edge down to the deepest point of the dip with a ruler or tape measure.
+          </p>
+
+          <p>
+            <strong>Step 4.</strong> Repeat in a few spots, including both sleeping sides and the center, and photograph each measurement with the ruler visible. Brands usually ask for photos when you file a claim.
+          </p>
+
+          <p>
+            <strong>Step 5.</strong> Check the base at the same time. Look under the bed for bowed slats, missing legs or a center rail that no longer touches the floor.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">By the numbers</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">7-10</p>
+                <p class="text-gray-400 text-xs mt-1">Years most mattresses last</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">0.75-1.5 in</p>
+                <p class="text-gray-400 text-xs mt-1">Common warranty sag thresholds</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">3 in</p>
+                <p class="text-gray-400 text-xs mt-1">Typical maximum slat gap for foam beds</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">3-6</p>
+                <p class="text-gray-400 text-xs mt-1">Months between rotations, a common guideline</p>
+              </div>
+            </div>
+          </div>
+
+          <p>
+            Compare your number with your warranty. Many warranties cover sagging beyond a stated depth, often somewhere between about 0.75 and 1.5 inches, but the exact figure varies, so read your own document. If the sag is close to the threshold, measure again in a few weeks to see if it is growing.
+          </p>
+
+          <p>
+            Even a dip smaller than the warranty threshold can be enough to bother your back. How you feel in the morning matters more than the ruler. A shallow dip right under the hips can bend the lower back more than a deeper one near the foot of the bed, so note where the low spot is as well as how deep it goes.
+          </p>
+        </div>
+
+        <div id="fix-the-base" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Method 1: Fix the Base First
+          </h2>
+
+          <p>
+            Check the foundation before you touch the mattress, because a failing base is the most fixable cause of sagging. If the base was the problem, fixing it can restore a mattress that seemed worn out.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Base</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to check</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fix</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Slatted frame</td>
+                    <td class="px-4 py-4 text-gray-700">Gaps wider than about 3 inches, bowed or cracked slats</td>
+                    <td class="px-4 py-4 text-gray-700">Add slats or a bunkie board</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen or larger frame</td>
+                    <td class="px-4 py-4 text-gray-700">Center rail with legs that reach the floor</td>
+                    <td class="px-4 py-4 text-gray-700">Add or adjust center support legs</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Box spring</td>
+                    <td class="px-4 py-4 text-gray-700">Creaks, dips, broken wood, older than the mattress</td>
+                    <td class="px-4 py-4 text-gray-700">Replace with a foundation or new box spring</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Platform bed</td>
+                    <td class="px-4 py-4 text-gray-700">Solid, level surface without warping</td>
+                    <td class="px-4 py-4 text-gray-700">Usually fine; check for cracked panels</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Adjustable base</td>
+                    <td class="px-4 py-4 text-gray-700">Even motor lift, no damaged deck</td>
+                    <td class="px-4 py-4 text-gray-700">Follow the manufacturer's guidance</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Center support matters more as beds get wider. Queen, king and California king frames usually need a center rail with one or more legs, and some mattress warranties require it. If you are not sure how big your bed is or what frame it needs, our <a href="/mattress-sizes/">mattress size chart</a> lists the standard dimensions.
+          </p>
+
+          <p>
+            Many foam and hybrid makers specify slats no more than about 3 inches apart, and some require a solid surface. Using a base that does not meet the manufacturer's rules can also void the warranty, so check before you file a claim.
+          </p>
+
+          <p>
+            A quick test: take the mattress off and lie a straight edge across the bare base. If the base itself dips, you have found at least part of the problem. Replacing a cheap frame or adding a center leg costs far less than a new mattress.
+          </p>
+
+          <p>
+            Once the base is sound, put the mattress back and sleep on it for a week. Foam may need a few nights to recover from sitting on a poor base, and the improvement can be bigger than you expect.
+          </p>
+        </div>
+
+        <div id="rotate-flip" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Method 2: Rotate or Flip the Mattress
+          </h2>
+
+          <p>
+            Rotating the mattress 180 degrees is the simplest free fix. It moves the worn hip zone to where your feet were and gives you a fresher surface to lie on.
+          </p>
+
+          <p>
+            Most modern mattresses are one-sided, with comfort layers only on top, so they should be rotated but not flipped. Flipping a one-sided bed puts the firm support layer on top and the comfort layer underneath, which feels hard and can damage the foams. Check the label or the brand's care guide; some all-foam and hybrid beds specifically say not to flip.
+          </p>
+
+          <p>
+            A few beds are designed to be flipped. Some offer a different firmness on each side, and some older innerspring and latex models are double-sided. If yours is one of them, rotating and flipping on a schedule spreads wear across four positions.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Rotate?</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Flip?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Most memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, every 3 to 6 months</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Most hybrids</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, every 3 to 6 months</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Flippable or dual-firmness beds</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, per the brand</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Double-sided innerspring</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pillow-top</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Rotation works best as prevention. On a bed with a deep dip, rotating just moves the hollow to the other end, where your shoulders or feet now land. It can still help couples, since the less worn side of the bed may suit the heavier partner better for a while.
+          </p>
+
+          <p>
+            Make it a habit with a new mattress. Rotating every 3 to 6 months, and more often in the first year, helps the bed wear evenly and can delay sagging. Setting a reminder when the clocks change or the seasons turn is an easy way to remember.
+          </p>
+        </div>
+
+        <div id="plywood-pillows" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Method 3: Plywood and Pillows
+          </h2>
+
+          <p>
+            A sheet of plywood under the mattress can firm up a bed that sags over a soft box spring or widely spaced slats. It is a cheap test and a reasonable short-term patch, not a permanent repair.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How to use plywood</h3>
+
+          <p>
+            Use a sheet about three-quarters of an inch thick, cut to the size of your mattress or slightly smaller. Many hardware stores will cut it for you. Sand the edges so they do not snag the mattress, and place it between the mattress and the box spring or frame.
+          </p>
+
+          <p>
+            Plywood works when the dip is coming from below: a sagging box spring or slats that bend. It does little for a mattress whose comfort foam has broken down, because the hollow is in the mattress itself. And a solid sheet can reduce airflow under foam beds, so lift it occasionally to check for moisture, especially in humid rooms.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Pillows and towels</h3>
+
+          <p>
+            For a small, local dip, a thin pillow or folded towel under the mattress, directly beneath the low spot, can lift it closer to level. Some people place a thin pillow on top of the mattress under the lower back for the same reason. Both are stopgaps that make a few more weeks bearable.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Sleep in a different spot</h3>
+
+          <p>
+            If you have a large bed, moving away from the worn area helps. Couples can sometimes sleep closer to the center or swap sides if one side is less worn.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Good to know</p>
+            <p class="text-xl font-bold text-white mb-3">Patches show you whether a new bed will help</p>
+            <p class="text-gray-300 leading-relaxed m-0">If plywood or a pillow under the dip clearly eases your morning back stiffness, that is strong evidence the sag is the cause. It also suggests a firmer, more supportive mattress is the right replacement.</p>
+          </div>
+        </div>
+
+        <div id="toppers" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Method 4: Add a Firm Topper
+          </h2>
+
+          <p>
+            A firm topper helps with mild softening and shallow body impressions, but it cannot fix a deep sag. Toppers add a new surface; they do not add support underneath, so on a badly sagging bed they simply follow the dip.
+          </p>
+
+          <p>
+            Choose a dense, firm material: high-density foam or firm latex, about 2 to 3 inches thick. Soft memory foam toppers make a sagging bed feel worse, because they let you sink even further into the hollow. Our guide on whether <a href="/do-mattress-toppers-work/">mattress toppers really work</a> compares materials and thicknesses in more detail.
+          </p>
+
+          <p>
+            Toppers are most worthwhile in three situations. Your mattress has a shallow dip under about an inch and otherwise feels fine. The surface has softened but the support core is sound. Or you need to get through a few more months before buying a new bed.
+          </p>
+
+          <p>
+            Expect to pay roughly $100 to $300 for a good firm topper in a queen. That is a fair price for a stopgap, but if the bed is past its useful life, the money may be better put toward a replacement.
+          </p>
+
+          <p>
+            If you are deciding how firm to go when you do replace the bed, our comparison of <a href="/firm-vs-medium-firm-mattress/">firm vs medium-firm mattresses</a> explains who suits each. Heavier sleepers, who sink further and wear out mattresses faster, often need a firmer hybrid.
+          </p>
+
+          <p>
+            One more tip: toppers work best with a mattress protector over them to keep them clean and in place. A protector that fits both the mattress and topper height also stops the topper sliding during the night.
+          </p>
+        </div>
+
+        <div id="warranty" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Method 5: Use the Warranty
+          </h2>
+
+          <p>
+            If your mattress is still under warranty and the sag passes the stated depth, file a claim. Sagging beyond the threshold is one of the most common defects warranties cover, and a successful claim can get you a repair, a replacement or a prorated credit.
+          </p>
+
+          <p>
+            Start by finding the warranty terms on the manufacturer's website or in your paperwork. Note the sag depth they cover, whether the coverage is full or prorated, and what base they require. Many brands require proper support, such as a center rail on larger beds, and may deny a claim if the base was unsuitable.
+          </p>
+
+          <p>
+            Gather what they will ask for: proof of purchase, the law tag if your brand requires it, photos of the bed with a straight edge and a ruler showing the depth, and photos of the base. Clean, stain-free mattresses are easier to claim on, since many warranties exclude soiled beds, which is one reason a protector is worth having.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Before you file</p>
+            <p class="text-xl font-bold text-white mb-3">Measure, photograph, then contact the brand</p>
+            <p class="text-gray-300 leading-relaxed m-0">Measure the sag with the bed empty, photograph it with a ruler in view, photograph your frame or foundation, and keep your receipt handy. Then contact the brand through its warranty page. Be specific and stick to measurements.</p>
+          </div>
+
+          <p>
+            Warranty lengths vary from about 10 years to a lifetime, and some are prorated after the first decade, meaning you pay a share of the replacement cost. Some brands also charge transport fees. Read the details so you know what to expect before you start.
+          </p>
+
+          <p>
+            If the bed is outside its warranty or the claim is denied, you are back to patches or replacement. That is where knowing your budget and what to look for in a new mattress helps.
+          </p>
+        </div>
+
+        <div id="replace" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. When to Replace It
+          </h2>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Problem</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fix</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Dip in the middle of a queen or king</td>
+                    <td class="px-4 py-4 text-gray-700">Check the center support rail and legs; add a leg if missing</td>
+                    <td class="px-4 py-4 text-gray-700">Large beds sag where the frame has no support in the middle</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sag only on your side</td>
+                    <td class="px-4 py-4 text-gray-700">Rotate head to foot every 3 to 6 months</td>
+                    <td class="px-4 py-4 text-gray-700">Spreads wear across the whole surface</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Slats sag or are far apart</td>
+                    <td class="px-4 py-4 text-gray-700">Add slats or a bunkie board so gaps are about 3 inches or less</td>
+                    <td class="px-4 py-4 text-gray-700">Foam pushes down between wide gaps</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Dip deeper than the warranty limit</td>
+                    <td class="px-4 py-4 text-gray-700">Measure with a straightedge and photograph it, then file a claim</td>
+                    <td class="px-4 py-4 text-gray-700">Most warranties cover sags of about 0.75 to 1.5 inches</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Topper made no difference</td>
+                    <td class="px-4 py-4 text-gray-700">Replace the mattress</td>
+                    <td class="px-4 py-4 text-gray-700">A topper follows the dip underneath it</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Replace the mattress if the sag is deeper than about 1.5 inches, the bed is older than about 7 to 10 years, or you still wake sore after trying the fixes above. At that point, patches cost money and sleep without solving anything.
+          </p>
+
+          <p>
+            A new mattress does not have to be expensive. In a queen, budget foam costs about $200 to $500, mid-range foam $500 to $1,200, hybrids $800 to $2,500 and latex $1,200 to $3,000 or more. Most good queens sell for $700 to $1,500 at sale prices. Our <a href="/how-much-does-a-mattress-cost/">mattress price guide</a> explains what each level buys you. Timing matters too: holiday weekends usually bring the deepest discounts, as our guide to <a href="/when-to-buy-a-mattress/">the best time to buy a mattress</a> explains.
+          </p>
+
+          <p>
+            To avoid a repeat, choose materials that resist sagging. Pocketed coil hybrids, high-density foams and latex generally hold their shape longer than low-density foam. If back pain was part of the problem, medium-firm with strong support under the hips is the best starting point, and the Casper Original Hybrid, with zoning per Casper, tops our <a href="/best-mattress-for-back-pain/">back pain rankings</a>.
+          </p>
+
+          <p>
+            Heavier sleepers should look for a firm hybrid with sturdy coils, since extra weight speeds wear. The firm Brooklyn Bedding Signature Hybrid is the pick for heavier people in our <a href="/best-mattress-for-back-pain/">guide to mattresses for back pain</a>.
+          </p>
+
+          <p>
+            Whatever you buy, set it on a proper base, use a protector and rotate it every few months. For a shortlist across every sleeper type, see the <a href="/top-rated-mattresses/">top rated mattresses of 2026</a>.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Blaming the mattress before checking the base</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Broken slats, wide gaps or a missing center leg cause many sags. Check the frame first; it is often the cheapest fix.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Flipping a one-sided mattress</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Most modern beds have comfort layers only on top. Flipping them puts the firm support layer under you and can damage the foam, so rotate instead.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Adding a soft topper to a sagging bed</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A soft memory foam topper sinks into the same dip and can make the sag feel worse. If you use a topper, pick a firm one, and only for shallow dips.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Throwing away the warranty paperwork</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Many warranties cover sagging past a stated depth. Keep your receipt and law tag, use a proper base and a protector, and measure carefully before filing.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Living with a deep sag too long</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A dip deeper than about 1.5 inches holds your hips low every night. If you wake sore, it is time to replace the bed, and our <a href="/top-rated-mattresses/">top rated picks</a> are a good place to start.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            11. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you fix a sagging mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                You can improve a mildly sagging mattress by fixing the base, rotating it, adding plywood or a firm topper, and filling the dip with a pillow. A deep sag means the internal support has worn out, and only a warranty replacement or a new mattress truly fixes it.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How much sag is normal in a mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Body impressions of about an inch or less are common in many foam and pillow-top beds and often not a defect. Many warranties cover sagging beyond about 0.75 to 1.5 inches, so check your own terms.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Does putting plywood under a mattress help?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It can, if the sag comes from a soft box spring or widely spaced slats. Plywood does little for a mattress whose foam has broken down, and it can reduce airflow, so treat it as a short-term fix.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Will a mattress topper fix sagging?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Only mild sagging. A firm 2 to 3 inch topper can level out shallow body impressions, but on a deep sag it just follows the dip. Soft toppers usually make sagging feel worse.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Why is my mattress sagging in the middle?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The most common cause is a missing or weak center support on a queen or larger frame. Couples sleeping toward the center and older box springs can also cause it. Check the base before blaming the mattress.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a sagging mattress cause back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It can contribute. A sag lets your hips sink lower than your shoulders, which bends the spine for hours. Our <a href="/best-mattress-for-back-pain/">back pain mattress guide</a> covers what to look for in a supportive replacement.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How often should I rotate my mattress to prevent sagging?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Every 3 to 6 months is a common guideline, and more often in the first year. Most one-sided mattresses should be rotated end to end, not flipped.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-mattress-for-back-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">7 Best Mattresses for Back Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">Supportive replacements when the sag is past saving.</p>
+            </a>
+            <a href="/how-long-does-a-mattress-last/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How Long Does a Mattress Last?</h3>
+              <p class="text-gray-500 text-sm mt-2">Typical lifespans by type and signs it is time.</p>
+            </a>
+            <a href="/do-mattress-toppers-work/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Do Mattress Toppers Work?</h3>
+              <p class="text-gray-500 text-sm mt-2">What a topper can and cannot fix.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Fix a sagging mattress in order of cost: check the base, rotate the bed, add plywood or a firm topper, and use pillows for small dips. If the sag is deeper than about 1.5 inches, file a warranty claim or replace the mattress, and look for strong support in our <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a> guide.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Prevent the next sag by using a proper base, rotating every few months and choosing durable materials. And if your back pain is severe, new or getting worse, see a doctor; a mattress can help comfort, but it is not treatment.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,845 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "Mattress Sizes and Dimensions Chart",
+    "url": "/mattress-sizes/"
+  },
+  {
+    "title": "California King vs King",
+    "url": "/california-king-vs-king/"
+  },
+  {
+    "title": "Do You Need a Box Spring?",
+    "url": "/do-you-need-a-box-spring/"
+  },
+  {
+    "title": "Mattress in a Box",
+    "url": "/mattress-in-a-box/"
+  },
+  {
+    "title": "When Is the Best Time to Buy a Mattress?",
+    "url": "/when-to-buy-a-mattress/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Twin vs Twin XL Mattress: Which Is Better in 2026?";
+const description =
+  "A twin is 38 by 75 inches and a twin XL is 38 by 80: same width, 5 inches longer. Pick a twin XL for teens, dorms and anyone taller than about 5 feet 10.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Twin vs Twin XL",
+          item: "https://www.topratedmattresses.org/twin-vs-twin-xl/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What are twin XL dimensions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A twin XL mattress is 38 inches wide and 80 inches long, the same length as a queen or king. A standard twin is 38 by 75 inches, so the twin XL is 5 inches longer and the same width. Compare every size in our <a href=\"/mattress-sizes/\">mattress size chart</a>."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a twin XL wider than a twin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Both are 38 inches wide. A twin XL is 5 inches longer, at 80 inches instead of 75."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do twin sheets fit a twin XL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Twin fitted sheets will not fit a twin XL because they are 5 inches too short. Flat sheets and comforters may work, but buy twin XL fitted sheets for a secure fit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an adult sleep on a twin bed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if they are under about 5 feet 10 inches and sleep alone. Taller adults will be more comfortable on a twin XL, which matches the length of a queen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What size mattress do college dorms use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most US college dorms use twin XL mattresses. Check your school's housing page to confirm before buying sheets or a topper."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do two twin XL beds make a king?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Two twin XLs side by side measure 76 by 80 inches, the same as a standard king. This is called a split king and lets each partner pick their own mattress."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a twin XL worth the extra cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually, if the sleeper is a teen or adult. The price step is small, and it avoids replacing the mattress and accessories once someone outgrows a 75-inch bed. Most brands on our <a href=\"/top-rated-mattresses/\">top-rated mattress list</a> offer both sizes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a twin XL fit on a twin frame?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A twin frame is 5 inches too short, so the mattress will overhang the foot and lack support there. Use a twin XL frame or an adjustable frame that extends to fit."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "twin vs twin xl",
+      "twin xl mattress",
+      "twin mattress dimensions",
+      "twin xl dimensions",
+      "twin xl for dorm",
+      "split king twin xl"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Top Rated Mattresses",
+    link: "/top-rated-mattresses/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Size Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Twin vs Twin XL: <span class="text-[#38BDF8]">The 5-Inch Difference</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A twin XL is the same width as a twin but 5 inches longer. That one difference decides who fits, which sheets you buy and whether you can build a king later.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#quick-answer"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Quick Answer
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#quick-answer" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Quick Answer</a>
+          <a href="#dimensions" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Dimensions Side by Side</a>
+          <a href="#who-twin" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Who Should Buy a Twin</a>
+          <a href="#who-twin-xl" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Who Should Buy a Twin XL</a>
+          <a href="#room-fit" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Room Size and Layout</a>
+          <a href="#sheets-frames" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Sheets, Frames and Bases</a>
+          <a href="#split-king" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Twin XL and the Split King</a>
+          <a href="#buying" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Cost and Buying Tips</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          A twin mattress is 38 inches wide and 75 inches long; a twin XL is 38 inches wide and 80 inches long. The only difference is 5 inches of length, but it matters: the twin suits children, bunk beds and daybeds, while the twin XL fits teens, college dorms and adults up to about 6 feet 4 inches. Two twin XLs side by side also make a king. Most brands on our <a href="/top-rated-mattresses/">top rated mattresses list</a> sell both sizes, usually with a small price step between them.
+        </p>
+
+        <TopPick />
+
+        <div id="quick-answer" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Quick Answer: Buy a Twin XL Unless the Frame Says Twin
+          </h2>
+
+          <p>
+            For most buyers, the twin XL is the better choice. It is the same width as a twin, so it fits the same rooms, but its 80-inch length matches a queen or king and fits nearly all adults. Choose a standard twin when the bed is for a young child, or when the frame, bunk bed or daybed is built for a 75-inch mattress.
+          </p>
+
+          <p>
+            Think of it as a length decision. Width is identical, so neither size gives a sleeper more room to roll over. The question is whether 75 inches is long enough for the person using the bed now and in a few years.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm"></th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Twin</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Twin XL</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Width</td>
+                    <td class="px-4 py-4 text-gray-700">38 inches</td>
+                    <td class="px-4 py-4 text-gray-700">38 inches</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Length</td>
+                    <td class="px-4 py-4 text-gray-700">75 inches (6 ft 3 in)</td>
+                    <td class="px-4 py-4 text-gray-700">80 inches (6 ft 8 in)</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Metric (approx.)</td>
+                    <td class="px-4 py-4 text-gray-700">97 x 191 cm</td>
+                    <td class="px-4 py-4 text-gray-700">97 x 203 cm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Best for</td>
+                    <td class="px-4 py-4 text-gray-700">Young children, bunk beds, daybeds, trundles</td>
+                    <td class="px-4 py-4 text-gray-700">Teens, dorms, tall single adults, split king</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Comfortable sleeper height</td>
+                    <td class="px-4 py-4 text-gray-700">Up to about 5 ft 10 in</td>
+                    <td class="px-4 py-4 text-gray-700">Up to about 6 ft 4 in</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Room size</td>
+                    <td class="px-4 py-4 text-gray-700">About 9 x 10 ft</td>
+                    <td class="px-4 py-4 text-gray-700">About 9 x 10 ft</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sheets</td>
+                    <td class="px-4 py-4 text-gray-700">Twin only</td>
+                    <td class="px-4 py-4 text-gray-700">Twin XL only</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Those sleeper-height limits follow a simple rule used on our <a href="/mattress-sizes/">mattress size chart</a>: choose a bed at least 4 inches longer than the tallest person who sleeps on it. That gives room for a pillow and keeps feet from hanging off the end.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Bottom line</p>
+            <p class="text-xl font-bold text-white mb-3">Same width, 5 inches longer</p>
+            <p class="text-gray-300 leading-relaxed m-0">If anyone using the bed is a teenager or adult, or will be soon, get the twin XL. If it is for a small child, a bunk bed or a daybed, a twin is the right fit and usually costs a little less.</p>
+          </div>
+
+          <p>
+            The rest of this guide covers who each size suits, what fits in your room, the sheet and frame catch, and why the twin XL doubles as half of a king. If you already know the size and just want a good mattress, our <a href="/top-rated-mattresses/">top-rated picks</a> are the place to start.
+          </p>
+        </div>
+
+        <div id="dimensions" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. Twin and Twin XL Dimensions Side by Side
+          </h2>
+
+          <p>
+            A twin measures 38 by 75 inches and a twin XL measures 38 by 80 inches. Both are single-sleeper beds, and both are the narrowest standard adult mattress sizes sold in the US.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">By the numbers</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">38 x 75</p>
+                <p class="text-gray-400 text-xs mt-1">Twin, in inches</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">38 x 80</p>
+                <p class="text-gray-400 text-xs mt-1">Twin XL, in inches</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">5 in</p>
+                <p class="text-gray-400 text-xs mt-1">Extra length on a twin XL</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">76 x 80</p>
+                <p class="text-gray-400 text-xs mt-1">Two twin XLs = one king</p>
+              </div>
+            </div>
+          </div>
+
+          <p>
+            In surface area, a twin is 2,850 square inches and a twin XL is 3,040 square inches, about 7 percent more. All of that extra area is at the foot of the bed. In metric terms, a twin is roughly 97 by 191 centimeters and a twin XL is roughly 97 by 203 centimeters.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How they compare with other sizes</h3>
+
+          <p>
+            The twin XL's 80-inch length is the same as a queen and a standard king, which is why it fits adults so well. The standard twin shares its 75-inch length with the full, and both can be short for tall sleepers.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Dimensions (inches)</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Same length as</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin</td>
+                    <td class="px-4 py-4 text-gray-700">38 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">Full</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin XL</td>
+                    <td class="px-4 py-4 text-gray-700">38 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">Queen, king</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full</td>
+                    <td class="px-4 py-4 text-gray-700">54 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">Twin</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen</td>
+                    <td class="px-4 py-4 text-gray-700">60 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">Twin XL, king</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">King</td>
+                    <td class="px-4 py-4 text-gray-700">76 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">Twin XL, queen</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The 38-inch width is worth putting in context. It is the same space each person gets on a king, and more than the 30 inches each partner gets on a shared queen. For one sleeper, 38 inches is enough for most people, though restless sleepers and larger adults may prefer the 54-inch width of a full.
+          </p>
+
+          <p>
+            Our full <a href="/mattress-sizes/">mattress sizes and dimensions chart</a> lists every standard size in inches and centimeters, including the less common full XL, if you want to compare more options.
+          </p>
+
+          <p>
+            Mattress thickness does not change these dimensions. A twin XL might be 8 inches thick or 14 inches thick, but its footprint stays 38 by 80. Thickness affects sheet pocket depth and bed height, not which frame it fits.
+          </p>
+        </div>
+
+        <div id="who-twin" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Who Should Buy a Standard Twin?
+          </h2>
+
+          <p>
+            Buy a standard twin for children, for bunk beds, daybeds and trundles, and for small spaces where every inch of length counts. It is the classic kids' bed and the most widely available single size.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Young children</h3>
+
+          <p>
+            A child moving out of a crib or toddler bed will fit a twin for many years. It is easy to find sheets, frames and bedding in every color and character print, and twin sheets are some of the cheapest you can buy. If the child is likely to be very tall by their mid-teens, consider starting with a twin XL to avoid replacing the mattress later.
+          </p>
+
+          <p>
+            Kids generally do well on a medium to medium-firm feel that supports a growing body without being hard. Our <a href="/mattress-firmness-scale/">mattress firmness scale</a> explains what those numbers mean if you are comparing models. A waterproof protector is close to essential for a child's bed, and our guide on <a href="/do-you-need-a-mattress-protector/">whether you need a mattress protector</a> covers what to look for.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Bunk beds, daybeds and trundles</h3>
+
+          <p>
+            Most bunk beds, loft beds, daybeds and trundle beds are built for a standard 75-inch twin. A twin XL simply will not fit, and forcing a longer mattress can leave it sitting up on the frame, which is a safety problem on a top bunk. Also check the bunk bed's maximum mattress thickness, since a mattress that is too tall reduces the height of the guardrail.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Short spaces</h3>
+
+          <p>
+            In a small room, a nook or an alcove, the 5 inches saved by a twin can help a door swing or keep a walkway clear. This is the rare case where a twin's shorter length is an advantage for an adult, as long as that adult is on the shorter side.
+          </p>
+
+          <p>
+            Guest rooms are a mixed case. A twin is fine for children and shorter guests, but many adults will find their feet near the edge. If you can, a twin XL or a full makes a more comfortable guest bed for grown-ups.
+          </p>
+        </div>
+
+        <div id="who-twin-xl" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Who Should Buy a Twin XL?
+          </h2>
+
+          <p>
+            Buy a twin XL for teenagers, college students, tall single adults and anyone setting up a split king. Its 80-inch length fits sleepers up to about 6 feet 4 inches with room for a pillow.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Teens and growing kids</h3>
+
+          <p>
+            A twin XL gives a growing teen the extra length they will need without taking up more width in the room. If you are buying a bed that should last from about age 10 into adulthood, the twin XL is the safer bet. Most children will outgrow a standard twin's length before the mattress wears out.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">College dorms</h3>
+
+          <p>
+            The twin XL is the standard bed in most US college dormitories. Check the school's housing website before buying sheets or a topper, but in most cases twin XL is what you need. Students often bring a topper to soften a firm dorm mattress, and a twin XL topper will not fit a twin bed or the other way around.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Tall single adults</h3>
+
+          <p>
+            Anyone over about 5 feet 10 inches is likely to find a 75-inch twin short. The twin XL gives an adult the same length as a queen in a narrower footprint, which works well in a small apartment, a studio or a home office that doubles as a guest room.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Side sleepers in a narrow bed</h3>
+
+          <p>
+            A single adult side sleeper fits comfortably on 38 inches of width, since side sleeping takes up less room than sprawling on your back. What matters more is a soft enough comfort layer to cushion the shoulder and hip. Our <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a> guide covers which feels work best, and most of those models come in twin XL.
+          </p>
+
+          <p>
+            If you want more width for one person, the next step is a full at 54 by 75 inches. Just remember that a full has the same short length as a twin, so a tall adult who wants more width usually ends up happier with a queen.
+          </p>
+        </div>
+
+        <div id="room-fit" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Room Size: Will a Twin or Twin XL Fit?
+          </h2>
+
+          <p>
+            Both a twin and a twin XL fit comfortably in a room of about 9 by 10 feet. The twin XL needs about 5 more inches of length, which rarely changes the room you need but can matter in tight spots.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Room width needed</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Room length needed</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Comfortable room</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin</td>
+                    <td class="px-4 py-4 text-gray-700">98 in (8 ft 2 in)</td>
+                    <td class="px-4 py-4 text-gray-700">105 in (8 ft 9 in)</td>
+                    <td class="px-4 py-4 text-gray-700">About 9 x 10 ft</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Twin XL</td>
+                    <td class="px-4 py-4 text-gray-700">98 in (8 ft 2 in)</td>
+                    <td class="px-4 py-4 text-gray-700">110 in (9 ft 2 in)</td>
+                    <td class="px-4 py-4 text-gray-700">About 9 x 10 ft</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full</td>
+                    <td class="px-4 py-4 text-gray-700">114 in (9 ft 6 in)</td>
+                    <td class="px-4 py-4 text-gray-700">105 in (8 ft 9 in)</td>
+                    <td class="px-4 py-4 text-gray-700">About 10 x 10 ft</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            These figures, from our <a href="/mattress-sizes/">room size guide</a>, assume the head of the bed is against a wall with 30-inch walkways on both sides and at the foot. Pushing a single bed against a side wall, as many people do in kids' rooms and dorms, saves about 30 inches of width.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Measure the frame, not just the mattress</h3>
+
+          <p>
+            A headboard, footboard or a platform frame with an overhanging base can add several inches in each direction. Measure from the outside edges of the frame you plan to buy, then check that doors, closets and drawers can still open fully.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Two singles in one room</h3>
+
+          <p>
+            Shared kids' rooms and guest rooms often hold two single beds. Two twins or two twin XLs with a nightstand between them need roughly 12 feet of wall width with comfortable walkways, depending on the frames. A bunk bed saves floor space but limits you to the standard twin.
+          </p>
+
+          <p>
+            If space is very tight, a daybed or trundle can work, but both are almost always built for standard twins. In that case the room, not the sleeper, makes the decision.
+          </p>
+
+          <p>
+            Moving a single mattress is easy in either size. A boxed twin XL arrives compressed and goes up stairs without trouble, and both sizes fit through standard doorways once unboxed.
+          </p>
+        </div>
+
+        <div id="sheets-frames" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Sheets, Frames and Bases: Not Interchangeable
+          </h2>
+
+          <p>
+            Twin and twin XL sheets, frames and toppers do not swap. Twin fitted sheets will not stretch over a twin XL, and twin XL sheets bunch up and slip off a twin. Buy accessories for the exact size you own.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Sheets and bedding</h3>
+
+          <p>
+            Fitted sheets are the main issue because they must match length exactly. Flat sheets and comforters are more forgiving, and some twin bedding sets will cover a twin XL well enough. Twin XL sheets are easy to find online and in back-to-school sections, though stores may carry a smaller selection than standard twin. Check pocket depth too: a deep 14-inch mattress needs deep-pocket sheets in either size.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Frames</h3>
+
+          <p>
+            A twin frame will not hold a twin XL. Some adjustable metal frames extend to fit both, which is handy if you might upgrade later. Platform beds and wooden frames are usually sized for one or the other, so check the listed mattress size before ordering.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Bases and box springs</h3>
+
+          <p>
+            A foam or hybrid twin XL does well on a platform bed or a slatted frame with slats about 3 inches apart or less. Whether you need a box spring at all depends on the mattress, and our guide on <a href="/do-you-need-a-box-spring/">whether you need a box spring</a> explains why most modern beds do not. If you do buy a foundation, it must match the twin XL length exactly.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Toppers and protectors</h3>
+
+          <p>
+            A topper or protector made for a twin will leave 5 inches uncovered on a twin XL. That gap is uncomfortable for a topper and leaves the foot of the mattress unprotected. Size up every accessory along with the mattress.
+          </p>
+
+          <p>
+            The upshot is that switching sizes later costs more than the mattress price difference. If there is a reasonable chance the sleeper will outgrow a twin, buying the twin XL now saves you from replacing sheets, frame and topper down the road. Our <a href="/mattress-sizes/">guide to mattress sizes</a> lists the accessory notes for every size.
+          </p>
+        </div>
+
+        <div id="split-king" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Twin XL and the Split King
+          </h2>
+
+          <p>
+            Two twin XL mattresses placed side by side measure 76 by 80 inches, exactly the size of a standard king. This setup is called a split king, and it is the main reason the twin XL is useful beyond dorms and teen rooms.
+          </p>
+
+          <p>
+            A split king lets each partner choose their own mattress. One side can be soft and the other firm, which helps couples whose sleep positions or body types call for different feels. It also cuts motion transfer almost completely, because each person is on a separate mattress.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Adjustable bases</h3>
+
+          <p>
+            Split kings are popular with adjustable bases. Each half sits on its own base, so one person can raise the head of the bed to read while the other lies flat. With a one-piece king, both sides move together.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The trade-off</h3>
+
+          <p>
+            There is a seam down the middle. Most couples do not notice it once the bed is made, but anyone who likes to sleep in the center may feel the gap. A king-size topper or a bed bridge laid across the seam can help.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Sheets for a split king</h3>
+
+          <p>
+            You can use a regular king fitted sheet if both mattresses are flat, or two twin XL fitted sheets if each side moves on its own base. Split-top king sheets are another option for adjustable setups.
+          </p>
+
+          <p>
+            A split California king is a different product: two 36 by 84 inch mattresses, not twin XLs. If you are deciding between the two big sizes, our guide to <a href="/california-king-vs-king/">California king vs king</a> explains the trade-offs. You can also check the split king details on our <a href="/mattress-sizes/">mattress size chart</a>.
+          </p>
+        </div>
+
+        <div id="buying" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Cost and Buying Tips
+          </h2>
+
+          <p>
+            A twin XL usually costs a little more than a twin of the same model, and both cost noticeably less than a full or queen. Because the price step between them is small, most people are better off paying it if there is any chance the sleeper needs the length.
+          </p>
+
+          <p>
+            Exact prices vary by brand and material. As a rough guide, the same tiers apply as for bigger beds: budget foam, mid-range foam, hybrids and latex each sit at their own price level, and smaller sizes scale down from the queen prices in our <a href="/how-much-does-a-mattress-cost/">mattress cost guide</a>.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Buying for a dorm</h3>
+
+          <p>
+            Confirm the size and any thickness limit with the school first. A compressed mattress is easy to ship straight to campus or carry up dorm stairs, and our guide to <a href="/mattress-in-a-box/">buying a mattress in a box</a> covers how long they take to expand and what to expect when you unbox one. For a dorm, many students bring a topper instead, since the school supplies the mattress.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Buying for a child</h3>
+
+          <p>
+            Look for a supportive medium to medium-firm feel, foams certified to CertiPUR-US, a removable or washable protector and a long home trial. A cheaper model is often fine for a young child, since they are light and will likely need a different bed as an adult.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Timing your purchase</h3>
+
+          <p>
+            Prices drop during major holiday sales, and back-to-school season is a good time for twin XL deals. Our guide to <a href="/when-to-buy-a-mattress/">the best time to buy a mattress</a> covers which sale periods bring the deepest discounts.
+          </p>
+
+          <p>
+            Whatever size you choose, the mattress itself matters more than the label. Most of the models in our <a href="/top-rated-mattresses/">top rated mattresses for 2026</a> come in both twin and twin XL, so you can pick the right feel first and the right length second.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">The verdict</p>
+            <p class="text-xl font-bold text-white mb-3">Pick Twin or Twin XL Mattress?</p>
+            <p class="text-gray-300 leading-relaxed m-0">Pick a twin XL for a teenager, a college dorm, a tall single adult or a split king, since the extra 5 inches of length prevents a too-short bed later. Pick a standard twin for a young child, a bunk bed, a daybed or trundle, or a room where every inch of length counts.</p>
+          </div>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying a twin XL for a bunk bed</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Most bunk beds, loft beds, daybeds and trundles fit only a standard 75-inch twin. Check the frame's listed mattress size and maximum thickness before ordering.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Assuming the sheets will fit</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Twin fitted sheets will not stretch over a twin XL, and twin XL sheets slip off a twin. Buy sheets, toppers and protectors in the exact size.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying a twin for a fast-growing teen</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Anyone heading past about 5 feet 10 inches will outgrow a 75-inch twin. The twin XL costs a little more but should last into adulthood.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Expecting more width from a twin XL</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Both sizes are 38 inches wide. If you need more room to move, look at a full or queen on our <a href="/mattress-sizes/">mattress sizes chart</a> instead.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Forgetting the frame adds size</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Headboards, footboards and overhanging platforms add inches. Measure the frame, not just the mattress, against your room and doorways.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What are twin XL dimensions?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A twin XL mattress is 38 inches wide and 80 inches long, the same length as a queen or king. A standard twin is 38 by 75 inches, so the twin XL is 5 inches longer and the same width. Compare every size in our <a href="/mattress-sizes/">mattress size chart</a>.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a twin XL wider than a twin?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. Both are 38 inches wide. A twin XL is 5 inches longer, at 80 inches instead of 75.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do twin sheets fit a twin XL?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Twin fitted sheets will not fit a twin XL because they are 5 inches too short. Flat sheets and comforters may work, but buy twin XL fitted sheets for a secure fit.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can an adult sleep on a twin bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, if they are under about 5 feet 10 inches and sleep alone. Taller adults will be more comfortable on a twin XL, which matches the length of a queen.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What size mattress do college dorms use?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most US college dorms use twin XL mattresses. Check your school's housing page to confirm before buying sheets or a topper.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do two twin XL beds make a king?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes. Two twin XLs side by side measure 76 by 80 inches, the same as a standard king. This is called a split king and lets each partner pick their own mattress.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a twin XL worth the extra cost?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually, if the sleeper is a teen or adult. The price step is small, and it avoids replacing the mattress and accessories once someone outgrows a 75-inch bed. Most brands on our <a href="/top-rated-mattresses/">top-rated mattress list</a> offer both sizes.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Will a twin XL fit on a twin frame?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. A twin frame is 5 inches too short, so the mattress will overhang the foot and lack support there. Use a twin XL frame or an adjustable frame that extends to fit.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Our research-based shortlist, most available in twin and twin XL.</p>
+            </a>
+            <a href="/mattress-sizes/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Size Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress Sizes and Dimensions Chart</h3>
+              <p class="text-gray-500 text-sm mt-2">Every standard US size in inches and centimeters, plus room sizes.</p>
+            </a>
+            <a href="/california-king-vs-king/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Comparison</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">California King vs King</h3>
+              <p class="text-gray-500 text-sm mt-2">Width or length: how the two biggest standard beds compare.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            A twin is 38 by 75 inches and a twin XL is 38 by 80. Choose the twin for young children, bunk beds, daybeds and trundles; choose the twin XL for teens, dorms, tall adults and split kings. Width is the same, so the decision comes down to length and to what your frame can hold. Once you know the size, our <a href="/top-rated-mattresses/">top rated mattresses</a> help you pick the right feel.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            When in doubt, go longer. The small extra cost of a twin XL is cheaper than replacing a mattress, frame and sheets when someone outgrows a twin.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

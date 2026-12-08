@@ -1,0 +1,954 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "Memory Foam vs Hybrid Mattress",
+    "url": "/memory-foam-vs-hybrid-mattress/"
+  },
+  {
+    "title": "Do You Need a Mattress Protector?",
+    "url": "/do-you-need-a-mattress-protector/"
+  },
+  {
+    "title": "How Long Does a Mattress Last?",
+    "url": "/how-long-does-a-mattress-last/"
+  },
+  {
+    "title": "How to Fix a Sagging Mattress",
+    "url": "/how-to-fix-a-sagging-mattress/"
+  },
+  {
+    "title": "Mattress in a Box",
+    "url": "/mattress-in-a-box/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "How to Clean a Mattress (2026): Stains, Odors and Dust Mites";
+const description =
+  "To clean a mattress, vacuum it, blot stains with mild soap or enzyme cleaner, leave baking soda on for 4+ hours, then let it dry fully before making the bed.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "How to Clean a Mattress",
+          item: "https://www.topratedmattresses.org/how-to-clean-a-mattress/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "How do you clean a mattress without a vacuum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a stiff, clean brush to sweep dust off the surface and seams, then treat stains and apply baking soda as usual. After several hours, brush the baking soda off outdoors or onto a sheet. It is less thorough than vacuuming, so borrow a vacuum for the next deep clean if you can."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you use vinegar to clean a mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in small amounts. A light mist of equal parts white vinegar and water helps with urine odors and mildew spots. Do not soak the mattress, and let the vinegar smell air out completely before making the bed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a mattress take to dry after cleaning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Light spot cleaning usually dries in a few hours with a fan or open window. Heavier treatments can take most of a day. Do not put sheets back on until the treated areas feel fully dry when you press a towel on them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you get yellow stains out of a mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yellow stains are usually sweat and body oils. Blot with a mild soap solution first, then try a small amount of diluted 3% hydrogen peroxide after testing it on a hidden spot. Old yellowing may only fade, not disappear."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does cleaning a mattress void the warranty?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gentle cleaning will not, but stains often will. Many warranties exclude soiled or stained mattresses, and harsh chemicals can also be ruled out in the care instructions. A protector and mild cleaning are the safest approach, and our <a href=\"/top-rated-mattresses/\">top-rated mattress picks</a> all come with written warranties worth reading."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you steam clean a memory foam mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most manufacturers advise against it. Heat and moisture can damage memory foam and slow drying. Check the care instructions, and if steam is not mentioned, stick to vacuuming, spot cleaning and baking soda."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should you deep clean a mattress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About every six months for most households, with vacuuming every one to three months. Clean more often if you have pets, young children or allergies, or if you sweat heavily at night."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to clean a mattress",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Strip and wash the bedding",
+          "text": "Take off everything: sheets, pillowcases, the protector and any topper. Wash sheets and pillowcases in the hottest water the care labels allow and dry them on high heat. Heat is what does the heavy lifting against dust mites, not the detergent."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Vacuum the whole mattress",
+          "text": "Go slowly over the top surface with the upholstery attachment, using overlapping passes. Then run the crevice tool along the seams, handles and the tape edge where the top meets the sides, because that is where dust and skin flakes collect. Do the sides too."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Treat stains one at a time",
+          "text": "Mix a few drops of mild soap into a cup of cool water. Dampen a white cloth, not the mattress, and blot the stain from the outside in so it does not spread. Follow with a cloth dampened in plain water to rinse, then blot dry with a fresh towel. For tougher stains, see the next section."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Deodorize with baking soda",
+          "text": "Sift a thin, even layer of baking soda over the whole top surface. Leave it for at least four hours, and longer if you can. Some people add a few drops of essential oil to the baking soda, but this is optional and anyone with sensitivities should skip it."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Vacuum again and dry",
+          "text": "Vacuum up every bit of baking soda, using the crevice tool on the seams. Then let the mattress air with the windows open or a fan running until any damp spots feel completely dry to the touch. Press down on treated areas with a dry towel: if it comes up damp, wait."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Flip or rotate, then protect",
+          "text": "If your mattress is double-sided, repeat on the other side. Most modern foam and hybrid beds are one-sided, so just rotate them head to foot. Then put on a clean protector and sheets. Budgeting a little for a protector is far cheaper than replacing a stained bed, as our mattress cost guide makes clear."
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "how to clean a mattress",
+      "mattress stain removal",
+      "how to deodorize a mattress",
+      "clean memory foam mattress",
+      "mattress urine stain",
+      "dust mites in mattress"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Top Rated Mattresses",
+    link: "/top-rated-mattresses/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            How-To
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          How to Clean a Mattress: <span class="text-[#38BDF8]">Without Soaking It</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          You clean a mattress with a vacuum, a little mild soap and a box of baking soda, not a bucket of water. Here is the full routine, plus what to use on blood, sweat, urine and odors.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#quick-answer"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Quick Answer
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#quick-answer" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Quick Answer</a>
+          <a href="#supplies" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. What You Need</a>
+          <a href="#deep-clean" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Step-by-Step Deep Clean</a>
+          <a href="#stains" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Removing Common Stains</a>
+          <a href="#by-type" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Cleaning by Mattress Type</a>
+          <a href="#odors-mites" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Odors, Dust Mites and Allergens</a>
+          <a href="#how-often" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. How Often to Clean</a>
+          <a href="#replace" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. When Cleaning Is Not Enough</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          To clean a mattress, strip the bed, vacuum every surface, blot stains with a small amount of mild soap or an enzyme cleaner, sprinkle baking soda and leave it for several hours, then vacuum again and let it dry completely. The golden rule is to use as little liquid as possible, because moisture that soaks into foam can lead to mildew and odors. A clean mattress also keeps its warranty valid, since many warranties exclude stained beds. If yours is past saving, our <a href="/top-rated-mattresses/">list of the top rated mattresses</a> is the place to start.
+        </p>
+
+        <TopPick />
+
+        <div id="quick-answer" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Quick Answer: Vacuum, Spot-Clean, Deodorize, Dry
+          </h2>
+
+          <p>
+            The short version: a mattress needs a dry clean, not a wash. You remove dust and skin flakes with a vacuum, treat stains one spot at a time, deodorize with baking soda, and give it plenty of air. Plan on most of a day, because the waiting is the longest part.
+          </p>
+
+          <p>
+            Start the morning if you can. That gives baking soda several hours to sit and gives any damp spots the afternoon to dry before bedtime. If you have a spare bed or a couch for the night, you can leave the baking soda on overnight for a stronger deodorizing effect.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Step</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to do</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">1. Strip</td>
+                    <td class="px-4 py-4 text-gray-700">Remove sheets, pillows, protector and topper; wash bedding hot</td>
+                    <td class="px-4 py-4 text-gray-700">15 minutes</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">2. Vacuum</td>
+                    <td class="px-4 py-4 text-gray-700">Upholstery attachment over top, sides and seams</td>
+                    <td class="px-4 py-4 text-gray-700">10 to 15 minutes</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">3. Spot-treat</td>
+                    <td class="px-4 py-4 text-gray-700">Blot stains with mild soap or enzyme cleaner, never scrub</td>
+                    <td class="px-4 py-4 text-gray-700">10 to 30 minutes</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">4. Deodorize</td>
+                    <td class="px-4 py-4 text-gray-700">Sift a thin, even layer of baking soda over the surface</td>
+                    <td class="px-4 py-4 text-gray-700">4 hours to overnight</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">5. Vacuum again</td>
+                    <td class="px-4 py-4 text-gray-700">Lift all the baking soda with the upholstery tool</td>
+                    <td class="px-4 py-4 text-gray-700">10 minutes</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">6. Dry and air</td>
+                    <td class="px-4 py-4 text-gray-700">Open windows, run a fan, let damp spots dry fully</td>
+                    <td class="px-4 py-4 text-gray-700">Several hours</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">7. Protect</td>
+                    <td class="px-4 py-4 text-gray-700">Put on a washable, waterproof protector before the sheets</td>
+                    <td class="px-4 py-4 text-gray-700">5 minutes</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The last step matters more than any cleaner. A good protector catches sweat, spills and skin cells before they reach the foam, so the next clean is a quick vacuum instead of a stain hunt. Our guide on <a href="/do-you-need-a-mattress-protector/">whether you need a mattress protector</a> explains what to look for, but for most people the answer is yes.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Bottom line</p>
+            <p class="text-xl font-bold text-white mb-3">Less water, more patience</p>
+            <p class="text-gray-300 leading-relaxed m-0">Blot rather than scrub, use the smallest amount of cleaner that works, and never put a damp mattress back into service. A mattress that dries fully will stay fresh; one that stays damp inside can grow mildew you cannot reach.</p>
+          </div>
+        </div>
+
+        <div id="supplies" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What You Need to Clean a Mattress
+          </h2>
+
+          <p>
+            You probably have most of the supplies already. A vacuum with an upholstery attachment, baking soda, a mild liquid dish soap or laundry detergent, white cloths and a spray bottle will handle the bulk of mattress cleaning. Add an enzyme cleaner if you have pets or children.
+          </p>
+
+          <p>
+            Use white or light cloths for blotting. Colored towels can transfer dye onto a white mattress cover, which leaves you with a new stain to fix. Microfiber cloths work well because they lift moisture quickly without leaving lint.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Supply</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it does</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Vacuum with upholstery tool</td>
+                    <td class="px-4 py-4 text-gray-700">Lifts dust, skin flakes and crumbs</td>
+                    <td class="px-4 py-4 text-gray-700">A crevice tool helps along seams and edges</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Baking soda</td>
+                    <td class="px-4 py-4 text-gray-700">Absorbs odors and some moisture</td>
+                    <td class="px-4 py-4 text-gray-700">Use a sieve for an even layer</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mild dish soap or detergent</td>
+                    <td class="px-4 py-4 text-gray-700">Breaks down sweat and body oils</td>
+                    <td class="px-4 py-4 text-gray-700">A few drops in cool water is enough</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Enzyme cleaner</td>
+                    <td class="px-4 py-4 text-gray-700">Breaks down urine, vomit and other organic stains</td>
+                    <td class="px-4 py-4 text-gray-700">Sold for pet stains; test on a hidden spot first</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">3% hydrogen peroxide</td>
+                    <td class="px-4 py-4 text-gray-700">Lifts blood and yellowing</td>
+                    <td class="px-4 py-4 text-gray-700">Can lighten fabric; dilute and test first</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">White cloths and spray bottle</td>
+                    <td class="px-4 py-4 text-gray-700">Blot and mist without soaking</td>
+                    <td class="px-4 py-4 text-gray-700">Swap cloths as they pick up the stain</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Fan or open window</td>
+                    <td class="px-4 py-4 text-gray-700">Speeds drying</td>
+                    <td class="px-4 py-4 text-gray-700">Sunlight helps if you can move the mattress outside on a dry day</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Skip bleach, ammonia and harsh solvents. They can damage the cover fabric, weaken foam and leave fumes in a surface you breathe next to for hours every night. Many manufacturers also say in their care instructions that harsh chemicals can void the warranty, so check the label sewn onto the side of the mattress or the brand's care page before you start.
+          </p>
+
+          <p>
+            Steam cleaners are a judgment call. Light steam on the surface of an innerspring cover is generally fine, but heat and moisture can harm memory foam and latex, so follow the manufacturer's guidance. If the brand does not mention steam, assume no.
+          </p>
+        </div>
+
+        <div id="deep-clean" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How to Deep Clean a Mattress, Step by Step
+          </h2>
+
+          <p>
+            Here is the full routine in order. Each step makes the next one work better, so try not to skip ahead to the baking soda before you have vacuumed and treated stains.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Step 1: Strip and wash the bedding</h3>
+
+          <p>
+            Take off everything: sheets, pillowcases, the protector and any topper. Wash sheets and pillowcases in the hottest water the care labels allow and dry them on high heat. Heat is what does the heavy lifting against dust mites, not the detergent.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Step 2: Vacuum the whole mattress</h3>
+
+          <p>
+            Go slowly over the top surface with the upholstery attachment, using overlapping passes. Then run the crevice tool along the seams, handles and the tape edge where the top meets the sides, because that is where dust and skin flakes collect. Do the sides too.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Step 3: Treat stains one at a time</h3>
+
+          <p>
+            Mix a few drops of mild soap into a cup of cool water. Dampen a white cloth, not the mattress, and blot the stain from the outside in so it does not spread. Follow with a cloth dampened in plain water to rinse, then blot dry with a fresh towel. For tougher stains, see the next section.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Step 4: Deodorize with baking soda</h3>
+
+          <p>
+            Sift a thin, even layer of baking soda over the whole top surface. Leave it for at least four hours, and longer if you can. Some people add a few drops of essential oil to the baking soda, but this is optional and anyone with sensitivities should skip it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Step 5: Vacuum again and dry</h3>
+
+          <p>
+            Vacuum up every bit of baking soda, using the crevice tool on the seams. Then let the mattress air with the windows open or a fan running until any damp spots feel completely dry to the touch. Press down on treated areas with a dry towel: if it comes up damp, wait.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Step 6: Flip or rotate, then protect</h3>
+
+          <p>
+            If your mattress is double-sided, repeat on the other side. Most modern foam and hybrid beds are one-sided, so just rotate them head to foot. Then put on a clean protector and sheets. Budgeting a little for a protector is far cheaper than replacing a stained bed, as our <a href="/how-much-does-a-mattress-cost/">mattress cost guide</a> makes clear.
+          </p>
+        </div>
+
+        <div id="stains" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. How to Remove Common Mattress Stains
+          </h2>
+
+          <p>
+            The fastest way to remove any mattress stain is to treat it while it is fresh. Blot up as much liquid as you can first, then use the cleaner that matches the stain. Old stains may lighten rather than vanish, and that is normal.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Stain</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to use</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Tip</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sweat and body oils (yellowing)</td>
+                    <td class="px-4 py-4 text-gray-700">Mild dish soap in cool water; diluted 3% hydrogen peroxide for stubborn yellow</td>
+                    <td class="px-4 py-4 text-gray-700">Test peroxide on a hidden spot, since it can lighten fabric</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Urine</td>
+                    <td class="px-4 py-4 text-gray-700">Enzyme cleaner, or a light mist of equal parts white vinegar and water, then baking soda</td>
+                    <td class="px-4 py-4 text-gray-700">Blot, never rub; enzyme cleaners break down odor-causing compounds</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Blood</td>
+                    <td class="px-4 py-4 text-gray-700">Cold water first, then a little 3% hydrogen peroxide or enzyme cleaner</td>
+                    <td class="px-4 py-4 text-gray-700">Never use hot water, which sets protein stains</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Vomit</td>
+                    <td class="px-4 py-4 text-gray-700">Scrape off solids, then enzyme cleaner and baking soda</td>
+                    <td class="px-4 py-4 text-gray-700">Ventilate well and dry thoroughly</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Coffee, tea or wine</td>
+                    <td class="px-4 py-4 text-gray-700">Mild soap solution, blot, rinse with a damp cloth</td>
+                    <td class="px-4 py-4 text-gray-700">A thin baking soda paste can help lift what remains</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mildew spots</td>
+                    <td class="px-4 py-4 text-gray-700">Light mist of diluted white vinegar, then sun and air</td>
+                    <td class="px-4 py-4 text-gray-700">Large or recurring mildew means moisture is reaching the core</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Protein stains such as blood, urine and sweat respond badly to heat. Hot water and steam cook the proteins into the fibers, which makes them harder to remove. Always start cool and switch to warmer water only for oily stains that do not respond.
+          </p>
+
+          <p>
+            Urine needs extra care because it can soak past the cover into the comfort layers. Blot as much as you can, apply the enzyme cleaner as the label directs, and give it time to work before blotting again. A baking soda layer afterward helps pull up remaining moisture and odor. With children or pets in the bed, this is the strongest argument for a waterproof protector.
+          </p>
+
+          <p>
+            Whatever the stain, use a spray bottle or a damp cloth rather than pouring liquid on the mattress. If foam gets soaked, it can take days to dry and may never fully lose the smell. When you are done, press a dry towel firmly on the spot to wick out moisture, and repeat with fresh towels until nothing transfers.
+          </p>
+
+          <p>
+            If a stain will not budge after two or three attempts, stop. More scrubbing tends to damage the cover and spread the mark. A faint stain does not affect how the mattress supports you, and a protector will keep it from getting worse.
+          </p>
+        </div>
+
+        <div id="by-type" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. How to Clean Each Type of Mattress
+          </h2>
+
+          <p>
+            The basic routine works for every mattress, but materials change how much moisture and heat you can use. Foam and latex are the most sensitive, while innerspring and hybrid beds tolerate a little more.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Memory foam</h3>
+
+          <p>
+            Memory foam absorbs liquid like a sponge and dries slowly, so it is the type where restraint matters most. Use the least moisture possible, blot gently and never soak it. Do not use steam or very hot water. If you are weighing materials for your next bed, our comparison of <a href="/memory-foam-vs-hybrid-mattress/">memory foam and hybrid mattresses</a> covers how each handles heat and moisture.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Hybrid and innerspring</h3>
+
+          <p>
+            Hybrids pair foam or latex comfort layers with a coil base, and innerspring mattresses are mostly coils with a thinner top. The coil layer lets air move, so these beds dry faster than all-foam models. You still want to avoid soaking them, because the comfort layers on top behave like any other foam and metal coils should stay dry.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Latex</h3>
+
+          <p>
+            Natural latex is resilient and naturally breathable, but harsh chemicals and direct sun for long periods can degrade it over time. Stick to mild soap, blot carefully and air dry indoors or in shade. Our <a href="/latex-vs-memory-foam-mattress/">latex vs memory foam guide</a> explains why latex tends to sleep cooler and how its durability compares.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Pillow-top and Euro-top</h3>
+
+          <p>
+            The plush quilted layer on top traps more dust and absorbs spills quickly. Vacuum it carefully, including the stitching channels, and dry it thoroughly after any spot treatment. Soft, quilted tops are popular with side sleepers, and our <a href="/best-mattress-for-side-sleepers/">side sleeper mattress guide</a> covers which designs keep their cushioning longest.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Removable covers</h3>
+
+          <p>
+            Some foam mattresses have zip-off covers. Check the label before you wash one: many are spot-clean only, and some will shrink in a hot wash and never fit again. If washing is allowed, use cold water on a gentle cycle and air dry. Never put the foam core in a washing machine.
+          </p>
+        </div>
+
+        <div id="odors-mites" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. How to Get Rid of Odors, Dust Mites and Allergens
+          </h2>
+
+          <p>
+            Baking soda and fresh air remove most everyday mattress odors. Dust mites and allergens are a different problem: you cannot clean them out of a mattress completely, but you can cut them back sharply with regular vacuuming, hot washing and an allergen-blocking cover.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Everyday odors</h3>
+
+          <p>
+            Sweat, body oils and humidity build up over months. A long baking soda treatment, ideally overnight, absorbs much of it. Airing the room helps too: open the windows and let the bare mattress breathe for a few hours each time you change the sheets.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">New mattress smell</h3>
+
+          <p>
+            A brand-new foam mattress often has a mild chemical smell when it first comes out of its packaging. This off-gassing usually fades within a few days to a couple of weeks in a well-ventilated room. Our guide to <a href="/mattress-in-a-box/">buying a mattress in a box</a> covers what to expect after unboxing. Foams certified to CertiPUR-US are tested for emissions and certain harmful substances, which is worth checking for if smell worries you.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Dust mites</h3>
+
+          <p>
+            Dust mites are microscopic and feed on the skin flakes everyone sheds. They are a common allergy and asthma trigger. Research and allergy groups generally recommend washing bedding weekly in hot water, around 130°F, vacuuming the mattress regularly and using zippered allergen-proof encasements on the mattress and pillows.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">By the numbers</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">130°F</p>
+                <p class="text-gray-400 text-xs mt-1">Wash temperature often advised for dust mites</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">Weekly</p>
+                <p class="text-gray-400 text-xs mt-1">How often to wash sheets</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">4+ hrs</p>
+                <p class="text-gray-400 text-xs mt-1">Minimum baking soda time</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">7 to 10 yrs</p>
+                <p class="text-gray-400 text-xs mt-1">Typical mattress lifespan</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Bed bugs are a different job</h3>
+
+          <p>
+            Cleaning will not get rid of bed bugs. If you find small rust-colored spots, shed skins or live bugs along the seams, call a licensed pest control professional. A bed bug encasement can help trap bugs and protect a mattress after treatment, but it is not a cure on its own.
+          </p>
+
+          <p>
+            If allergies are severe, or you notice wheezing or skin reactions that get worse in bed, talk with a doctor or allergist. A clean mattress helps, but it is one part of managing allergens in the home.
+          </p>
+        </div>
+
+        <div id="how-often" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. How Often Should You Clean a Mattress?
+          </h2>
+
+          <p>
+            Vacuum your mattress every one to three months and deep clean it about twice a year. Spot-clean spills and accidents right away. Sheets should be washed weekly, and a protector every one to two months, or immediately after a spill.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Task</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How often</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Wash sheets and pillowcases</td>
+                    <td class="px-4 py-4 text-gray-700">Weekly</td>
+                    <td class="px-4 py-4 text-gray-700">Removes sweat, oils and skin flakes before they reach the mattress</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Wash mattress protector</td>
+                    <td class="px-4 py-4 text-gray-700">Every 1 to 2 months</td>
+                    <td class="px-4 py-4 text-gray-700">Keeps the barrier layer clean and absorbent</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Vacuum mattress</td>
+                    <td class="px-4 py-4 text-gray-700">Every 1 to 3 months</td>
+                    <td class="px-4 py-4 text-gray-700">Cuts down dust and dust mite food</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Rotate head to foot</td>
+                    <td class="px-4 py-4 text-gray-700">Every 3 to 6 months</td>
+                    <td class="px-4 py-4 text-gray-700">Spreads wear so it sags less in one spot</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Deep clean with baking soda</td>
+                    <td class="px-4 py-4 text-gray-700">Every 6 months</td>
+                    <td class="px-4 py-4 text-gray-700">Removes built-up odors</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Spot clean</td>
+                    <td class="px-4 py-4 text-gray-700">As soon as a spill happens</td>
+                    <td class="px-4 py-4 text-gray-700">Fresh stains come out far more easily</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Rotating is a good habit to pair with cleaning. Turning the bed head to foot every few months spreads body impressions more evenly, which can help it last longer. Most modern beds are one-sided, so check before you flip.
+          </p>
+
+          <p>
+            A consistent routine is one of the cheapest ways to extend a mattress's life. Most mattresses last about 7 to 10 years, and our guide to <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a> explains what shortens or stretches that range. Moisture, stains and a poor base are among the most common culprits.
+          </p>
+
+          <p>
+            Adjust the schedule for your household. If you sleep hot and sweat a lot, share the bed with pets, have young children or live somewhere humid, clean more often. If you live alone, use a protector and sleep cool, every six months may be plenty for a deep clean.
+          </p>
+
+          <p>
+            Keep in mind that cleaning only fixes the surface. It will not restore support that has worn out. If you are cleaning more and more often to hide an old, lumpy bed, it may be time to compare what is on our <a href="/top-rated-mattresses/">top rated mattress list</a> before you spend another weekend scrubbing.
+          </p>
+        </div>
+
+        <div id="replace" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. When Cleaning Is Not Enough
+          </h2>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Problem</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fix</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Stain came back after drying</td>
+                    <td class="px-4 py-4 text-gray-700">Blot again with enzyme cleaner, then rinse with a damp cloth</td>
+                    <td class="px-4 py-4 text-gray-700">Soap or protein residue left in the fabric wicks the stain back to the surface</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Musty smell after cleaning</td>
+                    <td class="px-4 py-4 text-gray-700">Dry in sun or with a fan for several hours before making the bed</td>
+                    <td class="px-4 py-4 text-gray-700">Moisture trapped in foam lets mildew grow</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Yellow sweat stains</td>
+                    <td class="px-4 py-4 text-gray-700">Hydrogen peroxide (3%) with a little dish soap, spot-tested first</td>
+                    <td class="px-4 py-4 text-gray-700">Oxidizes the body oils that cause yellowing</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Baking soda will not vacuum out</td>
+                    <td class="px-4 py-4 text-gray-700">Use the upholstery tool and a crevice tool along seams, then vacuum again</td>
+                    <td class="px-4 py-4 text-gray-700">Fine powder settles into the quilting</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Smell returns within days</td>
+                    <td class="px-4 py-4 text-gray-700">Add a waterproof protector and wash it every 1 to 2 weeks</td>
+                    <td class="px-4 py-4 text-gray-700">Sweat and skin oils keep soaking in without a barrier</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Clean a mattress when it is dirty; replace it when it is worn out, moldy or infested. If you see deep sagging, smell a musty odor that returns after cleaning, or find mold growing through the cover, no amount of baking soda will fix it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Signs it is time to replace</h3>
+
+          <p>
+            Look for visible dips of more than about an inch, lumps, sagging edges or springs you can feel. Waking up stiff or sore when you did not go to bed that way is another clue. A worn mattress can contribute to back discomfort, and our <a href="/best-mattress-for-back-pain/">guide to mattresses for back pain</a> covers what kind of support to look for. If pain is severe, new or getting worse, see a doctor.
+          </p>
+
+          <p>
+            A soft or sagging mattress is sometimes the base's fault rather than the mattress's. Before you replace anything, check the frame and slats. Our guide on <a href="/how-to-fix-a-sagging-mattress/">how to fix a sagging mattress</a> walks through the fixes worth trying first.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Mold and water damage</h3>
+
+          <p>
+            Small surface mildew spots may come out with diluted vinegar, sun and air. Mold that has spread into the foam, or a mattress that got soaked in a leak or flood, should be replaced. Mold spores inside foam are very hard to kill and can affect air quality in the bedroom.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Rule of thumb</p>
+            <p class="text-xl font-bold text-white mb-3">If the smell comes back, the problem is inside</p>
+            <p class="text-gray-300 leading-relaxed m-0">Surface odors leave with baking soda and air. An odor that keeps returning after a thorough clean usually means moisture or growth deep in the comfort layers, which you cannot reach without cutting the mattress open.</p>
+          </div>
+
+          <p>
+            If you do need a new bed, keep it simple. Choose a firmness that suits your sleep position, buy from a brand with a long home trial and a clear warranty, and put a protector on it on day one. Our <a href="/top-rated-mattresses/">top rated mattresses for 2026</a> give a shortlist of well-reviewed options at every budget. Our <a href="/how-we-test/">review process</a> explains how we research and compare them.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Soaking the mattress</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Pouring water or cleaner onto a mattress pushes moisture deep into the foam, where it can take days to dry and may grow mildew. Mist or dab with a damp cloth instead, and blot dry.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Scrubbing stains</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Rubbing spreads the stain and works it deeper into the fibers. Blot from the outside in with a white cloth, and repeat rather than pressing harder.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using hot water on blood or urine</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Heat sets protein stains. Always start with cold water and an enzyme cleaner, and save warm water for oily stains.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Mixing cleaners</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Combining products, especially bleach with ammonia or vinegar, can release harmful fumes. Use one cleaner at a time and rinse between them.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Skipping the protector afterward</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A clean mattress without a protector will be stained again soon. A washable, waterproof cover is the easiest way to keep it fresh and keep the warranty valid.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How do you clean a mattress without a vacuum?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Use a stiff, clean brush to sweep dust off the surface and seams, then treat stains and apply baking soda as usual. After several hours, brush the baking soda off outdoors or onto a sheet. It is less thorough than vacuuming, so borrow a vacuum for the next deep clean if you can.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you use vinegar to clean a mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, in small amounts. A light mist of equal parts white vinegar and water helps with urine odors and mildew spots. Do not soak the mattress, and let the vinegar smell air out completely before making the bed.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does a mattress take to dry after cleaning?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Light spot cleaning usually dries in a few hours with a fan or open window. Heavier treatments can take most of a day. Do not put sheets back on until the treated areas feel fully dry when you press a towel on them.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How do you get yellow stains out of a mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yellow stains are usually sweat and body oils. Blot with a mild soap solution first, then try a small amount of diluted 3% hydrogen peroxide after testing it on a hidden spot. Old yellowing may only fade, not disappear.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Does cleaning a mattress void the warranty?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Gentle cleaning will not, but stains often will. Many warranties exclude soiled or stained mattresses, and harsh chemicals can also be ruled out in the care instructions. A protector and mild cleaning are the safest approach, and our <a href="/top-rated-mattresses/">top-rated mattress picks</a> all come with written warranties worth reading.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you steam clean a memory foam mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most manufacturers advise against it. Heat and moisture can damage memory foam and slow drying. Check the care instructions, and if steam is not mentioned, stick to vacuuming, spot cleaning and baking soda.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How often should you deep clean a mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                About every six months for most households, with vacuuming every one to three months. Clean more often if you have pets, young children or allergies, or if you sweat heavily at night.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses of 2026</h3>
+              <p class="text-gray-500 text-sm mt-2">Our research-based shortlist for every sleeper and budget.</p>
+            </a>
+            <a href="/do-you-need-a-mattress-protector/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Do You Need a Mattress Protector?</h3>
+              <p class="text-gray-500 text-sm mt-2">Why a washable cover is the easiest way to keep a mattress clean.</p>
+            </a>
+            <a href="/how-long-does-a-mattress-last/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How Long Does a Mattress Last?</h3>
+              <p class="text-gray-500 text-sm mt-2">Typical lifespans by type and the signs it is time to replace.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Cleaning a mattress is mostly about restraint: vacuum thoroughly, blot stains with as little liquid as possible, let baking soda do the deodorizing and give everything time to dry. Do it twice a year, spot-clean spills right away and keep a protector on, and your mattress will stay fresh for its full lifespan. If it is sagging, moldy or past its prime, start with our <a href="/top-rated-mattresses/">top rated mattresses</a> instead.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best cleaning routine is the one you never have to do in a hurry. Wash your sheets weekly, keep the protector on and air the bed out when you change it, and most of the hard work never comes up.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

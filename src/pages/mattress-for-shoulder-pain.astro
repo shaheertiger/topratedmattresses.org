@@ -1,0 +1,812 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import TrustBadge from "../components/TrustBadge.astro";
+import SocialProof from "../components/SocialProof.astro";
+import TopPick from "../components/TopPick.astro";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "6 Best Mattresses for Side Sleepers",
+    "url": "/best-mattress-for-side-sleepers/"
+  },
+  {
+    "title": "Top Rated Mattresses of 2026",
+    "url": "/top-rated-mattresses/"
+  },
+  {
+    "title": "Mattress for Hip Pain",
+    "url": "/mattress-for-hip-pain/"
+  },
+  {
+    "title": "Soft vs Firm Mattress",
+    "url": "/soft-vs-firm-mattress/"
+  },
+  {
+    "title": "Memory Foam vs Hybrid Mattress",
+    "url": "/memory-foam-vs-hybrid-mattress/"
+  },
+  {
+    "title": "Pillow Top Mattress",
+    "url": "/pillow-top-mattress/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
+const title = "Mattress for Shoulder Pain (2026): Firmness, Type and Fixes";
+const description =
+  "For shoulder pain, most side sleepers need a soft to medium mattress (about 3 to 6 out of 10) that lets the shoulder sink in. Firmness, types and fixes.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.topratedmattresses.org/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.topratedmattresses.org/best-of/",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Mattress for Shoulder Pain",
+          item: "https://www.topratedmattresses.org/mattress-for-shoulder-pain/",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          "name": "What type of mattress is best for shoulder pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A hybrid with thick foam or latex comfort layers suits most people, because the top cushions the shoulder while coils keep the spine supported. Memory foam is a good choice for lighter sleepers and couples. See the <a href=\"/best-mattress-for-side-sleepers/\">side sleeper picks</a> for specific models."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a firm or soft mattress better for shoulder pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Softer is usually better for the shoulder, within limits. Most side sleepers do best around medium-soft to medium, while heavier sleepers need medium to medium-firm with thick cushioning so they do not sink too far."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my shoulder hurt after sleeping on my side?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The most common reason is a mattress too firm to let the shoulder sink, or a pillow at the wrong height. If the pain persists through the day or is getting worse, see a doctor to rule out an injury."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a mattress cause shoulder pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can contribute to it. A mattress that is too firm creates pressure at the shoulder, and one that sags throws the spine out of line. A mattress rarely causes an injury, though, so persistent pain needs a medical check."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best sleeping position for shoulder pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Back sleeping takes pressure off both shoulders. If you prefer your side, sleep on the pain-free side and hug a pillow with your top arm to keep the shoulder from rolling forward."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a topper help shoulder pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, on a flat, supportive mattress that is too firm. A 2 to 3 inch memory foam or latex topper adds pressure relief, but it cannot fix a sagging mattress."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is memory foam good for shoulder pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Memory foam contours closely around the shoulder and relieves pressure well. It sleeps warmer and responds more slowly than a hybrid, so hot sleepers may prefer latex or a hybrid."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should I try a new mattress for shoulder pain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About three to four weeks, unless it is clearly wrong. Your body needs time to adjust, and new foam softens slightly in that period."
+          }
+        }
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      description: description,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+      "mattress for shoulder pain",
+      "best mattress for shoulder pain",
+      "shoulder pain from sleeping on side",
+      "mattress too firm shoulder pain",
+      "side sleeper shoulder pain"
+    ],
+  }}
+  jsonLd={schema}
+  stickyCta={{
+    text: "See the Best Mattresses for Side Sleepers",
+    link: "/best-mattress-for-side-sleepers/",
+  }}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buying Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          Mattress for Shoulder Pain: <span class="text-[#38BDF8]">Let the Shoulder Sink</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          If you wake with a sore or numb shoulder, your mattress is probably too firm where your body is widest. The fix is softer comfort layers on top of firm support underneath.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#quick-answer"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            Get the Quick Answer
+          </a>
+          <a
+            href="#faq"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            Jump to the FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#quick-answer" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Quick Answer</a>
+          <a href="#why-it-hurts" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Why Shoulders Hurt</a>
+          <a href="#firmness" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Right Firmness</a>
+          <a href="#types" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Best Mattress Types</a>
+          <a href="#picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Models Worth a Look</a>
+          <a href="#position-pillow" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Position and Pillow</a>
+          <a href="#topper" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Toppers</a>
+          <a href="#when-to-see-doctor" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. When It's Not the Mattress</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best mattress for shoulder pain is usually a medium-soft to medium hybrid or memory foam bed with thick comfort layers, so the shoulder can sink in while the waist stays supported. Shoulder pain from sleeping is most common in side sleepers, because the shoulder carries a lot of weight on a small area. Lighter sleepers can go softer, and heavier sleepers need a medium hybrid with deep cushioning rather than a plush all-foam bed. For specific models, see our <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a>, then use this guide to match firmness, materials and pillow to your shoulder.
+        </p>
+
+        <TopPick />
+
+        <div id="quick-answer" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Quick Answer: Softer on Top, Supportive Underneath
+          </h2>
+
+          <p>
+            If your shoulder hurts after sleeping, choose a mattress around medium-soft to medium (about 4 to 6 on a 10-point scale) with at least 3 inches of soft foam or latex on top. A hybrid is the best fit for most people because the coils keep the spine level while the comfort layers cushion the shoulder.
+          </p>
+
+          <p>
+            The goal is simple: when you lie on your side, your shoulder should sink far enough that your spine forms a straight line from neck to tailbone. If the mattress is too firm, the shoulder gets pushed up toward your ear and takes the pressure. If it is too soft, your hips sink and your spine bends the other way.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What you notice</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Likely cause</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to try</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Shoulder aches on waking, eases by midday</td>
+                    <td class="px-4 py-4 text-gray-700">Mattress too firm for side sleeping</td>
+                    <td class="px-4 py-4 text-gray-700">Softer mattress or 2 to 3 inch topper</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Lower arm goes numb or tingles</td>
+                    <td class="px-4 py-4 text-gray-700">Pressure on the shoulder and arm</td>
+                    <td class="px-4 py-4 text-gray-700">Softer comfort layers; adjust arm position</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Neck and shoulder both sore</td>
+                    <td class="px-4 py-4 text-gray-700">Pillow too high or too low</td>
+                    <td class="px-4 py-4 text-gray-700">Pillow that fills the gap to the shoulder</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Shoulder and lower back both sore</td>
+                    <td class="px-4 py-4 text-gray-700">Mattress too soft or sagging</td>
+                    <td class="px-4 py-4 text-gray-700">Firmer support or replace the mattress</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sharp pain, weakness or pain that wakes you</td>
+                    <td class="px-4 py-4 text-gray-700">Possible injury, not the mattress</td>
+                    <td class="px-4 py-4 text-gray-700">See a doctor</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Most shoulder pain from sleep comes down to one of the first three rows. Our <a href="/top-rated-mattresses/">top rated mattresses of 2026</a> include several beds built for side sleepers, led by the Helix Midnight, if you decide the mattress itself is the problem.
+          </p>
+
+          <p>
+            Do not ignore the last row. A mattress can ease pressure, but it cannot heal a rotator cuff tear, bursitis or frozen shoulder. If pain is severe, new, getting worse or comes with weakness, see a doctor before you spend money on a new bed.
+          </p>
+        </div>
+
+        <div id="why-it-hurts" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. Why Your Mattress Can Make Your Shoulder Hurt
+          </h2>
+
+          <p>
+            A mattress causes shoulder pain mainly through pressure. On your side, the shoulder is the widest, boniest point of your upper body, and it hits the mattress first. If the surface will not give, it pushes back hard on a small area for hours.
+          </p>
+
+          <p>
+            That pressure squeezes soft tissue around the joint and can restrict blood flow to the arm, which is why many people wake with a numb or tingling hand. It also forces the shoulder forward and up, rolling the upper back and straining the muscles between the neck and shoulder blade.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Too firm versus too soft</h3>
+
+          <p>
+            A mattress that is too firm causes the classic pattern: shoulder and hip pain, frequent tossing, a dead arm. A mattress that is too soft or sagging causes a different one: the hips sink, the spine curves, and you wake with a sore lower back as well as a tired shoulder.
+          </p>
+
+          <p>
+            Hip pain follows the same logic, since the hip is the other pressure point for side sleepers. Our guide to <a href="/mattress-for-hip-pain/">choosing a mattress for hip pain</a> covers that side of the problem, and many people with one complaint have both.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Why side sleepers feel it most</h3>
+
+          <p>
+            Back sleepers spread weight across the shoulder blades and buttocks, which is a large, flat area. Stomach sleepers rarely load the shoulder joint directly. Side sleepers rest nearly all their upper body weight on one shoulder, so a firmness that feels fine to a back sleeper can be painful for them.
+          </p>
+
+          <p>
+            That is why the <a href="/best-mattress-for-side-sleepers/">side sleeper mattress guide</a> leans softer than general rankings. It is also why couples with mixed positions often end up compromising on a medium feel, which we cover later.
+          </p>
+
+          <p>
+            Age of the mattress matters too. Comfort foam softens and breaks down over the years, and sometimes the opposite happens on an old innerspring, where padding packs down until you feel the coils. Either way, a bed that used to be comfortable can start causing shoulder pain without anything else changing.
+          </p>
+        </div>
+
+        <div id="firmness" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. The Right Firmness for Shoulder Pain, by Body Weight
+          </h2>
+
+          <p>
+            Body weight sets the right firmness more than anything else. A lighter person barely presses into a medium mattress, so it feels firm to them; a heavier person sinks through soft foam until the shoulder and hip hit the support layer.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Body weight</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Firmness for side sleepers</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Comfort layers</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Under about 130 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-soft (3 to 5)</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam or hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">3 inches or more of soft foam</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">About 130 to 230 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-soft to medium (4 to 6)</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">3 to 4 inches of foam or latex</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Over about 230 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Medium to medium-firm (5 to 7)</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid with thick comfort layers</td>
+                    <td class="px-4 py-4 text-gray-700">4 inches or more; 12 in+ total height</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Why heavier sleepers should not go too soft</h3>
+
+          <p>
+            It surprises people, but heavier side sleepers with shoulder pain often need a firmer bed than lighter ones. Their shoulder already sinks a long way into a medium mattress. On a soft one, it bottoms out on the firm core, and the hips sink so far that the lower back bends.
+          </p>
+
+          <p>
+            The answer is a medium or medium-firm hybrid with plenty of cushioning on top, which gives a deep pressure-relieving layer without losing support. The <a href="/best-mattress-for-side-sleepers/">weight-based side sleeper picks</a> include firmer hybrid options for exactly this reason.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How firmness labels compare</h3>
+
+          <p>
+            Firmness is not standardized, so one brand's medium can feel like another's medium-firm. Read owner reviews from people with a similar build and sleep position, and treat the label as a starting point. Our explainer on <a href="/soft-vs-firm-mattress/">soft vs firm mattresses</a> breaks down what each level actually feels like and who it suits.
+          </p>
+
+          <p>
+            Also remember that sleep position can change the target. If you sleep on your side but spend part of the night on your back, a medium mattress is usually a safer bet than medium-soft, since it keeps the lower back supported when you roll over.
+          </p>
+        </div>
+
+        <div id="types" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Best Mattress Types for Shoulder Pain
+          </h2>
+
+          <p>
+            Hybrids are the best type for most people with shoulder pain. Memory foam is a strong second for lighter sleepers and couples, latex works well for hot sleepers, and a traditional innerspring with thin padding is usually the worst choice.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Hybrid</h3>
+
+          <p>
+            A hybrid pairs a pocketed coil core with several inches of foam or latex on top. The comfort layers relieve pressure at the shoulder, while the coils keep the hips from sinking and make it easy to change position. Hybrids also sleep cooler than most all-foam beds.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Memory foam</h3>
+
+          <p>
+            Memory foam softens with body heat and contours closely around the shoulder, which gives excellent pressure relief and the best motion isolation for couples. The tradeoffs are heat and a slow response that can make turning over feel harder. Our <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid comparison</a> lays out which suits which sleeper.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Latex</h3>
+
+          <p>
+            Latex cushions the shoulder with a buoyant, springy feel and sleeps cooler than memory foam. It contours less deeply, so lighter side sleepers may find a firm latex bed too pushy at the shoulder; choose a softer latex comfort layer if you go this way.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Innerspring and pillow top</h3>
+
+          <p>
+            A basic innerspring has too little padding for a painful shoulder. If you like the bounce of coils, look at a hybrid or a model with a thick, quilted top. Several hybrids on our <a href="/top-rated-mattresses/">top rated mattress rankings</a> pair coils with deep comfort foam for this reason. Our guide to the <a href="/pillow-top-mattress/">pillow top mattress</a> explains when a plush top layer helps and when it compresses too quickly.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-4">Good to know</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div>
+                <p class="text-3xl font-black text-white">4 to 6</p>
+                <p class="text-gray-400 text-xs mt-1">Typical side sleeper firmness on a 1 to 10 scale</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">2 to 3 in</p>
+                <p class="text-gray-400 text-xs mt-1">Usual topper thickness for softening a bed</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-white">7 to 10 yrs</p>
+                <p class="text-gray-400 text-xs mt-1">Typical mattress lifespan</p>
+              </div>
+              <div>
+                <p class="text-3xl font-black text-[#38BDF8]">60 x 80 in</p>
+                <p class="text-gray-400 text-xs mt-1">Standard queen size</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Mattresses Worth a Look for Shoulder Pain
+          </h2>
+
+          <p>
+            Start with beds designed for side sleepers and with zoned or thick comfort layers. These models come from our main rankings and are chosen from published construction details and owner reports, not in-house sleep trials.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why it suits shoulder pain</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Helix Midnight</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid, medium</td>
+                    <td class="px-4 py-4 text-gray-700">Designed for side sleepers; cushioned at shoulder and hip</td>
+                    <td class="px-4 py-4 text-gray-700">Most side sleepers</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Purple</td>
+                    <td class="px-4 py-4 text-gray-700">Grid and foam</td>
+                    <td class="px-4 py-4 text-gray-700">Grid columns buckle under pressure points like the shoulder</td>
+                    <td class="px-4 py-4 text-gray-700">Hot sleepers, combination sleepers</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Brooklyn Bedding Signature Hybrid (Soft)</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid, choose firmness</td>
+                    <td class="px-4 py-4 text-gray-700">Soft option suits lighter side sleepers</td>
+                    <td class="px-4 py-4 text-gray-700">Under about 130 lb</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Casper Original</td>
+                    <td class="px-4 py-4 text-gray-700">Foam or hybrid, zoned</td>
+                    <td class="px-4 py-4 text-gray-700">Softer foam under the shoulders, firmer under the hips, per Casper</td>
+                    <td class="px-4 py-4 text-gray-700">Mixed back and side sleepers</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Nectar Classic</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam, medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Close contouring and strong motion isolation</td>
+                    <td class="px-4 py-4 text-gray-700">Couples, average weight</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The Helix Midnight is our first pick for side sleepers, and it is the model most people with shoulder pain should look at first. The Purple grid behaves differently from foam: it stays supportive under light pressure but gives way under concentrated pressure, which is a good match for a sore shoulder.
+          </p>
+
+          <p>
+            Zoned support is worth a closer look if you sleep partly on your back. Zoning puts softer material where the shoulder lands and firmer material under the hips, so you get shoulder relief without losing lower back support. The Casper Original Hybrid is also our top pick on the <a href="/best-mattress-for-back-pain/">best mattress for back pain</a> list for that reason.
+          </p>
+
+          <p>
+            Nectar is the firmest of this group, so it suits average-weight sleepers who split time between side and back better than lighter, strict side sleepers. For full rankings, prices and trial terms, see the <a href="/best-mattress-for-side-sleepers/">complete side sleeper rankings</a>.
+          </p>
+        </div>
+
+        <div id="position-pillow" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Sleep Position and Pillow Fixes That Help Tonight
+          </h2>
+
+          <p>
+            Small changes to how you lie and what your head rests on can ease shoulder pain before you buy anything. Start with your pillow, then your arm position, then which side you sleep on.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Get the pillow height right</h3>
+
+          <p>
+            A side sleeper's pillow needs to fill the gap between the ear and the outer edge of the shoulder so the neck stays level. Too low, and your head drops and the shoulder takes extra load. Too high, and the neck bends upward and strains the muscles running into the shoulder.
+          </p>
+
+          <p>
+            Broad shoulders need a higher, firmer pillow. If you switch to a softer mattress, your shoulder sinks deeper, so you may need a slightly lower pillow than before.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Keep the lower arm out from under you</h3>
+
+          <p>
+            Avoid tucking your lower arm under the pillow or your body, which pinches the shoulder forward. Bring it slightly in front of you instead. Hugging a pillow with the top arm keeps that shoulder from rolling forward and twisting the upper back.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Choose your side carefully</h3>
+
+          <p>
+            If one shoulder is sore, sleep on the other side or partly on your back with a pillow under the painful arm. A pillow between the knees keeps the hips stacked, which reduces twisting through the whole spine.
+          </p>
+
+          <p>
+            Back sleeping takes all the pressure off both shoulders, so it is worth trying if you can get comfortable. A small pillow under the knees helps many people settle on their back. Stomach sleeping usually makes shoulder and neck pain worse, because the head is turned to one side for hours.
+          </p>
+
+          <p>
+            Room matters as well. If a partner's movement keeps you pinned on your sore side, a wider bed gives you space to switch; compare widths on our <a href="/mattress-sizes/">mattress size chart</a> before you upgrade from a full to a queen or king.
+          </p>
+        </div>
+
+        <div id="topper" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Can a Mattress Topper Fix Shoulder Pain?
+          </h2>
+
+          <p>
+            Yes, if your mattress is flat and supportive but too firm. A 2 to 3 inch memory foam or soft latex topper adds the give your shoulder needs at a fraction of the cost of a new bed. It will not help if the mattress sags.
+          </p>
+
+          <p>
+            Memory foam toppers contour most closely and are the usual choice for shoulder pressure. Latex toppers relieve pressure with a springier feel and sleep cooler. Our full guide on <a href="/do-mattress-toppers-work/">whether mattress toppers work</a> explains thickness, materials and the cases where a topper wastes money.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Bottom line</p>
+            <p class="text-xl font-bold text-white mb-3">A topper changes feel, not support</p>
+            <p class="text-gray-300 leading-relaxed m-0">If your mattress is less than about 5 years old, flat and simply too firm, try a 2 to 3 inch topper first. If it sags, has lumps or is over about 8 years old, replace the mattress instead, because soft foam on a dip makes spinal alignment worse.</p>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How to tell which you need</h3>
+
+          <p>
+            Lay a straightedge across the bed where your hips go. A gap of about an inch or more means sagging, and a topper will settle into it. A flat surface that simply feels hard is the ideal case for a topper.
+          </p>
+
+          <p>
+            If you weigh over about 230 pounds, choose a denser foam or latex topper so you do not compress it fully. If you share the bed with someone who likes it firm, look for a split topper that covers only your side.
+          </p>
+
+          <p>
+            Price is the other factor. A good topper usually costs far less than a mattress, while our <a href="/how-much-does-a-mattress-cost/">mattress cost guide</a> shows most good queens selling for $700 to $1,500 at sale prices. That gap makes a topper worth trying first when the bed underneath is sound.
+          </p>
+        </div>
+
+        <div id="when-to-see-doctor" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. When It's Not the Mattress: Signs to See a Doctor
+          </h2>
+
+          <p>
+            If shoulder pain lasts all day, gets worse over weeks or comes with weakness, the mattress is probably not the main cause. A better bed can make sleep more comfortable, but it is not a treatment for an injury or joint condition.
+          </p>
+
+          <p>
+            Common shoulder problems that affect sleep include rotator cuff injuries, bursitis, tendinitis, frozen shoulder and arthritis. Many of these hurt more at night and when lying on the affected side, which can make it look like a mattress problem when it is not.
+          </p>
+
+          <div class="bg-gray-900 text-white rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Not medical advice</p>
+            <p class="text-xl font-bold text-white mb-3">See a doctor for these signs</p>
+            <p class="text-gray-300 leading-relaxed m-0">Get checked if shoulder pain is severe, started after an injury or fall, is new and getting worse, wakes you from sleep every night, limits how far you can raise your arm, or comes with numbness, weakness, swelling or fever. Sudden pain in the left shoulder with chest pressure or shortness of breath needs emergency care.</p>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How a mattress fits into recovery</h3>
+
+          <p>
+            Once you know what is going on, the right mattress can support recovery by letting you sleep without extra pressure on the sore joint. Ask your doctor or physical therapist which positions to use, then match the mattress firmness to that position.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Give a new mattress time</h3>
+
+          <p>
+            Your body needs a few weeks to adjust to a new surface, and new foam softens slightly in that time. Give a new bed three to four weeks unless it is clearly wrong. Most online mattresses come with a home trial, so check the return terms, minimum keep period and any fees before you buy.
+          </p>
+
+          <p>
+            Our <a href="/how-we-test/">review methodology</a> explains how we evaluate mattresses using published specifications and owner reports, which is the basis for the picks in this guide.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying the firmest bed for support</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A very firm mattress pushes back hard on the shoulder and is a common cause of morning shoulder pain for side sleepers. Support comes from the core, not from a hard surface; see <a href="/soft-vs-firm-mattress/">soft vs firm mattresses</a> for the difference.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Going too soft if you are heavier</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Heavier sleepers sink through plush foam to the firm layer below. Choose a medium hybrid with thick comfort layers instead.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Keeping the same pillow on a new mattress</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A softer bed lets the shoulder sink, which lowers your head. Recheck pillow height so your neck stays level.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using a topper to hide a sag</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A topper follows the shape underneath, so it settles into a dip and can make shoulder and back pain worse.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring signs of an injury</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Pain with weakness, limited movement or no improvement on a better surface needs a doctor, not another mattress.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What type of mattress is best for shoulder pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A hybrid with thick foam or latex comfort layers suits most people, because the top cushions the shoulder while coils keep the spine supported. Memory foam is a good choice for lighter sleepers and couples. See the <a href="/best-mattress-for-side-sleepers/">side sleeper picks</a> for specific models.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a firm or soft mattress better for shoulder pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Softer is usually better for the shoulder, within limits. Most side sleepers do best around medium-soft to medium, while heavier sleepers need medium to medium-firm with thick cushioning so they do not sink too far.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Why does my shoulder hurt after sleeping on my side?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The most common reason is a mattress too firm to let the shoulder sink, or a pillow at the wrong height. If the pain persists through the day or is getting worse, see a doctor to rule out an injury.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a mattress cause shoulder pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It can contribute to it. A mattress that is too firm creates pressure at the shoulder, and one that sags throws the spine out of line. A mattress rarely causes an injury, though, so persistent pain needs a medical check.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best sleeping position for shoulder pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Back sleeping takes pressure off both shoulders. If you prefer your side, sleep on the pain-free side and hug a pillow with your top arm to keep the shoulder from rolling forward.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a topper help shoulder pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, on a flat, supportive mattress that is too firm. A 2 to 3 inch memory foam or latex topper adds pressure relief, but it cannot fix a sagging mattress.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is memory foam good for shoulder pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes. Memory foam contours closely around the shoulder and relieves pressure well. It sleeps warmer and responds more slowly than a hybrid, so hot sleepers may prefer latex or a hybrid.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long should I try a new mattress for shoulder pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                About three to four weeks, unless it is clearly wrong. Your body needs time to adjust, and new foam softens slightly in that period.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-mattress-for-side-sleepers/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">6 Best Mattresses for Side Sleepers</h3>
+              <p class="text-gray-500 text-sm mt-2">Picks matched to body weight that let the shoulder and hip sink in.</p>
+            </a>
+            <a href="/mattress-for-hip-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Buying Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress for Hip Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">The other side sleeper pressure point, and how to relieve it.</p>
+            </a>
+            <a href="/do-mattress-toppers-work/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Do Mattress Toppers Work?</h3>
+              <p class="text-gray-500 text-sm mt-2">When a topper can fix a firm bed and when it cannot.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            For most people with shoulder pain from sleeping, the right mattress is a medium-soft to medium hybrid with thick comfort layers, adjusted for body weight. Start with our <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a>, and fix your pillow height at the same time.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            If your current bed is flat and supportive, a 2 to 3 inch topper is a cheap first step. If it sags or is past about 8 years old, replace it, and compare options on the <a href="/top-rated-mattresses/">top rated mattresses list</a>. If the pain is severe, new or getting worse, see a doctor first.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

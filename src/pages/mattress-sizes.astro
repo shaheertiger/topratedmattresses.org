@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
 import AuthorBio from "../components/AuthorBio.astro";
 import { authorSchema, authorName } from "../data/authors";
 import AuthorAvatar from "../components/AuthorAvatar.astro";
@@ -238,7 +239,7 @@ const schema = {
     <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
       <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
         <p class="text-2xl font-medium text-gray-900 mb-8 italic">
-          Standard US mattress sizes are: twin 38 by 75 inches, twin XL 38 by 80, full 54 by 75, queen 60 by 80, king 76 by 80 and California king 72 by 84. The queen is the most popular size for couples, the king is the widest, and the California king is the longest. Below is the full chart, then each size in detail and the room it needs.
+          Standard US mattress sizes are: twin 38 by 75 inches, <a href="/twin-vs-twin-xl/">twin XL</a> 38 by 80, full 54 by 75, queen 60 by 80, king 76 by 80 and California king 72 by 84. The queen is the most popular size for couples, the king is the widest, and the California king is the longest. Below is the full chart, then each size in detail and the room it needs.
         </p>
 
         <TopPick />
@@ -449,7 +450,7 @@ const schema = {
           </h2>
 
           <p>
-            A standard king, sometimes called an Eastern king, is 76 inches wide and 80 inches long. A California king is 72 inches wide and 84 inches long. So the king is 4 inches wider and the California king is 4 inches longer. The king actually has slightly more surface area, 6,080 square inches against 6,048, which surprises a lot of people who assume the California king is the biggest.
+            A standard king, sometimes called an Eastern king, is 76 inches wide and 80 inches long. A <a href="/california-king-vs-king/">California king</a> is 72 inches wide and 84 inches long. So the king is 4 inches wider and the California king is 4 inches longer. The king actually has slightly more surface area, 6,080 square inches against 6,048, which surprises a lot of people who assume the California king is the biggest.
           </p>
 
           <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
@@ -591,7 +592,7 @@ const schema = {
           </div>
 
           <p>
-            Remember the frame adds size too. A headboard and footboard, or a platform bed with an overhanging base, can add several inches in each direction. Measure doorways, stairs and corners as well: a boxed foam mattress is easy to move, but a large hybrid or a king box spring can be hard to get up a narrow staircase.
+            Remember the frame adds size too. A headboard and footboard, or a platform bed with an overhanging base, can add several inches in each direction. Measure doorways, stairs and corners as well: a boxed foam mattress is easy to move, but a large hybrid or a king <a href="/do-you-need-a-box-spring/">box spring</a> can be hard to get up a narrow staircase.
           </p>
         </div>
 
@@ -682,7 +683,7 @@ const schema = {
           </h2>
 
           <p>
-            Mattress size is only two of the three dimensions. Thickness, also called profile or height, ranges from about 6 inches for kids' and bunk bed mattresses to 14 inches or more for premium hybrids and pillow tops. Thickness matters for sheets: a fitted sheet's pocket depth must be at least as deep as the mattress, plus any topper or protector.
+            Mattress size is only two of the three dimensions. Thickness, also called profile or height, ranges from about 6 inches for kids' and bunk bed mattresses to 14 inches or more for premium hybrids and pillow tops. Thickness matters for sheets: a fitted sheet's pocket depth must be at least as deep as the mattress, plus any topper or <a href="/do-you-need-a-mattress-protector/">protector</a>.
           </p>
 
           <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
@@ -717,7 +718,7 @@ const schema = {
           </div>
 
           <p>
-            Pocket depths vary between sheet makers, so check the listing. If you add a 2 to 3 inch topper to a 12-inch mattress, you will usually need deep pocket sheets.
+            Pocket depths vary between sheet makers, so check the listing. If you add a 2 to 3 inch <a href="/do-mattress-toppers-work/">topper</a> to a 12-inch mattress, you will usually need deep pocket sheets.
           </p>
         </div>
 
@@ -852,6 +853,8 @@ const schema = {
             Measure your room with walkways and the frame included, choose a bed at least 4 inches longer than the tallest sleeper, and check sheet pocket depth against the mattress thickness. When you know your size, see our top rated mattresses to choose the bed itself.
           </p>
         </div>
+
+        <EverythingElse />
 
         <MoreInCategory category="Mattresses" links={moreInCategory} />
 

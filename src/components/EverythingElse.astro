@@ -1,0 +1,28 @@
+---
+// "Everything Else About Mattresses": the Bing playbook's bottom block. Every
+// article and guide lists every other page in the topic, grouped by section, so the
+// money pages link to all their supporting pages and every new page gets inbound
+// links from the whole cluster the day it is published. Built from guides.ts, so a
+// page added there appears everywhere automatically.
+import { GUIDE_SECTIONS } from '../data/guides';
+
+const here = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const sections = GUIDE_SECTIONS.map((s) => ({ ...s, guides: s.guides.filter((g) => g.url !== here) })).filter(
+  (s) => s.guides.length,
+);
+---
+<div id="everything-else" class="not-prose mt-16 border-t border-gray-200 pt-10">
+  <h2 class="text-2xl font-black text-gray-900 mb-6">Everything Else About Mattresses</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+    {sections.map((s) => (
+      <div>
+        <p class="text-xs font-black uppercase tracking-widest text-gray-500 mb-3">{s.name}</p>
+        <ul class="list-none p-0 m-0 space-y-2">
+          {s.guides.map((g) => (
+            <li><a href={g.url} class="text-[#1E90FF] font-semibold no-underline hover:underline text-sm">{g.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</div>
