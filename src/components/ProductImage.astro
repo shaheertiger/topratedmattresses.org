@@ -1,0 +1,37 @@
+---
+// Large product photo for a pick card: a white panel with a fixed height so every
+// card lines up, the image contained (never cropped or stretched), and the whole
+// panel linking to the product. Amazon thumbnails are stored at 160px; the same
+// image is served at any size by changing the _SL<n>_ suffix, so we ask for 500px.
+import productImages from '../data/product-images.json';
+
+interface Props {
+  id: string;
+  name: string;
+  href?: string;
+}
+const { id, name, href } = Astro.props;
+const thumb = (productImages as Record<string, string>)[id];
+const src = thumb?.replace(/\._SL\d+_\./, '._SL500_.');
+---
+{src && (
+  <a
+    href={href}
+    target={href ? '_blank' : undefined}
+    rel={href ? 'sponsored nofollow noopener' : undefined}
+    class="not-prose block bg-white border border-gray-100 rounded-xl mb-6 no-underline group"
+    aria-label={`${name} on Amazon`}
+  >
+    <div class="h-64 sm:h-80 flex items-center justify-center p-3 sm:p-4">
+      <img
+        src={src}
+        alt={name}
+        loading="lazy"
+        decoding="async"
+        width="500"
+        height="500"
+        class="max-h-full max-w-full w-auto h-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.03]"
+      />
+    </div>
+  </a>
+)}
