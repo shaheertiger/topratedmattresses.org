@@ -1,4 +1,5 @@
 ---
+import { ADS_ENABLED } from '../data/site';
 interface Props {
   variant?: "in-article" | "display" | "top";
   slot?: string;
@@ -18,7 +19,7 @@ const resolvedStyle = style ?? (variant === "in-article" ? "display:block; text-
 const isFluid = variant === "in-article";
 ---
 
-{isFluid ? (
+{ADS_ENABLED && (isFluid ? (
   <ins class="adsbygoogle"
        style={resolvedStyle}
        data-ad-layout="in-article"
@@ -32,7 +33,9 @@ const isFluid = variant === "in-article";
        data-ad-slot={resolvedSlot}
        data-ad-format="auto"
        data-full-width-responsive="true"></ins>
-)}
+))}
+{ADS_ENABLED && (
 <script is:inline>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+)}

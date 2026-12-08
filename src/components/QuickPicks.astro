@@ -1,6 +1,7 @@
 ---
 import { amazonLink } from "../data/affiliate";
 import AdUnit from "./AdUnit.astro";
+import { ADS_ENABLED } from "../data/site";
 
 interface Product {
   id: string;
@@ -56,9 +57,11 @@ const top = products[0];
 <!-- On phones the layout's top ad sat above the headline and pushed the picks
      several screens down. Pages with a picks box hide it below md and show the
      same unit here instead; display:none units are not requested by AdSense. -->
+{ADS_ENABLED && (
 <div class="qp-ad md:hidden my-8">
   <AdUnit variant="top" />
 </div>
+)}
 
 <style is:global>
   @media (max-width: 767px) {

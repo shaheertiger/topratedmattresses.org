@@ -7,6 +7,7 @@
 import { amazonLink, AMAZON_TAG } from "../data/affiliate";
 import TOP_PICKS from "../data/top-picks.json";
 import AdUnit from "./AdUnit.astro";
+import { ADS_ENABLED } from "../data/site";
 
 const slug = Astro.url.pathname.replace(/^\/|\/$/g, "");
 const pillar = (TOP_PICKS.spokes as Record<string, string>)[slug];
@@ -89,9 +90,11 @@ const categoryUrl = category
 
     <!-- Same placement rule as QuickPicks: on phones the layout's top ad moves
          below this card instead of sitting above the headline. -->
-    <div class="qp-ad md:hidden my-8">
+    {ADS_ENABLED && (
+<div class="qp-ad md:hidden my-8">
       <AdUnit variant="top" />
     </div>
+)}
   </>
 )}
 

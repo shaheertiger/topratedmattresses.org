@@ -3,6 +3,7 @@ import SEO from "../components/SEO.astro";
 import MobileNav from "../components/MobileNav";
 import { NAV_GROUPS } from "../data/nav";
 import AdUnit from "../components/AdUnit.astro";
+import { ADS_ENABLED } from "../data/site";
 import { amazonLink, AMAZON_TAG } from "../data/affiliate";
 import TOP_PICKS from "../data/top-picks.json";
 
@@ -75,8 +76,8 @@ const pageCategoryLabel = pageCategory ? pageCategory.keyword.replace(/\b\w/g, (
     {markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
     {!noindex && <meta name="ai-summary" content={aiSummary ?? description} />}
     <meta name="google-adsense-account" content="ca-pub-2128579868272786">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2128579868272786"
-     crossorigin="anonymous"></script>
+    {ADS_ENABLED && <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2128579868272786"
+     crossorigin="anonymous"></script>}
     <SEO
       title={title}
       description={description}
@@ -139,13 +140,17 @@ const pageCategoryLabel = pageCategory ? pageCategory.keyword.replace(/\b\w/g, (
 
       <!-- Main Content -->
       <main class="flex-grow">
+        {ADS_ENABLED && (
         <div class="top-ad max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-6">
           <AdUnit variant="top" />
         </div>
+        )}
         <slot />
+        {ADS_ENABLED && (
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-8">
           <AdUnit variant="display" />
         </div>
+        )}
       </main>
 
       <!-- Mobile Sticky CTA -->
@@ -254,9 +259,11 @@ const pageCategoryLabel = pageCategory ? pageCategory.keyword.replace(/\b\w/g, (
       }
 
       <!-- Ad Unit -->
+      {ADS_ENABLED && (
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-8">
         <AdUnit />
       </div>
+      )}
 
       <!-- Footer -->
       <footer
