@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import TrustBadge from '../components/TrustBadge.astro';
+import HomeBuyingGuide from '../components/HomeBuyingGuide.astro';
+import { HOME_FAQ } from '../data/home-faq';
 import { GUIDE_SECTIONS, ALL_GUIDES } from '../data/guides';
 import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from '../data/site';
 
@@ -17,6 +19,14 @@ const siteSchema = {
       logo: `${SITE_URL}/logo.png`,
       description,
       contactPoint: { '@type': 'ContactPoint', contactType: 'editorial', email: CONTACT_EMAIL },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: HOME_FAQ.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
     },
   ],
 };
@@ -75,5 +85,7 @@ const featured = ALL_GUIDES[0] ?? { title: 'All Guides', url: '/best-of/' };
         <p class="text-white/60 text-sm mt-8 m-0">We do not test mattresses in-house, and no guide on this site says we do. We earn commissions on some purchases; they never decide a ranking.</p>
       </div>
     </section>
+
+    <HomeBuyingGuide />
   </div>
 </Layout>
