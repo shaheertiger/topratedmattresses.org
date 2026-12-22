@@ -10,12 +10,12 @@
 //   content/analytics/bing-summary-<date>.json  what is working, rising, zero-click and gaps
 // and prints a short summary for the daily report.
 //
-// Exit codes: 0 ok, 2 no API key, 3 API error (the daily run reports it and carries on
-// with Vercel traffic and the seed list).
+// Exit codes: 0 ok, 2 no API key, 3 API error (the daily run stops and reports it).
+// See docs/daily-money-pages.md.
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const SITE = 'https://www.thehonestreviewers.com/';
+const SITE = 'https://www.topratedmattresses.org/';
 const KEY = (process.env.BING_WEBMASTER_API_KEY || process.env.apikey || '').trim();
 const ROOT = new URL('..', import.meta.url).pathname;
 const today = new Date().toISOString().slice(0, 10);
@@ -75,7 +75,9 @@ function ownerPage(query, pages) {
 
 try {
   const rows = await call('GetQueryStats');
-  if (!Array.isArray(rows) || !rows.length) throw new Error('GetQueryStats returned no rows');
+  if (!Array.isArray(rows)) throw new Error('GetQueryStats did not return a list');
+  // A young site can be verified and simply have no query rows yet. That is not an API error.
+  if (!rows.length) console.log('[bing] GetQueryStats: no query rows yet for this site');
 
   // Group by reporting period (Bing returns one row per query per period).
   const periods = [...new Set(rows.map((r) => toDate(r.Date).toISOString().slice(0, 10)))].sort();
@@ -95,7 +97,7 @@ try {
     for (const o of m.values()) o.position = o.impressions ? +(o.posSum / o.impressions).toFixed(1) : null;
     return m;
   };
-  const now = agg(latest);
+  const now = latest ? agg(latest) : new Map();
   const before = prev ? agg(prev) : new Map();
   const pages = loadPages();
 
@@ -146,15 +148,32 @@ try {
   } catch (e) { console.log(`[bing] daily totals unavailable: ${String(e.message || e).split('\n')[0]}`); }
   // Top pages by clicks for the latest weekly period (GetPageStats).
   let topPages = [];
+  // Every page Bing reports, summed over all periods it returns: what Bing likes and what it does not.
+  let pageTable = [];
   try {
     const pages = await call('GetPageStats');
     const pk = (r) => toDate(r.Date).toISOString().slice(0, 10);
+    const byPage = new Map();
+    for (const r of pages) {
+      const k = String(r.Query).replace(SITE, '/');
+      const o = byPage.get(k) || { page: k, impressions: 0, clicks: 0, posSum: 0 };
+      o.impressions += Number(r.Impressions || 0);
+      o.clicks += Number(r.Clicks || 0);
+      o.posSum += Number(r.AvgImpressionPosition || 0) * Number(r.Impressions || 0);
+      byPage.set(k, o);
+    }
+    pageTable = [...byPage.values()].map(({ posSum, ...o }) => ({
+      ...o,
+      position: o.impressions ? +(posSum / o.impressions).toFixed(1) : null,
+      ctr: o.impressions ? +((o.clicks / o.impressions) * 100).toFixed(1) : 0,
+    })).sort((x, y) => y.clicks - x.clicks || y.impressions - x.impressions);
     const lastP = [...new Set(pages.map(pk))].sort().at(-1);
     topPages = pages.filter((r) => pk(r) === lastP).sort((x, y) => y.Clicks - x.Clicks || y.Impressions - x.Impressions)
       .slice(0, 10).map((r) => ({ page: String(r.Query).replace(SITE, '/'), clicks: r.Clicks, impressions: r.Impressions, period: lastP }));
   } catch (e) { console.log(`[bing] page stats unavailable: ${String(e.message || e).split('\n')[0]}`); }
   const summary = { pulledAt: new Date().toISOString(), period: latest, previousPeriod: prev ?? null,
-    siteTotals, topPages,
+    siteTotals, topPages, pageTable,
+    pagesWithNoImpressions: loadPages().map((p) => `/${p.slug}/`).filter((u) => u !== '/index/' && !pageTable.some((t) => t.page === u)),
     totals: { impressions: list.reduce((s, q) => s + q.impressions, 0), clicks: list.reduce((s, q) => s + q.clicks, 0) },
     working, rising, zeroClick, gaps, topNiches };
   writeFileSync(join(outDir, `bing-summary-${today}.json`), JSON.stringify(summary, null, 2) + '\n');
@@ -164,6 +183,10 @@ try {
     const pct = (n, o) => (o ? `${n >= o ? '+' : ''}${Math.round(((n - o) / o) * 100)}%` : 'n/a');
     console.log(`[bing] site totals ${siteTotals.from}..${siteTotals.to}: ${siteTotals.impressions} impressions, ${siteTotals.clicks} clicks` +
       (pv ? ` (previous 7 days ${pv.impressions} / ${pv.clicks}: ${pct(siteTotals.impressions, pv.impressions)} impressions, ${pct(siteTotals.clicks, pv.clicks)} clicks)` : ''));
+  }
+  if (pageTable.length) {
+    console.log('[bing] pages, all periods: page | impressions | clicks | position');
+    for (const t of pageTable.slice(0, 40)) console.log(`  ${t.page} | ${t.impressions} | ${t.clicks} | ${t.position}`);
   }
   if (topPages.length) console.log(`[bing] top pages by clicks (week of ${topPages[0].period}):`, topPages.slice(0, 5).map((p) => `${p.page} (${p.clicks})`).join('; '));
   console.log(`[bing] query table, week of ${latest} vs ${prev ?? 'n/a'} (listed queries only): ${summary.totals.impressions} impressions, ${summary.totals.clicks} clicks`);

@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { buildClusters } from './cluster-report.mjs';
 
 const DATA_DIR = join(import.meta.dirname, '..', 'content', 'search-console');
-const SITE = 'https://www.thehonestreviewers.com';
+const SITE = 'https://www.topratedmattresses.org';
 
 // Thresholds. Striking distance is where an existing page is close enough that
 // improving it beats writing a new one; the impression floor keeps noise out.

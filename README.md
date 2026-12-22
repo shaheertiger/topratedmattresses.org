@@ -29,4 +29,4 @@ hosted on Cloudflare Workers with static assets.
 3. `npm run build` must pass.
 
 Keyword research uses the Bing Webmaster API: `node scripts/bing-keyword-volume.mjs "query" ...`
-with the key in `BING_WEBMASTER_API_KEY`.
+with the key in `BING_WEBMASTER_API_KEY` or `apikey`. The daily money-page run is in `docs/daily-money-pages.md`.
