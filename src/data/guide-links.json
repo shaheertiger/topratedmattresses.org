@@ -1,9 +1,23 @@
 {
   "titles": {
+    "best-mattress-topper-for-back-pain": "6 Best Mattress Toppers for Back Pain",
+    "best-adjustable-beds": "6 Best Adjustable Beds",
     "best-mattress-for-back-pain": "7 Best Mattresses for Back Pain",
     "best-mattress-for-side-sleepers": "6 Best Mattresses for Side Sleepers"
   },
   "questions": {
+    "best-mattress-topper-for-back-pain": [
+      {
+        "slug": "mattress-pad-vs-topper",
+        "title": "Mattress Pad vs Topper: Which Is Better in 2026?"
+      }
+    ],
+    "best-adjustable-beds": [
+      {
+        "slug": "adjustable-bed",
+        "title": "Adjustable Bed"
+      }
+    ],
     "best-mattress-for-back-pain": [
       {
         "slug": "firm-vs-medium-firm-mattress",

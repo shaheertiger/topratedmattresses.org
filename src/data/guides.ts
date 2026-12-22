@@ -14,6 +14,14 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     ],
   },
   {
+    name: 'Best Toppers and Bases',
+    id: 'best-toppers-and-bases',
+    guides: [
+      { title: 'Best Mattress Topper for Back Pain', description: 'Six toppers matched to a bed that is too soft, too firm or worn on top, with the firmness, material and thickness that suit each sleep position.', badge: "Buyer's Guide", url: '/best-mattress-topper-for-back-pain/' },
+      { title: 'Best Adjustable Beds', description: 'Six powered bases compared on lift angles, presets, weight limits and warranty, with picks for couples, seniors and back support.', badge: "Buyer's Guide", url: '/best-adjustable-beds/' },
+    ],
+  },
+  {
     name: 'Mattress Buying Guides',
     id: 'buying-guides',
     guides: [

@@ -1,0 +1,894 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Adjustable Bed: Costs, Positions, Pros and Cons",
+    "url": "/adjustable-bed/"
+  },
+  {
+    "title": "King Size Bed Dimensions",
+    "url": "/king-size-bed-dimensions/"
+  },
+  {
+    "title": "Best Mattress for Back Pain",
+    "url": "/best-mattress-for-back-pain/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-22", modified: "2026-12-22" });
+const title = "6 Best Adjustable Beds in 2026: Queen and Split King Picks";
+const description =
+  "The best adjustable bed for most people is the Nectar Premier base, with presets, massage and an app. Six picks for couples, seniors, back support and reading.";
+
+const PRODUCTS = [
+  {
+    "id": "nectar-premier-adjustable-base",
+    "brand": "Nectar",
+    "name": "Nectar Premier Adjustable Base (Queen)",
+    "category": "Head and Foot Lift, Massage, App and Remote",
+    "badge": "Best Adjustable Bed Overall",
+    "pros": [
+      "Zero gravity and anti-snore presets",
+      "Bluetooth app or wireless remote, with saved positions",
+      "Massage with three intensity levels",
+      "Zero clearance: works on a platform frame or on the floor",
+      "No tools needed, and batteries are included"
+    ],
+    "cons": [
+      "No lumbar or pillow tilt mentioned",
+      "The listing gives no maximum lift angles",
+      "The listing does not state the warranty length"
+    ],
+    "bottomLine": "The presets most people want, in a base that can sit on the platform frame you already own.",
+    "description": "A good adjustable bed should make the positions you use every night easy to reach, and the Nectar Premier does that. The head and foot move independently, and there are dedicated settings for zero gravity and for snoring. You can save your own positions as well, using either the wireless remote or a Bluetooth app, so a lost remote is not a disaster. Massage comes with three intensity levels, and there are four USB ports for phones and tablets. What puts it first is the frame. Nectar calls it a zero clearance design, meaning no parts of the mechanism hang below the frame, so it can sit on an existing platform bed or directly on the floor. Many cheaper bases cannot do that. The steel frame holds up to 750 pounds, according to the listing, and assembly needs no tools. There are gaps in what the seller tells you. The listing does not give the maximum head and foot angles or the length of the warranty, so check both before ordering if they matter to you. It also has no lumbar lift or pillow tilt that we could find. If you want your lower back supported while you sit up, buy the Sven & Son Bliss instead. If you will never use massage or an app, the Lucid L300 does the basics.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "sven-son-bliss-adjustable-base",
+    "brand": "Sven & Son",
+    "name": "Sven & Son Bliss Adjustable Bed Base (Queen)",
+    "category": "Head, Foot, Lumbar and Pillow Tilt, Massage",
+    "badge": "Best for Back Support",
+    "pros": [
+      "Lumbar lift fills the gap behind your lower back",
+      "Pillow tilt brings your head forward for reading",
+      "Head to 75 degrees and foot to 45 degrees, per the listing",
+      "25-year warranty, per the listing",
+      "Emergency power-down if the electricity fails"
+    ],
+    "cons": [
+      "More motors and settings than many people need",
+      "The listing does not state a weight capacity",
+      "A 25-year warranty may not cover every part for the full term"
+    ],
+    "bottomLine": "The pick for people who sit up in bed for hours and want their back and neck supported while they do it.",
+    "description": "Raise the head of a basic adjustable bed and two gaps appear: one behind your lower back, and one behind your neck. The Bliss is built to fill them. It has a separate lumbar control that pushes up under the small of your back, and a pillow tilt that angles only the top section, so your head comes forward without a stack of pillows. For reading, watching television or working in bed, those two adjustments matter more than massage. The range is wide too. The listing gives up to 75 degrees at the head and 45 at the foot, the steepest head lift of our six. You also get memory positions, zero gravity and anti-snore settings, several massage modes, under-bed lighting, USB ports and adjustable legs. The seller says it works with any type of mattress, including spring, but check with your mattress maker, because that is where a warranty dispute would land. The base has a 25-year warranty and an emergency power-down feature. Read how the warranty splits between parts, labor and later years, since long furniture warranties often reduce over time. Two things to weigh: the listing does not state a weight limit, and more moving sections mean more to go wrong. Buy the Nectar Premier if you mostly lie down and want the presets without the extra motors.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "lucid-l300-adjustable-base",
+    "brand": "LUCID",
+    "name": "Lucid L300 Adjustable Bed Base (Queen)",
+    "category": "Head and Foot Lift, One Memory Button",
+    "badge": "Best Simple Adjustable Bed",
+    "pros": [
+      "Independent head and foot control with a memory button",
+      "Fits inside most standard queen frames, per the listing",
+      "Works without its legs on a platform or storage bed",
+      "9-volt battery backup lowers it in a power cut",
+      "10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "No massage or zero gravity preset mentioned",
+      "Backup batteries are not included",
+      "No app control mentioned"
+    ],
+    "bottomLine": "The essentials done well: two independent sections, one saved position and a way to get flat when the power is out.",
+    "description": "Plenty of people want the head to go up, the feet to go up and nothing else. The Lucid L300 is for them. Each end moves independently, one button saves your favorite position, and the remote has a built-in flashlight for finding your slippers. Two USB ports round it off. It is also one of the easier bases to fit into a bedroom you already like. The listing says it goes inside most standard queen bed frames once you take out the slats, or sits on a platform or storage bed with its legs removed. Our favorite detail is the backup power. Fit two 9-volt batteries, which you buy separately, and the base can lower itself during an outage, so you are not stuck half upright until the lights return. The steel frame supports 750 pounds in the full and queen sizes, and the listing is clear that the figure includes the mattress and bedding. Few sellers spell that out. The warranty is 10 years, limited. What you do without is massage, an app and one-touch presets such as zero gravity. You can still set that position by hand and store it on the memory button. Buy the Nectar Premier instead if you want several presets, or if two people will be saving different positions.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "flexispot-split-king-adjustable-base",
+    "brand": "FLEXISPOT",
+    "name": "FLEXISPOT Split King Adjustable Bed Base",
+    "category": "Two Halves, Massage, Zero Clearance",
+    "badge": "Best for Couples",
+    "pros": [
+      "Each side of the bed can be set separately",
+      "One remote can move both halves together",
+      "Head to 60 degrees and foot to 45 degrees, per the listing",
+      "Four leg heights: 3, 6, 9 and 12 inches",
+      "Can be used without legs on an existing bed base"
+    ],
+    "cons": [
+      "You need two twin XL mattresses",
+      "There is a seam down the middle",
+      "Two bases to lift into place"
+    ],
+    "bottomLine": "Two people, two positions: the arrangement that ends arguments about how the bed should be set.",
+    "description": "One adjustable queen moves both of you. If you want to sit up and read while your partner sleeps flat, you need a split king, which is two separate bases side by side. The FLEXISPOT version covers the details that matter for couples. The halves can be set independently, and a sync function lets one remote move both together when you want the bed to behave like one. The head rises to 60 degrees and the foot to 45, and the massage has three modes with seven intensity settings and a timer for 10, 20 or 30 minutes. There are four leg heights, from 3 to 12 inches, and the base can also be used with no legs on top of an existing bed. The listing gives a weight capacity of 750 pounds and says the motor was run through 10,000 test cycles at that load. A retainer bar and side bars keep the mattress from sliding. Now the catch. A split king takes two twin XL mattresses, not one king, so add that to your budget along with two twin XL fitted sheets. Some couples also dislike the seam. If you sleep close together and usually want the same position, a one-piece base is simpler. Buy the Nectar Premier in that case.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "tami-tami-t450-adjustable-base",
+    "brand": "Tami Tami",
+    "name": "Tami Tami T450 Adjustable Bed Frame (Queen)",
+    "category": "Head and Foot Lift, Three Leg Heights",
+    "badge": "Best for Seniors",
+    "pros": [
+      "Three leg heights, so you can match the bed to your knees",
+      "One-tap flat, TV and zero gravity settings",
+      "Under-bed nightlight for trips in the dark",
+      "Head to 65 degrees and foot to 45 degrees, per the listing",
+      "5-year warranty, per the listing"
+    ],
+    "cons": [
+      "Must be used with its legs, so it will not sit on a platform bed",
+      "Mattress should be no thicker than 14 inches",
+      "No battery backup mentioned"
+    ],
+    "bottomLine": "A plain, easy remote and a choice of bed height, the two things that matter most when getting up is the hard part.",
+    "description": "For an older adult, the useful question is not how many massage modes a bed has. It is whether the bed makes sitting up and standing easier. The Tami Tami T450 gets those basics right. Raising the head to as much as 65 degrees does the hard part of sitting up for you. The legs come in three sections, so you can set the height at which your feet rest flat on the floor when you sit on the edge. An under-bed nightlight shows the way to the bathroom, and one tap returns the bed to flat. The remote also has zero gravity and TV settings. The listing gives a weight limit of 750 pounds, a motor noise level below 45 decibels and testing over 20,000 lift cycles, along with a 5-year warranty. Two limits matter. The maker says it is not compatible with zero-clearance setups and that the legs are required, so it replaces your bed frame rather than dropping into it. It is also rated for mattresses up to 14 inches thick. We saw no mention of a battery backup, so if power cuts are common where you live, or the sleeper cannot easily get up from a raised position, buy the Lucid L300 instead. This is a household bed, not a medical one, and has no side rails.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "dumos-queen-adjustable-base",
+    "brand": "DUMOS",
+    "name": "DUMOS Queen Adjustable Bed Frame",
+    "category": "Head and Foot Lift, Wireless Remote, No App",
+    "badge": "Best No-Frills Pick",
+    "pros": [
+      "Separate motors for head and foot",
+      "Remote with one button per direction and one for flat",
+      "Six legs and a 750 lb rating",
+      "USB-A and USB-C charging ports",
+      "Goes together by hand, with no tools"
+    ],
+    "cons": [
+      "No memory button, massage or app",
+      "The listing is inconsistent about a zero gravity button",
+      "Remote batteries are not included"
+    ],
+    "bottomLine": "A straightforward base for a guest room or a first adjustable bed, with nothing to pair, program or learn.",
+    "description": "Some people see an app as a drawback, and the DUMOS is for them. The remote has one button for each direction and one for flat. The head goes to 60 degrees and the foot to 40, each on its own motor, and the listing says the bed holds the position where you stop it. The deck measures 58 by 79 inches, slightly smaller than a queen mattress, and stands 13.77 inches off the floor on six legs, which leaves room for low storage boxes. It is rated for 750 pounds. Charging is more modern than on most of the others, with one USB-A and one USB-C port on the side rail. Setup is by hand, and the maker says one person can manage it in under 15 minutes. One point needs care. The title promises a zero gravity angle in one press, but the details say there is no preset menu and tell you to set the head to about 15 degrees and the feet to about 30 yourself. Assume you will do it by hand. You also cannot save a position, so you will be holding buttons every night. If you expect to use the same angle every evening, that gets old, and the memory button on the Lucid L300 is worth having. For occasional use, the DUMOS is enough.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Adjustable Beds",
+    "item": "https://www.topratedmattresses.org/best-adjustable-beds/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best adjustable bed?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Nectar Premier Adjustable Base is our top pick for most people. It has zero gravity and anti-snore presets, massage, saved positions, app or remote control, and a frame that fits on a platform bed."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What is the best adjustable bed for seniors?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Tami Tami T450, because it has three leg heights, a one-tap flat setting and an under-bed nightlight. Choose the Lucid L300 if a battery backup for power cuts matters more."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What are the pros and cons of adjustable beds for couples?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The main benefit is that each person can pick a position, but only with a split base. The drawbacks are the seam in the middle, the need for two twin XL mattresses, and extra sheets."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a split king adjustable bed worth it?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if you and your partner want different positions or different firmness. If you nearly always lie the same way, a one-piece base is simpler and has no seam."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can I put any mattress on an adjustable bed?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Memory foam, latex and most pocketed-coil hybrids bend well. Innersprings with connected coils usually do not. Check the thickness limit and ask the mattress maker first."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can you put an adjustable base inside a regular bed frame?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if the base is a zero-clearance type and fits the inside measurements of the frame. You may have to take out the slats or remove the legs of the base."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What happens to an adjustable bed when the power goes out?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most stay in the position they were in. Some have a battery backup or emergency power-down to lower them. The Lucid L300 uses two 9-volt batteries that you buy separately."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is Sven and Son a good adjustable bed?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On paper, yes. The Bliss offers lumbar support, pillow tilt, a head lift of up to 75 degrees and a 25-year warranty, according to its listing. We have not tested it, and the listing does not give a weight limit."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Do adjustable beds come with a mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually not. All six of our picks are bases only. Bundles exist, but buying the mattress separately gives you more choice of firmness."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best adjustable beds",
+  "best adjustable bed",
+  "best adjustable beds 2026",
+  "adjustable beds for seniors",
+  "split king adjustable bed",
+  "adjustable bed frame queen"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 6 Best <span class="text-[#38BDF8]">Adjustable Beds</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          An adjustable bed is a powered base that goes under your mattress. Six picks compared on lift angles, presets, weight limits, warranty and whether they fit the bed frame you own.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#nectar-premier-adjustable-base"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 6 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. The 6 Best Adjustable Beds</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Side-by-Side Comparison</a>
+          <a href="#couples" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Adjustable Beds for Couples</a>
+          <a href="#seniors" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Adjustable Beds for Seniors</a>
+          <a href="#health" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Snoring, Reflux and Back Pain</a>
+          <a href="#fit" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Will It Fit Your Bed?</a>
+          <a href="#features" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Features Worth Having</a>
+          <a href="#how-to-choose" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. How to Choose and Set One Up</a>
+          <a href="#with-mattress" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. With or Without a Mattress?</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best adjustable bed for most people is the Nectar Premier Adjustable Base: head and foot lift, zero gravity and anti-snore presets, massage, and control by app or remote. The Sven &amp; Son Bliss adds lumbar and pillow tilt, the Lucid L300 keeps things simple, and couples who want separate sides should get the FLEXISPOT split king. All six are bases only, so you supply the <a href="/top-rated-mattresses/">mattress</a>.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. The 6 Best Adjustable Beds of 2026
+          </h2>
+
+          <p>
+            We chose these from their Amazon listings, read on December 22, 2026, and compared lift angles, presets, weight limits, fit with existing frames, power-cut protection and warranty. Specifications come from the listing, and we point out what a listing leaves out or contradicts. We have not tested any of these beds. Links open the queen size, except the FLEXISPOT, which is a split king.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. Adjustable Beds Compared
+          </h2>
+
+          <p>
+            Every base here lifts the head and the foot separately. The differences are in the extras and in where the base will physically fit.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Base</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Head / foot lift</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Presets and extras</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fits on a platform bed?</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Warranty listed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Nectar Premier</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">Zero gravity, anti-snore, memory, massage, app</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sven &amp; Son Bliss</td>
+                    <td class="px-4 py-4 text-gray-700">75° / 45°</td>
+                    <td class="px-4 py-4 text-gray-700">Lumbar, pillow tilt, memory, massage</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">25 years</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Lucid L300</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">One memory position, battery backup</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, legs removed</td>
+                    <td class="px-4 py-4 text-gray-700">10 years, limited</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">FLEXISPOT split king</td>
+                    <td class="px-4 py-4 text-gray-700">60° / 45°</td>
+                    <td class="px-4 py-4 text-gray-700">Zero gravity, massage, sync</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, legs removed</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Tami Tami T450</td>
+                    <td class="px-4 py-4 text-gray-700">65° / 45°</td>
+                    <td class="px-4 py-4 text-gray-700">Zero gravity, TV, one-touch flat, nightlight</td>
+                    <td class="px-4 py-4 text-gray-700">No, legs required</td>
+                    <td class="px-4 py-4 text-gray-700">5 years</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">DUMOS Queen</td>
+                    <td class="px-4 py-4 text-gray-700">60° / 40°</td>
+                    <td class="px-4 py-4 text-gray-700">One-touch flat</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Not stated means we did not find it on the listing, not that the feature is missing. Ask the seller before ordering if one of those blanks decides it for you.
+          </p>
+        </div>
+
+        <div id="couples" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Adjustable Beds for Couples: Pros and Cons
+          </h2>
+
+          <p>
+            The best adjustable bed for a couple is usually a split king, because each side moves on its own. It is not the only answer, though, and it brings its own annoyances. Here is how the options compare.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Setup</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Pros</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Cons</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">One queen or king base</td>
+                    <td class="px-4 py-4 text-gray-700">One mattress, no seam, normal sheets</td>
+                    <td class="px-4 py-4 text-gray-700">Both of you move together</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Split king: two twin XL bases</td>
+                    <td class="px-4 py-4 text-gray-700">Separate positions, separate firmness, less shared movement</td>
+                    <td class="px-4 py-4 text-gray-700">A seam, two mattresses, twin XL fitted sheets</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Split-top mattress on a split base</td>
+                    <td class="px-4 py-4 text-gray-700">Separate head positions, joined at the feet</td>
+                    <td class="px-4 py-4 text-gray-700">Fewer mattresses and sheets to choose from</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Ask one question: how often do you want to be in different positions? If one of you reads late, snores or needs raised legs, go for the split. If you both watch a show and then lie flat, a single base is simpler. For the measurements, see <a href="/king-size-bed-dimensions/">king size bed dimensions</a>, and <a href="/twin-vs-twin-xl/">twin vs twin XL</a> explains why the halves must be twin XL and not ordinary twins, which are 5 inches shorter.
+          </p>
+
+          <p>
+            One tip on control: choose a pair that can be synced to a single remote. You will want both sides flat at the same time when you make the bed.
+          </p>
+        </div>
+
+        <div id="seniors" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Adjustable Beds for Seniors: What Matters
+          </h2>
+
+          <p>
+            For seniors, the most useful features are the least advertised. Start with the height. Measure from the floor to the crease behind the knee, then add the mattress thickness to the height of the base and compare. Feet should rest flat on the floor when the person sits on the edge. A thick mattress on a tall base can leave short legs dangling, which makes standing up harder and less safe.
+          </p>
+
+          <p>
+            Next, look at the remote. A few large, single-purpose buttons beat an app for most people, and a one-touch flat button is close to essential. Then think about a power cut. A base with battery backup, such as the Lucid L300, or an emergency power-down, such as the Sven &amp; Son Bliss, can be lowered when the electricity is off.
+          </p>
+
+          <p>
+            Finally, know what these products are not. They are bedroom furniture, with no side rails and no patient controls. Someone who needs help turning, or is at risk of falling out of bed, should ask a doctor or an occupational therapist about a proper hospital-style bed.
+          </p>
+        </div>
+
+        <div id="health" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Do Adjustable Beds Help Snoring, Reflux or Back Pain?
+          </h2>
+
+          <p>
+            Several of these listings make health claims. We checked them against published research, and the honest summary is that raising the head has some support, while the rest is mostly comfort.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Acid reflux</h3>
+
+          <p>
+            This has the best evidence. <a href="https://pubmed.ncbi.nlm.nih.gov/33468060/" target="_blank" rel="noopener">A 2021 systematic review</a> found five controlled trials with 228 patients. The four that reported on symptoms found an improvement when the head of the bed was raised. The authors cautioned that the trials had methodological limits. The <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/treatment" target="_blank" rel="noopener">National Institute of Diabetes and Digestive and Kidney Diseases</a> lists raising the head by 6 to 8 inches during sleep among the changes a doctor may recommend.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Snoring and sleep apnea</h3>
+
+          <p>
+            In <a href="https://pubmed.ncbi.nlm.nih.gov/36233488/" target="_blank" rel="noopener">a 2022 study of 45 people with sleep apnea</a>, raising the head and trunk by 30 degrees lowered the average number of breathing interruptions from about 24 an hour to about 18. That is an improvement, not a cure, and an anti-snore button is not a treatment. If you snore loudly, gasp, or feel exhausted during the day, see a doctor first.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Back pain</h3>
+
+          <p>
+            Many people find that raising the knees and head slightly eases the lower back, and it costs nothing to try with pillows before you buy. We did not find strong evidence that an adjustable base treats back pain. The mattress usually matters more, so begin with the <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a>. If yours is comfortable apart from being too hard or too soft on top, the <a href="/best-mattress-topper-for-back-pain/">best mattress topper for back pain</a> may be a cheaper answer.
+          </p>
+        </div>
+
+        <div id="fit" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Will It Fit Your Bed Frame and Mattress?
+          </h2>
+
+          <p>
+            Measure before you order, because a powered base is heavy and awkward to send back. There are three things to check.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Your frame</h3>
+
+          <p>
+            If you want to keep your bed frame, look for the words zero clearance. They mean nothing hangs below the base, so it can sit on a platform or on slats. The Nectar Premier, Lucid L300 and FLEXISPOT all say they can be used that way. The Tami Tami T450 says plainly that it cannot. Measure the inside of the frame, not the outside, and remember that a storage bed with a raised lip may stop the head from lifting. Our guide on whether <a href="/do-you-need-a-box-spring/">you need a box spring</a> explains what an adjustable base replaces.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Your mattress</h3>
+
+          <p>
+            The mattress has to bend at two hinges. Memory foam and latex do it easily, and most mattresses with individually wrapped coils do too. Older innersprings with connected coils usually do not. Thickness counts as well: Tami Tami sets a limit of 14 inches, and thinner mattresses fold more easily. If you are choosing both at once, compare <a href="/memory-foam-vs-hybrid-mattress/">memory foam and hybrid mattresses</a> and confirm that the maker approves adjustable bases.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Your room</h3>
+
+          <p>
+            A queen base is 80 inches long and does not fold small. The boxes are heavy, so check stairs and corners and arrange for a second person. You also need a wall socket within reach of the bed, and enough space behind it for the headboard you plan to keep.
+          </p>
+        </div>
+
+        <div id="features" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Which Features Are Worth Having?
+          </h2>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feature</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Worth it?</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Memory position</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">You will use the same angle most nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">One-touch flat</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">The button you press half asleep</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Battery backup or power-down</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">Gets you flat in a power cut</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Zero gravity preset</td>
+                    <td class="px-4 py-4 text-gray-700">Nice to have</td>
+                    <td class="px-4 py-4 text-gray-700">You can set it by hand and save it</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Lumbar and pillow tilt</td>
+                    <td class="px-4 py-4 text-gray-700">If you sit up a lot</td>
+                    <td class="px-4 py-4 text-gray-700">Supports the back and neck while upright</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Under-bed light</td>
+                    <td class="px-4 py-4 text-gray-700">Nice to have</td>
+                    <td class="px-4 py-4 text-gray-700">Helps at night, easy to add separately</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Massage</td>
+                    <td class="px-4 py-4 text-gray-700">Usually not</td>
+                    <td class="px-4 py-4 text-gray-700">It is a vibration motor, not a massage</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">App control</td>
+                    <td class="px-4 py-4 text-gray-700">Usually not</td>
+                    <td class="px-4 py-4 text-gray-700">The remote is quicker in the dark</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Read weight limits carefully. The Lucid listing says its 750 pounds includes the mattress and bedding, and it is safest to assume the same of the others unless they say otherwise. A dense foam or latex mattress can be heavy, so add its weight to that of the people in the bed.
+          </p>
+
+          <p>
+            Warranties deserve the same care. A long headline number may cover the steel frame for the full term but the motors and electronics, which are the parts most likely to fail, for much less. Look for the line about labor and in-home service, and keep the order confirmation.
+          </p>
+        </div>
+
+        <div id="how-to-choose" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. How to Choose an Adjustable Bed and Set It Up
+          </h2>
+
+          <p>
+            Start with who will use it. One sleeper, or two who like the same position, need one queen or king base. Two people with different habits need a split. Next, decide whether you are keeping your bed frame, because that rules bases in or out faster than any feature. Then check the mattress: does it bend, and is it under the thickness limit? Only after those three should you compare presets.
+          </p>
+
+          <p>
+            When it arrives, build it in the room where it will stay. Lay out the sections, attach the legs if you are using them, and plug it in before the mattress goes on, so you can run both ends through their full range and listen for grinding. Check that no cable sits where a moving section could pinch it. Children and pets should be kept clear of the underside whenever it is moving.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Finding your position</h3>
+
+          <p>
+            Go up slowly. For zero gravity, the DUMOS listing suggests about 15 degrees at the head and 30 at the feet, which is a good starting point on any base. Raise the feet first, so you do not slide down the bed when the head comes up. For reading, lift the head until your eyes are level with the page, then add a little lift under the knees. Many people start the night slightly raised and end up flat, so do not feel you have to sleep in the angle you use for television. Once you have a position you like, save it, if your base has a memory button.
+          </p>
+
+          <p>
+            Give your body a couple of weeks to adjust before you judge the bed. If you wake with a stiff neck, the head is probably too high or the pillow too thick, since the raised section is already doing part of the pillow's job.
+          </p>
+        </div>
+
+        <div id="with-mattress" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. Adjustable Beds With Mattresses Included: Worth It?
+          </h2>
+
+          <p>
+            Many people search for adjustable beds with mattresses included, and Amazon sells several bundles. The attraction is that the two are sure to work together. The drawback is that you cannot choose the firmness as carefully, and if the mattress is wrong for you, returning half of a set is rarely simple.
+          </p>
+
+          <p>
+            We suggest buying them separately unless convenience comes first. Choose the mattress for the way you sleep, since you spend the night on that and not on the motor. Our <a href="/top-rated-mattresses/">top rated mattresses</a> cover each type, and side sleepers can go straight to the <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a>. If you own a mattress you like and it bends, a base on its own is all you need.
+          </p>
+
+          <p>
+            Still deciding whether you want one at all? Our <a href="/adjustable-bed/">adjustable bed guide</a> goes through typical costs, positions and who benefits, without the product picks.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying One Base for Two Sets of Habits</h3>
+              <p class="text-gray-700 text-sm m-0">
+                On a one-piece base, both of you go up when one of you does. If your habits differ, buy a split king from the start.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Assuming It Drops Into Your Bed Frame</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Only zero-clearance bases sit on a platform or slats. Some, like the Tami Tami T450, need their own legs.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Forgetting the Mattress Warranty</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A base maker may say any mattress works. Your mattress maker decides whether bending it voids the cover, so ask them.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring the Finished Height</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Base, legs and mattress add up. Work out the total before you order, especially for anyone who struggles to stand.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Expecting a Cure</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Raising your head may help reflux and mild snoring, but it does not treat sleep apnea. See a doctor about symptoms that keep coming back.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            11. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best adjustable bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The Nectar Premier Adjustable Base is our top pick for most people. It has zero gravity and anti-snore presets, massage, saved positions, app or remote control, and a frame that fits on a platform bed.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best adjustable bed for seniors?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The Tami Tami T450, because it has three leg heights, a one-tap flat setting and an under-bed nightlight. Choose the Lucid L300 if a battery backup for power cuts matters more.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What are the pros and cons of adjustable beds for couples?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The main benefit is that each person can pick a position, but only with a split base. The drawbacks are the seam in the middle, the need for two twin XL mattresses, and extra sheets.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a split king adjustable bed worth it?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, if you and your partner want different positions or different firmness. If you nearly always lie the same way, a one-piece base is simpler and has no seam.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can I put any mattress on an adjustable bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. Memory foam, latex and most pocketed-coil hybrids bend well. Innersprings with connected coils usually do not. Check the thickness limit and ask the mattress maker first.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you put an adjustable base inside a regular bed frame?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, if the base is a zero-clearance type and fits the inside measurements of the frame. You may have to take out the slats or remove the legs of the base.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What happens to an adjustable bed when the power goes out?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most stay in the position they were in. Some have a battery backup or emergency power-down to lower them. The Lucid L300 uses two 9-volt batteries that you buy separately.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is Sven and Son a good adjustable bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                On paper, yes. The Bliss offers lumbar support, pillow tilt, a head lift of up to 75 degrees and a 25-year warranty, according to its listing. We have not tested it, and the listing does not give a weight limit.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do adjustable beds come with a mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually not. All six of our picks are bases only. Bundles exist, but buying the mattress separately gives you more choice of firmness.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/adjustable-bed/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Adjustable Bed Guide</h3>
+              <p class="text-gray-500 text-sm mt-2">Costs, positions and who benefits.</p>
+            </a>
+            <a href="/king-size-bed-dimensions/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Size Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">King Size Bed Dimensions</h3>
+              <p class="text-gray-500 text-sm mt-2">Split kings, room size and sheets.</p>
+            </a>
+            <a href="/best-mattress-topper-for-back-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress Topper for Back Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">Six toppers for beds that are too soft or too firm.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best adjustable bed for most homes is the Nectar Premier, which has the presets people use and a frame that works with the bed you already own. Choose the Sven &amp; Son Bliss if you spend long stretches sitting up, the Lucid L300 for simplicity and battery backup, the FLEXISPOT split king if you and your partner want different positions, the Tami Tami T450 for a senior, and the DUMOS for a guest room.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Measure your frame, check that your mattress is approved for an adjustable base, and add up the finished height before you order. Those three checks will save you more trouble than any feature on the remote.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Adjustable Beds" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

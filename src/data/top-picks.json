@@ -1,5 +1,17 @@
 {
   "pillars": {
+    "best-mattress-topper-for-back-pain": {
+      "id": "viscosoft-restore-hd-topper",
+      "name": "Viscosoft Restore HD 3 Inch Memory Foam Topper",
+      "badge": "Best Overall for Back Pain",
+      "guide": "6 Best Mattress Toppers for Back Pain"
+    },
+    "best-adjustable-beds": {
+      "id": "nectar-premier-adjustable-base",
+      "name": "Nectar Premier Adjustable Base (Queen)",
+      "badge": "Best Adjustable Bed Overall",
+      "guide": "6 Best Adjustable Beds"
+    },
     "best-mattress-for-back-pain": {
       "id": "casper-original-hybrid-back",
       "name": "Casper Original Hybrid Mattress",
@@ -14,6 +26,8 @@
     }
   },
   "spokes": {
+    "mattress-pad-vs-topper": "best-mattress-topper-for-back-pain",
+    "adjustable-bed": "best-adjustable-beds",
     "can-a-mattress-cause-back-pain": "best-mattress-for-back-pain",
     "do-mattress-toppers-work": "best-mattress-for-back-pain",
     "firm-vs-medium-firm-mattress": "best-mattress-for-back-pain",
@@ -33,7 +47,6 @@
     "how-to-clean-a-mattress": "best-mattress-for-side-sleepers",
     "mattress-firmness-scale": "best-mattress-for-back-pain",
     "mattress-in-a-box": "best-mattress-for-side-sleepers",
-    "mattress-pad-vs-topper": "best-mattress-for-side-sleepers",
     "mattress-sizes": "best-mattress-for-side-sleepers",
     "what-is-a-hybrid-mattress": "best-mattress-for-side-sleepers",
     "when-to-buy-a-mattress": "best-mattress-for-back-pain"

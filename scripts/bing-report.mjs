@@ -142,7 +142,7 @@ try {
     if (last7.length) siteTotals = {
       from: last7[0].date, to: last7.at(-1).date,
       impressions: sum(last7, 'impressions'), clicks: sum(last7, 'clicks'),
-      previous: prev7.length ? { from: prev7[0].date, to: prev7.at(-1).date, impressions: sum(prev7, 'impressions'), clicks: sum(prev7, 'clicks') } : null,
+      previous: prev7.length ? { from: prev7[0].date, to: prev7.at(-1).date, days: prev7.length, impressions: sum(prev7, 'impressions'), clicks: sum(prev7, 'clicks') } : null,
       daily: daily.slice(-14),
     };
   } catch (e) { console.log(`[bing] daily totals unavailable: ${String(e.message || e).split('\n')[0]}`); }
@@ -182,7 +182,9 @@ try {
     const pv = siteTotals.previous;
     const pct = (n, o) => (o ? `${n >= o ? '+' : ''}${Math.round(((n - o) / o) * 100)}%` : 'n/a');
     console.log(`[bing] site totals ${siteTotals.from}..${siteTotals.to}: ${siteTotals.impressions} impressions, ${siteTotals.clicks} clicks` +
-      (pv ? ` (previous 7 days ${pv.impressions} / ${pv.clicks}: ${pct(siteTotals.impressions, pv.impressions)} impressions, ${pct(siteTotals.clicks, pv.clicks)} clicks)` : ''));
+      // A new site has less than 14 days of data: name the short period and give no percentage.
+      (pv && pv.days < 7 ? ` (previous period has only ${pv.days} day(s), ${pv.from}..${pv.to}: ${pv.impressions} / ${pv.clicks}, not comparable)`
+        : pv ? ` (previous 7 days ${pv.impressions} / ${pv.clicks}: ${pct(siteTotals.impressions, pv.impressions)} impressions, ${pct(siteTotals.clicks, pv.clicks)} clicks)` : ''));
   }
   if (pageTable.length) {
     console.log('[bing] pages, all periods: page | impressions | clicks | position');

@@ -1,0 +1,859 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Do Mattress Toppers Work?",
+    "url": "/do-mattress-toppers-work/"
+  },
+  {
+    "title": "Best Mattress for Back Pain",
+    "url": "/best-mattress-for-back-pain/"
+  },
+  {
+    "title": "Mattress Pad vs Topper",
+    "url": "/mattress-pad-vs-topper/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-22", modified: "2026-12-22" });
+const title = "6 Best Mattress Toppers for Back Pain in 2026: Firm or Soft?";
+const description =
+  "The best mattress topper for back pain is a medium-firm 3 inch foam like the Viscosoft Restore HD. Six picks matched to a bed that is too firm or too soft.";
+
+const PRODUCTS = [
+  {
+    "id": "viscosoft-restore-hd-topper",
+    "brand": "ViscoSoft",
+    "name": "Viscosoft Restore HD 3 Inch Memory Foam Topper",
+    "category": "Memory Foam, 3 Inch, Medium-Firm Feel",
+    "badge": "Best Overall for Back Pain",
+    "pros": [
+      "Medium-firm feel, per the listing",
+      "3 lb density gel memory foam, where many listings give no density",
+      "Corner straps and a non-slip mesh base",
+      "Removable, machine-washable cover arrives fitted",
+      "60 nights to decide and a 5-year warranty, per the listing"
+    ],
+    "cons": [
+      "Memory foam responds slowly when you turn over",
+      "Not the pick for a bed that already feels too hard",
+      "Cannot level a dip in the mattress below"
+    ],
+    "bottomLine": "The most balanced choice: a medium-firm 3 inch layer with a stated foam density, a washable cover and a trial period.",
+    "description": "Most toppers sold for back pain tell you how they feel and leave out what they are made of. The Restore HD listing gives the number that matters most for memory foam: a density of 3 pounds per cubic foot. Denser foam has more material holding you up, so it is slower to flatten under the hips. The listing calls the feel medium-firm, which is also the firmness that did better than firm for people with chronic low back pain in the best-known mattress trial. The foam is gel-infused and has airflow channels cut through it, and the seller says it is cut from one solid block rather than assembled from pieces. The practical details are good too. The cover is already on when it arrives, comes off for machine washing, and has corner straps plus a non-slip mesh base, so the topper should not creep toward the foot of the bed. The seller allows 60 nights to decide and adds a 5-year warranty; check the current terms on the listing before you order. Skip it if your mattress already feels like a board, because a medium-firm layer will not soften it much. Buy the TEMPUR-Adapt for that. Skip it too if you hate the slow response of memory foam and want something springy, which is what the Pure Green latex topper is for.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "bedstory-firm-topper",
+    "brand": "BedStory",
+    "name": "BedStory 3 Inch Firm Mattress Topper",
+    "category": "Dual-Layer Foam, 3 Inch, Firm",
+    "badge": "Best for a Bed That Is Too Soft",
+    "pros": [
+      "Firm support foam under a memory foam top layer",
+      "Aimed at back and stomach sleepers, per the listing",
+      "Four corner straps",
+      "Removable cover",
+      "CertiPUR-US certified foam, per the listing"
+    ],
+    "cons": [
+      "Too firm for most side sleepers",
+      "Needs 48 to 72 hours to expand and air out",
+      "No foam density given on the listing"
+    ],
+    "bottomLine": "A firmer surface for back and stomach sleepers whose mattress is still flat but lets the hips sink.",
+    "description": "A bed that is too soft lets your hips drop below your shoulders, and your lower back bends to make up the difference. Another plush layer makes that worse. The BedStory Firm is built the other way round: a memory foam layer on top for a little cushioning, over a layer of firm support foam that resists the hips. The listing says it is meant for back and stomach sleepers who want more firmness and stability, and that is who should buy it. It has a removable cover and four corner straps. Plan ahead for delivery, since the maker says to let it air out for 48 to 72 hours in a room of at least 75 degrees Fahrenheit, and colder rooms slow the expansion. There are limits. The listing does not state the foam density, so you cannot compare it directly with the Restore HD on that point. The maker also notes that the feel varies from person to person. And a firm topper still rests on whatever is under it. It can stiffen the surface of a soft but level mattress, but over a real dip it bends into the same hollow. Side sleepers should skip it, because the shoulder and hip need somewhere to go. Buy the Restore HD instead if you change position through the night and want a middle ground.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "pure-green-latex-topper-medium",
+    "brand": "Sleep On Latex",
+    "name": "Pure Green Natural Latex Topper (3 Inch, Medium)",
+    "category": "Natural Latex, 3 Inch, Medium, GOLS Certified",
+    "badge": "Best Latex Topper",
+    "pros": [
+      "Springs back at once, so turning over is easier",
+      "GOLS certified organic latex, per the listing",
+      "Also sold in soft and firm, and in 1 and 2 inch versions",
+      "Latex sleeps cooler than dense memory foam",
+      "No slow, sinking feel"
+    ],
+    "cons": [
+      "This version is listed without a cover",
+      "Heavy and awkward to move alone",
+      "Latex is unsuitable for anyone with a latex allergy"
+    ],
+    "bottomLine": "For people who want support that pushes back rather than foam that gives way, with a choice of three firmness levels.",
+    "description": "Latex supports you differently from memory foam. It compresses where you press and pushes back at once, so you rest on it more than in it. That suits people whose back hurts most when they roll over, because there is no body-shaped hollow to climb out of. The Pure Green topper from Sleep On Latex is natural latex, certified organic to the Global Organic Latex Standard, and the listing says it adjusts to your body instantly and stays cool. We chose the 3 inch medium for back pain because it sits between the two extremes. The same topper comes in firm, which is the better choice if your bed is too soft and you sleep on your back or stomach, and in soft, which suits a light side sleeper on a hard bed. That choice of firmness is its real advantage: you can correct the bed in either direction without leaving the product line. The version we link is listed without a cover, and exposed latex should be kept out of direct light and protected from wear, so add a cover or a protector. Latex is also heavy, so ask someone to help you position it. Do not buy it if anyone in the bed has a latex allergy. If you prefer to feel held by the surface rather than lifted by it, buy the Restore HD.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "tempur-adapt-topper",
+    "brand": "Tempur-Pedic",
+    "name": "TEMPUR-Adapt + Cooling 3 Inch Topper",
+    "category": "TEMPUR Memory Foam, 3 Inch, Medium",
+    "badge": "Best for a Bed That Is Too Firm",
+    "pros": [
+      "Close contouring for the shoulder, hip and waist",
+      "Described on the listing as the softest TEMPUR material",
+      "Cool-to-the-touch knit cover comes off for washing",
+      "From a brand that specializes in memory foam"
+    ],
+    "cons": [
+      "Wrong choice for a bed that is already too soft",
+      "Slow to respond when you change position",
+      "The listing mentions no straps"
+    ],
+    "bottomLine": "The one to buy when a hard mattress leaves a gap under your waist or makes your hip and shoulder ache.",
+    "description": "A mattress can also be too hard for your back. If it does not let your shoulders and hips settle, your waist hangs over a gap and the muscles around your lower spine work all night to bridge it. The fix is a layer that fills that gap, and close-fitting foam does that best. The TEMPUR-Adapt topper is 3 inches of what the listing calls the brand's softest TEMPUR material, which adapts to your shape, weight and temperature. The title gives the feel as medium. On a firm, flat mattress that combination works well: the topper supplies the give and the bed underneath supplies the support. The knit cover feels cool to the touch and can be washed in cold water, though the foam core must not be washed or dry cleaned. The queen measures 79.5 by 59.1 inches, slightly under a standard queen mattress, so do not worry when you see a sliver of mattress at the edge. The drawbacks are the usual ones for contouring foam. It is slow to recover when you roll over, and on a soft bed it adds sink to a bed that already has too much. We also saw no mention of straps on the listing, so use a snug fitted sheet over it. If your mattress is too soft, buy the BedStory Firm instead.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "perlecare-firm-dual-layer-topper",
+    "brand": "PERLECARE",
+    "name": "PERLECARE 3 Inch Firm Dual Layer Topper",
+    "category": "Dual-Layer Foam, 3 Inch, Firm",
+    "badge": "Best for Heavier Sleepers",
+    "pros": [
+      "Listing names a weight range: 190 to 300 lb",
+      "Memory foam over a supportive base foam",
+      "Non-slip bottom and four adjustable corner straps",
+      "Zippered cover is machine washable",
+      "CertiPUR-US foam and OEKO-TEX cover, per the listing"
+    ],
+    "cons": [
+      "Too firm for lighter side sleepers",
+      "No foam density given on the listing",
+      "Talk of helping a sagging bed should be read with caution"
+    ],
+    "bottomLine": "A firm two-layer topper whose maker says plainly who it is for: back and stomach sleepers from about 190 to 300 pounds.",
+    "description": "Heavier bodies compress a topper further, so a layer that feels supportive to one person can bottom out under another. Few listings say anything about weight. The PERLECARE does: it is described as a fit for back and stomach sleepers, and for adults of 190 to 300 pounds who want a steadier surface with less sink. The construction matches that aim, with memory foam on top and a firmer base foam underneath. The fittings are the most complete of the firm picks, with a non-slip bottom, four adjustable corner straps and a zippered cover that goes in the machine. The cover fabric contains 20 percent bamboo fiber, so treat the bamboo in the title as a minor feature rather than the main material. Our caution is about one line on the listing, which says the topper adds stability to mattresses that are starting to sag. A firm layer can make mild surface softening feel better, but it cannot hold up a mattress whose core has given way. Measure the dip first. The listing also leaves out foam density, which would help a heavier buyer judge how long it will last. If you weigh less than the range given, or you sleep on your side, this will probably feel hard. Buy the Restore HD instead.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "ego-gel-foam-topper",
+    "brand": "MLILY",
+    "name": "EGO 3 Inch Gel Memory Foam Topper",
+    "category": "Gel Memory Foam, 3 Inch, Ventilated",
+    "badge": "Best Simple Foam Layer",
+    "pros": [
+      "Ventilated gel memory foam",
+      "Sold in 2 inch and 3 inch versions",
+      "CertiPUR-US certified, per the listing",
+      "Compact box is easy to carry upstairs"
+    ],
+    "cons": [
+      "The listing mentions no cover or straps",
+      "No firmness rating or foam density given",
+      "Softens a bed, so wrong for one that is already soft"
+    ],
+    "bottomLine": "A plain gel foam slab for taking the edge off a firm bed, with none of the extras.",
+    "description": "Sometimes the mattress is fine and only needs a little more give. The EGO topper, sold under the MLILY brand, is the simple answer: 3 inches of gel-infused memory foam with ventilation holes, delivered rolled in a box. The listing says it conforms to your curves and gives the bed a new and softer surface, and that is how to think of it. It is for a firm bed that makes your hips or shoulders sore, not for a soft bed that lets them drop. A 2 inch version is available as well, which is worth considering if you are light or the bed is only slightly too firm. Allow 24 to 72 hours for the foam to expand, and expect a mild smell at first that the maker says airing the room will remove. What you give up is detail. The listing does not state a density or a firmness level, and it does not mention a cover or straps, so plan on putting a fitted sheet or protector over it to keep it in place. That makes it a better match for a guest room or an occasional sore back than for years of nightly use by someone with ongoing pain. If you want a stated density, a cover and a trial period, buy the Restore HD.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Mattress Topper for Back Pain",
+    "item": "https://www.topratedmattresses.org/best-mattress-topper-for-back-pain/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best mattress topper for back pain?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Viscosoft Restore HD is our top pick: 3 inches of gel memory foam with a medium-firm feel and a 3 pound density, according to its listing. Choose the BedStory Firm if your bed is too soft, or the TEMPUR-Adapt if it is too hard."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a firm or soft mattress topper better for back pain?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on your bed. Use a firm topper on a mattress that lets your hips sink, and a softer, contouring one on a mattress that is too hard. If you are unsure, medium-firm is the best starting point."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Do mattress toppers help with lower back pain?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They can, if the mattress is level and only the surface feel is wrong. They do not help when the mattress sags, and they do not treat an injury or a medical condition."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How thick should a mattress topper be for back pain?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Three inches suits most adults. Two inches is enough for lighter people or a small change, and very thick soft toppers can let your hips sink too far."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is memory foam or latex better for back pain?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Neither is proven better. Memory foam fills the curve of the lower back more closely, while latex is springier, cooler and easier to move on. Choose by feel, then by firmness."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can a mattress topper make back pain worse?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. A soft topper on a soft bed lets the hips drop, and a very firm one can leave side sleepers with sore hips and shoulders. If you feel worse after a week or so, take it off and compare."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can I put a firm topper on a soft mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, as long as the mattress is flat. A firm 3 inch topper can steady the surface, but it will not replace lost support, so treat it as a way to buy time."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Should I buy a topper or a new mattress for back pain?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Buy a topper if the mattress is level, fairly young and just feels wrong. Replace the mattress if it has a visible dip or is near the end of its expected life."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best mattress topper for back pain",
+  "mattress topper for back pain",
+  "mattress toppers for back pain",
+  "firm mattress topper for back pain",
+  "best firm mattress topper",
+  "best mattress topper for lower back pain"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 6 Best <span class="text-[#38BDF8]">Mattress Toppers for Back Pain</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A topper can help your back only if it corrects what is wrong with the bed under it. Six picks, sorted by whether your mattress is too soft, too firm or just worn on top.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#viscosoft-restore-hd-topper"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 6 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#which-kind" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Too Soft or Too Firm?</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 6 Best Toppers</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Side-by-Side Comparison</a>
+          <a href="#evidence" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. What the Research Says</a>
+          <a href="#position" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. By Sleep Position</a>
+          <a href="#materials" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Foam or Latex?</a>
+          <a href="#thickness" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Thickness and Density</a>
+          <a href="#set-up" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Setting It Up</a>
+          <a href="#when-not" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. When Not to Buy One</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best mattress topper for back pain is the Viscosoft Restore HD, a 3 inch memory foam topper with a medium-firm feel, according to its listing. If your bed is too soft, choose the BedStory Firm. If it is too hard, choose the TEMPUR-Adapt. Latex fans should look at the Pure Green in medium. One warning first: no topper fixes a mattress that <a href="/how-to-fix-a-sagging-mattress/">sags</a>.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="which-kind" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Is Your Bed Too Soft or Too Firm for Your Back?
+          </h2>
+
+          <p>
+            The right mattress topper for back pain depends on which way your bed is wrong. A firm topper helps a bed that is too soft. A contouring one helps a bed that is too hard. Buy the wrong type and you add to the problem, which is why two people can buy the same topper and disagree completely about it.
+          </p>
+
+          <p>
+            You can work out which you have in five minutes. Lie on your back on the bare mattress and slide a hand under your waist. If there is a clear gap and your hand passes through easily, the bed is probably too firm for you. If you have to force your hand in and your hips feel lower than your chest, it is too soft. Then lie on your side and ask someone to look at your spine from behind. It should run in a roughly straight line from neck to tailbone.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What you notice</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Likely cause</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to buy</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hips sink, back feels bent, better on a firmer bed elsewhere</td>
+                    <td class="px-4 py-4 text-gray-700">Too soft, but level</td>
+                    <td class="px-4 py-4 text-gray-700">BedStory Firm or Pure Green in firm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Gap under the waist, sore hips or shoulders</td>
+                    <td class="px-4 py-4 text-gray-700">Too firm</td>
+                    <td class="px-4 py-4 text-gray-700">TEMPUR-Adapt or EGO gel foam</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Neither extreme, but the surface feels thin or worn</td>
+                    <td class="px-4 py-4 text-gray-700">Tired comfort layer</td>
+                    <td class="px-4 py-4 text-gray-700">Viscosoft Restore HD</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">You weigh about 190 lb or more and sink in</td>
+                    <td class="px-4 py-4 text-gray-700">Too soft for your weight</td>
+                    <td class="px-4 py-4 text-gray-700">PERLECARE Firm Dual Layer</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Visible dip where you sleep</td>
+                    <td class="px-4 py-4 text-gray-700">Worn-out support</td>
+                    <td class="px-4 py-4 text-gray-700">Not a topper: replace the mattress</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-gray-900 rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">The Two-Minute Check</p>
+            <p class="text-xl font-bold text-white mb-3">Lay a broom handle across the bed</p>
+            <p class="text-gray-300 leading-relaxed m-0">Strip the bed and rest a straight handle or board across the spot where you sleep. Measure the gap underneath. Much more than an inch means the mattress has sagged, and a topper will simply follow the dip.</p>
+          </div>
+
+          <p>
+            If you are not yet sure the bed is to blame, our guide on whether <a href="/can-a-mattress-cause-back-pain/">a mattress can cause back pain</a> lists the signs. The most useful one is timing. Pain that is worst when you wake and fades within the hour points to the bed. Pain that builds through the day points elsewhere.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. The 6 Best Mattress Toppers for Back Pain in 2026
+          </h2>
+
+          <p>
+            We picked these from their Amazon listings, read on December 22, 2026, and compared thickness, firmness, materials, stated density, covers and straps. Specifications below come from the listing. We have not slept on or tested any of them, and we say where a listing leaves something out. Each link opens the queen size, and other sizes are usually on the same page.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. Mattress Toppers for Back Pain Compared
+          </h2>
+
+          <p>
+            All six picks are 3 inches thick, so the real differences are the feel and the way each one stays on the bed.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Topper</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Material</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel, per the listing</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Cover and grip</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Viscosoft Restore HD</td>
+                    <td class="px-4 py-4 text-gray-700">Gel memory foam, 3 lb density</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Washable cover, corner straps, mesh base</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">BedStory Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam over firm foam</td>
+                    <td class="px-4 py-4 text-gray-700">Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Removable cover, four straps</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pure Green Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Natural latex</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">None mentioned</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">TEMPUR-Adapt + Cooling</td>
+                    <td class="px-4 py-4 text-gray-700">TEMPUR memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Washable knit cover</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">PERLECARE Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam over base foam</td>
+                    <td class="px-4 py-4 text-gray-700">Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Washable cover, non-slip base, four straps</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">EGO Gel Foam</td>
+                    <td class="px-4 py-4 text-gray-700">Ventilated gel memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Softer surface</td>
+                    <td class="px-4 py-4 text-gray-700">None mentioned</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Firmness words are not standardized. One brand's firm can be another brand's medium, and your weight changes the feel again. The <a href="/mattress-firmness-scale/">mattress firmness scale</a> explains how the 1 to 10 ratings work and why a lighter person finds the same surface harder.
+          </p>
+        </div>
+
+        <div id="evidence" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. What the Research Says About Firmness and Back Pain
+          </h2>
+
+          <p>
+            The old advice was to sleep on the hardest surface you could stand. The evidence does not support that. In <a href="https://pubmed.ncbi.nlm.nih.gov/14630439/" target="_blank" rel="noopener">a 2003 trial in The Lancet</a>, 313 adults with chronic low back pain were given either a firm or a medium-firm mattress. After 90 days, the medium-firm group had better results for pain in bed and for disability than the firm group.
+          </p>
+
+          <p>
+            Two details of that study matter if you are buying a topper. First, it compared whole mattresses, not toppers, so it supports medium-firm as a target but does not prove that adding a layer to an old bed will give you the same result. Second, it looked at long-lasting, non-specific low back pain. That is the common kind with no single identified cause. It says nothing about a slipped disc, a fracture or pain that runs down a leg.
+          </p>
+
+          <p>
+            So we treat medium-firm as the starting point and adjust from there by position and weight. For the whole-mattress version of this question, see <a href="/firm-vs-medium-firm-mattress/">firm vs medium-firm mattresses</a>. If your bed is old enough that you are weighing up both routes, compare the <a href="/best-mattress-for-back-pain/">best mattresses for back pain</a> before you spend money on a topper.
+          </p>
+
+          <p>
+            See a doctor rather than shopping for foam if the pain followed an injury, wakes you every night, spreads down your leg, or comes with numbness, weakness or fever.
+          </p>
+        </div>
+
+        <div id="position" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Best Topper for Back Pain by Sleep Position
+          </h2>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Back sleepers</h3>
+
+          <p>
+            Your hips are the heaviest part of you, and on your back they press straight down. Choose medium-firm to firm, so they stay level with your shoulders while the small of your back is still filled in. The Restore HD is the safest choice. The BedStory Firm is better if the mattress below is on the soft side.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Side sleepers</h3>
+
+          <p>
+            Side sleeping puts your weight on two narrow points, the shoulder and the hip. A firm topper stops them from settling and pushes the spine out of line, so go for medium or softer: the TEMPUR-Adapt, the EGO or the Pure Green in medium or soft. Many people who blame their back are really feeling pressure at the hip, and our guide to <a href="/mattress-for-hip-pain/">mattresses for hip pain</a> explains the difference. If the whole bed is wrong for you, see the <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a>.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Stomach sleepers</h3>
+
+          <p>
+            Face down, the hips pull the lower back into an arch, and anything soft lets them drop further. Use the BedStory Firm or the PERLECARE, or the firm Pure Green, with a thin pillow or none. A thick plush topper is the worst thing you can add.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Couples who disagree</h3>
+
+          <p>
+            A queen topper changes both sides of the bed. If only one of you is uncomfortable, a twin topper on one half of a king or a queen can work, but you will feel the step in the middle. It is worth trying only if the other person really is happy with the bed as it is.
+          </p>
+        </div>
+
+        <div id="materials" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Memory Foam or Latex for a Sore Back?
+          </h2>
+
+          <p>
+            Both can work, and the choice comes down to whether you want to be held or lifted. Memory foam softens under warmth and pressure and shapes itself around you, so it fills the curve of the lower back well. The price is a slow response and more heat. Latex pushes back immediately, which makes rolling over easier and keeps you nearer the surface, but it hugs less. Our comparison of <a href="/latex-vs-memory-foam-mattress/">latex vs memory foam</a> goes further into heat, lifespan and feel.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Dual-layer foam</h3>
+
+          <p>
+            The BedStory and PERLECARE both put memory foam over a firmer base foam. The idea is sensible: a thin comfortable surface with something stiffer beneath it, so you do not sink through the topper to the soft bed below. For a mattress that is too soft, this design makes more sense than a single slab of memory foam.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Quilted pillow-top pads</h3>
+
+          <p>
+            Search Amazon for a back pain topper and many of the results are not foam at all. They are quilted pads filled with fluffy fiber, often sold as bamboo toppers. The popular BEDLORE topper is one: its listing gives the material as 40 percent bamboo viscose and 60 percent polyester. A pad like that makes a bed feel softer and is easy to wash, but loose fiber has little to push back with, so we left them out of a list about back support. If a plush surface is all you want, read <a href="/mattress-pad-vs-topper/">mattress pad vs topper</a> first.
+          </p>
+        </div>
+
+        <div id="thickness" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. How Thick and How Dense Should It Be?
+          </h2>
+
+          <p>
+            Three inches is the right thickness for most adults with a sore back, which is why every pick here is that size. One inch changes little under an adult's hips. Two inches is enough for a light person or a small correction. Four inches or more of soft foam starts to act like a soft mattress, and the support you paid for underneath is too far away to help.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Your situation</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Thickness to choose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Under about 130 lb, bed slightly too firm</td>
+                    <td class="px-4 py-4 text-gray-700">2 inches</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Most adults, back or side sleeping</td>
+                    <td class="px-4 py-4 text-gray-700">3 inches</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">About 230 lb or more</td>
+                    <td class="px-4 py-4 text-gray-700">3 inches, firm or dual-layer</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bed already soft</td>
+                    <td class="px-4 py-4 text-gray-700">3 inches, firm only</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Low ceiling, high bed or tight sheets</td>
+                    <td class="px-4 py-4 text-gray-700">2 inches</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Density is weight per cubic foot, and it tells you more about how long memory foam will last than any marketing name. Listings often leave it out. When a seller gives the figure, as Viscosoft does at 3 pounds, you have something to compare. When it is missing, lean on the return policy instead. Do not confuse density with firmness, because a dense foam can still feel soft.
+          </p>
+
+          <p>
+            Remember that 3 inches also raises the bed. Check that your fitted sheets have the depth to cover the mattress and topper together, and that a <a href="/do-you-need-a-mattress-protector/">mattress protector</a> will still stretch over both.
+          </p>
+        </div>
+
+        <div id="set-up" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. How to Set Up a Topper So It Helps Your Back
+          </h2>
+
+          <p>
+            Start with what is under the mattress. Slats set too far apart or a tired box spring will make any bed feel soft, and it costs nothing to look. Next, rotate the mattress so your hips are not landing on the most worn area, and only then add the topper.
+          </p>
+
+          <p>
+            Unroll it in a warm room and give it the full time the maker asks for. That is 48 to 72 hours for the BedStory and 24 to 72 hours for the EGO. Foam that is still expanding is uneven and can feel firmer than it will later. Put the topper directly on the mattress, then the protector, then the fitted sheet. Fasten the straps if it has them.
+          </p>
+
+          <p>
+            Then judge it fairly. Sleep on it for two weeks unless it is plainly making you worse. Write down how your back feels when you get up and again an hour later, because it is easy to forget how last week felt. If your mornings are no better after two or three weeks, send it back while you still can. That is useful information too: it suggests that the <a href="/how-long-does-a-mattress-last/">mattress has reached the end of its life</a>, or that the bed was not the cause.
+          </p>
+        </div>
+
+        <div id="when-not" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. When a Topper Will Not Help Back Pain
+          </h2>
+
+          <p>
+            A topper changes the top few inches of a bed. It cannot replace the coils or dense foam that hold your spine level, so there are times when the honest advice is to keep your money. The first is a mattress with a visible hollow. The second is one that creaks, leans or rolls you toward the middle. The third is one that is already past its expected life, when a new topper only delays a purchase you still have to make.
+          </p>
+
+          <p>
+            Our explainer on whether <a href="/do-mattress-toppers-work/">mattress toppers work</a> covers the wider case for and against. If you are near the limit, check your warranty as well. Many mattress warranties cover sagging beyond a stated depth, and a claim costs less than either option.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying Soft When the Bed Is Already Soft</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Plush foam on a soft mattress lets the hips sink further and bends the lower back more. A soft bed needs a firm or dual-layer topper.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Trying to Fill a Dip</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A topper lies on the shape beneath it. If there is a hollow where you sleep, deal with the mattress or its base first.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Treating Extra Firm as a Cure</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Firmer is not always better. In the Lancet trial, medium-firm mattresses did better than firm ones for chronic low back pain.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Trusting the Words Back Pain in a Title</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Sellers put that phrase on everything from firm foam to fluffy quilted pads. Look for the material, the firmness and the thickness.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Losing the Return Window</h3>
+              <p class="text-gray-700 text-sm m-0">
+                You need two or three weeks to judge a topper. Check how long you have to return it, and whether it can go back once opened, before you order.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            11. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best mattress topper for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The Viscosoft Restore HD is our top pick: 3 inches of gel memory foam with a medium-firm feel and a 3 pound density, according to its listing. Choose the BedStory Firm if your bed is too soft, or the TEMPUR-Adapt if it is too hard.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a firm or soft mattress topper better for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It depends on your bed. Use a firm topper on a mattress that lets your hips sink, and a softer, contouring one on a mattress that is too hard. If you are unsure, medium-firm is the best starting point.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do mattress toppers help with lower back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                They can, if the mattress is level and only the surface feel is wrong. They do not help when the mattress sags, and they do not treat an injury or a medical condition.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How thick should a mattress topper be for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Three inches suits most adults. Two inches is enough for lighter people or a small change, and very thick soft toppers can let your hips sink too far.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is memory foam or latex better for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Neither is proven better. Memory foam fills the curve of the lower back more closely, while latex is springier, cooler and easier to move on. Choose by feel, then by firmness.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a mattress topper make back pain worse?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes. A soft topper on a soft bed lets the hips drop, and a very firm one can leave side sleepers with sore hips and shoulders. If you feel worse after a week or so, take it off and compare.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can I put a firm topper on a soft mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, as long as the mattress is flat. A firm 3 inch topper can steady the surface, but it will not replace lost support, so treat it as a way to buy time.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Should I buy a topper or a new mattress for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Buy a topper if the mattress is level, fairly young and just feels wrong. Replace the mattress if it has a visible dip or is near the end of its expected life.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/do-mattress-toppers-work/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Do Mattress Toppers Work?</h3>
+              <p class="text-gray-500 text-sm mt-2">What a topper can fix, and what it cannot.</p>
+            </a>
+            <a href="/best-mattress-for-back-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress for Back Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">For when the bed itself has to go.</p>
+            </a>
+            <a href="/how-to-fix-a-sagging-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">How-To</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">How to Fix a Sagging Mattress</h3>
+              <p class="text-gray-500 text-sm mt-2">Measure the dip and try the free fixes first.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best mattress topper for back pain is the one that corrects your particular bed. For most people that is the Viscosoft Restore HD, a medium-firm 3 inch foam topper with a stated density and a washable cover. Choose the BedStory Firm or the PERLECARE when the bed is too soft, the TEMPUR-Adapt or the EGO when it is too hard, and the Pure Green if you prefer the spring of latex.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Check for a dip before you order, give the topper two to three weeks, and return it if your mornings do not improve. Pain that lasts, or that spreads down a leg, needs a doctor rather than a new layer of foam.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattress Toppers" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

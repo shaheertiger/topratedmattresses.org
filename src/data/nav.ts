@@ -10,6 +10,8 @@ export const NAV_GROUPS: NavGroup[] = [
       { title: 'Top Rated Mattresses of 2026', href: '/top-rated-mattresses/' },
       { title: 'Best Mattress for Back Pain', href: '/best-mattress-for-back-pain/' },
       { title: 'Best Mattress for Side Sleepers', href: '/best-mattress-for-side-sleepers/' },
+      { title: 'Best Mattress Topper for Back Pain', href: '/best-mattress-topper-for-back-pain/' },
+      { title: 'Best Adjustable Beds', href: '/best-adjustable-beds/' },
     ],
   },
   {

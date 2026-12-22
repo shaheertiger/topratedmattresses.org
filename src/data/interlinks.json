@@ -1,12 +1,15 @@
 {
   "pillarOf": {
+    "adjustable-bed": "best-adjustable-beds",
     "can-a-mattress-cause-back-pain": "best-mattress-for-back-pain",
     "do-mattress-toppers-work": "best-mattress-for-back-pain",
     "firm-vs-medium-firm-mattress": "best-mattress-for-back-pain",
     "how-to-fix-a-sagging-mattress": "best-mattress-for-back-pain",
+    "king-size-bed-dimensions": "best-adjustable-beds",
     "latex-vs-memory-foam-mattress": "best-mattress-for-side-sleepers",
     "mattress-for-hip-pain": "best-mattress-for-back-pain",
     "mattress-for-shoulder-pain": "best-mattress-for-side-sleepers",
+    "mattress-pad-vs-topper": "best-mattress-topper-for-back-pain",
     "memory-foam-vs-hybrid-mattress": "best-mattress-for-side-sleepers",
     "pillow-top-mattress": "best-mattress-for-side-sleepers",
     "soft-vs-firm-mattress": "best-mattress-for-side-sleepers",
@@ -14,6 +17,10 @@
   },
   "more": {
     "adjustable-bed": [
+      {
+        "title": "6 Best Adjustable Beds",
+        "url": "/best-adjustable-beds/"
+      },
       {
         "title": "Mattress Sizes and Dimensions",
         "url": "/mattress-sizes/"
@@ -55,14 +62,28 @@
         "url": "/top-rated-mattresses/"
       }
     ],
+    "best-adjustable-beds": [
+      {
+        "title": "Adjustable Bed: Costs, Positions, Pros and Cons",
+        "url": "/adjustable-bed/"
+      },
+      {
+        "title": "King Size Bed Dimensions",
+        "url": "/king-size-bed-dimensions/"
+      },
+      {
+        "title": "Best Mattress for Back Pain",
+        "url": "/best-mattress-for-back-pain/"
+      }
+    ],
     "best-mattress-for-back-pain": [
       {
         "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
         "url": "/firm-vs-medium-firm-mattress/"
       },
       {
-        "title": "Can a Mattress Cause Back Pain?",
-        "url": "/can-a-mattress-cause-back-pain/"
+        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
+        "url": "/best-mattress-topper-for-back-pain/"
       },
       {
         "title": "Top Rated Mattresses of 2026",
@@ -77,8 +98,8 @@
         "url": "/mattress-sizes/"
       },
       {
-        "title": "Mattress for Shoulder Pain",
-        "url": "/mattress-for-shoulder-pain/"
+        "title": "Can a Mattress Cause Back Pain?",
+        "url": "/can-a-mattress-cause-back-pain/"
       }
     ],
     "best-mattress-for-side-sleepers": [
@@ -101,6 +122,32 @@
       {
         "title": "How Much Does a Mattress Cost?",
         "url": "/how-much-does-a-mattress-cost/"
+      }
+    ],
+    "best-mattress-topper-for-back-pain": [
+      {
+        "title": "Do Mattress Toppers Work?",
+        "url": "/do-mattress-toppers-work/"
+      },
+      {
+        "title": "Best Mattress for Back Pain",
+        "url": "/best-mattress-for-back-pain/"
+      },
+      {
+        "title": "Mattress Pad vs Topper",
+        "url": "/mattress-pad-vs-topper/"
+      },
+      {
+        "title": "Soft vs Firm Mattress: Which Is Better?",
+        "url": "/soft-vs-firm-mattress/"
+      },
+      {
+        "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
+        "url": "/firm-vs-medium-firm-mattress/"
+      },
+      {
+        "title": "Mattress for Shoulder Pain",
+        "url": "/mattress-for-shoulder-pain/"
       }
     ],
     "california-king-vs-king": [
@@ -157,12 +204,20 @@
       {
         "title": "Do Mattress Toppers Work?",
         "url": "/do-mattress-toppers-work/"
+      },
+      {
+        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
+        "url": "/best-mattress-topper-for-back-pain/"
       }
     ],
     "do-mattress-toppers-work": [
       {
         "title": "7 Best Mattresses for Back Pain",
         "url": "/best-mattress-for-back-pain/"
+      },
+      {
+        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
+        "url": "/best-mattress-topper-for-back-pain/"
       },
       {
         "title": "Mattress Pad vs Topper: Which Is Better?",
@@ -243,6 +298,10 @@
       {
         "title": "When Is the Best Time to Buy a Mattress?",
         "url": "/when-to-buy-a-mattress/"
+      },
+      {
+        "title": "Mattress Pad vs Topper: Which Is Better?",
+        "url": "/mattress-pad-vs-topper/"
       }
     ],
     "firm-vs-medium-firm-mattress": [
@@ -251,8 +310,8 @@
         "url": "/best-mattress-for-back-pain/"
       },
       {
-        "title": "Soft vs Firm Mattress",
-        "url": "/soft-vs-firm-mattress/"
+        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
+        "url": "/best-mattress-topper-for-back-pain/"
       },
       {
         "title": "Top Rated Mattresses of 2026",
@@ -261,6 +320,10 @@
       {
         "title": "Mattress Firmness Scale",
         "url": "/mattress-firmness-scale/"
+      },
+      {
+        "title": "Soft vs Firm Mattress",
+        "url": "/soft-vs-firm-mattress/"
       },
       {
         "title": "Can a Mattress Cause Back Pain?",
@@ -409,6 +472,10 @@
     ],
     "king-size-bed-dimensions": [
       {
+        "title": "6 Best Adjustable Beds",
+        "url": "/best-adjustable-beds/"
+      },
+      {
         "title": "Full Size Bed Dimensions",
         "url": "/full-size-bed-dimensions/"
       },
@@ -431,10 +498,6 @@
       {
         "title": "Queen Size Bed Dimensions",
         "url": "/queen-size-bed-dimensions/"
-      },
-      {
-        "title": "California King vs King: Which Is Better?",
-        "url": "/california-king-vs-king/"
       }
     ],
     "latex-vs-memory-foam-mattress": [
@@ -545,6 +608,10 @@
         "url": "/pillow-top-mattress/"
       },
       {
+        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
+        "url": "/best-mattress-topper-for-back-pain/"
+      },
+      {
         "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
         "url": "/firm-vs-medium-firm-mattress/"
       }
@@ -577,6 +644,10 @@
     ],
     "mattress-pad-vs-topper": [
       {
+        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
+        "url": "/best-mattress-topper-for-back-pain/"
+      },
+      {
         "title": "Do Mattress Toppers Work?",
         "url": "/do-mattress-toppers-work/"
       },
@@ -595,8 +666,8 @@
         "url": "/king-size-bed-dimensions/"
       },
       {
-        "title": "Queen Size Bed Dimensions",
-        "url": "/queen-size-bed-dimensions/"
+        "title": "Twin Bed Dimensions",
+        "url": "/twin-bed-dimensions/"
       },
       {
         "title": "Top Rated Mattresses of 2026",
@@ -611,8 +682,8 @@
         "url": "/best-mattress-for-back-pain/"
       },
       {
-        "title": "Twin Bed Dimensions",
-        "url": "/twin-bed-dimensions/"
+        "title": "Queen Size Bed Dimensions",
+        "url": "/queen-size-bed-dimensions/"
       }
     ],
     "memory-foam-vs-hybrid-mattress": [
@@ -721,6 +792,10 @@
         "url": "/firm-vs-medium-firm-mattress/"
       },
       {
+        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
+        "url": "/best-mattress-topper-for-back-pain/"
+      },
+      {
         "title": "Top Rated Mattresses of 2026",
         "url": "/top-rated-mattresses/"
       },
@@ -781,12 +856,12 @@
         "url": "/how-much-does-a-mattress-cost/"
       },
       {
-        "title": "Full Size Bed Dimensions",
-        "url": "/full-size-bed-dimensions/"
-      },
-      {
         "title": "Twin vs Twin XL Mattress: Which Is Better?",
         "url": "/twin-vs-twin-xl/"
+      },
+      {
+        "title": "Full Size Bed Dimensions",
+        "url": "/full-size-bed-dimensions/"
       }
     ],
     "twin-vs-twin-xl": [
@@ -878,8 +953,10 @@
   },
   "cluster": {},
   "planQuestions": [
+    "best-adjustable-beds",
     "best-mattress-for-back-pain",
     "best-mattress-for-side-sleepers",
+    "best-mattress-topper-for-back-pain",
     "top-rated-mattresses"
   ]
 }
