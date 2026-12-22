@@ -7,8 +7,8 @@ Google is not used for decisions.
 ## 0. Branch
 Work on `claude/laughing-mccarthy-97bj64`: `git fetch origin main claude/laughing-mccarthy-97bj64`,
 check it out from origin, merge `origin/main`. Then `npm ci`. If today's run is already in
-`docs/daily-log.md`, stop and say so. **Do not push to `main`, merge or open a pull request** unless the
-owner has said so (see "Publishing" below).
+`docs/daily-log.md`, stop and say so. Finished work goes to `main` as described in "Publishing" below.
+Do not open a pull request.
 
 ## 1. Bing pull (required, first)
 `node scripts/bing-report.mjs` (key in env `apikey`; never print, log or commit any key).
@@ -74,9 +74,13 @@ Add an entry to `docs/daily-log.md`, commit, and push to `claude/laughing-mccart
 
 ### Publishing
 The live site deploys from `main` (Cloudflare Workers Builds; IndexNow then runs by itself).
-Status: **waiting for the owner's go-ahead**. Until this line says otherwise, pages stay on the branch,
-and the report says how many are waiting.
+Status: **approved by the owner on 22 Dec 2026 ("Publish to main daily")**. Only when every gate in step 6 passes:
+1. `git fetch origin main`, merge `origin/main` into the branch; if that brought anything in, run the gates again.
+2. Push the branch, then `git push origin HEAD:main`. Never force. If it is rejected, repeat from 1.
+3. Wait for the Cloudflare deploy, then check that each new and changed URL returns 200 on
+   https://www.topratedmattresses.org and shows the new title. If it is not live after 15 minutes, report it.
+If a gate fails and cannot be fixed, push nothing to `main` and say why.
 
 Report in under 12 lines: Bing impressions and clicks against the previous period with the latest day
 covered, what Bing likes, what it does not and what was changed, the 2 pages (URL, keyword, volume, number of
-Amazon products), gate results, and whether they are live or waiting.
+Amazon products), gate results, and whether they are live.
