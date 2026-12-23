@@ -14,10 +14,12 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     ],
   },
   {
-    name: 'Best Toppers and Bases',
+    name: 'Best Toppers, Pillows and Bases',
     id: 'best-toppers-and-bases',
     guides: [
       { title: 'Best Mattress Topper for Back Pain', description: 'Six toppers matched to a bed that is too soft, too firm or worn on top, with the firmness, material and thickness that suit each sleep position.', badge: "Buyer's Guide", url: '/best-mattress-topper-for-back-pain/' },
+      { title: 'Best Mattress Topper for Side Sleepers', description: 'Six soft toppers for sore shoulders and hips, matched to how firm your bed is, your body weight and whether you sleep hot.', badge: "Buyer's Guide", url: '/best-mattress-topper-for-side-sleepers/' },
+      { title: 'Best Pillow for Side Sleepers', description: 'Seven pillows compared by height, fill and shoulder room, with a simple way to measure the loft you need.', badge: "Buyer's Guide", url: '/best-pillow-for-side-sleepers/' },
       { title: 'Best Adjustable Beds', description: 'Six powered bases compared on lift angles, presets, weight limits and warranty, with picks for couples, seniors and back support.', badge: "Buyer's Guide", url: '/best-adjustable-beds/' },
     ],
   },

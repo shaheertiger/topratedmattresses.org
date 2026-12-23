@@ -11,6 +11,8 @@ export const NAV_GROUPS: NavGroup[] = [
       { title: 'Best Mattress for Back Pain', href: '/best-mattress-for-back-pain/' },
       { title: 'Best Mattress for Side Sleepers', href: '/best-mattress-for-side-sleepers/' },
       { title: 'Best Mattress Topper for Back Pain', href: '/best-mattress-topper-for-back-pain/' },
+      { title: 'Best Mattress Topper for Side Sleepers', href: '/best-mattress-topper-for-side-sleepers/' },
+      { title: 'Best Pillow for Side Sleepers', href: '/best-pillow-for-side-sleepers/' },
       { title: 'Best Adjustable Beds', href: '/best-adjustable-beds/' },
     ],
   },

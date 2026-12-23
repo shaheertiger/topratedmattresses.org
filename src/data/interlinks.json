@@ -9,7 +9,7 @@
     "latex-vs-memory-foam-mattress": "best-mattress-for-side-sleepers",
     "mattress-for-hip-pain": "best-mattress-for-back-pain",
     "mattress-for-shoulder-pain": "best-mattress-for-side-sleepers",
-    "mattress-pad-vs-topper": "best-mattress-topper-for-back-pain",
+    "mattress-pad-vs-topper": "best-mattress-topper-for-side-sleepers",
     "memory-foam-vs-hybrid-mattress": "best-mattress-for-side-sleepers",
     "pillow-top-mattress": "best-mattress-for-side-sleepers",
     "soft-vs-firm-mattress": "best-mattress-for-side-sleepers",
@@ -122,9 +122,17 @@
       {
         "title": "How Much Does a Mattress Cost?",
         "url": "/how-much-does-a-mattress-cost/"
+      },
+      {
+        "title": "6 Best Mattress Toppers for Side Sleepers",
+        "url": "/best-mattress-topper-for-side-sleepers/"
       }
     ],
     "best-mattress-topper-for-back-pain": [
+      {
+        "title": "6 Best Mattress Toppers for Side Sleepers",
+        "url": "/best-mattress-topper-for-side-sleepers/"
+      },
       {
         "title": "Do Mattress Toppers Work?",
         "url": "/do-mattress-toppers-work/"
@@ -144,6 +152,46 @@
       {
         "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
         "url": "/firm-vs-medium-firm-mattress/"
+      }
+    ],
+    "best-mattress-topper-for-side-sleepers": [
+      {
+        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
+        "url": "/best-mattress-topper-for-back-pain/"
+      },
+      {
+        "title": "Do Mattress Toppers Work?",
+        "url": "/do-mattress-toppers-work/"
+      },
+      {
+        "title": "Best Pillow for Side Sleepers",
+        "url": "/best-pillow-for-side-sleepers/"
+      },
+      {
+        "title": "Best Mattress for Side Sleepers",
+        "url": "/best-mattress-for-side-sleepers/"
+      },
+      {
+        "title": "Mattress Pad vs Topper: Which Is Better?",
+        "url": "/mattress-pad-vs-topper/"
+      },
+      {
+        "title": "Soft vs Firm Mattress: Which Is Better?",
+        "url": "/soft-vs-firm-mattress/"
+      }
+    ],
+    "best-pillow-for-side-sleepers": [
+      {
+        "title": "Pillow Top Mattress",
+        "url": "/pillow-top-mattress/"
+      },
+      {
+        "title": "Best Mattress for Side Sleepers",
+        "url": "/best-mattress-for-side-sleepers/"
+      },
+      {
+        "title": "Best Mattress Topper for Side Sleepers",
+        "url": "/best-mattress-topper-for-side-sleepers/"
       },
       {
         "title": "Mattress for Shoulder Pain",
@@ -220,8 +268,8 @@
         "url": "/best-mattress-topper-for-back-pain/"
       },
       {
-        "title": "Mattress Pad vs Topper: Which Is Better?",
-        "url": "/mattress-pad-vs-topper/"
+        "title": "6 Best Mattress Toppers for Side Sleepers",
+        "url": "/best-mattress-topper-for-side-sleepers/"
       },
       {
         "title": "Top Rated Mattresses of 2026",
@@ -244,8 +292,8 @@
         "url": "/how-long-does-a-mattress-last/"
       },
       {
-        "title": "Memory Foam vs Hybrid Mattress: Which Is Better?",
-        "url": "/memory-foam-vs-hybrid-mattress/"
+        "title": "Mattress Pad vs Topper: Which Is Better?",
+        "url": "/mattress-pad-vs-topper/"
       }
     ],
     "do-you-need-a-box-spring": [
@@ -498,6 +546,10 @@
       {
         "title": "Queen Size Bed Dimensions",
         "url": "/queen-size-bed-dimensions/"
+      },
+      {
+        "title": "California King vs King: Which Is Better?",
+        "url": "/california-king-vs-king/"
       }
     ],
     "latex-vs-memory-foam-mattress": [
@@ -524,6 +576,10 @@
       {
         "title": "Do Mattress Toppers Work?",
         "url": "/do-mattress-toppers-work/"
+      },
+      {
+        "title": "Pillow Top Mattress",
+        "url": "/pillow-top-mattress/"
       }
     ],
     "mattress-firmness-scale": [
@@ -550,6 +606,10 @@
       {
         "title": "Do Mattress Toppers Work?",
         "url": "/do-mattress-toppers-work/"
+      },
+      {
+        "title": "Mattress for Hip Pain",
+        "url": "/mattress-for-hip-pain/"
       }
     ],
     "mattress-for-hip-pain": [
@@ -580,12 +640,24 @@
       {
         "title": "Latex vs Memory Foam Mattress",
         "url": "/latex-vs-memory-foam-mattress/"
+      },
+      {
+        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
+        "url": "/best-mattress-topper-for-back-pain/"
+      },
+      {
+        "title": "Mattress Firmness Scale",
+        "url": "/mattress-firmness-scale/"
       }
     ],
     "mattress-for-shoulder-pain": [
       {
         "title": "6 Best Mattresses for Side Sleepers",
         "url": "/best-mattress-for-side-sleepers/"
+      },
+      {
+        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
+        "url": "/best-mattress-topper-for-back-pain/"
       },
       {
         "title": "Top Rated Mattresses of 2026",
@@ -606,10 +678,6 @@
       {
         "title": "Pillow Top Mattress",
         "url": "/pillow-top-mattress/"
-      },
-      {
-        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
-        "url": "/best-mattress-topper-for-back-pain/"
       },
       {
         "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
@@ -644,6 +712,10 @@
     ],
     "mattress-pad-vs-topper": [
       {
+        "title": "6 Best Mattress Toppers for Side Sleepers",
+        "url": "/best-mattress-topper-for-side-sleepers/"
+      },
+      {
         "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
         "url": "/best-mattress-topper-for-back-pain/"
       },
@@ -666,8 +738,8 @@
         "url": "/king-size-bed-dimensions/"
       },
       {
-        "title": "Twin Bed Dimensions",
-        "url": "/twin-bed-dimensions/"
+        "title": "Queen Size Bed Dimensions",
+        "url": "/queen-size-bed-dimensions/"
       },
       {
         "title": "Top Rated Mattresses of 2026",
@@ -682,8 +754,8 @@
         "url": "/best-mattress-for-back-pain/"
       },
       {
-        "title": "Queen Size Bed Dimensions",
-        "url": "/queen-size-bed-dimensions/"
+        "title": "Twin Bed Dimensions",
+        "url": "/twin-bed-dimensions/"
       }
     ],
     "memory-foam-vs-hybrid-mattress": [
@@ -736,6 +808,10 @@
         "url": "/best-mattress-for-side-sleepers/"
       },
       {
+        "title": "7 Best Pillows for Side Sleepers",
+        "url": "/best-pillow-for-side-sleepers/"
+      },
+      {
         "title": "Top Rated Mattresses of 2026",
         "url": "/top-rated-mattresses/"
       },
@@ -754,6 +830,10 @@
       {
         "title": "How Long Does a Mattress Last?",
         "url": "/how-long-does-a-mattress-last/"
+      },
+      {
+        "title": "Latex vs Memory Foam Mattress: Which Is Better?",
+        "url": "/latex-vs-memory-foam-mattress/"
       }
     ],
     "queen-size-bed-dimensions": [
@@ -788,12 +868,12 @@
         "url": "/best-mattress-for-side-sleepers/"
       },
       {
-        "title": "Firm vs Medium-Firm Mattress",
-        "url": "/firm-vs-medium-firm-mattress/"
+        "title": "6 Best Mattress Toppers for Side Sleepers",
+        "url": "/best-mattress-topper-for-side-sleepers/"
       },
       {
-        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
-        "url": "/best-mattress-topper-for-back-pain/"
+        "title": "Firm vs Medium-Firm Mattress",
+        "url": "/firm-vs-medium-firm-mattress/"
       },
       {
         "title": "Top Rated Mattresses of 2026",
@@ -810,6 +890,10 @@
       {
         "title": "Pillow Top Mattress",
         "url": "/pillow-top-mattress/"
+      },
+      {
+        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
+        "url": "/best-mattress-topper-for-back-pain/"
       },
       {
         "title": "Memory Foam vs Hybrid Mattress: Which Is Better?",
@@ -957,6 +1041,8 @@
     "best-mattress-for-back-pain",
     "best-mattress-for-side-sleepers",
     "best-mattress-topper-for-back-pain",
+    "best-mattress-topper-for-side-sleepers",
+    "best-pillow-for-side-sleepers",
     "top-rated-mattresses"
   ]
 }

@@ -1,12 +1,14 @@
 {
   "titles": {
     "best-mattress-topper-for-back-pain": "6 Best Mattress Toppers for Back Pain",
+    "best-pillow-for-side-sleepers": "7 Best Pillows for Side Sleepers",
+    "best-mattress-topper-for-side-sleepers": "6 Best Mattress Toppers for Side Sleepers",
     "best-adjustable-beds": "6 Best Adjustable Beds",
     "best-mattress-for-back-pain": "7 Best Mattresses for Back Pain",
     "best-mattress-for-side-sleepers": "6 Best Mattresses for Side Sleepers"
   },
   "questions": {
-    "best-mattress-topper-for-back-pain": [
+    "best-mattress-topper-for-side-sleepers": [
       {
         "slug": "mattress-pad-vs-topper",
         "title": "Mattress Pad vs Topper: Which Is Better in 2026?"
