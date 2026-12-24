@@ -1,10 +1,22 @@
 {
   "pillars": {
+    "best-firm-mattress": {
+      "id": "brooklyn-bedding-plank-firm",
+      "name": "Brooklyn Bedding Plank Firm",
+      "badge": "Best Overall Firm Mattress",
+      "guide": "7 Best Firm Mattresses"
+    },
     "best-mattress-topper-for-back-pain": {
       "id": "viscosoft-restore-hd-topper",
       "name": "Viscosoft Restore HD 3 Inch Memory Foam Topper",
       "badge": "Best Overall for Back Pain",
       "guide": "6 Best Mattress Toppers for Back Pain"
+    },
+    "best-pillow-for-neck-pain": {
+      "id": "mediflow-fiber-water-pillow",
+      "name": "Mediflow Fiber Water Pillow",
+      "badge": "Best Overall for Neck Pain",
+      "guide": "7 Best Pillows for Neck Pain"
     },
     "best-pillow-for-side-sleepers": {
       "id": "coop-original-adjustable-pillow",

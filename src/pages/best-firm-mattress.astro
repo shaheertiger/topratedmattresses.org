@@ -1,0 +1,862 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Firm vs Medium-Firm Mattress",
+    "url": "/firm-vs-medium-firm-mattress/"
+  },
+  {
+    "title": "Mattress Firmness Scale",
+    "url": "/mattress-firmness-scale/"
+  },
+  {
+    "title": "Best Mattress for Back Pain",
+    "url": "/best-mattress-for-back-pain/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-24", modified: "2026-12-24" });
+const title = "7 Best Firm Mattresses in 2026: Firm and Extra-Firm Picks";
+const description =
+  "The best firm mattress for most people is the two-sided Plank Firm. Seven firm and extra-firm beds compared by feel and build, and who should not buy one.";
+
+const PRODUCTS = [
+  {
+    "id": "brooklyn-bedding-plank-firm",
+    "brand": "Brooklyn Bedding",
+    "name": "Brooklyn Bedding Plank Firm",
+    "category": "All Foam, Two-Sided, 10 Inches",
+    "badge": "Best Overall Firm Mattress",
+    "pros": [
+      "Two firmness levels in one bed: extra firm and medium-firm",
+      "Built to support up to 950 pounds, per the listing",
+      "Fiberglass free, with CertiPUR-US foams, per the listing",
+      "365-night sleep trial, per the listing"
+    ],
+    "cons": [
+      "The extra firm side is very hard, a ten out of ten by the maker's own scale",
+      "All-foam edges and little bounce",
+      "You need two people to flip a queen"
+    ],
+    "bottomLine": "The safest way to buy a very firm bed, since a softer side is waiting underneath if you went too far.",
+    "description": "The risk with a firm mattress is simple: you find out it is too firm after it is in your bedroom. The Plank Firm deals with that better than anything else we looked at. One side is extra firm, which Brooklyn Bedding calls a ten on the firmness scale. Turn it over and the other side is medium-firm, which is where most people with a sore back do best. You get to try both at home. It is made of dense foam from top to bottom and stands 10 inches high, so it feels flat and still, with no springs pushing back. The listing says it supports up to 950 pounds, contains no fiberglass and comes with a 365-night trial. It also cites a chiropractic association's view that the firm support helps the back. That is a claim from the seller, so we would not buy on the strength of it. The honest drawbacks are the feel and the weight. The hard side has almost no give, and side sleepers will feel that in the shoulder on the first night. Flipping a queen is a job for two. If you share the bed with someone who likes a little cushion, the Luxe version below is the better choice.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "brooklyn-bedding-plank-firm-luxe",
+    "brand": "Brooklyn Bedding",
+    "name": "Brooklyn Bedding Plank Firm Luxe Hybrid",
+    "category": "Foam and Encased Coils, Two-Sided, 13.25 Inches",
+    "badge": "Best Firm Hybrid for Couples",
+    "pros": [
+      "Same two firmness levels as the Plank, with coils inside",
+      "The version the maker suggests for couples",
+      "Built to support up to 950 pounds, per the listing",
+      "365-night sleep trial, per the listing"
+    ],
+    "cons": [
+      "Thicker, so your fitted sheets need deeper pockets",
+      "Still very hard on the extra firm side",
+      "Heavy to flip"
+    ],
+    "bottomLine": "The Plank for two people: the same flat support, with coils that make it easier to move and to share.",
+    "description": "The Luxe keeps the best idea of the Plank, a hard side and a medium-firm side, and builds it around individually encased coils with extra foam layers. The coils change how it feels to use. There is more spring when you turn over, more air can move through the bed, and each coil works by itself, so your partner's movements travel less than they would on an old connected-spring mattress. Brooklyn Bedding says this is the version it recommends to people who sleep with a partner. It stands 13.25 inches high, so measure your sheets, and carries the same 950-pound figure and 365-night trial on the listing. The hard side is again described as a ten on the firmness scale. Both partners get the same side facing up, and that is the main limit. If one of you wants extra firm and the other wants soft, no single mattress will please you both, and a split king with two separate mattresses is the real answer. Choose the plain Plank if you sleep alone and like a flat, still, all-foam feel. Choose the Luxe if you share, sleep warm, or want some spring under you.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "brooklyn-bedding-signature-firm",
+    "brand": "Brooklyn Bedding",
+    "name": "Brooklyn Bedding Signature Hybrid, Firm",
+    "category": "Gel Foam and Encased Coils, 13 Inches",
+    "badge": "Best Firm Bed With Some Cushion",
+    "pros": [
+      "Firm feel with a quilted, padded surface",
+      "Encased coils limit motion between partners",
+      "Also sold in soft and medium if your needs change",
+      "365-night sleep trial, per the listing"
+    ],
+    "cons": [
+      "Not firm enough if you want a floor-like feel",
+      "One-sided, so you cannot flip it",
+      "Memory foam layer slows quick movements a little"
+    ],
+    "bottomLine": "A firm bed for people who do not want to feel as if they are sleeping on a board.",
+    "description": "Many people who search for a firm mattress do not want extra firm. They want a bed that holds them up and does not sag, with enough padding to be pleasant. That is the Signature Hybrid in its Firm version. It has a quilted top, a layer of gel swirl memory foam and responsive foam over individually encased coils, 13 inches in all. You lie on it, not in it, but the surface still gives a little at the shoulder and hip. For a back sleeper that is often the right balance, and it is why we also use this bed in our guide to the best mattress for back pain. The listing says it is made in Arizona, contains no fiberglass and has a 365-night trial. Check the firmness on the order page before you pay, because the same bed is sold in soft and medium, and it is easy to pick the wrong one. The people who should skip it are those who find most firm beds too soft. If that is you, go straight to the Plank or the extra firm Beautyrest. If you are lighter than about 130 pounds, the medium version may feel firm enough already.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "beautyrest-silver-brs900-extra-firm",
+    "brand": "Beautyrest",
+    "name": "Beautyrest Silver BRS900 Extra Firm",
+    "category": "Pocketed Coils With Gel Foam Lumbar Layer, 12 Inches",
+    "badge": "Best Extra Firm Coil Mattress",
+    "pros": [
+      "Made for people who want no sinking feeling, per the listing",
+      "Pocketed coils limit motion between sleepers",
+      "Gel memory foam layer under the lower back",
+      "10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Only one firmness, with no softer side to fall back on",
+      "100-night trial is shorter than some rivals offer",
+      "Too hard for most side sleepers"
+    ],
+    "bottomLine": "A familiar coil mattress in an extra firm build, best for back and stomach sleepers.",
+    "description": "If you grew up on a firm innerspring and want that feel again, start here. The Beautyrest Silver BRS900 in Extra Firm is built on pocketed coils with cooling foam above them. The listing says it is for the person who likes an ultra-supportive feel with no sinking, and it names back and stomach sleepers as the best match. That is unusually direct, and it agrees with the general advice on firm beds. The coils are wrapped one by one, so it does not shake like an old spring mattress, and there is a gel memory foam layer in the lumbar area where back sleepers often want more support. It is 12 inches high, which works with ordinary sheets. The warranty is listed at 10 years and the trial at 100 nights. Use that trial early. With no second side and no softer option inside, the only fix for a bed that is too hard is a topper or a return. Side sleepers should pass. For a deeper, more padded version from the same brand, there is a Beautyrest Black in extra firm, but we think the plainer Silver does the main job well.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "sealy-posturepedic-fayette-firm",
+    "brand": "Sealy",
+    "name": "Sealy Posturepedic Fayette Firm Tight Top",
+    "category": "Innerspring, Tight Top, 13 Inches",
+    "badge": "Best Firm Innerspring",
+    "pros": [
+      "Tight top with no pillow layer to pack down",
+      "Reinforced edges for sitting and sleeping near the side",
+      "Free in-home delivery, per the listing",
+      "Old mattress can be taken away at no extra cost, per the listing"
+    ],
+    "cons": [
+      "The listing we read does not mention a sleep trial",
+      "Delivery is booked by phone, not dropped at the door",
+      "Less pressure relief than a padded top"
+    ],
+    "bottomLine": "The easiest firm bed to live with if you do not want to carry a box upstairs or get rid of an old mattress.",
+    "description": "Two things set the Fayette apart. The first is the tight top. Many mattresses have a thick, soft layer stitched on, and that is the part that flattens and forms dips first. A tight top leaves it out, so the bed starts firmer and has less soft padding to wear down. The second is delivery. This is not a bed in a box. The listing says a local team brings it into the room you choose and will take the old mattress away at no extra cost if you ask. For anyone who lives alone, has a bad back or lives up a flight of stairs, that can matter more than a layer of foam. Inside are individually encased coils with a reinforced edge, so you can sit on the side to put on your shoes without sliding off. The cover is made to move moisture away. Sealy lists a 10-year warranty. We could not find a sleep trial on the listing, so check the return terms before you order, since sending back a full-size mattress is a nuisance. If you want a long trial, the Brooklyn Bedding picks give you 365 nights.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "pure-green-organic-latex-firm",
+    "brand": "Sleep On Latex",
+    "name": "Sleep On Latex Pure Green Mattress, Firm",
+    "category": "Organic Latex, Cotton and Wool Cover, 8 Inches",
+    "badge": "Best Firm Latex Mattress",
+    "pros": [
+      "8 inches of GOLS certified organic latex, per the listing",
+      "Firm but springy, with some give at pressure points",
+      "Organic cotton and wool cover",
+      "Made in Chicago, per the listing"
+    ],
+    "cons": [
+      "Off limits for anyone with a latex allergy",
+      "Low at 8 inches, so your bed will sit lower",
+      "Latex is heavy to carry and turn"
+    ],
+    "bottomLine": "Firm support without polyurethane foam or steel, and the most comfortable kind of firm for many people.",
+    "description": "Latex does firm in a different way. Foam feels firm because it is dense and slow, and coils feel firm because they are stiff. Latex pushes back as soon as you press on it, so you stay on top of the bed while your shoulder still gets a little room. The Pure Green listing describes its Firm version as very supportive with just enough give to help pressure points, which is what you would expect from the material. The bed is 8 inches of organic latex inside a quilted cover of organic cotton and wool, and that is all. There are no springs and no memory foam. The listing gives GOLS certification for the latex and GOTS for the textiles. It arrives rolled and opens up when you unwrap it. At 8 inches it is the lowest bed here, so on a low platform you may find it harder to stand up from. A taller frame solves that. Do not buy it if anyone in the house has a latex allergy. If you are new to the material, our comparison of latex and memory foam explains how the two feel.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "serta-sleeptrue-firm-12",
+    "brand": "Serta",
+    "name": "Serta Sleeptrue Firm Memory Foam Mattress",
+    "category": "Gel Memory Foam, 12 Inches",
+    "badge": "Best Firm Memory Foam in a Box",
+    "pros": [
+      "Firm feel with a gel memory foam surface",
+      "Three support zones along the bed",
+      "Comes in a box you can move yourself",
+      "10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "May take up to 72 hours to expand",
+      "Can take one to two weeks to air out, per the listing",
+      "Memory foam holds more warmth than coils"
+    ],
+    "bottomLine": "A firm bed for people who like the quiet, close feel of memory foam.",
+    "description": "Memory foam and firm do not often go together, because most foam beds are sold on how deeply you sink. The Sleeptrue Firm is a middle way. A dense foam core does the holding up, with gel memory foam and a thin cushioning layer on top, so the surface warms and shapes to you a little while the bed stays firm underneath. It is a quiet bed and it absorbs movement well, which is the main reason to choose foam if your partner is restless. Serta splits it into three support zones, with extra help aimed at the lower back. It ships in a box. Be patient with it: the listing says it may take up to 72 hours to reach full height and one to two weeks to air out, so do not judge it on the first evening, and open a window if you dislike the smell. The trial is listed at 100 nights and the warranty at 10 years. Hot sleepers should lean toward the hybrids above. If you want the bed to feel as flat and hard as possible, the Plank is firmer. If you are torn between foam and coils, see how memory foam compares with a hybrid in the section on materials below.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Firm Mattress",
+    "item": "https://www.topratedmattresses.org/best-firm-mattress/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best firm mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We suggest the Brooklyn Bedding Plank Firm. It is extra firm on one side and medium-firm on the other, so you can change the feel by flipping it, and the listing gives a 365-night trial. Couples should look at the Plank Firm Luxe, which adds coils."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What is the firmest mattress you can buy?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Plank Firm and Plank Firm Luxe are the firmest we found: Brooklyn Bedding describes the hard side of each as a ten on the firmness scale. That is the maker's own rating, because there is no independent standard for firmness."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a firm mattress good for back pain?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not for most people. A 2003 trial of 313 adults found that medium-firm beds did better than firm ones for long-term lower back pain. Firm can still suit stomach sleepers and people over about 230 pounds."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a firm mattress good for side sleepers?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually not. On your side, your shoulder and hip need to sink a little, and a firm bed stops them. A medium mattress, or a soft topper on a firm one, is a better match."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How long does it take to get used to a firm mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Allow two to four weeks. If you still wake with sore shoulders, sore hips or a numb arm after that, the bed is probably too firm for you."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Do firm mattresses last longer than soft ones?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, because they have less soft padding to pack down. The quality of the materials matters more than the label, so compare the warranty terms as well."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Does a firm mattress get softer over time?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A little, mostly in the first few months. It should not form a dip. If it does, check that the frame has center support and look at the warranty."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is it healthier to sleep on a firm mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No firmness is healthiest for everyone. The best one keeps your spine level without sore pressure points, and that depends on your weight and how you sleep."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best firm mattress",
+  "best firm mattresses",
+  "extra firm mattress",
+  "firm mattress",
+  "best extra firm mattress",
+  "firm hybrid mattress"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 7 Best <span class="text-[#38BDF8]">Firm Mattresses</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A firm bed is right for some sleepers and a costly mistake for others. Seven firm and extra-firm picks, with a plain guide to which group you are in.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#brooklyn-bedding-plank-firm"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 7 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#who" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Who Should Buy One</a>
+          <a href="#back-pain" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. Firm Beds and Back Pain</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. The 7 Best Firm Beds</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Compare All 7</a>
+          <a href="#firm-or-extra" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Firm or Extra Firm?</a>
+          <a href="#materials" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Foam, Coils or Latex</a>
+          <a href="#by-sleeper" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Which One Fits You</a>
+          <a href="#before-you-order" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Before You Order</a>
+          <a href="#too-firm" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. If It Feels Too Firm</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best firm mattress is the Brooklyn Bedding Plank Firm, because it has two sides: extra firm on one and medium-firm on the other, so a bad guess costs you a flip and not a return. Couples should look at the Plank Firm Luxe, which adds coils. If you only want a firm bed that is not rock hard, choose the Signature Hybrid in Firm. If you sleep on your side, read the next section before you buy any of them.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="who" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Who Should Buy a Firm Mattress?
+          </h2>
+
+          <p>
+            Buy a firm mattress if you sleep on your stomach, if you weigh more than about 230 pounds, or if you have slept on medium-firm beds and felt your hips sink. Some lighter back sleepers also just like the feel of lying on top of a bed. For everybody else, one step softer is usually the better buy.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Your situation</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Is firm a good idea?</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Where to start</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Stomach sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">Beautyrest Extra Firm or the Plank</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Over about 230 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">Often yes</td>
+                    <td class="px-4 py-4 text-gray-700">Plank Firm or Plank Firm Luxe</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Back sleeper, average weight</td>
+                    <td class="px-4 py-4 text-gray-700">Sometimes</td>
+                    <td class="px-4 py-4 text-gray-700">Signature Hybrid Firm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sore lower back</td>
+                    <td class="px-4 py-4 text-gray-700">Try medium-firm first</td>
+                    <td class="px-4 py-4 text-gray-700">The medium-firm side of the Plank</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Side sleeper</td>
+                    <td class="px-4 py-4 text-gray-700">Usually no</td>
+                    <td class="px-4 py-4 text-gray-700">A medium bed, or a topper on firm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Under about 130 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">Usually no</td>
+                    <td class="px-4 py-4 text-gray-700">Medium will already feel firm</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Weight matters because firmness is a feeling, not a fixed number. A heavier person presses further into the same bed and finds it softer. That is why two people can disagree about one mattress and both be right. Our <a href="/mattress-firmness-scale/">mattress firmness scale</a> shows how the usual 1 to 10 ratings shift with body weight.
+          </p>
+
+          <div class="bg-gray-900 rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">Quick test</p>
+            <p class="text-xl font-bold text-white mb-3">Lie on your back and slide a hand under your waist</p>
+            <p class="text-gray-300 leading-relaxed m-0">If your hand meets a big gap, the bed is probably too firm for you. If you cannot get your hand in at all, it is probably too soft. A light touch on both sides is what you want.</p>
+          </div>
+        </div>
+
+        <div id="back-pain" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. Is a Firm Mattress Better for Your Back?
+          </h2>
+
+          <p>
+            Usually not, and this is the most common wrong turn in mattress shopping. In <a href="https://pubmed.ncbi.nlm.nih.gov/14630439/" target="_blank" rel="noopener">a trial published in The Lancet in 2003</a>, 313 adults with long-term lower back pain slept on either a firm or a medium-firm mattress. After 90 days, the medium-firm group had less pain in bed and less disability.
+          </p>
+
+          <p>
+            That does not make firm beds bad. It means a sore back alone is no reason to buy the hardest one in the shop. Stomach sleepers and heavier people may still do better on firm, because a softer bed lets their hips drop. If back pain is why you are here, compare <a href="/firm-vs-medium-firm-mattress/">firm and medium-firm mattresses</a> first, and read <a href="/can-a-mattress-cause-back-pain/">how a mattress can cause back pain</a> if yours started with a new bed.
+          </p>
+
+          <p>
+            See a doctor if the pain is severe, follows an injury, spreads down a leg, or comes with numbness, weakness or fever. A mattress will not fix those.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. What Are the Best Firm Mattresses in 2026?
+          </h2>
+
+          <p>
+            We compared firm and extra-firm mattresses sold on Amazon by reading the makers' own listings on December 24, 2026. We looked for a clearly stated firm feel, a build that should hold it, and terms that let you change your mind. We have not slept on or tested any of them. Links go to the queen size, so check size and firmness before you pay.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. How Do the Best Firm Mattresses Compare?
+          </h2>
+
+          <p>
+            Everything in this table comes from the Amazon listings. Where a listing does not give a detail, we say so.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Build</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Height</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Trial</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Plank Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Extra firm / medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">All foam, two-sided</td>
+                    <td class="px-4 py-4 text-gray-700">10 inches</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Plank Firm Luxe</td>
+                    <td class="px-4 py-4 text-gray-700">Extra firm / medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Foam and coils, two-sided</td>
+                    <td class="px-4 py-4 text-gray-700">13.25 inches</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Signature Hybrid Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Firm, padded</td>
+                    <td class="px-4 py-4 text-gray-700">Gel foam and coils</td>
+                    <td class="px-4 py-4 text-gray-700">13 inches</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Beautyrest Silver BRS900</td>
+                    <td class="px-4 py-4 text-gray-700">Extra firm</td>
+                    <td class="px-4 py-4 text-gray-700">Pocketed coils</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sealy Fayette Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Firm, tight top</td>
+                    <td class="px-4 py-4 text-gray-700">Encased coils</td>
+                    <td class="px-4 py-4 text-gray-700">13 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pure Green Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Firm, springy</td>
+                    <td class="px-4 py-4 text-gray-700">Organic latex</td>
+                    <td class="px-4 py-4 text-gray-700">8 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Serta Sleeptrue Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Firm, close feel</td>
+                    <td class="px-4 py-4 text-gray-700">Gel memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The trial column deserves more attention than usual. Firm beds are easy to misjudge, so a long trial or a second side is worth more here than an extra inch of foam. If the bed comes rolled up, our <a href="/mattress-in-a-box/">mattress in a box guide</a> explains how setup and returns work.
+          </p>
+        </div>
+
+        <div id="firm-or-extra" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. What Is the Difference Between Firm and Extra Firm?
+          </h2>
+
+          <p>
+            A firm mattress is roughly a 7 or 8 on the usual 10-point scale, and an extra firm one is a 9 or 10. On firm, your body still makes a shallow dent. On extra firm you barely make one, and it can feel close to a padded floor.
+          </p>
+
+          <p>
+            Most people who say they want extra firm really want a bed that does not sag. A new firm mattress already does that. Choose extra firm only if you have slept well on a very hard bed before, at home and for more than a night or two in a hotel. No industry rule sets these numbers, so one brand's firm can be another brand's medium-firm. Our <a href="/soft-vs-firm-mattress/">soft vs firm mattress guide</a> goes through the feel of each step.
+          </p>
+
+          <p>
+            If you and your partner disagree, one mattress cannot be both. A split king lets each of you choose a firmness, and it also works with a powered base. Our page on <a href="/adjustable-bed/">adjustable beds for couples, with pros and cons</a>, explains the setup.
+          </p>
+        </div>
+
+        <div id="materials" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Which Type of Firm Mattress Lasts and Feels Best?
+          </h2>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Coils and hybrids</h3>
+
+          <p>
+            Coils stay cooler, are easy to move on and hold you up at the edge. They are the natural choice for firm. The weak spot is the padding on top, which wears before the springs do, so a thin or tight top is an advantage. Our page on <a href="/what-is-a-hybrid-mattress/">what a hybrid mattress is</a> shows how the layers work together, and the one on <a href="/pillow-top-mattress/">pillow top mattress pros and cons</a> covers the opposite approach.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Foam</h3>
+
+          <p>
+            Dense foam gives a flat, quiet, still surface. It is good for light sleepers with a restless partner. It holds more warmth, and cheaper foam softens sooner, so look for a clear warranty. See <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid</a> if you are torn between foam and coils.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Latex</h3>
+
+          <p>
+            Latex feels firm and lively at once and tends to keep its shape for many years. It is heavy, and it is not for anyone with an allergy. We compare how it feels with foam in <a href="/latex-vs-memory-foam-mattress/">latex vs memory foam</a>.
+          </p>
+        </div>
+
+        <div id="by-sleeper" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Which Firm Mattress Is Best for Your Situation?
+          </h2>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Best firm mattress for stomach sleepers</h3>
+
+          <p>
+            Look for the flattest surface you can sleep on comfortably. Your hips are the heaviest part of you, and when they drop, your lower back arches. The Beautyrest in Extra Firm names stomach sleepers on its listing, and the hard side of the Plank Firm does the same job in foam. Use a thin pillow, or none, so your neck is not bent back on top of that. Our guide to the <a href="/best-pillow-for-neck-pain/">best pillow for neck pain</a> has a low option.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Best firm mattress for heavier people</h3>
+
+          <p>
+            Start with the two Plank models. Both listings give a figure of 950 pounds, which is the only stated weight limit we found among these seven. Prefer the Luxe if you share the bed or find foam warm. Extra height helps as well, because there is more material between you and the base. Whichever you choose, check that your frame has a center leg, since a weak frame can make a strong mattress dip.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Best firm mattress for couples</h3>
+
+          <p>
+            Choose coils that are wrapped one by one, because they pass on less movement. That covers the Plank Firm Luxe, the Signature Hybrid, the Beautyrest and the Sealy. If one of you sleeps on your side, agree on the medium-firm side of the Luxe first and add a soft topper on that half only if it is needed.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Best firm mattress for side sleepers</h3>
+
+          <p>
+            Most side sleepers should not buy a firm bed at all. If you share with someone who needs one, or you simply like the feel, latex is the kindest choice, because it gives way at the shoulder faster than dense foam does. The Pure Green is our pick here. Pair it with a pillow tall enough to keep your head level, and if your shoulder still goes numb, move to one of our <a href="/best-mattress-for-side-sleepers/">best mattresses for side sleepers</a> instead.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Best firm mattress for hot sleepers</h3>
+
+          <p>
+            Pick coils or latex over solid foam. You also sink less into any firm bed, so more of your body stays in the open air. That is one real benefit of going firm that rarely gets mentioned. Skip cooling covers at first, and add one only if you are still warm after a few weeks.
+          </p>
+        </div>
+
+        <div id="before-you-order" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. What Should You Check Before You Order a Firm Mattress?
+          </h2>
+
+          <p>
+            Check four things: the exact firmness, the return terms, the base and the height. Each one takes a minute, and each one is a common reason for sending a mattress back.
+          </p>
+
+          <p>
+            First, the firmness. Read the name of the option in your basket and not just the headline on the page, because soft, medium and firm versions often share a listing. Second, the returns. A trial from the brand and a return through Amazon may follow different rules, so find out which one covers your order, who collects the mattress and whether there is a fee.
+          </p>
+
+          <p>
+            Third, the base. Firm beds feel firmer on a solid platform and slightly easier on slats. Wide gaps between slats let foam and latex push through, so follow the maker's limit. If you own an older frame, our page on <a href="/do-you-need-a-box-spring/">whether you need a box spring</a> covers what works with a modern mattress. Fourth, the height. These seven run from 8 to 13.25 inches. Add your frame, sit on something that tall, and see if your feet rest flat on the floor.
+          </p>
+
+          <p>
+            Then keep the paperwork. Most warranties cover sagging past a set depth, not a bed that feels too hard, and stains can end a claim. A <a href="/do-you-need-a-mattress-protector/">mattress protector</a> is cheap insurance. If you are not in a hurry, our guide to <a href="/when-to-buy-a-mattress/">when to buy a mattress</a> shows which months tend to have the best sales.
+          </p>
+        </div>
+
+        <div id="too-firm" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. What Can You Do if a Firm Mattress Is Too Hard?
+          </h2>
+
+          <p>
+            Wait two to four weeks first, because new padding and foam loosen a little with use. Put it on a base with some give if yours is a solid board. If your shoulders or hips still ache, add a soft topper of 2 to 3 inches, which costs far less than a new bed.
+          </p>
+
+          <p>
+            A topper works well in this direction. It can soften a hard bed, but it cannot make a sagging one firm, as we explain in <a href="/do-mattress-toppers-work/">do mattress toppers work</a>. Our picks for a <a href="/best-mattress-topper-for-side-sleepers/">mattress topper for side sleepers</a> are the softest ones we cover, and our comparison of a <a href="/mattress-pad-vs-topper/">mattress pad and a topper</a> explains why a thin pad will not do the job.
+          </p>
+
+          <p>
+            If the bed was sold as firm but feels soft within the first year, check the warranty and the frame. A missing center support makes a good mattress dip in the middle.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying firm because your back hurts</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Trial evidence favors medium-firm for most sore backs. Go firmer only if you sleep on your stomach, are heavier, or felt your hips sink on medium-firm.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Judging it in the first few nights</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A firm bed feels hardest at the start. Give your body a few weeks unless the pain is getting worse.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ordering the wrong version</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Several of these beds share one page for soft, medium and firm. Check the firmness and the size before you pay.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Forgetting the pillow</h3>
+              <p class="text-gray-700 text-sm m-0">
+                You sink less into a firm bed, so on your side the gap at your neck is bigger. You may need a taller pillow.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            11. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best firm mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                We suggest the Brooklyn Bedding Plank Firm. It is extra firm on one side and medium-firm on the other, so you can change the feel by flipping it, and the listing gives a 365-night trial. Couples should look at the Plank Firm Luxe, which adds coils.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the firmest mattress you can buy?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The Plank Firm and Plank Firm Luxe are the firmest we found: Brooklyn Bedding describes the hard side of each as a ten on the firmness scale. That is the maker's own rating, because there is no independent standard for firmness.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a firm mattress good for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Not for most people. A 2003 trial of 313 adults found that medium-firm beds did better than firm ones for long-term lower back pain. Firm can still suit stomach sleepers and people over about 230 pounds.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a firm mattress good for side sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually not. On your side, your shoulder and hip need to sink a little, and a firm bed stops them. A medium mattress, or a soft topper on a firm one, is a better match.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does it take to get used to a firm mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Allow two to four weeks. If you still wake with sore shoulders, sore hips or a numb arm after that, the bed is probably too firm for you.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do firm mattresses last longer than soft ones?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Often, because they have less soft padding to pack down. The quality of the materials matters more than the label, so compare the warranty terms as well.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Does a firm mattress get softer over time?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A little, mostly in the first few months. It should not form a dip. If it does, check that the frame has center support and look at the warranty.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is it healthier to sleep on a firm mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No firmness is healthiest for everyone. The best one keeps your spine level without sore pressure points, and that depends on your weight and how you sleep.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/firm-vs-medium-firm-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Compare</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Firm vs Medium-Firm Mattress</h3>
+              <p class="text-gray-500 text-sm mt-2">Which of the two suits your body and position.</p>
+            </a>
+            <a href="/mattress-firmness-scale/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Firmness</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress Firmness Scale</h3>
+              <p class="text-gray-500 text-sm mt-2">What the numbers mean, from 1 to 10.</p>
+            </a>
+            <a href="/best-mattress-for-back-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress for Back Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">Medium-firm and zoned picks for a sore back.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best firm mattress for most people is the Brooklyn Bedding Plank Firm, since its softer side protects you from the usual mistake. Couples should choose the Plank Firm Luxe. People who want firm with some padding should choose the Signature Hybrid, and stomach sleepers who like coils should look at the Beautyrest in Extra Firm.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            If you are not sure that firm is right, it probably is not. Compare our <a href="/top-rated-mattresses/" class="text-[#38BDF8]">top rated mattresses</a>, most of which sit a step softer, and keep the trial terms in front of you when you order.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

@@ -76,6 +76,20 @@
         "url": "/best-mattress-for-back-pain/"
       }
     ],
+    "best-firm-mattress": [
+      {
+        "title": "Firm vs Medium-Firm Mattress",
+        "url": "/firm-vs-medium-firm-mattress/"
+      },
+      {
+        "title": "Mattress Firmness Scale",
+        "url": "/mattress-firmness-scale/"
+      },
+      {
+        "title": "Best Mattress for Back Pain",
+        "url": "/best-mattress-for-back-pain/"
+      }
+    ],
     "best-mattress-for-back-pain": [
       {
         "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
@@ -180,10 +194,32 @@
         "url": "/soft-vs-firm-mattress/"
       }
     ],
+    "best-pillow-for-neck-pain": [
+      {
+        "title": "Pillow Top Mattress",
+        "url": "/pillow-top-mattress/"
+      },
+      {
+        "title": "Best Pillow for Side Sleepers",
+        "url": "/best-pillow-for-side-sleepers/"
+      },
+      {
+        "title": "Mattress for Shoulder Pain",
+        "url": "/mattress-for-shoulder-pain/"
+      },
+      {
+        "title": "Best Mattress for Back Pain",
+        "url": "/best-mattress-for-back-pain/"
+      }
+    ],
     "best-pillow-for-side-sleepers": [
       {
         "title": "Pillow Top Mattress",
         "url": "/pillow-top-mattress/"
+      },
+      {
+        "title": "7 Best Pillows for Neck Pain",
+        "url": "/best-pillow-for-neck-pain/"
       },
       {
         "title": "Best Mattress for Side Sleepers",
@@ -384,6 +420,10 @@
       {
         "title": "Mattress for Shoulder Pain",
         "url": "/mattress-for-shoulder-pain/"
+      },
+      {
+        "title": "7 Best Firm Mattresses",
+        "url": "/best-firm-mattress/"
       }
     ],
     "full-size-bed-dimensions": [
@@ -642,12 +682,12 @@
         "url": "/latex-vs-memory-foam-mattress/"
       },
       {
-        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
-        "url": "/best-mattress-topper-for-back-pain/"
-      },
-      {
         "title": "Mattress Firmness Scale",
         "url": "/mattress-firmness-scale/"
+      },
+      {
+        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
+        "url": "/best-mattress-topper-for-back-pain/"
       }
     ],
     "mattress-for-shoulder-pain": [
@@ -810,6 +850,10 @@
       {
         "title": "7 Best Pillows for Side Sleepers",
         "url": "/best-pillow-for-side-sleepers/"
+      },
+      {
+        "title": "7 Best Pillows for Neck Pain",
+        "url": "/best-pillow-for-neck-pain/"
       },
       {
         "title": "Top Rated Mattresses of 2026",
@@ -1038,10 +1082,12 @@
   "cluster": {},
   "planQuestions": [
     "best-adjustable-beds",
+    "best-firm-mattress",
     "best-mattress-for-back-pain",
     "best-mattress-for-side-sleepers",
     "best-mattress-topper-for-back-pain",
     "best-mattress-topper-for-side-sleepers",
+    "best-pillow-for-neck-pain",
     "best-pillow-for-side-sleepers",
     "top-rated-mattresses"
   ]

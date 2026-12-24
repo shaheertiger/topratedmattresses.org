@@ -3,6 +3,23 @@
 Newest first. One entry per run, written by the steps in `daily-money-pages.md`: Bing totals and the
 day they cover, what Bing likes, what it does not, what was changed, and the two new pages with keyword and volume.
 
+## 2026-12-24
+
+- **Bing** (15-21 Dec, latest day 21 Dec): 51 impressions, 0 clicks. The period before has only 5 days (7 impressions), so there is no
+  like-for-like trend yet. Page and query tables are the same as on 23 Dec: 8 impressions in all.
+- **Likes**: `/do-mattress-toppers-work/` (position 5), `/pillow-top-mattress/` (4), `/adjustable-bed/` (2).
+- **Does not like**: `/can-a-mattress-cause-back-pain/` (position 9, 1 impression), still the only page in the 8-30 range.
+- **New pages** (Bing volume = last 4 weeks, US):
+  - `/best-pillow-for-neck-pain/`: "best pillow for neck pain", 472; 7 Amazon products.
+  - `/best-firm-mattress/`: "best firm mattress", 282; 7 Amazon products.
+- **Doubled down**: the toppers page now answers how to tell if a topper fixed the problem (Bing showed it for "did topper fix it");
+  `/best-firm-mattress/` links to it, to the pillow top page and to the adjustable bed page with the shown queries as anchors.
+- **Changed**: `/can-a-mattress-cause-back-pain/` has a new section, "Can a hard mattress cause your back to hurt?", with the 2003 Lancet
+  trial. Its title stays until 6 Jan (changed 23 Dec). Removed an "owners often report" line with no source from `/firm-vs-medium-firm-mattress/`.
+- **To check**: `/top-rated-mattresses/` says its picks use large samples of owner reviews. The repo holds no source for that.
+- **Raw keywords**: `research/bing/2026-12-24-keywords.json`. Not used: "best mattress for seniors" (187), "best king size mattress" (160),
+  "best air mattress" (138), "best cooling sheets" (135), "best pillow for back sleepers" (130).
+
 ## 2026-12-23
 
 - **Bing** (14-20 Dec, latest day 20 Dec): 47 impressions, 0 clicks. No newer day since the last run, and the period before

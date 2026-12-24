@@ -1,0 +1,850 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Pillow for Side Sleepers",
+    "url": "/best-pillow-for-side-sleepers/"
+  },
+  {
+    "title": "Mattress for Shoulder Pain",
+    "url": "/mattress-for-shoulder-pain/"
+  },
+  {
+    "title": "Best Mattress for Back Pain",
+    "url": "/best-mattress-for-back-pain/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-24", modified: "2026-12-24" });
+const title = "7 Best Pillows for Neck Pain in 2026: What Trials Support";
+const description =
+  "The best pillow for neck pain is one that holds your neck level all night. Seven picks by sleep position, what pillow trials found, and when to see a doctor.";
+
+const PRODUCTS = [
+  {
+    "id": "mediflow-fiber-water-pillow",
+    "brand": "Mediflow",
+    "name": "Mediflow Fiber Water Pillow",
+    "category": "Fiber Fill Over an Adjustable Water Base",
+    "badge": "Best Overall for Neck Pain",
+    "pros": [
+      "Height and firmness are set by how much water you add",
+      "Soft fiber layer on top, so it feels like a normal pillow",
+      "A water-based pillow did well in a small published trial",
+      "Described for side, back and stomach sleepers, per the listing"
+    ],
+    "cons": [
+      "Heavier than an ordinary pillow once it is filled",
+      "You have to fill it and get the air out before the first night",
+      "The trial is from 1997 and had only 41 people"
+    ],
+    "bottomLine": "The pick with the most direct evidence behind its type, and you can change the height without opening a bag of foam.",
+    "description": "This pillow has two parts. The top is ordinary fiber fill, so your head rests on something soft. Under it sits a flat water base that you fill at home. More water makes the pillow taller and firmer, and less makes it lower and softer. When you roll over, the water moves with you, which keeps the hollow of your neck filled. The listing points to a Johns Hopkins study, and there is one on record. In a 1997 trial of 41 people with neck pain, a water-based pillow was linked with less morning pain and better sleep than the pillow people already owned. Keep that in proportion. The trial was small, it is old, and it did not find that disability changed much. It is still more than most pillow brands can point to. The drawbacks are practical. A filled pillow is heavy to lift when you make the bed, and you need to press the air out or you may hear it move. Fill it a little at a time, sleep on it for a few nights, then adjust. Skip it if you travel with your pillow or do not want water in the bed.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "eli-elm-side-sleeper-latex-pillow",
+    "brand": "Eli & Elm",
+    "name": "Eli & Elm Side Sleeper Pillow (Latex Fill)",
+    "category": "Latex Noodle and Fiber Fill, U-Shape, 17 x 29 Inches",
+    "badge": "Best for Side Sleepers",
+    "pros": [
+      "U-shaped curve lets the pillow reach right under the neck",
+      "Fill can be added or taken out",
+      "Springy latex feel instead of slow foam",
+      "OEKO-TEX certified, per the listing"
+    ],
+    "cons": [
+      "Off limits for anyone with a latex allergy",
+      "Shape is little help on your back or stomach",
+      "Looks odd in a standard pillowcase"
+    ],
+    "bottomLine": "Our first choice for a stiff neck if you spend nearly the whole night on your side.",
+    "description": "Side sleeping leaves a wide gap between your head and the bed, and a sore neck feels every bit of a bad fit. The Eli & Elm handles the gap in two ways. The curved edge gives your lower shoulder somewhere to go, so the pillow can sit close under your neck and not just under your ear. The fill, which is latex noodles mixed with fiber, comes out through a zip, so you can lower the pillow by small amounts until your head is level. Latex also pushes back quickly when you move. That matters because a review of pillow trials found that rubber and spring pillows reduced neck pain in people who had it for a long time. Shredded latex is not the same thing as the solid pillows in those trials, so treat that as a hint and not as proof. The limits are easy to list. It is made for one position. It will not suit back sleepers, and nobody with a latex allergy should use it. If you turn from your side to your back several times a night, the Coop Crescent lower down is a better match. We compare it with six more side sleeper pillows in our guide to the best pillow for side sleepers.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "tempur-ergo-neck-pillow-medium",
+    "brand": "Tempur-Pedic",
+    "name": "TEMPUR-Ergo Neck Pillow, Medium Profile",
+    "category": "One-Piece TEMPUR Foam, Contoured, 4 Inches High",
+    "badge": "Best for Back Sleepers",
+    "pros": [
+      "Stated height of 4 inches, so there is no guessing",
+      "One solid piece that cannot shift or clump",
+      "Removable, machine-washable cover",
+      "5-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Height cannot be changed",
+      "Extra-firm feel is too hard for some people",
+      "Small at 20 by 12.5 inches"
+    ],
+    "bottomLine": "A firm, steady shape for back sleepers who are tired of pillows that go flat by three in the morning.",
+    "description": "On your back, your neck needs a little support underneath while your head sits slightly lower. A flat pillow does it the other way round and pushes the head forward. The TEMPUR-Ergo is molded with a raised edge for the neck and a dip for the head, so the shape does the work. It is one piece of foam with an extra-firm feel, and nothing inside can move. The Medium Profile is listed at 20 by 12.5 inches and 4 inches high. That is a sensible height for a back sleeper of average build, and it can also suit a side sleeper with narrow shoulders. Broader side sleepers should look at the Large, which is 4.75 inches high and appears in our side sleeper guide. The cover unzips for the wash, and the warranty runs for five years. Expect a firm landing. People who are used to feathers often find this kind of foam hard at first, and some never get used to it. It is narrow as well, so a restless sleeper may roll off the end. If you do not know which height you need, buy a pillow you can adjust, because this one will stay at 4 inches for good.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "uttu-adjustable-cervical-pillow",
+    "brand": "UTTU",
+    "name": "UTTU Adjustable Cervical Pillow",
+    "category": "Layered Memory Foam, Contoured, 23.6 x 13.8 Inches",
+    "badge": "Best Low Pillow for Stomach Sleepers",
+    "pros": [
+      "Four stated heights from one pillow",
+      "Goes as low as 3.2 inches with the middle layer out",
+      "Foam does not harden in cold weather, per the listing",
+      "Machine-washable cover"
+    ],
+    "cons": [
+      "Only two settings, with nothing in between",
+      "Contour takes some getting used to",
+      "Even 3.2 inches is high for some stomach sleepers"
+    ],
+    "bottomLine": "A contour pillow with a second chance built in: if it is too high, take out a layer.",
+    "description": "Most contour pillows give you one height and hope for the best. The UTTU is built in layers. As it arrives, one edge is 5.2 inches high and the other is 4.5 inches. Take out the middle layer and those edges drop to 4.0 and 3.2 inches. That gives four heights to try before you think about a return. The low setting is the reason it is on this page. Stomach sleeping turns the head to one side for hours, and a thick pillow bends the neck back on top of that. The 3.2 inch edge keeps the bend smaller. The best fix is still to sleep in another position, but that takes time, and this pillow can come with you: put the layer back when you start sleeping on your side. The listing says the foam keeps the same feel all year, which is useful, since some memory foam gets stiff in a cold room. The steps between heights are large, so you cannot fine-tune it the way you can with loose fill. The contour also feels strange for the first week. If 3.2 inches still tips your head back, try a very thin fiber pillow, or no pillow at all under your head.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "talatex-adjustable-latex-pillow",
+    "brand": "TALATEX",
+    "name": "TALATEX Natural Latex Adjustable Pillow",
+    "category": "Solid Natural Latex Core, Contoured, 24 x 16 Inches",
+    "badge": "Best Latex Pillow",
+    "pros": [
+      "Solid latex core, not shredded pieces",
+      "Removable 2 cm cushion changes the height",
+      "Medium-hard feel that springs back",
+      "Ventilation holes through the core"
+    ],
+    "cons": [
+      "Off limits for anyone with a latex allergy",
+      "One height step only",
+      "The listing we read does not state the loft"
+    ],
+    "bottomLine": "The closest pick here to the rubber pillows that did well in neck pain trials.",
+    "description": "If the research on rubber pillows is what brought you here, this is the pick that looks most like it. The TALATEX has a solid latex core, not a bag of loose pieces, shaped with an ergonomic contour for side and back sleepers. Latex feels different from memory foam. It gives a little, then pushes back at once, so your head stays up and you do not have to climb out of a hollow to turn over. The listing calls the feel medium hard. A 2 centimeter cushion comes out if the pillow is too tall, which is about three quarters of an inch. That is a useful correction, although it is the only one you get. The core is full of small holes to let air through. Two cautions apply. The listing we read does not give a total loft, so check the size details before you order if you know the height you need. And although a 2021 review was positive about rubber pillows, a small 2019 pilot trial in people with worn neck joints found that no pillow, latex included, made a clear difference. If latex is ruled out for you, the TEMPUR-Ergo gives a similar steady shape in foam.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "tri-core-cervical-pillow-full-firm",
+    "brand": "Core Products",
+    "name": "Tri-Core Cervical Pillow, Full Size, Firm",
+    "category": "Fiber Fill, Cervical Shape, 24 x 16 Inches",
+    "badge": "Best Traditional Cervical Pillow",
+    "pros": [
+      "Sold in sizes matched to your height",
+      "Two neck rolls to suit different neck lengths",
+      "Raised sides for side sleeping, dip in the center for the back",
+      "No latex, and it fits a standard pillowcase"
+    ],
+    "cons": [
+      "May take several weeks to get used to",
+      "Too much use at the start may increase neck pain, per the maker",
+      "Firm feel is not for everyone"
+    ],
+    "bottomLine": "A classic neck-roll pillow with honest instructions. Follow them and go slowly.",
+    "description": "This is the style of pillow many people picture when they hear the word cervical. It is filled with fiber, not foam, and has a dip in the middle for your head, a firm roll along each long edge for your neck, and raised panels at the sides for when you turn over. The two rolls suit different neck lengths, so try both ways round. It also comes in sizes by body height, which is rare and helpful. The listing puts the Petite at under 4 feet 10, the Midsize at 4 feet 10 to 5 feet 6, and the Full Size at 5 feet 6 and taller. This link goes to the Full Size in the Firm feel. What we like most is that the maker is frank about the settling-in period. It says you may need several weeks, that too much use straight away may increase neck pain, and that you should alternate with your current pillow while your body adjusts. Take that seriously. In the 1997 trial mentioned above, people slept for a shorter time on a roll-shaped pillow than on the others, so this shape clearly does not suit everyone. Choose it if you mostly sleep on your back and like firm support right under the neck.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "coop-crescent-adjustable-pillow",
+    "brand": "Coop Home Goods",
+    "name": "Coop Home Goods Original Crescent Pillow",
+    "category": "Adjustable Memory Foam and Microfiber, Crescent Shape",
+    "badge": "Best for Back and Side Sleepers",
+    "pros": [
+      "Add or remove fill in small amounts",
+      "Extra bag of fill in the box",
+      "Curve suits both side and back sleeping",
+      "CertiPUR-US and GREENGUARD Gold certified, per the listing"
+    ],
+    "cons": [
+      "Needs 30 minutes in the dryer or a hard fluff before use",
+      "Loose fill shifts and needs a shake",
+      "Foam can feel firmer in a cold room, per the maker"
+    ],
+    "bottomLine": "The best fit for combination sleepers, because the curve works in two positions and the height is yours to set.",
+    "description": "People who change position need two different heights from one pillow, and there is no perfect answer to that. The Coop Crescent is a good compromise. Its curved lower edge follows the shoulders whether you are on your side or your back, and the fill, a mix of memory foam and microfiber, can be added or taken out by the handful. Set the height for your side, since that is where the bigger gap is, then scrunch the middle down a little when you turn onto your back. Loose fill lets you do that, while a molded pillow does not. An extra bag of fill comes with it if the pillow is too low. Do the setup properly. The listing asks for 30 minutes in the dryer on high heat, or a hard fluff by hand, before the first night. A pillow judged straight out of the packaging will seem flatter than it really is. The cost of all this freedom is that the fill moves around, so you will be shaking it back into place now and then. If you want a pillow that you never have to touch, choose the TEMPUR-Ergo. If you never sleep on your back, the Eli & Elm holds the neck more closely.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Pillow for Neck Pain",
+    "item": "https://www.topratedmattresses.org/best-pillow-for-neck-pain/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best pillow for neck pain?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most people we suggest the Mediflow Fiber Water Pillow. You set its height with water, and a small 1997 trial found that a water-based pillow reduced morning neck pain. Side sleepers should look at the Eli & Elm latex pillow, and stomach sleepers at the UTTU with its middle layer removed."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What is the best cervical pillow?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The TEMPUR-Ergo Medium is our pick for back sleepers who want a fixed foam shape, and the Tri-Core is our pick if you want a traditional fiber pillow with a neck roll. Choose by height first, because a cervical pillow of the wrong size can make a sore neck worse."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a firm or soft pillow better for neck pain?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A medium to firm pillow is usually better, because it keeps its height until morning. A soft pillow can start at the right height and end up too low. Very firm is not better still: it should hold your neck up without pressing into it."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is it better to sleep without a pillow if your neck hurts?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only if you sleep on your stomach, where a thin pillow or none keeps the neck from bending back. On your back or side, going without lets your head drop and usually adds strain."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is memory foam good for neck pain?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can be, if the height fits you, because solid foam does not flatten overnight. The research is a little stronger for rubber and spring pillows than for memory foam."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can the wrong pillow cause neck pain?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, a pillow that is too high, too low or worn out can leave you with a stiff neck in the morning. One study of college students found that poor pillow use went along with about twice the odds of neck pain, though it could not prove the cause."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How should I sleep with neck pain?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On your back or your side, with your head level and your neck supported. Avoid your stomach, since it keeps your head turned to one side for hours."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How often should you replace a neck pillow?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Replace it when it no longer springs back or no longer holds your head level. Fiber pillows wear out soonest, often in a year or two, while solid latex and dense foam usually last longer."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best pillow for neck pain",
+  "best pillows for neck pain",
+  "pillow for neck pain",
+  "best neck pillow",
+  "best cervical pillow",
+  "cervical pillow for neck pain"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 7 Best <span class="text-[#38BDF8]">Pillows for Neck Pain</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A sore neck needs a pillow at the right height that stays there until morning. Seven picks by sleep position, with what the research does and does not show.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#mediflow-fiber-water-pillow"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 7 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#first-check" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Pillow or Something Else?</a>
+          <a href="#height" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. What Height You Need</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. The 7 Best Pillows</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Compare All 7</a>
+          <a href="#evidence" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. What Trials Found</a>
+          <a href="#types" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Foam, Latex, Water or Fiber</a>
+          <a href="#by-symptom" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Match It to Your Morning</a>
+          <a href="#getting-used" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. The First Two Weeks</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best pillow for neck pain for most people is the Mediflow Fiber Water Pillow, because you set its height with water and a small trial of a water-based pillow found less morning pain. If you stay on your side, choose the Eli & Elm latex. If you sleep on your stomach, choose the UTTU with its middle layer taken out. No pillow cures a neck problem, so check the warning signs below before you shop.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="first-check" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Is Your Pillow Causing Your Neck Pain?
+          </h2>
+
+          <p>
+            Your pillow is a likely suspect if your neck is stiff when you wake and eases within an hour or two, if you sleep better on a different pillow, or if yours has gone flat. It is a less likely cause if the pain builds up through the day, which points more to desk work, driving or looking down at a phone.
+          </p>
+
+          <p>
+            A pillow and neck pain do seem to go together. In <a href="https://pubmed.ncbi.nlm.nih.gov/37553622/" target="_blank" rel="noopener">a study of college students</a>, those who used a pillow badly were about twice as likely to have neck pain. A study like that cannot show which came first, but it is a good reason to check the simple things before you spend money.
+          </p>
+
+          <p>
+            Your mattress plays a part too. On a very soft bed your shoulder sinks, your head sits higher, and the same pillow is suddenly too tall. If your shoulder or back also hurts in the morning, read our guides to a <a href="/mattress-for-shoulder-pain/">mattress for shoulder pain</a> and <a href="/can-a-mattress-cause-back-pain/">whether a mattress can cause back pain</a>.
+          </p>
+
+          <div class="bg-gray-900 rounded-2xl p-6 lg:p-8 my-8">
+            <p class="text-xs font-black uppercase tracking-widest text-[#38BDF8] mb-3">See a doctor first</p>
+            <p class="text-xl font-bold text-white mb-3">Some neck pain is not a pillow problem</p>
+            <p class="text-gray-300 leading-relaxed m-0">Get medical help if the pain follows a fall or accident, spreads down an arm, or comes with numbness, weakness, trouble walking, fever or a severe headache. See a doctor as well if it has not improved after a few weeks.</p>
+          </div>
+        </div>
+
+        <div id="height" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Pillow Height Is Best for Neck Pain?
+          </h2>
+
+          <p>
+            The best height is the one that keeps your nose in line with the middle of your chest. For most people that means a medium pillow, around 4 inches, with more for broad-shouldered side sleepers and much less for stomach sleepers. The table gives a starting point, and your own neck has the final say.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How you sleep</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Height to start with</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to look for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Our pick</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">On your side</td>
+                    <td class="px-4 py-4 text-gray-700">4 to 5 inches, more with broad shoulders</td>
+                    <td class="px-4 py-4 text-gray-700">Fills the gap from ear to mattress</td>
+                    <td class="px-4 py-4 text-gray-700">Eli &amp; Elm latex</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">On your back</td>
+                    <td class="px-4 py-4 text-gray-700">3 to 4 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Support under the neck, head slightly lower</td>
+                    <td class="px-4 py-4 text-gray-700">TEMPUR-Ergo Medium</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">On your stomach</td>
+                    <td class="px-4 py-4 text-gray-700">As low as you can manage</td>
+                    <td class="px-4 py-4 text-gray-700">Thin, or no pillow under the head</td>
+                    <td class="px-4 py-4 text-gray-700">UTTU, middle layer out</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A mix of positions</td>
+                    <td class="px-4 py-4 text-gray-700">Set for your side</td>
+                    <td class="px-4 py-4 text-gray-700">Loose fill you can move</td>
+                    <td class="px-4 py-4 text-gray-700">Coop Crescent</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Not sure</td>
+                    <td class="px-4 py-4 text-gray-700">Start low and add</td>
+                    <td class="px-4 py-4 text-gray-700">Height you can change at home</td>
+                    <td class="px-4 py-4 text-gray-700">Mediflow water pillow</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            There is a little research behind the middle number. In <a href="https://pubmed.ncbi.nlm.nih.gov/26209581/" target="_blank" rel="noopener">a study of 21 adults</a> lying on their side, a foam pillow 10 centimeters high, or about 4 inches, felt more comfortable than one at 5 or 14 centimeters. It is a small study, but it matches the usual advice: neither flat nor towering.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How to check the fit in two minutes</h3>
+
+          <p>
+            Lie down in your normal position on your own mattress and ask someone to take a photo from the side or from behind. Draw a line in your mind from the middle of your head down your spine. If your head tilts up, take out some fill or water. If it drops toward the bed, add some. Check again after a week, because every fill settles.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. What Are the Best Pillows for Neck Pain in 2026?
+          </h2>
+
+          <p>
+            We compared pillows that are sold on Amazon by their makers' own listings, which we read on December 24, 2026. We looked for a stated height or a way to change it, a fill that holds its shape, and a clear match to a sleep position. We have not slept on or tested any of them. Where we mention research, it is about a type of pillow and not about the exact product, unless we say so.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. How Do the Best Neck Pain Pillows Compare?
+          </h2>
+
+          <p>
+            Heights and sizes come from the Amazon listings. Where a listing does not give one, we say so.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Pillow</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fill</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Can you change the height?</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Stated height</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mediflow Water Pillow</td>
+                    <td class="px-4 py-4 text-gray-700">Most people</td>
+                    <td class="px-4 py-4 text-gray-700">Fiber over a water base</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, with water</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Eli &amp; Elm Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Side sleepers</td>
+                    <td class="px-4 py-4 text-gray-700">Latex noodles and fiber</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, by the handful</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">TEMPUR-Ergo Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Back sleepers</td>
+                    <td class="px-4 py-4 text-gray-700">One-piece foam</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                    <td class="px-4 py-4 text-gray-700">4 inches</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">UTTU Cervical</td>
+                    <td class="px-4 py-4 text-gray-700">Stomach sleepers</td>
+                    <td class="px-4 py-4 text-gray-700">Layered memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, one layer</td>
+                    <td class="px-4 py-4 text-gray-700">5.2 / 4.5 or 4.0 / 3.2 inches</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">TALATEX Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Fans of solid latex</td>
+                    <td class="px-4 py-4 text-gray-700">Solid natural latex</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, one 2 cm cushion</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Tri-Core Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Back sleepers who like a neck roll</td>
+                    <td class="px-4 py-4 text-gray-700">Fiber</td>
+                    <td class="px-4 py-4 text-gray-700">A little, by moving fiber</td>
+                    <td class="px-4 py-4 text-gray-700">Sized by body height</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Coop Crescent</td>
+                    <td class="px-4 py-4 text-gray-700">Back and side sleepers</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam and microfiber</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, by the handful</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If two pillows look equal to you, take the one you can adjust. A sore neck is less forgiving than a healthy one, and being half an inch out is enough to notice.
+          </p>
+        </div>
+
+        <div id="evidence" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Do Neck Pain Pillows Really Work?
+          </h2>
+
+          <p>
+            They can help, but the effect is modest and the studies are small. The best summary is <a href="https://pubmed.ncbi.nlm.nih.gov/33895703/" target="_blank" rel="noopener">a 2021 review and meta-analysis</a> that covered 35 papers. Nine of them were high quality, with 555 people between them. Rubber and spring pillows reduced neck pain, morning symptoms and disability in people with long-term neck pain. They did not change how well people slept.
+          </p>
+
+          <p>
+            Single trials point in both directions. In <a href="https://pubmed.ncbi.nlm.nih.gov/9041902/" target="_blank" rel="noopener">a 1997 Johns Hopkins trial</a>, 41 people with neck pain compared their own pillow, a roll pillow and a water-based pillow. The water-based one was linked with less morning pain and better sleep. In <a href="https://pubmed.ncbi.nlm.nih.gov/30939188/" target="_blank" rel="noopener">a 2019 trial of 70 adults</a>, people given a spring pillow had less neck pain and headache after four weeks than people given advice alone. In <a href="https://pubmed.ncbi.nlm.nih.gov/31489809/" target="_blank" rel="noopener">a pilot trial from the same year</a>, people with worn neck joints tried several pillows, and none of them made a clear difference.
+          </p>
+
+          <p>
+            Our reading is simple. Height and support matter more than the word orthopedic on the box. A springy fill such as latex has slightly better evidence than other materials. And if a pillow has done nothing after about a month, a second one of the same type is unlikely to change that.
+          </p>
+        </div>
+
+        <div id="types" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Which Type of Pillow Is Best for a Sore Neck?
+          </h2>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Cervical and contour pillows</h3>
+
+          <p>
+            A cervical pillow has a raised edge that fills the curve of your neck. It suits back sleepers best, and side sleepers if the edge is tall enough. It works badly if the height is wrong, because you cannot fluff your way out of it. Look for a stated height in inches.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Memory foam</h3>
+
+          <p>
+            Solid memory foam holds one shape all night, which is good if the shape fits you. Shredded foam can be adjusted but needs shaking. Both can feel warm, for the same reasons we cover in <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid mattresses</a>.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Latex</h3>
+
+          <p>
+            Latex is springier and does not leave a deep hollow. Rubber pillows, the family it belongs to, did best in the 2021 review. Leave it alone if you have a latex allergy. Our comparison of <a href="/latex-vs-memory-foam-mattress/">latex and memory foam</a> explains how the two feel.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Water and fiber</h3>
+
+          <p>
+            A water base lets you change the height exactly and keeps it there. Fill it slowly, press out the air, and close it firmly before you test it. Plain fiber is soft, light and cheap to replace, but it flattens fastest. If your fiber pillow stays folded when you bend it in half, it is finished.
+          </p>
+        </div>
+
+        <div id="by-symptom" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Which Neck Pain Pillow Should You Choose?
+          </h2>
+
+          <p>
+            Use how you wake up as the clue. It will not give you a diagnosis, but it does tell you which way to change the pillow.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">You wake stiff on one side</h3>
+
+          <p>
+            If you sleep on your side, your head has probably been tilted for hours. A pillow that is too low lets it drop toward the bed, and one that is too high pushes it away. Take the photo described above, then change the height. An adjustable pillow makes this easy, so look at the Mediflow, the Eli &amp; Elm or the Coop Crescent.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">You wake with your chin near your chest</h3>
+
+          <p>
+            This happens to back sleepers on thick or stacked pillows. You need less under the head and more under the neck. A contour pillow does that by design, so the TEMPUR-Ergo Medium or the Tri-Core makes sense. A rolled hand towel inside the bottom edge of your pillowcase is a free way to try the idea first.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Your pillow is fine at bedtime and flat by morning</h3>
+
+          <p>
+            The fill is the problem, not the shape. Move from loose fiber to solid latex, solid foam or a water base, because they hold their height. The TALATEX and the UTTU are the simplest swaps.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Your shoulder hurts as well</h3>
+
+          <p>
+            Your lower shoulder may be carrying too much weight. Choose a pillow with a curve for the shoulder, and check whether the bed is too hard. People who sleep on <a href="/best-firm-mattress/">firm mattresses</a> sink less, so they often need a taller pillow on their side. If the bed is good but hard, a soft topper is cheaper than a new one, and we list six in our guide to the <a href="/best-mattress-topper-for-side-sleepers/">best mattress topper for side sleepers</a>.
+          </p>
+        </div>
+
+        <div id="getting-used" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. How Long Does It Take to Get Used to a New Neck Pillow?
+          </h2>
+
+          <p>
+            Give it one to two weeks, and longer for a firm cervical shape. A new pillow changes the position your neck has slept in for years, so mild stiffness in the first few nights is common. Swap between the old and new pillow at first, as the maker of the Tri-Core advises.
+          </p>
+
+          <p>
+            Stop if the pain gets clearly worse, wakes you, or spreads into your arm. That is a sign the height is wrong or that something else is going on. While you wait for the pillow to settle, look at how you lie as well: a small pillow under your knees helps on your back, and one between your knees helps on your side. The bed matters too, and we cover that for side sleepers in our <a href="/best-mattress-for-side-sleepers/">best mattress for side sleepers</a> guide.
+          </p>
+
+          <p>
+            If the pillow fits and you still wake up sore, the bed under it deserves a look. A mattress that sags lets your shoulders drop and bends your neck, whatever is under your head. Our guide to <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a> lists the signs that yours is worn out, and our <a href="/best-mattress-for-back-pain/">picks for back pain</a> cover beds that hold the whole spine steady.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            9. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Stacking two soft pillows</h3>
+              <p class="text-gray-700 text-sm m-0">
+                They slide apart in the night and tip your head forward. One pillow at the right height is steadier.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying the firmest pillow on the page</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Firm only helps if the height is right. A hard pillow that is too tall bends your neck all night long.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Resting your shoulder on the pillow</h3>
+              <p class="text-gray-700 text-sm m-0">
+                The pillow is for your head and neck. If your shoulder climbs onto it, your neck loses its support.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using a traction pillow to sleep on</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Some neck devices are made for a few minutes of stretching. Read the instructions, because many are not meant for a full night.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            10. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best pillow for neck pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most people we suggest the Mediflow Fiber Water Pillow. You set its height with water, and a small 1997 trial found that a water-based pillow reduced morning neck pain. Side sleepers should look at the Eli &amp; Elm latex pillow, and stomach sleepers at the UTTU with its middle layer removed.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best cervical pillow?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The TEMPUR-Ergo Medium is our pick for back sleepers who want a fixed foam shape, and the Tri-Core is our pick if you want a traditional fiber pillow with a neck roll. Choose by height first, because a cervical pillow of the wrong size can make a sore neck worse.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a firm or soft pillow better for neck pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A medium to firm pillow is usually better, because it keeps its height until morning. A soft pillow can start at the right height and end up too low. Very firm is not better still: it should hold your neck up without pressing into it.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is it better to sleep without a pillow if your neck hurts?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Only if you sleep on your stomach, where a thin pillow or none keeps the neck from bending back. On your back or side, going without lets your head drop and usually adds strain.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is memory foam good for neck pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It can be, if the height fits you, because solid foam does not flatten overnight. The research is a little stronger for rubber and spring pillows than for memory foam.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can the wrong pillow cause neck pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, a pillow that is too high, too low or worn out can leave you with a stiff neck in the morning. One study of college students found that poor pillow use went along with about twice the odds of neck pain, though it could not prove the cause.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How should I sleep with neck pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                On your back or your side, with your head level and your neck supported. Avoid your stomach, since it keeps your head turned to one side for hours.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How often should you replace a neck pillow?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Replace it when it no longer springs back or no longer holds your head level. Fiber pillows wear out soonest, often in a year or two, while solid latex and dense foam usually last longer.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Sleep Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-pillow-for-side-sleepers/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Pillows</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Pillow for Side Sleepers</h3>
+              <p class="text-gray-500 text-sm mt-2">Seven picks by shoulder width and loft.</p>
+            </a>
+            <a href="/mattress-for-shoulder-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Pain Relief</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress for Shoulder Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">What to change when the shoulder hurts too.</p>
+            </a>
+            <a href="/best-mattress-for-back-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress for Back Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">Beds that hold the whole spine steady.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best pillow for neck pain is the one that keeps your head level in the position you really sleep in. For most people that is the Mediflow water pillow, because you can keep adjusting it. Side sleepers should start with the Eli &amp; Elm, back sleepers with the TEMPUR-Ergo Medium, and stomach sleepers with the UTTU on its lowest setting.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Give a new pillow two weeks and check the fit with a photo. If your bed is the reason your shoulders sink, compare our <a href="/top-rated-mattresses/" class="text-[#38BDF8]">top rated mattresses</a> next, and see a doctor about pain that spreads, follows an injury or will not go away.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Pillows" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>
