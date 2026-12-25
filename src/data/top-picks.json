@@ -6,11 +6,23 @@
       "badge": "Best Overall Firm Mattress",
       "guide": "7 Best Firm Mattresses"
     },
+    "best-mattress-for-seniors": {
+      "id": "sealy-posturepedic-fayette-medium",
+      "name": "Sealy Posturepedic Fayette Medium Tight Top Hybrid",
+      "badge": "Best Overall for Seniors",
+      "guide": "7 Best Mattresses for Seniors"
+    },
     "best-mattress-topper-for-back-pain": {
       "id": "viscosoft-restore-hd-topper",
       "name": "Viscosoft Restore HD 3 Inch Memory Foam Topper",
       "badge": "Best Overall for Back Pain",
       "guide": "6 Best Mattress Toppers for Back Pain"
+    },
+    "best-mattress-topper-for-side-sleepers": {
+      "id": "cgk-soft-gel-topper",
+      "name": "CGK Unlimited 3 Inch Soft Gel Memory Foam Topper",
+      "badge": "Best Overall for Side Sleepers",
+      "guide": "6 Best Mattress Toppers for Side Sleepers"
     },
     "best-pillow-for-neck-pain": {
       "id": "mediflow-fiber-water-pillow",
@@ -24,11 +36,11 @@
       "badge": "Best Overall for Side Sleepers",
       "guide": "7 Best Pillows for Side Sleepers"
     },
-    "best-mattress-topper-for-side-sleepers": {
-      "id": "cgk-soft-gel-topper",
-      "name": "CGK Unlimited 3 Inch Soft Gel Memory Foam Topper",
-      "badge": "Best Overall for Side Sleepers",
-      "guide": "6 Best Mattress Toppers for Side Sleepers"
+    "best-mattress-topper": {
+      "id": "viscosoft-restore-hd-topper",
+      "name": "Viscosoft Restore HD 3 Inch Topper",
+      "badge": "Best Mattress Topper Overall",
+      "guide": "7 Best Mattress Toppers"
     },
     "best-adjustable-beds": {
       "id": "nectar-premier-adjustable-base",
@@ -50,7 +62,7 @@
     }
   },
   "spokes": {
-    "mattress-pad-vs-topper": "best-mattress-topper-for-side-sleepers",
+    "mattress-pad-vs-topper": "best-mattress-topper",
     "adjustable-bed": "best-adjustable-beds",
     "can-a-mattress-cause-back-pain": "best-mattress-for-back-pain",
     "do-mattress-toppers-work": "best-mattress-for-back-pain",

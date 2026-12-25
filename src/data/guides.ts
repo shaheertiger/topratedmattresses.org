@@ -11,6 +11,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       { title: 'Top Rated Mattresses of 2026', description: 'Eight mattresses ranked on materials, firmness, trial length, warranty and owner reviews, with a pick for every sleeper and budget.', badge: '#1 Guide', url: '/top-rated-mattresses/' },
       { title: 'Best Mattress for Back Pain', description: 'Medium-firm and zoned-support mattresses that keep the spine neutral, and what the research says about firmness and back pain.', badge: "Buyer's Guide", url: '/best-mattress-for-back-pain/' },
       { title: 'Best Firm Mattress', description: 'Seven firm and extra-firm mattresses compared by feel, build and trial, with a plain guide to who should and should not buy one.', badge: "Buyer's Guide", url: '/best-firm-mattress/' },
+      { title: 'Best Mattress for Seniors', description: 'Seven mattresses chosen for edge support, easy turning and manageable delivery, plus how to find the right bed height.', badge: "Buyer's Guide", url: '/best-mattress-for-seniors/' },
       { title: 'Best Mattress for Side Sleepers', description: 'Softer, pressure-relieving mattresses that let the shoulder and hip sink in, matched to body weight.', badge: "Buyer's Guide", url: '/best-mattress-for-side-sleepers/' },
     ],
   },
@@ -18,6 +19,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     name: 'Best Toppers, Pillows and Bases',
     id: 'best-toppers-and-bases',
     guides: [
+      { title: 'Best Mattress Topper', description: 'Seven toppers in foam, latex, wool and fiber, matched to beds that are too hard, too soft or too warm.', badge: "Buyer's Guide", url: '/best-mattress-topper/' },
       { title: 'Best Mattress Topper for Back Pain', description: 'Six toppers matched to a bed that is too soft, too firm or worn on top, with the firmness, material and thickness that suit each sleep position.', badge: "Buyer's Guide", url: '/best-mattress-topper-for-back-pain/' },
       { title: 'Best Mattress Topper for Side Sleepers', description: 'Six soft toppers for sore shoulders and hips, matched to how firm your bed is, your body weight and whether you sleep hot.', badge: "Buyer's Guide", url: '/best-mattress-topper-for-side-sleepers/' },
       { title: 'Best Pillow for Side Sleepers', description: 'Seven pillows compared by height, fill and shoulder room, with a simple way to measure the loft you need.', badge: "Buyer's Guide", url: '/best-pillow-for-side-sleepers/' },

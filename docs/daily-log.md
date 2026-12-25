@@ -3,6 +3,23 @@
 Newest first. One entry per run, written by the steps in `daily-money-pages.md`: Bing totals and the
 day they cover, what Bing likes, what it does not, what was changed, and the two new pages with keyword and volume.
 
+## 2026-12-25
+
+- **Bing** (17-23 Dec, latest day 23 Dec): 59 impressions, 0 clicks. The period before (10-16 Dec) had 8 impressions, but the site launched
+  on 8 Dec, so the +638% the report prints mostly shows Bing starting to index it. Page and query tables have not changed since 23 Dec.
+- **Likes**: `/do-mattress-toppers-work/` (position 5), `/pillow-top-mattress/` (4), `/adjustable-bed/` (2).
+- **Does not like**: `/can-a-mattress-cause-back-pain/` (position 9, 1 impression), still the only page in the 8-30 range.
+- **New pages** (Bing volume = last 4 weeks, US):
+  - `/best-mattress-topper/`: "best mattress topper", 559 (plus "best mattress toppers", 265); 7 Amazon products. Next to the toppers page Bing likes.
+  - `/best-mattress-for-seniors/`: "best mattress for seniors", 187; 7 Amazon products. Next to the adjustable bed pages.
+- **Doubled down**: the new topper page links to `/do-mattress-toppers-work/` and `/pillow-top-mattress/`, and the seniors page to
+  `/adjustable-bed/`, with shown queries as anchors.
+- **Changed**: `/can-a-mattress-cause-back-pain/` got two in-paragraph links with the anchor "can a hard mattress cause your back to hurt".
+  Its title stays until 6 Jan and its text was extended on 24 Dec, so nothing else was changed there.
+- **To check**: the owner-review claims on `/top-rated-mattresses/` and in `src/data/reviews.ts` still have no source (raised 24 Dec).
+- **Raw keywords**: `research/bing/2026-12-25-keywords.json`. Not used: "best sheets" (251), "best bamboo sheets" (194), "best king size
+  mattress" (160), "best air mattress" (138), "best cooling sheets" (135), "best pillow for back sleepers" (130).
+
 ## 2026-12-24
 
 - **Bing** (15-21 Dec, latest day 21 Dec): 51 impressions, 0 clicks. The period before has only 5 days (7 impressions), so there is no

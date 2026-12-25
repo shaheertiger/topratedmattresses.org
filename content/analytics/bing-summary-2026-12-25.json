@@ -1,0 +1,279 @@
+{
+  "pulledAt": "2026-12-25T08:40:32.402Z",
+  "period": "2026-12-18",
+  "previousPeriod": null,
+  "siteTotals": {
+    "from": "2026-12-17",
+    "to": "2026-12-23",
+    "impressions": 59,
+    "clicks": 0,
+    "previous": {
+      "from": "2026-12-10",
+      "to": "2026-12-16",
+      "days": 7,
+      "impressions": 8,
+      "clicks": 0
+    },
+    "daily": [
+      {
+        "date": "2026-12-10",
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-11",
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-12",
+        "impressions": 4,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-13",
+        "impressions": 1,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-14",
+        "impressions": 2,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-15",
+        "impressions": 1,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-16",
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-17",
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-18",
+        "impressions": 13,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-19",
+        "impressions": 26,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-20",
+        "impressions": 5,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-21",
+        "impressions": 6,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-22",
+        "impressions": 2,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-23",
+        "impressions": 7,
+        "clicks": 0
+      }
+    ]
+  },
+  "topPages": [
+    {
+      "page": "/pillow-top-mattress/",
+      "clicks": 0,
+      "impressions": 3,
+      "period": "2026-12-18"
+    },
+    {
+      "page": "/do-mattress-toppers-work/",
+      "clicks": 0,
+      "impressions": 3,
+      "period": "2026-12-18"
+    },
+    {
+      "page": "/can-a-mattress-cause-back-pain/",
+      "clicks": 0,
+      "impressions": 1,
+      "period": "2026-12-18"
+    },
+    {
+      "page": "/adjustable-bed/",
+      "clicks": 0,
+      "impressions": 1,
+      "period": "2026-12-18"
+    }
+  ],
+  "pageTable": [
+    {
+      "page": "/pillow-top-mattress/",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 4,
+      "ctr": 0
+    },
+    {
+      "page": "/do-mattress-toppers-work/",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 5,
+      "ctr": 0
+    },
+    {
+      "page": "/can-a-mattress-cause-back-pain/",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 9,
+      "ctr": 0
+    },
+    {
+      "page": "/adjustable-bed/",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "ctr": 0
+    }
+  ],
+  "pagesWithNoImpressions": [
+    "/404/",
+    "/about/",
+    "/air-mattress/",
+    "/bed-bugs-in-mattress/",
+    "/best-adjustable-beds/",
+    "/best-firm-mattress/",
+    "/best-mattress-for-back-pain/",
+    "/best-mattress-for-side-sleepers/",
+    "/best-mattress-topper-for-back-pain/",
+    "/best-mattress-topper-for-side-sleepers/",
+    "/best-of/",
+    "/best-pillow-for-neck-pain/",
+    "/best-pillow-for-side-sleepers/",
+    "/california-king-vs-king/",
+    "/contact/",
+    "/do-you-need-a-box-spring/",
+    "/do-you-need-a-mattress-protector/",
+    "/firm-vs-medium-firm-mattress/",
+    "/full-size-bed-dimensions/",
+    "/futon-mattress/",
+    "/how-long-does-a-mattress-last/",
+    "/how-much-does-a-mattress-cost/",
+    "/how-to-clean-a-mattress/",
+    "/how-to-fix-a-sagging-mattress/",
+    "/how-we-test/",
+    "/king-size-bed-dimensions/",
+    "/latex-vs-memory-foam-mattress/",
+    "/mattress-firmness-scale/",
+    "/mattress-for-hip-pain/",
+    "/mattress-for-shoulder-pain/",
+    "/mattress-in-a-box/",
+    "/mattress-pad-vs-topper/",
+    "/mattress-sizes/",
+    "/memory-foam-vs-hybrid-mattress/",
+    "/murphy-bed/",
+    "/privacy-policy/",
+    "/queen-size-bed-dimensions/",
+    "/soft-vs-firm-mattress/",
+    "/terms/",
+    "/top-rated-mattresses/",
+    "/twin-bed-dimensions/",
+    "/twin-vs-twin-xl/",
+    "/what-is-a-hybrid-mattress/",
+    "/when-to-buy-a-mattress/"
+  ],
+  "totals": {
+    "impressions": 8,
+    "clicks": 0
+  },
+  "working": [],
+  "rising": [
+    {
+      "query": "do mattress toppers work",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "ctr": 0,
+      "impressionsChange": 1,
+      "page": "do-mattress-toppers-work"
+    },
+    {
+      "query": "can a hard mattress cause your back to hurt",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 9,
+      "ctr": 0,
+      "impressionsChange": 1,
+      "page": null
+    },
+    {
+      "query": "does pillow top mattress work",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "ctr": 0,
+      "impressionsChange": 1,
+      "page": null
+    },
+    {
+      "query": "pillow top mattress what is pros cons",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
+      "ctr": 0,
+      "impressionsChange": 1,
+      "page": null
+    },
+    {
+      "query": "pillow top mattresses pros and cons",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "ctr": 0,
+      "impressionsChange": 1,
+      "page": null
+    },
+    {
+      "query": "adjustable beds for couples pros and cons",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "ctr": 0,
+      "impressionsChange": 1,
+      "page": null
+    },
+    {
+      "query": "do firm mattress toppers work",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "ctr": 0,
+      "impressionsChange": 1,
+      "page": null
+    },
+    {
+      "query": "did topper fix it'",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
+      "ctr": 0,
+      "impressionsChange": 1,
+      "page": null
+    }
+  ],
+  "zeroClick": [],
+  "gaps": [],
+  "topNiches": [
+    {
+      "niche": "do-mattress",
+      "score": 1
+    }
+  ]
+}

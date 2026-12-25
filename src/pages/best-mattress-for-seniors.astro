@@ -1,0 +1,864 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Adjustable Beds",
+    "url": "/best-adjustable-beds/"
+  },
+  {
+    "title": "Mattress for Hip Pain",
+    "url": "/mattress-for-hip-pain/"
+  },
+  {
+    "title": "Best Mattress for Back Pain",
+    "url": "/best-mattress-for-back-pain/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-25", modified: "2026-12-25" });
+const title = "7 Best Mattresses for Seniors in 2026: Easy In, Easy Out";
+const description =
+  "The best mattress for seniors is medium to medium-firm with a strong edge, like the Sealy Fayette Medium. Seven picks, plus how to find the right bed height.";
+
+const PRODUCTS = [
+  {
+    "id": "sealy-posturepedic-fayette-medium",
+    "brand": "Sealy",
+    "name": "Sealy Posturepedic Fayette Medium Tight Top Hybrid",
+    "category": "Memory Foam and Encased Coils, 12 Inches",
+    "badge": "Best Overall for Seniors",
+    "pros": [
+      "Reinforced coil edge for sitting and standing up",
+      "Free in-home delivery to the room you choose, per the listing",
+      "Old mattress can be taken away at no extra cost, per the listing",
+      "10-year warranty, per the listing"
+    ],
+    "cons": [
+      "The listing we read does not mention a sleep trial",
+      "Delivery is arranged by phone, so you must be reachable",
+      "Medium may feel too soft to some stomach sleepers"
+    ],
+    "bottomLine": "A steady medium bed, and the only pick here that promises to come into the bedroom and take the old one away.",
+    "description": "Moving a mattress is the part of the purchase that most often goes wrong for older buyers. A boxed queen is heavy and awkward, and then there is an old one to drag out. Sealy's listing says a local team will place the Fayette in the room you choose and remove the old mattress if you ask, at no extra cost. That alone would put it on this list. The bed suits the job as well. It is a hybrid, with encased coils under memory foam, so it cushions sore spots and still pushes back when you turn over. The coils along the edge are reinforced, which gives you something firm to sit on while you find your slippers. The top is tight and not pillowy, so there is less padding to sink into or wear down. It is 12 inches high, a middling height for a modern mattress. The feel is medium. If you are used to a hard bed, the same model comes in firm. The one gap is the sleep trial: we found none on the listing, so ask about returns before you order.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "sven-son-classic-adjustable-set",
+    "brand": "Sven & Son",
+    "name": "Sven & Son Classic Adjustable Base With 12 Inch Mattress",
+    "category": "Adjustable Base and Memory Foam Mattress, Medium",
+    "badge": "Best Adjustable Bed Set",
+    "pros": [
+      "Head lifts up to 75 degrees and feet up to 45, per the listing",
+      "Leg height can be changed to suit you",
+      "Under-bed lights for night-time trips",
+      "Base and mattress are chosen to work together"
+    ],
+    "cons": [
+      "Ships in two heavy boxes that may arrive on different days",
+      "More parts that can go wrong than a plain bed",
+      "Both sides of a queen move together"
+    ],
+    "bottomLine": "The pick for anyone who finds it hard to sit up, breathes better propped up, or reads in bed for hours.",
+    "description": "For some people the mattress is not the problem. Getting from flat to sitting is. An adjustable base does the first half of that for you: press a button, the head rises, and you only have to swing your legs over. This set puts the Sven & Son Classic base together with a 12-inch medium memory foam mattress, so you do not have to work out what bends and what does not. The listing gives a head lift of up to 75 degrees and a foot lift of up to 45. It also lists several things that matter more with age, including soft lights under the bed, saved positions on the remote, legs you can set to different heights and an emergency way to lower the bed. The warranty on the base is given as 25 years, but read what each year covers. The drawbacks are weight and complexity. It comes in two boxes, and assembly is a job for two strong helpers. On a queen, both people go up and down together. Our guide to the best adjustable beds covers split models and bases sold on their own.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "serta-perfect-sleeper-hybrid-medium",
+    "brand": "Serta",
+    "name": "Serta Perfect Sleeper Hybrid Standard, Medium",
+    "category": "Gel Memory Foam and Zoned Coils, 12 Inches",
+    "badge": "Best Edge Support in a Classic Bed",
+    "pros": [
+      "Extra-deep foam rail to reduce edge roll-off, per the listing",
+      "Three coil zones with more support at the back and hips",
+      "Works with box springs, slats and adjustable frames, per the listing",
+      "100-night trial and 10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "The listing we read does not promise old mattress removal",
+      "Foam rail feels different from the coils when you sit",
+      "Medium only suits stomach sleepers who are light"
+    ],
+    "bottomLine": "A good match if you sit on the side of the bed to dress and want to keep the frame you own.",
+    "description": "Watch how an older person uses a bed and you will see how much of it happens at the edge. They sit there to put on socks, to take tablets and to gather themselves before standing. A soft edge tips you forward at the worst moment. Serta builds this mattress with an extra-deep rail of foam around the coils, and the listing says it is there to reduce roll-off and make more of the surface usable. That also helps couples who sleep close to the sides. In the middle, the coils are split into three zones with extra support under the lower back and hips. The other useful point is how many bases it works with. The listing names box springs, platforms, slats and adjustable frames, so you can probably keep what you have and add a powered base later. It stands 12 inches high and comes with a 100-night trial. We could not see a promise to remove the old mattress, so ask about that or line up a helper. If delivery help is what you need most, the Sealy is safer.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "brooklyn-bedding-signature-medium",
+    "brand": "Brooklyn Bedding",
+    "name": "Brooklyn Bedding Signature Hybrid, Medium",
+    "category": "Gel Foam and Encased Coils, 13 Inches",
+    "badge": "Best Long Trial",
+    "pros": [
+      "365-night trial, per the listing",
+      "Responsive foam over coils makes turning easier",
+      "Also sold in soft and firm",
+      "Fiberglass free, per the listing"
+    ],
+    "cons": [
+      "At 13 inches it may sit too high on a tall frame",
+      "Arrives in a heavy box that needs lifting and unrolling",
+      "Quilted top will soften a little with use"
+    ],
+    "bottomLine": "The best choice if you are not sure what feels right and want a full year to decide.",
+    "description": "Bodies change, and a mattress that feels fine in the first week can feel wrong after a month. The Signature Hybrid gives you the most room for that. The listing includes a 365-night trial, so you can sleep on it through a winter and a summer before you make up your mind. The build suits older sleepers too. There is quilted foam and gel memory foam at the surface for sore joints, then a quicker, springier foam, then individually encased coils. That springy layer matters, because deep, slow foam can make you feel stuck when you want to turn. It comes in three levels of firmness, and medium is the sensible one to begin with. The practical cautions are height and weight. The mattress is 13 inches, so on a tall frame or a thick box spring you may end up with your feet off the floor. It also arrives rolled in a box that one person should not try to lift. Ask someone to help and let them do the unrolling. If you want it carried in and set up, look at the Sealy instead.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "helix-midnight-back",
+    "brand": "Helix",
+    "name": "Helix Midnight",
+    "category": "Memory Foam and Wrapped Coils, Medium",
+    "badge": "Best for Sore Hips and Shoulders",
+    "pros": [
+      "Built for side sleepers, per the listing",
+      "Rated 6 out of 10 for firmness by the maker",
+      "Reinforced sides around the coils",
+      "365-night trial and limited lifetime warranty, per the listing"
+    ],
+    "cons": [
+      "Too soft for most stomach sleepers",
+      "Softer top takes slightly more effort to leave",
+      "Box delivery, so you need help to set it up"
+    ],
+    "bottomLine": "The one to try if you sleep on your side and wake with an aching hip or shoulder.",
+    "description": "Side sleeping puts most of your weight on one hip and one shoulder. When there is less padding over the bone, as often happens with age, a firm bed can turn that into an ache that wakes you. The Helix Midnight is made for this. The listing describes three foam layers aimed at pressure relief for side sleepers, over individually wrapped coils with reinforced sides. The maker rates it 6 out of 10 for firmness, which puts it in the middle of the scale. You settle in enough for the hip to relax, while the coils keep you from sinking too far to turn. The trial is a full year, and the warranty is described as limited lifetime. It is less suitable if you sleep on your stomach or weigh a good deal more than average, since your hips may sink too low. The gentle top also means you push off from something softer than the Sealy or the Serta, so try sitting and standing from it early in the trial. If your hip hurts on every bed you try, see a doctor before you buy another one.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "casper-original-hybrid-back",
+    "brand": "Casper",
+    "name": "Casper Original Hybrid",
+    "category": "Zoned Foam and Encased Coils, 11 Inches",
+    "badge": "Best for Back Support",
+    "pros": [
+      "Firmer foam under the hips, waist and lower back",
+      "At 11 inches, the lowest stated height here",
+      "Soaks up a partner's movement, per the listing",
+      "100-night trial and 10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Medium feel is not enough for some heavier people",
+      "The listing we read says little about edge support",
+      "Box delivery with no old mattress removal mentioned"
+    ],
+    "bottomLine": "A sensible bed for a stiff lower back, and an easier height for shorter people.",
+    "description": "Two things earn the Casper Original a place here. The first is zoning. The foam is firmer under the hips, waist and lower back and gentler under the shoulders, so the heaviest part of you is held up while the upper body still gets some cushion. That is a useful idea for back sleepers who wake up stiff. The second is height. At 11 inches it is an inch or two lower than most of the others, and that can decide whether your feet touch the floor. If you are under about 5 feet 4 inches, or your frame is already tall, look at this one first. Foam and encased coils absorb movement, so a partner who gets up several times a night is less likely to wake you. The feel is medium. What the listing does not say much about is the edge, and that is the main reason it is not higher on this page. If you always push up from the side of the bed, the Sealy or the Serta makes that a selling point. The trial is 100 nights.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "tuft-and-needle-original-back",
+    "brand": "Tuft & Needle",
+    "name": "Tuft & Needle Original",
+    "category": "Responsive Gel Foam, Medium-Firm",
+    "badge": "Best All-Foam Bed for Easy Turning",
+    "pros": [
+      "Foam firms up the deeper you press, per the listing",
+      "Easier to move on than slow memory foam",
+      "Nothing inside to squeak or shift",
+      "100-night trial and 10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Foam edges give more than coil edges when you sit",
+      "Needs about two weeks to break in and air out, per the listing",
+      "The listing we read states no height"
+    ],
+    "bottomLine": "A simple, quiet foam bed for people who want to lie on the mattress and not in it.",
+    "description": "Plenty of older sleepers are told to buy memory foam for sore joints and then find they cannot turn over in it. The Tuft & Needle Original is foam that avoids most of that trouble. The listing says its layers bounce back, and that they get firmer the deeper you settle, so you are cushioned at first and then held. You lie nearer the surface, and rolling over takes less effort. It is quiet as well, with no springs to creak when somebody gets up at night. The listing describes the feel as medium in one place and medium-firm in another, so expect something in between. The maker asks for about two weeks for the bed to break in and air out. The weak point is the side. Foam edges tend to squash more than coil edges, so if you need a solid seat to stand up from, choose the Sealy or the Serta. We could not find a height on the listing either. Check that detail before you buy, then add your frame. It is a good match for light to average-weight back sleepers and for spare rooms.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Mattress for Seniors",
+    "item": "https://www.topratedmattresses.org/best-mattress-for-seniors/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best mattress for seniors?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We suggest the Sealy Posturepedic Fayette Medium. It has a reinforced edge, a medium feel, and in-home delivery with old mattress removal, per the listing. If you need help sitting up, choose a set with an adjustable base, such as the Sven & Son Classic."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What type of mattress is best for elderly people?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A medium to medium-firm hybrid suits most. Coils make it easier to turn over and give a firm edge to push up from, and the foam on top cushions sore joints."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What is the best bed height for a senior?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "One where your feet are flat on the floor and your hips are level with your knees or slightly higher when you sit on the edge. A chair that you can stand up from easily is a good guide to the right number."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is memory foam good for seniors?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can ease pressure on sore hips and shoulders. Slow, soft memory foam can also make it hard to turn over or get up, so choose a firmer or more responsive foam."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a firm mattress better for older adults?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually not. A small 2015 study of older adults found that aches eased on a medium-firm mattress, and a hard bed can press on hips and shoulders. Firm can still suit heavier people and stomach sleepers."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Are adjustable beds worth it for seniors?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They are if you find it hard to sit up, need your head or legs raised, or spend a lot of time reading in bed. If you get up easily, a good mattress with a firm edge is simpler."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How often should a senior replace a mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About every 7 to 10 years, or sooner if it dips or you sleep better elsewhere. Changes in weight, health or mobility are also good reasons to look again."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How thick should a mattress be for a senior?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Thick enough to bring the whole bed to the right height for your legs. Most of our picks with a stated height are 11 to 13 inches. Subtract the height of your frame from the height of a chair you can stand up from easily, and look for something close to what is left."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best mattress for seniors",
+  "best mattresses for seniors",
+  "best mattress for seniors 2026",
+  "mattress for elderly",
+  "best mattress for older adults",
+  "best bed for seniors"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 7 Best <span class="text-[#38BDF8]">Mattresses for Seniors</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Comfort matters, but so does getting out of bed at 3 a.m. Seven picks chosen for edge support, easy turning, the right height and delivery that does not hurt your back.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#sealy-posturepedic-fayette-medium"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 7 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#what-matters" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. What Matters With Age</a>
+          <a href="#height" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The Right Bed Height</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. The 7 Best Mattresses</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Compare All 7</a>
+          <a href="#firmness" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. How Firm</a>
+          <a href="#type" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Which Type</a>
+          <a href="#by-need" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Pick by What Hurts</a>
+          <a href="#size" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Size and Couples</a>
+          <a href="#try-it" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. How to Test It</a>
+          <a href="#safety" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Delivery and Night Safety</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best mattress for seniors is the Sealy Posturepedic Fayette Medium, because it has a reinforced edge to push up from and a delivery team that carries it in and will take the old one away. If you need help sitting up, choose the Sven & Son set, which pairs a mattress with an adjustable base. If your hip or shoulder hurts on your side, choose the Helix Midnight. Measure your bed height before you order, because it affects how easily you stand up.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="what-matters" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. What Should Seniors Look for in a Mattress?
+          </h2>
+
+          <p>
+            Look for five things, in this order: a height that lets your feet reach the floor, a firm edge, a surface you can turn on, enough cushion for sore joints, and delivery you can manage. Price and brand come after those.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to check</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why it matters more with age</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to look for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bed height</td>
+                    <td class="px-4 py-4 text-gray-700">Decides how hard it is to stand up</td>
+                    <td class="px-4 py-4 text-gray-700">Feet flat, knees about level with hips</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Edge support</td>
+                    <td class="px-4 py-4 text-gray-700">You sit and push off from the side</td>
+                    <td class="px-4 py-4 text-gray-700">Reinforced coils or a foam rail</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Easy turning</td>
+                    <td class="px-4 py-4 text-gray-700">Stiff joints make rolling over harder</td>
+                    <td class="px-4 py-4 text-gray-700">Coils, latex or springy foam</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pressure relief</td>
+                    <td class="px-4 py-4 text-gray-700">Less padding over hips and shoulders</td>
+                    <td class="px-4 py-4 text-gray-700">Medium feel with a foam layer</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Delivery</td>
+                    <td class="px-4 py-4 text-gray-700">Boxed queens are heavy</td>
+                    <td class="px-4 py-4 text-gray-700">In-home setup and old bed removal</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            None of this means buying a special medical bed. An ordinary good mattress does the job for most people. If you spend most of the day in bed or have had pressure sores, that is different. Ask your doctor or nurse, because you may need a medical surface and not a retail mattress.
+          </p>
+        </div>
+
+        <div id="height" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Is the Best Bed Height for Seniors?
+          </h2>
+
+          <p>
+            The best height is one where you can sit on the edge with your feet flat on the floor and your hips level with your knees or slightly above them. There is no single number, because it depends on the length of your legs.
+          </p>
+
+          <p>
+            A little higher is usually easier than a little lower. In <a href="https://pubmed.ncbi.nlm.nih.gov/25030705/" target="_blank" rel="noopener">a study of 24 older adults</a> with a median age of 74, standing up from a higher bed took less effort, and so did using their hands. The researchers recommended a relatively high bed for most older people. Too high has its own problem, because your feet dangle and you slide off instead of standing.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How to work it out</h3>
+
+          <p>
+            Sit on a kitchen chair that is easy to stand up from and measure from the floor to the seat. That is your target. Then take away the height of your bed frame. What is left is the mattress thickness to look for. A 12-inch mattress on a 9-inch base gives you 21 inches. If your bed is too tall, a lower frame or a thinner foundation costs less than a new mattress, and our page on <a href="/do-you-need-a-box-spring/">whether you need a box spring</a> shows when you can do without one.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. What Are the Best Mattresses for Seniors in 2026?
+          </h2>
+
+          <p>
+            We compared mattresses sold on Amazon by reading the makers' own listings on December 25, 2026. We looked for a medium to medium-firm feel, support at the edge, a surface that is easy to turn on, and delivery and return terms that are realistic for an older buyer. We have not slept on or tested any of them. Links go to the queen size.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. How Do the Best Mattresses for Seniors Compare?
+          </h2>
+
+          <p>
+            Details come from the Amazon listings we read. Where a listing does not say, we tell you.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Height</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Trial</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sealy Fayette Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Most seniors</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sven &amp; Son Classic set</td>
+                    <td class="px-4 py-4 text-gray-700">Help sitting up</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches plus base</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Serta Perfect Sleeper Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">A strong edge</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Brooklyn Signature Medium</td>
+                    <td class="px-4 py-4 text-gray-700">A long trial</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">13 inches</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Helix Midnight</td>
+                    <td class="px-4 py-4 text-gray-700">Sore hips and shoulders</td>
+                    <td class="px-4 py-4 text-gray-700">Medium, 6 out of 10</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Casper Original Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Back support, lower bed</td>
+                    <td class="px-4 py-4 text-gray-700">Medium, zoned</td>
+                    <td class="px-4 py-4 text-gray-700">11 inches</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Tuft &amp; Needle Original</td>
+                    <td class="px-4 py-4 text-gray-700">Easy turning on foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium to medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Three of these are likely to cover most homes: the Sealy for service and a solid edge, the Sven &amp; Son for help sitting up, and the Helix for joint pain on your side.
+          </p>
+        </div>
+
+        <div id="firmness" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. How Firm Should a Mattress Be for an Older Person?
+          </h2>
+
+          <p>
+            Medium to medium-firm suits most older people. The old advice to sleep on a hard board does not hold up well. A bed should keep your back level and still give a little under the hip and shoulder.
+          </p>
+
+          <p>
+            There is some research on this in the right age group. In <a href="https://pubmed.ncbi.nlm.nih.gov/26779317/" target="_blank" rel="noopener">a 2015 study of 40 older adults</a> living in care who had aches and pains, neck and back pain eased over four weeks on a medium-firm mattress. Their overall sleep scores did not change, although a smaller group fell asleep faster on it than on a hard one. The study was short and had no separate comparison group for pain, so read it as encouraging and not as proof. <a href="https://pubmed.ncbi.nlm.nih.gov/34878594/" target="_blank" rel="noopener">A 2021 review of 39 papers</a>, covering adults in general, also came down in favor of medium-firm for comfort, sleep quality and alignment.
+          </p>
+
+          <p>
+            Adjust from there. If you weigh less than about 130 pounds or sleep on your side, lean toward medium. If you weigh more than about 230 pounds or sleep on your stomach, lean firmer and see our <a href="/best-firm-mattress/">best firm mattress</a> picks. The <a href="/mattress-firmness-scale/">mattress firmness scale</a> explains the numbers brands use.
+          </p>
+        </div>
+
+        <div id="type" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Which Mattress Type Is Easiest to Get Out Of?
+          </h2>
+
+          <p>
+            A hybrid with a reinforced edge is the easiest for most people. The coils push back when you turn and hold firm when you sit on the side, and the foam on top looks after sore joints. That is why most of our picks are hybrids. Our page on <a href="/what-is-a-hybrid-mattress/">what a hybrid mattress is</a> shows how they are built.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Memory foam</h3>
+
+          <p>
+            Good for pain at pressure points and for couples, but slow foam can make you feel stuck. If you like it, choose a medium-firm version or a quicker foam, and compare the two in <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid</a>.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Innerspring and pillow top</h3>
+
+          <p>
+            A classic spring bed is easy to move on and familiar. Thin ones can press on the hips. A <a href="/pillow-top-mattress/">pillow top mattress</a> adds softness, but it also adds height and may form dips sooner, so check both before you buy.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Adjustable beds</h3>
+
+          <p>
+            A powered base helps if you have trouble sitting up, swollen legs, reflux or snoring that eases when you are propped up. Ask your doctor which position suits you. We compare six in our guide to the <a href="/best-adjustable-beds/">best adjustable beds</a>, and our page on <a href="/adjustable-bed/">adjustable beds for couples, with pros and cons</a>, explains split models that let each side move alone.
+          </p>
+        </div>
+
+        <div id="by-need" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Which Mattress Is Best for Arthritis, Back Pain or Hip Pain?
+          </h2>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Arthritis and stiff joints</h3>
+
+          <p>
+            Choose a medium bed that is easy to turn on, because lying in one position for hours tends to make stiff joints worse. The Brooklyn Signature Medium and the Helix Midnight fit well. An adjustable base can take some of the work out of sitting up in the morning.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Lower back pain</h3>
+
+          <p>
+            Go medium-firm with extra support in the middle. The Casper is zoned for this. Our guide to the <a href="/best-mattress-for-back-pain/">best mattress for back pain</a> has more choices and explains the research on firmness.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Hip or shoulder pain</h3>
+
+          <p>
+            Softer is kinder here, especially on your side. Start with the Helix. If the bed you own is flat but hard, try a topper first, since it costs much less. We list good ones in our guide to the <a href="/best-mattress-topper/">best mattress topper</a>, and there is more advice in <a href="/mattress-for-hip-pain/">mattress for hip pain</a>.
+          </p>
+
+          <p>
+            New pain, pain that wakes you every night, or pain with numbness or weakness needs a doctor and not a mattress.
+          </p>
+        </div>
+
+        <div id="size" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. What Size Bed Is Best for Seniors and Couples?
+          </h2>
+
+          <p>
+            A queen suits most couples, and a full or queen suits most people sleeping alone. Bigger is not always better. A king leaves you further to crawl from the middle, is harder to make, and may not leave room for a walker beside the bed. Aim for clear space of about 3 feet on the side you get out of.
+          </p>
+
+          <p>
+            Two twin XL beds pushed together, known as a split king, solve several problems at once. Each person can choose a firmness, one can raise the head without moving the other, and a restless night on one side stays there. The cost is a seam in the middle and two sets of fitted sheets. Our page on <a href="/twin-vs-twin-xl/">twin vs twin XL</a> explains why the longer size matters, and our <a href="/mattress-sizes/">mattress size chart</a> lists the rest.
+          </p>
+
+          <p>
+            If one of you is up several times a night, pick a bed that hides movement. Encased coils and foam both do this better than old springs that are wired together. Give the outer side nearest the bathroom to the person who gets up most.
+          </p>
+        </div>
+
+        <div id="try-it" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. How Should You Test a New Mattress in the First Month?
+          </h2>
+
+          <p>
+            Test the things you do every night and not just how it feels when you lie still. A mattress can be comfortable and still be wrong for you if you struggle to leave it.
+          </p>
+
+          <p>
+            In the first few days, sit on the edge and stand up five times. Your feet should be flat, and the side should not tip you forward. Lie down and roll from one side to the other. If you have to rock or pull on the headboard, the surface is too soft or too slow. Then ask your partner to get up while you lie there, and notice how much you feel.
+          </p>
+
+          <p>
+            Keep a short note each morning of where you ache and how long it lasts. New beds often feel odd for two to four weeks, so look for a trend and not one bad night. If you are getting worse by the end of the month, use the trial. Write the last return date on a calendar the day the bed arrives, and keep the law tag and receipt together.
+          </p>
+        </div>
+
+        <div id="safety" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. How Can You Make the Bed Safer at Night?
+          </h2>
+
+          <p>
+            Start with the path from the bed to the bathroom. Clear the floor, take away loose rugs, and put a light where you can reach it lying down. Motion-sensing night lights are cheap and need no switch.
+          </p>
+
+          <p>
+            Then look at the bed. Sit on the edge for a minute before you stand, and push up with your hands. If the frame rolls or slides on a hard floor, put rubber cups under the legs. If you still feel unsteady, an occupational therapist can advise on a bed rail or grab handle. Do not fit a rail without advice, because a badly fitted one can trap a person between the rail and the mattress.
+          </p>
+
+          <p>
+            On delivery day, let others do the lifting. Ask the seller three questions: will you carry it into the bedroom, will you take the old one, and who collects it if we return it? Keep the bed clean and in warranty with a waterproof cover, which we explain in <a href="/do-you-need-a-mattress-protector/">do you need a mattress protector</a>. A breathable one is worth having if night-time leaks are a worry.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            11. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying the firmest bed in the shop</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Hard beds press on hips and shoulders. Medium to medium-firm suits more older people.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring the total height</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A thick mattress on a tall base can leave your feet off the floor. Measure the whole bed and not just the mattress.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Choosing deep, slow foam</h3>
+              <p class="text-gray-700 text-sm m-0">
+                It feels wonderful for five minutes in a shop. Practice turning over and sitting up before you decide.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Forgetting the old mattress</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Ask who will take it away before you pay. Many boxed beds come without that service.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            12. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best mattress for seniors?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                We suggest the Sealy Posturepedic Fayette Medium. It has a reinforced edge, a medium feel, and in-home delivery with old mattress removal, per the listing. If you need help sitting up, choose a set with an adjustable base, such as the Sven &amp; Son Classic.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What type of mattress is best for elderly people?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A medium to medium-firm hybrid suits most. Coils make it easier to turn over and give a firm edge to push up from, and the foam on top cushions sore joints.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best bed height for a senior?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                One where your feet are flat on the floor and your hips are level with your knees or slightly higher when you sit on the edge. A chair that you can stand up from easily is a good guide to the right number.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is memory foam good for seniors?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It can ease pressure on sore hips and shoulders. Slow, soft memory foam can also make it hard to turn over or get up, so choose a firmer or more responsive foam.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a firm mattress better for older adults?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually not. A small 2015 study of older adults found that aches eased on a medium-firm mattress, and a hard bed can press on hips and shoulders. Firm can still suit heavier people and stomach sleepers.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Are adjustable beds worth it for seniors?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                They are if you find it hard to sit up, need your head or legs raised, or spend a lot of time reading in bed. If you get up easily, a good mattress with a firm edge is simpler.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How often should a senior replace a mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                About every 7 to 10 years, or sooner if it dips or you sleep better elsewhere. Changes in weight, health or mobility are also good reasons to look again.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How thick should a mattress be for a senior?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Thick enough to bring the whole bed to the right height for your legs. Most of our picks with a stated height are 11 to 13 inches. Subtract the height of your frame from the height of a chair you can stand up from easily, and look for something close to what is left.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-adjustable-beds/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Bases</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Adjustable Beds</h3>
+              <p class="text-gray-500 text-sm mt-2">Six powered bases, with picks for seniors.</p>
+            </a>
+            <a href="/mattress-for-hip-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Pain Relief</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress for Hip Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">How soft to go when your hip aches.</p>
+            </a>
+            <a href="/best-mattress-for-back-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress for Back Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">Medium-firm and zoned picks.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best mattress for most seniors is the Sealy Posturepedic Fayette Medium, for its firm edge and its delivery service. Choose the Sven &amp; Son set if sitting up is the hard part, the Helix Midnight if your hip or shoulder aches, and the Brooklyn Signature Medium if you want a year to decide.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Before you order, measure a chair you can stand up from easily and match your bed to it. Then compare our wider list of <a href="/top-rated-mattresses/" class="text-[#38BDF8]">top rated mattresses</a> if none of these fits.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

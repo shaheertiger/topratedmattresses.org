@@ -1,0 +1,931 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Mattress Topper for Back Pain",
+    "url": "/best-mattress-topper-for-back-pain/"
+  },
+  {
+    "title": "Best Mattress Topper for Side Sleepers",
+    "url": "/best-mattress-topper-for-side-sleepers/"
+  },
+  {
+    "title": "Do Mattress Toppers Work?",
+    "url": "/do-mattress-toppers-work/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-25", modified: "2026-12-25" });
+const title = "7 Best Mattress Toppers in 2026: Soft, Firm and Cooling";
+const description =
+  "The best mattress topper for most beds is the Viscosoft Restore HD, a 3-inch foam layer. Seven picks by feel and material, and when a topper will not help.";
+
+const PRODUCTS = [
+  {
+    "id": "viscosoft-restore-hd-topper",
+    "brand": "ViscoSoft",
+    "name": "Viscosoft Restore HD 3 Inch Topper",
+    "category": "Gel Memory Foam, 3 Inches, Medium-Firm",
+    "badge": "Best Mattress Topper Overall",
+    "pros": [
+      "Dense 3 lb foam, per the listing",
+      "Corner straps and a non-slip base hold it in place",
+      "Cover comes off for the machine",
+      "60 nights to decide and a 5-year warranty, per the listing"
+    ],
+    "cons": [
+      "Medium-firm, so it will not turn a hard bed plush",
+      "Dense foam is heavy to lift and turn",
+      "Memory foam holds more warmth than latex or wool"
+    ],
+    "bottomLine": "The best starting point if your bed is still flat but the top has lost its comfort.",
+    "description": "Many toppers are made to feel soft on the first night. The Restore HD is made to hold you up. The listing describes the foam as 3 lb and says most rivals use 2 to 2.5 lb. Density matters because light foam flattens sooner under the hips. The feel is described as medium-firm, so you get some give at the shoulder without the slow sink that makes turning over a chore. Small details count here too. A loose slab of foam likes to slide, and this one has corner straps, a mesh base that grips and a fitted cover you can wash. Airflow channels and gel are there to move heat, though memory foam of any kind is still a warm material. The maker calls it a fix for a mattress that is tired and not dead, which is a fair way to put it. If the mattress underneath has a real dip, this will follow the dip. Side sleepers on a very hard bed may want something softer, and the Linenspa or the Sleep Innovations below will suit them better.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "sleep-innovations-dual-layer-topper",
+    "brand": "Sleep Innovations",
+    "name": "Sleep Innovations Dual Layer 4 Inch Topper",
+    "category": "Gel Memory Foam and Fiber Pillow Top, 4 Inches",
+    "badge": "Best Pillow Top Feel",
+    "pros": [
+      "2 inches of gel foam under a 2-inch quilted cover",
+      "Cover fits over the bed like a fitted sheet",
+      "Cover is removable and washable",
+      "10-year warranty, per the listing"
+    ],
+    "cons": [
+      "Adds about 4 inches, so you may need deeper sheets",
+      "Fiber in the cover will flatten before the foam does",
+      "Too soft on top for many stomach sleepers"
+    ],
+    "bottomLine": "The closest thing here to turning a plain mattress into a pillow top.",
+    "description": "This topper comes in two parts. The bottom is a 2-inch slab of gel memory foam that does the real work. The top is a 2-inch quilted cover filled with plush fiber, and it stretches around the mattress like a fitted sheet, which also keeps the foam where it belongs. You get the soft, cloudy first touch of a hotel bed and still have foam below when you settle. The listing calls the overall feel medium. The layout is practical as well, because the part that gets sweaty and loses its fluff is the part you can take off and wash. The warranty is listed at 10 years, longer than the others on this page that state one. Think about height before you order. Four inches on top of a 12-inch mattress makes 16, and ordinary fitted sheets will not reach. It also raises the edge you climb over. Fiber packs down with time, so expect the top to lose some loft long before the foam wears out. Choose the Viscosoft if you want steadier support, or the HYPREST if you want the fluffy layer without any foam.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "tempur-adapt-topper",
+    "brand": "Tempur-Pedic",
+    "name": "TEMPUR-Adapt + Cooling 3 Inch Topper",
+    "category": "TEMPUR-ES Foam, 3 Inches, Medium",
+    "badge": "Best Premium Memory Foam",
+    "pros": [
+      "Slow, close-fitting foam that eases pressure points",
+      "Cool-to-the-touch cover that can be washed",
+      "Uses the softest TEMPUR material, per the listing",
+      "Good at absorbing a partner's movement"
+    ],
+    "cons": [
+      "Slow foam makes it harder to change position",
+      "Core must not be washed or dry cleaned",
+      "The listing we read states no warranty length"
+    ],
+    "bottomLine": "For people who already know they love the slow hug of Tempur foam.",
+    "description": "Tempur foam behaves differently from the foam in most toppers. It reacts to your warmth and weight, gives way slowly, and holds the shape of your body for a moment after you move. If you have slept on it and liked it, very little else feels the same. This version is 3 inches of TEMPUR-ES, which the listing calls the softest TEMPUR material, with a medium feel overall. The cover is a stretch knit that feels cool when you first lie down. It comes off for a cold wash, and the maker suggests drying it in the air. Never wash the foam itself. The same slow response that makes it comfortable is the reason to skip it if you turn a lot, because you have to climb out of your own outline each time. Older sleepers and anyone with stiff hips may find latex much easier. Treat the cooling claim with care too. A cool cover helps you fall asleep, but the foam below still stores heat through the night. If you have never tried Tempur, lie on one in a shop before you commit to it.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "pure-green-latex-topper-medium",
+    "brand": "Sleep On Latex",
+    "name": "Pure Green Natural Latex Topper, Medium, 3 Inch",
+    "category": "Natural Latex, 3 Inches, Medium",
+    "badge": "Best Latex Topper",
+    "pros": [
+      "Springs back at once, so turning over is easy",
+      "GOLS certified organic latex, per the listing",
+      "Also sold in soft and firm",
+      "Sleeps cooler than memory foam"
+    ],
+    "cons": [
+      "Off limits for anyone with a latex allergy",
+      "No cover or straps mentioned on the listing",
+      "Heavy, with a mild rubber smell when new"
+    ],
+    "bottomLine": "The best choice if you want comfort without the sinking, stuck feeling of memory foam.",
+    "description": "Latex is the answer for people who tried memory foam and hated it. It gives under your shoulder and hip, then pushes back straight away, so you rest on the bed and not down inside it. Turning over takes less effort, and because you sink less, more air reaches your skin. The Pure Green is a plain 3-inch slab made from the sap of organically grown rubber trees, with GOLS and Fair for Life certification on the listing. Medium is the version we would start with. Soft is better for light side sleepers, and firm suits a bed that feels a little too soft on the surface. It is a plain product in other ways. The listing mentions no cover and no straps, so plan to put a protector or a snug fitted sheet over it, which also shields the latex from light. A queen slab is heavy and floppy to move, and two people make the job easier. Expect a faint rubber smell at first. Anyone with a latex allergy should pick the Viscosoft or the wool topper instead.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "linenspa-3-inch-gel-topper",
+    "brand": "Linenspa",
+    "name": "Linenspa 3 Inch Gel Memory Foam Topper",
+    "category": "Gel Memory Foam, 3 Inches, Plush",
+    "badge": "Best Simple Soft Topper",
+    "pros": [
+      "Plush feel made to soften a bed that is too hard",
+      "Also sold in a thinner 2-inch version",
+      "CertiPUR-US certified foam, per the listing",
+      "3-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "No washable cover mentioned on the listing",
+      "Needs 24 to 48 hours to expand fully",
+      "Too soft for heavy people and stomach sleepers"
+    ],
+    "bottomLine": "A straightforward soft layer for a hard bed, a guest room or a dorm.",
+    "description": "Sometimes a bed is just too hard and you want it to stop being hard. The Linenspa is a single 3-inch layer of plush gel memory foam with nothing extra. It unrolls, expands over 24 to 48 hours, and takes the edge off a firm surface at the shoulder and hip. The listing says it is meant for softening a mattress or giving an older one a longer life. We agree with the first use and would be careful with the second, since a soft layer over a sagging bed lets you sink further into the hollow. It comes in a 2-inch version too, and that is enough for back sleepers who only want a slight change. You give up the finishing touches. The listing mentions no cover, straps or grip, so use a fitted sheet with tight elastic or a protector to hold it still. The warranty is three years, shorter than the picks above. If you weigh more than about 230 pounds or sleep on your stomach, buy a denser topper, because you will press through this one to the hard bed below.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "sleep-and-beyond-wool-topper",
+    "brand": "Sleep & Beyond",
+    "name": "Sleep & Beyond myTopper Wool Topper",
+    "category": "Washable Wool With Cotton Percale Cover, 1.5 Inches",
+    "badge": "Best for Hot Sleepers",
+    "pros": [
+      "Wool takes in moisture, so the bed feels less clammy",
+      "Whole topper is machine washable, per the listing",
+      "Light and easy to move",
+      "Contains no foam"
+    ],
+    "cons": [
+      "Only 1.5 inches thick, so it will not fix a hard bed",
+      "Wool packs down and needs airing",
+      "Not for anyone sensitive to wool"
+    ],
+    "bottomLine": "The pick for people whose main problem is heat and not firmness.",
+    "description": "If you wake up damp and throw off the covers, adding a thick slab of foam is the wrong move, even one sold as cooling. Wool works in another way. The fibers take in moisture from the air next to your skin, so you feel less clammy, and they insulate in winter as well. The Sleep & Beyond topper is filled with washable wool inside a cotton percale cover. It is 1.5 inches thick and light enough for one person to put on, and the listing says the whole thing goes in the machine. Follow the care label, because wool is easy to ruin with heat. Be clear about what it cannot do. It adds a soft, dry surface and very little pressure relief. If your shoulder goes numb on a firm mattress, 1.5 inches of wool will not change that. It also settles under your body over the first months, so shake it and turn it now and then. For cooling and cushioning together, latex is the better compromise. This one is for a bed you already like that simply gets too warm.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "hyprest-down-alternative-topper",
+    "brand": "HYPREST",
+    "name": "HYPREST Down Alternative Pillow Top Topper",
+    "category": "Down Alternative Fiber With Cotton Top",
+    "badge": "Best Fluffy Topper",
+    "pros": [
+      "Soft cotton top with thick fiber filling",
+      "Elastic skirt goes all the way round",
+      "Fits mattresses 8 to 24 inches deep, per the listing",
+      "No foam smell and no foam heat"
+    ],
+    "cons": [
+      "Fiber shifts and flattens where you lie",
+      "Little real pressure relief or support",
+      "Looks thin until it has been shaken and rested"
+    ],
+    "bottomLine": "A soft, cozy layer for a bed that is already comfortable, and nothing more than that.",
+    "description": "A large share of the toppers on Amazon are like this one: a quilted cover full of fluffy fiber, with a skirt that hugs the mattress. They are popular because they feel lovely when you climb in. The HYPREST is a good example of the type. It has a cotton top, a dense filling that the listing gives as 1300 grams per square meter, and an elastic skirt that runs all the way round and fits mattresses from 8 to 24 inches deep. That skirt means it stays put better than a loose slab of foam. What it does not do is change the firmness much. Your weight pushes the fiber aside at the hips and shoulders, which are the exact places you wanted help. Think of it as a thick, soft mattress pad. It arrives vacuum packed and looks flat, so shake it and leave it for several hours before you judge it. Buy it to make a good bed cozier or to dress up a guest room. If your body hurts in the morning, spend your money on foam or latex.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Mattress Topper",
+    "item": "https://www.topratedmattresses.org/best-mattress-topper/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best mattress topper?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most people we suggest the Viscosoft Restore HD, a 3-inch layer of dense, medium-firm memory foam with straps and a washable cover. If you sleep hot or dislike sinking, choose a latex topper such as the Pure Green. If your bed is very hard, the Linenspa is softer."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What is the best mattress topper for side sleepers?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A soft to medium topper about 3 inches thick, so your shoulder and hip can settle. The Linenspa 3 inch and the Sleep Innovations Dual Layer are the best matches on this page."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What is the best cooling mattress topper?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We suggest wool or latex over gel foam. The Sleep & Beyond wool topper is best if heat is your only problem, and the Pure Green latex is best if you also want cushioning."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a 2 inch or 3 inch topper better?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Three inches is better if your bed is too hard or you sleep on your side. Two inches is enough for back sleepers and lighter people who want a small change."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How long does a mattress topper last?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the material. Fiber toppers flatten first, light foam comes next, and dense foam and latex last longest. Replace yours when it stops springing back."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can you put a topper on an old mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if the old mattress is still flat. If it sags, the topper will sink into the same dip and will not help for long."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Do mattress toppers go under or over the fitted sheet?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Under it. The topper lies on the mattress, a protector goes over the topper, and the fitted sheet goes over both."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Are mattress toppers bad for your back?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not if the topper suits your bed. A very soft, thick topper can let your hips sink and leave your back sore, especially if you sleep on your stomach."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best mattress topper",
+  "best mattress toppers",
+  "best mattress toppers 2026",
+  "mattress topper",
+  "best memory foam mattress topper",
+  "best cooling mattress topper"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 7 Best <span class="text-[#38BDF8]">Mattress Toppers</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A topper can fix how a bed feels. It cannot fix a bed that sags. Seven picks for beds that are too hard, too soft, too warm or just a bit tired.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#viscosoft-restore-hd-topper"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 7 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#will-it-help" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Will a Topper Help?</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 7 Best Toppers</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Compare All 7</a>
+          <a href="#material" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Which Material</a>
+          <a href="#thickness" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. How Thick</a>
+          <a href="#by-sleeper" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Best by Sleep Position</a>
+          <a href="#read-a-listing" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. How to Read a Listing</a>
+          <a href="#special-beds" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Dorms, RVs and Guest Beds</a>
+          <a href="#setup" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Setup and Care</a>
+          <a href="#or-mattress" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Topper or New Mattress?</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best mattress topper for most people is the Viscosoft Restore HD, a 3-inch layer of dense memory foam with straps, a non-slip base and a washable cover. If your bed is far too hard, the Linenspa 3-inch is softer and simpler. If you dislike sinking or get warm, choose the Pure Green latex. Lay a broom handle across your mattress first: if there is a clear dip under it, no topper on this page will help.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="will-it-help" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Will a Mattress Topper Fix Your Bed?
+          </h2>
+
+          <p>
+            A topper will help if your mattress is flat but feels too hard, a little too soft on the surface, or too warm. It will not help if the mattress sags, has lumps or has broken springs, because a topper bends into the same shape as the bed below it.
+          </p>
+
+          <p>
+            Check before you spend. Take the sheets off and lay a broom handle across the bed where your hips go. A gap of an inch or more under the handle means the support has failed. In that case read <a href="/how-to-fix-a-sagging-mattress/">how to fix a sagging mattress</a> first. If the surface is flat, a topper is one of the cheapest ways to change how you sleep. We go through the evidence in <a href="/do-mattress-toppers-work/">do mattress toppers work</a>.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What is wrong</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Will a topper help?</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to buy</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bed is too hard</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, this is what toppers do best</td>
+                    <td class="px-4 py-4 text-gray-700">3 inches of soft foam or latex</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bed is slightly too soft</td>
+                    <td class="px-4 py-4 text-gray-700">A little, if the bed is flat</td>
+                    <td class="px-4 py-4 text-gray-700">Dense foam or firm latex</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">You sleep hot</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, with the right material</td>
+                    <td class="px-4 py-4 text-gray-700">Wool or latex</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Partner wakes you</td>
+                    <td class="px-4 py-4 text-gray-700">Somewhat</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bed sags in the middle</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                    <td class="px-4 py-4 text-gray-700">Check the frame, then the warranty</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bed is over 10 years old</td>
+                    <td class="px-4 py-4 text-gray-700">Only for a short time</td>
+                    <td class="px-4 py-4 text-gray-700">Put the money toward a new mattress</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Are the Best Mattress Toppers in 2026?
+          </h2>
+
+          <p>
+            We compared mattress toppers sold on Amazon by reading the makers' own listings on December 25, 2026. We looked for a stated thickness and feel, a material that suits a clear type of sleeper, and an honest way to keep the topper in place. We have not slept on or tested any of them. Links go to the queen size, so check the size before you pay.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How Do the Best Mattress Toppers Compare?
+          </h2>
+
+          <p>
+            Thickness, feel and warranty come from the Amazon listings. Where a listing does not say, we tell you.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Topper</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Material</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Thickness</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Warranty</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Viscosoft Restore HD</td>
+                    <td class="px-4 py-4 text-gray-700">Gel memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">3 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">5 years</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sleep Innovations Dual Layer</td>
+                    <td class="px-4 py-4 text-gray-700">Gel foam and fiber</td>
+                    <td class="px-4 py-4 text-gray-700">4 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">10 years</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">TEMPUR-Adapt + Cooling</td>
+                    <td class="px-4 py-4 text-gray-700">TEMPUR-ES foam</td>
+                    <td class="px-4 py-4 text-gray-700">3 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pure Green Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Natural latex</td>
+                    <td class="px-4 py-4 text-gray-700">3 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Medium, springy</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Linenspa Gel</td>
+                    <td class="px-4 py-4 text-gray-700">Gel memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">3 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Plush</td>
+                    <td class="px-4 py-4 text-gray-700">3 years</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sleep &amp; Beyond</td>
+                    <td class="px-4 py-4 text-gray-700">Washable wool</td>
+                    <td class="px-4 py-4 text-gray-700">1.5 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Soft surface</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">HYPREST</td>
+                    <td class="px-4 py-4 text-gray-700">Down alternative fiber</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">Fluffy</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you are torn between two, choose by the problem you want to solve and not by thickness. A 1.5-inch wool topper beats 4 inches of foam for someone who sleeps hot, and it does almost nothing for someone with a sore shoulder.
+          </p>
+        </div>
+
+        <div id="material" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Which Mattress Topper Material Is Best?
+          </h2>
+
+          <p>
+            Memory foam is best for pressure relief, latex is best for easy movement, wool is best for heat, and fiber is best for a soft first touch. Each one is weak where another is strong, so start with what bothers you most.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Memory foam</h3>
+
+          <p>
+            Memory foam molds to your body and soaks up movement, which suits side sleepers and couples. It is slow and it holds warmth. Look at the density as well as the thickness: light foam feels good at first and goes flat sooner. A listing that gives no density at all is usually not proud of it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Latex</h3>
+
+          <p>
+            Latex lifts you as it cushions you. It is the easiest to turn over on, sleeps cooler than foam and tends to last. It weighs more and is not safe for people with a latex allergy. Our page on <a href="/latex-vs-memory-foam-mattress/">latex vs memory foam</a> compares the two in detail, and the same points apply to toppers.
+          </p>
+
+          <p>
+            One small trial compared the two kinds of feel. In <a href="https://pubmed.ncbi.nlm.nih.gov/29949584/" target="_blank" rel="noopener">a 2018 study of 30 men</a>, people slept on a springy topper and on a slow, memory foam style one. On the springy topper they had more deep sleep early in the night and used less muscle effort to roll over. A topper maker paid for that study and it did not test latex, so take it as a hint only.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Wool</h3>
+
+          <p>
+            Wool keeps the surface dry and evens out temperature. It is thin and will not change the firmness much. Choose it for comfort through the seasons and not for pain.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Down alternative fiber</h3>
+
+          <p>
+            Fiber toppers are light, soft and easy to wash. They flatten fastest. Many of the ones sold as bamboo are the same idea with a different cover fabric. They sit between a topper and a pad, and our comparison of a <a href="/mattress-pad-vs-topper/">mattress pad vs topper</a> explains where the line is.
+          </p>
+        </div>
+
+        <div id="thickness" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. How Thick Should a Mattress Topper Be?
+          </h2>
+
+          <p>
+            Three inches is right for most people. It is enough to change a hard bed and not so much that you feel lost in it. Go thinner if you only want a small change, and think twice before going thicker.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Thickness</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it does</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">1 to 1.5 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Changes the surface, not the firmness</td>
+                    <td class="px-4 py-4 text-gray-700">Heat, or a bed that is nearly right</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">2 inches</td>
+                    <td class="px-4 py-4 text-gray-700">A clear but modest change</td>
+                    <td class="px-4 py-4 text-gray-700">Back sleepers and lighter people</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">3 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Turns firm into medium</td>
+                    <td class="px-4 py-4 text-gray-700">Side sleepers and most hard beds</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">4 inches or more</td>
+                    <td class="px-4 py-4 text-gray-700">Changes the whole feel</td>
+                    <td class="px-4 py-4 text-gray-700">Very hard beds, if your sheets still fit</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Body weight shifts these numbers. A heavier person presses through a thin, soft topper and meets the hard bed again, so density matters more than extra height. Remember your sheets too. Add the topper to your mattress height and compare the total with the pocket depth printed on the sheet package. Our <a href="/mattress-sizes/">mattress size chart</a> has the length and width of every size, which should match the topper exactly.
+          </p>
+        </div>
+
+        <div id="by-sleeper" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Which Topper Is Best for How You Sleep?
+          </h2>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Side sleepers</h3>
+
+          <p>
+            Go soft to medium and at least 3 inches, so your shoulder and hip can sink in. The Linenspa and the Sleep Innovations both suit this. We list six more, sorted by body weight, in our guide to the <a href="/best-mattress-topper-for-side-sleepers/">best mattress topper for side sleepers</a>. If the pain is at the hip, read about the right <a href="/mattress-for-hip-pain/">mattress for hip pain</a> too.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Back sleepers</h3>
+
+          <p>
+            Choose medium to medium-firm. You want light cushioning under the lower back without letting the hips drop. The Viscosoft is the first one to look at, and a 2-inch topper is often enough.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Stomach sleepers</h3>
+
+          <p>
+            Stay thin and firm, or do without. A soft topper lets the hips sink and bends the lower back. If your bed feels too soft already, a topper is unlikely to rescue it, and one of the <a href="/best-firm-mattress/">best firm mattresses</a> is the more honest fix.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">People with back pain</h3>
+
+          <p>
+            Pick for support first. Dense foam or medium latex usually beats plush foam. Our guide to the <a href="/best-mattress-topper-for-back-pain/">best mattress topper for back pain</a> matches six toppers to beds that are too soft, too firm or worn. See a doctor if the pain is severe, follows an injury, or comes with numbness or weakness.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Couples</h3>
+
+          <p>
+            Memory foam hides movement best. If only one of you finds the bed too hard, two twin XL toppers side by side on a king let each person choose. You will feel a seam in the middle, so put a thick pad over both.
+          </p>
+        </div>
+
+        <div id="read-a-listing" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. How Do You Tell a Good Topper From a Bad One Online?
+          </h2>
+
+          <p>
+            Read the details and ignore the adjectives. Almost every topper on Amazon is called cooling, supportive and luxurious, so those words tell you nothing. These five facts do.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What is really inside</h3>
+
+          <p>
+            Look for the fill in the product details. If a topper is sold as bamboo, the bamboo is normally in the cover fabric, and the filling is usually polyester fiber. That is fine for softness and poor for pressure relief. Also check the split on dual layer models: a 4-inch topper may hold 2 inches of foam and 2 inches of fluff.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Density or weight</h3>
+
+          <p>
+            For memory foam, a density figure such as 3 lb is a good sign, because it shows how much material you are getting. For fiber, the number is GSM, or grams per square meter. A higher figure means a thicker, heavier fill.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How it stays put</h3>
+
+          <p>
+            Look for a skirt, corner straps or a grippy base. Without one of these, plan on a tight fitted sheet and a grip pad.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What you can wash</h3>
+
+          <p>
+            See if the cover comes off. Many plain foam and latex slabs have no cover at all, so add the cost of a protector to the price.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What happens if you hate it</h3>
+
+          <p>
+            Foam that has expanded will not go back in its box. Find out who pays for the return and whether the seller wants it repacked. A stated trial, like the 60 nights on the Viscosoft listing, is worth more than a long warranty, because warranties cover faults and not a feel you dislike.
+          </p>
+        </div>
+
+        <div id="special-beds" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Which Topper Is Best for a Dorm, RV or Guest Room?
+          </h2>
+
+          <p>
+            Choose a light, simple topper that is easy to move. For a dorm, measure first, since many college beds are twin XL and a standard twin topper will be 5 inches short. Our page on <a href="/twin-vs-twin-xl/">twin vs twin XL</a> shows the difference. The Linenspa suits a hard dorm bed, and a fiber topper suits one that is only a bit plain.
+          </p>
+
+          <p>
+            RV beds often have odd sizes and cut corners, so a slab of foam or latex that you can trim is better than a topper with a fitted skirt. For a guest room, the HYPREST makes an ordinary bed feel welcoming and rolls up for storage. On an <a href="/adjustable-bed/">adjustable bed</a>, pick foam or latex of 3 inches or less, because it bends with the base, and use straps so it does not slide when the head goes up.
+          </p>
+        </div>
+
+        <div id="setup" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. How Do You Set Up and Look After a Topper?
+          </h2>
+
+          <p>
+            Unroll it in the bedroom, let it reach full height, and air it out before you put sheets on. Foam can take a day or two. A new foam smell normally fades, and an open window helps.
+          </p>
+
+          <p>
+            Order matters: mattress, then topper, then protector, then fitted sheet. The protector goes over the topper because foam and latex cannot go in the washer and stains are hard to get out. We explain which kind to choose in <a href="/do-you-need-a-mattress-protector/">do you need a mattress protector</a>.
+          </p>
+
+          <p>
+            If the topper creeps, try a fitted sheet with tighter elastic, sheet straps or a rug grip pad between it and the mattress. Turn it from head to foot every couple of months so the same spot does not take all the weight. Replace it when it no longer springs back or you can see your outline in the morning.
+          </p>
+        </div>
+
+        <div id="or-mattress" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. Should You Buy a Topper or a New Mattress?
+          </h2>
+
+          <p>
+            Buy a topper if the mattress is flat, less than about eight years old and wrong only in how it feels. Buy a mattress if it dips, creaks, or leaves you sore in a way that clears up when you sleep somewhere else.
+          </p>
+
+          <p>
+            A topper is also a cheap test. If 3 inches of softer foam cures your sore shoulder, you have learned that your next bed should be softer. If you are drawn to a built-in soft layer, our page on <a href="/pillow-top-mattress/">pillow top mattress pros and cons</a> explains why a separate topper is often the better value: you can replace it on its own. When the bed itself is finished, start with our <a href="/top-rated-mattresses/">top rated mattresses</a>, and use the guide to <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a> to see if yours is due.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            11. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using a topper to hide a sag</h3>
+              <p class="text-gray-700 text-sm m-0">
+                It will feel better for a few nights and then follow the dip. Fix the base or replace the mattress.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying by thickness alone</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Four inches of light foam can feel worse than 2 inches of dense foam. Check the material and density as well.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Forgetting the sheets</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A thick topper can push your bed past the pocket depth of the sheets you own.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Trusting the word cooling</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Gel and cool covers help at bedtime. If heat is your main problem, choose latex or wool.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            12. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best mattress topper?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most people we suggest the Viscosoft Restore HD, a 3-inch layer of dense, medium-firm memory foam with straps and a washable cover. If you sleep hot or dislike sinking, choose a latex topper such as the Pure Green. If your bed is very hard, the Linenspa is softer.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best mattress topper for side sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A soft to medium topper about 3 inches thick, so your shoulder and hip can settle. The Linenspa 3 inch and the Sleep Innovations Dual Layer are the best matches on this page.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best cooling mattress topper?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                We suggest wool or latex over gel foam. The Sleep &amp; Beyond wool topper is best if heat is your only problem, and the Pure Green latex is best if you also want cushioning.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a 2 inch or 3 inch topper better?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Three inches is better if your bed is too hard or you sleep on your side. Two inches is enough for back sleepers and lighter people who want a small change.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does a mattress topper last?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It depends on the material. Fiber toppers flatten first, light foam comes next, and dense foam and latex last longest. Replace yours when it stops springing back.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you put a topper on an old mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, if the old mattress is still flat. If it sags, the topper will sink into the same dip and will not help for long.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do mattress toppers go under or over the fitted sheet?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Under it. The topper lies on the mattress, a protector goes over the topper, and the fitted sheet goes over both.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Are mattress toppers bad for your back?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Not if the topper suits your bed. A very soft, thick topper can let your hips sink and leave your back sore, especially if you sleep on your stomach.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Topper Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-mattress-topper-for-back-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Back Pain</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress Topper for Back Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">Six toppers matched to soft, firm and worn beds.</p>
+            </a>
+            <a href="/best-mattress-topper-for-side-sleepers/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Side Sleepers</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress Topper for Side Sleepers</h3>
+              <p class="text-gray-500 text-sm mt-2">Softer picks for sore shoulders and hips.</p>
+            </a>
+            <a href="/do-mattress-toppers-work/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Do Mattress Toppers Work?</h3>
+              <p class="text-gray-500 text-sm mt-2">When a topper helps and when it wastes money.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best mattress topper for most beds is the Viscosoft Restore HD. Choose the Linenspa for a simple soft layer, the Pure Green for a cooler and springier feel, and the Sleep &amp; Beyond if heat is the only thing wrong.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Do the broom handle test first. A flat bed can be made much more comfortable, but a sagging one needs replacing, and our <a href="/top-rated-mattresses/" class="text-[#38BDF8]">top rated mattresses</a> are the place to start.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattress Toppers" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>
