@@ -1,0 +1,951 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Mattress Topper",
+    "url": "/best-mattress-topper/"
+  },
+  {
+    "title": "Do You Need a Mattress Protector?",
+    "url": "/do-you-need-a-mattress-protector/"
+  },
+  {
+    "title": "Best Pillow for Side Sleepers",
+    "url": "/best-pillow-for-side-sleepers/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-26", modified: "2026-12-26" });
+const title = "7 Best Bed Sheets in 2026: Cotton, Bamboo, Linen and More";
+const description =
+  "The best bed sheets for most people are cotton: percale if you sleep warm, sateen if you like smooth. Seven sets compared by fabric, pocket depth and care.";
+
+const PRODUCTS = [
+  {
+    "id": "california-design-den-400-sateen-sheets",
+    "brand": "California Design Den",
+    "name": "California Design Den 400 Thread Count Cotton Sheets",
+    "category": "100% Cotton Sateen, 4-Piece Set",
+    "badge": "Best Bed Sheets Overall",
+    "pros": [
+      "Single-ply, long-staple cotton, per the listing",
+      "Fits mattresses 8 to 16 inches deep",
+      "Elastic all the way round the fitted sheet",
+      "Tags mark the top and bottom of the sheet"
+    ],
+    "cons": [
+      "Sateen feels warmer than percale to many people",
+      "Will wrinkle if left in the dryer",
+      "Slight sheen is not to everyone's taste"
+    ],
+    "bottomLine": "Smooth, all-cotton sheets that fit most modern mattresses. The easiest set here to recommend without knowing you.",
+    "description": "Good everyday sheets need to be soft from the first night, survive the wash and stay on the bed. This set covers all three on paper. It is woven from single-ply, long-staple cotton in a sateen weave, which puts more thread on the surface and gives a smooth feel with a faint shine. Single-ply matters because some sets twist thinner threads together and count each strand to reach a bigger number. The listing says the thread count of 400 is checked by independent labs. The fitted sheet has elastic all the way round and takes a mattress from 8 to 16 inches deep, which covers most beds, though not all with a thick topper. There are small tags that tell you which end is the top, a detail you will be grateful for on laundry day. The compromise is warmth. Sateen lies closer to the skin and lets less air through than percale, so hot sleepers should look at the next set. Take it out of the dryer promptly if you want it to look neat without ironing.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "lane-linen-organic-percale-sheets",
+    "brand": "LANE LINEN",
+    "name": "Lane Linen Organic Cotton Percale Sheets",
+    "category": "100% Organic Cotton Percale, 160 Thread Count, 4-Piece Set",
+    "badge": "Best Cotton Sheets for Hot Sleepers",
+    "pros": [
+      "Light, open percale weave that lets air through",
+      "GOTS certified organic cotton, per the listing",
+      "Honest about thread count: 160",
+      "Pillowcases close like an envelope"
+    ],
+    "cons": [
+      "Best fit is 8 to 14 inches, so not for very tall beds",
+      "Wrinkles easily, as the maker admits",
+      "Feels crisp and slightly rough until it has been washed a few times"
+    ],
+    "bottomLine": "Crisp, cool cotton for people who like the feel of a freshly made hotel bed.",
+    "description": "Percale is the plain one-over, one-under weave. It feels crisp and dry and lets air pass, which makes it the natural cotton choice if you wake up hot. Lane Linen makes its version from organic cotton with GOTS certification, and it does something unusual for this market: it tells you the thread count is only 160 and explains why. A tighter weave would hold more heat. We like that honesty. The cloth weighs 120 grams per square meter, which is light. Percale starts out a bit stiff and gets softer with every wash, so give it a month. It also creases. The listing says so plainly and suggests taking it out of the dryer quickly. If wrinkled sheets bother you, buy sateen or microfiber instead. Check the depth too. The maker says the fitted sheet works best on mattresses from 8 to 14 inches, so a 13-inch bed with a topper will be too tall. In that case choose the California Design Den or the Mellanni, which both reach 16 inches.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "bedsure-bamboo-rayon-sheets",
+    "brand": "Bedsure",
+    "name": "Bedsure PureWoven Rayon Derived From Bamboo Sheets",
+    "category": "100% Rayon Derived From Bamboo, 4-Piece Set",
+    "badge": "Best Bamboo Sheets",
+    "pros": [
+      "Silky, drapey feel against the skin",
+      "16-inch pocket with elastic all the way round",
+      "OEKO-TEX Standard 100 certified, per the listing",
+      "Sold in many colors and sizes"
+    ],
+    "cons": [
+      "Rayon is delicate when wet, so wash it gently",
+      "Creases show, and the maker suggests a quick iron",
+      "The fabric is made from bamboo by a chemical process, not a natural fiber"
+    ],
+    "bottomLine": "The set to choose if you want sheets that feel cool and silky and not crisp.",
+    "description": "Bamboo sheets have a loyal following because of how they feel. They are smooth, heavy enough to drape over you and cool to the touch when you get in. Bedsure labels these properly as rayon derived from bamboo. That wording matters. Bamboo pulp is dissolved and spun into a new fiber, so what you sleep on is rayon, and claims that the plant's natural properties survive in the cloth deserve doubt. Judge it as a silky, breathable fabric and it does well. The fitted sheet is 16 inches deep with a full elastic band, which helps, because slippery fabric tends to creep. The listing also gives an OEKO-TEX certificate number, which you can look up. The drawback is care. Rayon loses strength when it is wet, so use a gentle cycle, keep it away from zips and do not overload the machine. It creases as well, and the maker suggests removing it promptly or ironing it. If you want something you can wash hot and forget about, buy cotton. If you want cooling with a drier, rougher feel, look at linen.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "simple-opulence-linen-sheets",
+    "brand": "Simple&Opulence",
+    "name": "Simple&Opulence 100% Linen Sheet Set",
+    "category": "100% French Flax Linen, 4-Piece Set",
+    "badge": "Best for Hot Summer Nights",
+    "pros": [
+      "Linen has the best sleep research behind it in warm rooms",
+      "Pre-washed so it starts softer",
+      "OEKO-TEX certified, per the listing",
+      "Embroidered edge looks finished without ironing"
+    ],
+    "cons": [
+      "Only a 14-inch pocket",
+      "Textured feel is too rough for some people",
+      "Always looks rumpled"
+    ],
+    "bottomLine": "The coolest-sleeping fabric here, if you like a relaxed, textured bed.",
+    "description": "Linen is the one sheet fabric on this page with a sleep finding in its favor. A 2024 review of studies on bedding fibers reported that linen sheets improved sleep in young adults under warm conditions. It is one small piece of evidence, but it matches what linen is known for: it takes in moisture, dries quickly and does not cling. This set is made from French flax and is washed before it is sold, which takes away some of the stiffness new linen has. It comes with embroidery on the border of the flat sheet and the pillowcases. Texture is what decides whether you will love it. Linen has small slubs and a dry hand, and people who like satin often find it scratchy. It also creases the moment you touch it, and ironing it is a losing battle, so enjoy the look or choose something else. The pocket is 14 inches deep, one of the shallower ones here, so measure first. The maker says to wash it gently below 60 degrees Celsius and to tumble dry on medium.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "mellanni-iconic-microfiber-sheets",
+    "brand": "Mellanni",
+    "name": "Mellanni Iconic Microfiber Sheet Set",
+    "category": "Double-Brushed Microfiber, 4-Piece Set",
+    "badge": "Best Easy-Care Sheets",
+    "pros": [
+      "Comes out of the dryer with few creases",
+      "16-inch pocket with elastic all the way round",
+      "Resists pilling and holds color, per the listing's lab tests",
+      "OEKO-TEX Standard 100 certified, per the listing"
+    ],
+    "cons": [
+      "Polyester takes in less moisture than cotton",
+      "Can feel warm and a little clammy in summer",
+      "Static in dry winter air"
+    ],
+    "bottomLine": "Soft, simple sheets for kids, guests, rentals and anyone who will never iron.",
+    "description": "Microfiber is finely spun polyester that has been brushed until it feels soft. It does not breathe or absorb like cotton, and it asks for almost nothing in return. You wash it cold, dry it low and put it straight back on the bed. For a guest room, a teenager or a rental, that can be the right bargain. Mellanni's set is one of the best known, and the listing gives more detail than most. It says a lab found the fabric and seams still looked smooth after 50 wash and dry cycles, and that another found moisture vapor passes through it readily. Those are tests the brand paid for, so treat them as useful but not neutral. The fitted sheet is 16 inches deep. The listing also points out that a thin topper is fine so long as the mattress and topper together stay under that. The reason to skip it is heat. If you kick off the covers at night, polyester against the skin is likely to make things worse, and percale or linen is a better way to spend the money.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "comfort-spaces-cotton-flannel-sheets",
+    "brand": "Comfort Spaces",
+    "name": "Comfort Spaces Cotton Flannel Sheet Set",
+    "category": "100% Cotton Flannel, 135 GSM, 4-Piece Set",
+    "badge": "Best Winter Sheets",
+    "pros": [
+      "Brushed cotton feels warm as soon as you get in",
+      "All cotton, with no polyester",
+      "Light for flannel, so it is not stifling",
+      "Plaids, prints and plain colors"
+    ],
+    "cons": [
+      "Sheds lint in the first few washes, as the maker says",
+      "14-inch pocket",
+      "Too warm for most people from spring onward"
+    ],
+    "bottomLine": "Cozy, all-cotton sheets for a cold bedroom.",
+    "description": "Getting into a cold bed is miserable, and flannel solves it better than anything else. The surface of the cotton is brushed to raise a soft nap, which traps a thin layer of warm air and never has that icy first touch. This Comfort Spaces set is all cotton and weighs 135 grams per square meter, which is on the light side for flannel. That makes it a good choice for people who want a warm bed and do not want to wake up sweating at 2 a.m. Heavier flannel exists if your bedroom is truly cold. The listing is frank about lint. Brushing loosens fibers, so expect fluff in the dryer for the first few washes, and wash the set on its own to begin with. It suggests adding half a cup of vinegar to help the fibers settle. The fitted sheet is 14 inches deep with elastic, so it will not suit a thick pillow top. Most people need a second, lighter set for summer, and percale makes a good partner to this one.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "amazon-basics-cotton-jersey-sheets",
+    "brand": "Amazon Basics",
+    "name": "Amazon Basics Cotton Jersey Sheet Set",
+    "category": "100% Cotton Jersey Knit",
+    "badge": "Best T-Shirt Feel",
+    "pros": [
+      "Knitted like a T-shirt, soft from day one",
+      "Slight stretch makes the fitted sheet easy to put on",
+      "All cotton",
+      "Creases less than woven cotton"
+    ],
+    "cons": [
+      "Fits mattresses only up to 14 inches",
+      "Knit can stretch out and pill with time",
+      "The listing gives the set as both 4 and 3 pieces, so check the count"
+    ],
+    "bottomLine": "Relaxed, stretchy sheets for people who find woven cotton stiff.",
+    "description": "Jersey is knitted and not woven, which is why it feels like an old T-shirt. There is no breaking-in period, it moves with you, and the stretch makes changing the bed less of a wrestling match. That last point helps if you have sore hands or a heavy mattress. This Amazon Basics set is 100 percent cotton, so it still takes in moisture, and it is light enough for most of the year. It fits mattresses up to 14 inches. Knitted fabric has its own weak points. It can loosen over time and may form little bobbles where you rub against it, so wash it inside out and keep it away from rough clothing. It also clings a bit more than percale if you are hot. One warning about the listing itself: the title says four pieces, while the description says the queen set has three, with one pillowcase. Look at the current details before you order, and buy a spare pillowcase if you need one. Choose this for comfort and ease. Choose the California Design Den set if you want the bed to look smart.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Bed Sheets",
+    "item": "https://www.topratedmattresses.org/best-bed-sheets/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What are the best bed sheets?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most people we suggest the California Design Den 400 Thread Count set. It is 100 percent cotton in a smooth sateen weave and fits mattresses up to 16 inches deep, per the listing. If you sleep hot, choose the Lane Linen percale instead."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What are the best sheets for hot sleepers?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cotton percale and linen. Both let air through and take in moisture. A 2024 review reported that linen sheets improved sleep in young adults in warm conditions."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What are the best bamboo sheets?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We suggest the Bedsure PureWoven set. It is labeled correctly as rayon derived from bamboo, has a 16-inch pocket with elastic all round, and is OEKO-TEX certified, per the listing."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is percale or sateen better?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Percale is better if you like crisp, cool sheets. Sateen is better if you like smooth, slightly heavier sheets. Both can be good quality."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a higher thread count better?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not past a point. For cotton, about 200 to 400 is plenty, and very high numbers often come from counting each strand of a twisted thread. Fiber and weave matter more."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How often should you change your bed sheets?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About once a week for most people. Change them more often if you sweat a lot, eat in bed or share it with a pet."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Are microfiber sheets bad?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. They are soft, easy to wash and slow to crease. They hold more heat and take in less moisture than cotton, so they suit cool sleepers and guest rooms best."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How many sets of sheets do you need?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Two per bed is enough for most homes: one on the bed and one clean. Add a third if you want flannel for winter."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best bed sheets",
+  "best sheets",
+  "best sheets 2026",
+  "best bamboo sheets",
+  "best sheets for hot sleepers",
+  "best cotton sheets"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 7 Best <span class="text-[#38BDF8]">Bed Sheets</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Thread count tells you less than the label suggests. Fabric, weave and pocket depth decide how sheets feel and whether they stay on. Seven sets, one for each kind of sleeper.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#california-design-den-400-sateen-sheets"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 7 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#which-fabric" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Which Fabric Suits You</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 7 Best Sheet Sets</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Compare All 7</a>
+          <a href="#fabric-guide" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Fabrics Explained</a>
+          <a href="#evidence" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Do Sheets Affect Sleep?</a>
+          <a href="#by-sleeper" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Best by Need</a>
+          <a href="#thread-count" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Thread Count</a>
+          <a href="#fit" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Getting the Fit Right</a>
+          <a href="#care" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Washing and Care</a>
+          <a href="#when-to-replace" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. When to Replace Sheets</a>
+          <a href="#buying-online" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Buying Sheets Online</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">13. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best bed sheets for most people are the California Design Den 400 Thread Count set, because it is all cotton, smooth, and deep enough for mattresses up to 16 inches. If you sleep warm, choose the crisp Lane Linen percale or the Simple&Opulence linen. If you want silky sheets, choose the Bedsure bamboo rayon. Measure your mattress height first, since a pocket that is too shallow ruins even good sheets.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="which-fabric" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Which Bed Sheets Are Right for You?
+          </h2>
+
+          <p>
+            Choose the fabric first and the brand second. Two cotton percale sets from different makers feel more alike than a percale and a sateen from the same maker. Start with the thing that bothers you most in bed.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">If you...</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Choose</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Our pick</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Want one safe, smooth set</td>
+                    <td class="px-4 py-4 text-gray-700">Cotton sateen</td>
+                    <td class="px-4 py-4 text-gray-700">California Design Den</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Wake up hot</td>
+                    <td class="px-4 py-4 text-gray-700">Cotton percale or linen</td>
+                    <td class="px-4 py-4 text-gray-700">Lane Linen or Simple&Opulence</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Like a silky feel</td>
+                    <td class="px-4 py-4 text-gray-700">Rayon derived from bamboo</td>
+                    <td class="px-4 py-4 text-gray-700">Bedsure</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hate ironing</td>
+                    <td class="px-4 py-4 text-gray-700">Microfiber</td>
+                    <td class="px-4 py-4 text-gray-700">Mellanni</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Have a cold bedroom</td>
+                    <td class="px-4 py-4 text-gray-700">Cotton flannel</td>
+                    <td class="px-4 py-4 text-gray-700">Comfort Spaces</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Love soft T-shirts</td>
+                    <td class="px-4 py-4 text-gray-700">Cotton jersey</td>
+                    <td class="px-4 py-4 text-gray-700">Amazon Basics</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Sheets can only do so much about heat. If your mattress holds warmth or your protector has a plastic back, new sheets will not fix it. Look at the layers below as well, starting with a breathable <a href="/do-you-need-a-mattress-protector/">mattress protector</a> and, if you use one, a latex or wool <a href="/best-mattress-topper/">mattress topper</a>.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Are the Best Bed Sheets in 2026?
+          </h2>
+
+          <p>
+            We compared sheet sets sold on Amazon by reading the makers' own listings on December 26, 2026. We picked one good set for each common fabric and looked for a stated pocket depth, clear care instructions and a fabric label that says what the cloth is. We have not slept on or tested any of them. Links go to the queen size in one color, so check both before you pay.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How Do the Best Bed Sheets Compare?
+          </h2>
+
+          <p>
+            Fabric and pocket depth come from the Amazon listings we read.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Sheet set</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fabric</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fits mattresses up to</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">California Design Den</td>
+                    <td class="px-4 py-4 text-gray-700">Cotton sateen, 400 thread count</td>
+                    <td class="px-4 py-4 text-gray-700">Smooth, slight sheen</td>
+                    <td class="px-4 py-4 text-gray-700">16 inches</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Lane Linen</td>
+                    <td class="px-4 py-4 text-gray-700">Organic cotton percale, 160 thread count</td>
+                    <td class="px-4 py-4 text-gray-700">Crisp and light</td>
+                    <td class="px-4 py-4 text-gray-700">14 inches</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bedsure</td>
+                    <td class="px-4 py-4 text-gray-700">Rayon derived from bamboo</td>
+                    <td class="px-4 py-4 text-gray-700">Silky, drapes</td>
+                    <td class="px-4 py-4 text-gray-700">16 inches</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Simple&Opulence</td>
+                    <td class="px-4 py-4 text-gray-700">French flax linen</td>
+                    <td class="px-4 py-4 text-gray-700">Dry and textured</td>
+                    <td class="px-4 py-4 text-gray-700">14 inches</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mellanni</td>
+                    <td class="px-4 py-4 text-gray-700">Brushed microfiber</td>
+                    <td class="px-4 py-4 text-gray-700">Soft, few creases</td>
+                    <td class="px-4 py-4 text-gray-700">16 inches</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Comfort Spaces</td>
+                    <td class="px-4 py-4 text-gray-700">Cotton flannel, 135 GSM</td>
+                    <td class="px-4 py-4 text-gray-700">Warm and brushed</td>
+                    <td class="px-4 py-4 text-gray-700">14 inches</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Amazon Basics</td>
+                    <td class="px-4 py-4 text-gray-700">Cotton jersey knit</td>
+                    <td class="px-4 py-4 text-gray-700">Stretchy, like a T-shirt</td>
+                    <td class="px-4 py-4 text-gray-700">14 inches</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Notice the last column. Four of the seven stop at 14 inches. Many hybrid and pillow top mattresses are 13 to 15 inches tall before you add anything, so this is where most sheet mistakes happen.
+          </p>
+        </div>
+
+        <div id="fabric-guide" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. What Is the Best Fabric for Bed Sheets?
+          </h2>
+
+          <p>
+            Cotton is the best all-round fabric, linen is best for heat, and microfiber is best for low effort. Here is what each one is like to live with.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Cotton percale and sateen</h3>
+
+          <p>
+            These are the same fiber in two weaves. Percale goes one over, one under, and feels crisp and airy. Sateen lets threads float over the surface, so it feels smoother, looks a little shiny and sleeps slightly warmer. Neither is better quality than the other. Look for long-staple cotton, since longer fibers make a stronger thread that pills less.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Bamboo, viscose and rayon</h3>
+
+          <p>
+            Sheets sold as bamboo are nearly always viscose or rayon made from bamboo pulp. They are soft and drape well. Treat big claims about bacteria or allergies with care, and look for the plain words rayon or viscose on the label as a sign that the seller is being straight with you.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Linen</h3>
+
+          <p>
+            Linen comes from flax. It is strong, dries fast and lasts for years if you wash it gently. It costs more, feels rougher at first and never looks pressed.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Microfiber</h3>
+
+          <p>
+            Microfiber is polyester. It is soft, cheap and hard to crease. It holds more warmth against the skin and takes in little moisture.
+          </p>
+        </div>
+
+        <div id="evidence" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Do Better Sheets Help You Sleep?
+          </h2>
+
+          <p>
+            Perhaps a little, mainly by keeping you at the right temperature. <a href="https://pubmed.ncbi.nlm.nih.gov/38627879/" target="_blank" rel="noopener">A 2024 review</a> looked for studies that compared fibers in bedding and sleepwear and found only nine. In one of its findings, linen sheets improved sleep in young adults in warm conditions. The authors said the studies were too different from each other to rank fabrics, and two of them had research funding from a wool industry body.
+          </p>
+
+          <p>
+            So nobody can honestly promise that a sheet set will cure bad sleep. What you can expect is comfort: less sweat, less static, less of a cold shock in winter. If you wake up sore and not hot, the problem lies deeper in the bed. Our guides to <a href="/can-a-mattress-cause-back-pain/">whether a mattress can cause back pain</a> and the <a href="/best-pillow-for-neck-pain/">best pillow for neck pain</a> are better places to start.
+          </p>
+        </div>
+
+        <div id="by-sleeper" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Which Sheets Are Best for Your Kind of Sleep?
+          </h2>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Night sweats and hot flashes</h3>
+
+          <p>
+            Choose linen or percale in a light color, and use a separate blanket and not a thick comforter, so you can peel off one layer at a time. Keep a spare flat sheet by the bed. If sweating is new, heavy or comes with fever or weight loss, see a doctor, because no fabric treats that.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Sensitive skin</h3>
+
+          <p>
+            Look for smooth weaves, plain colors and an OEKO-TEX Standard 100 label, which covers testing for harmful substances. Wash new sheets before the first night to rinse out leftover finish. Sateen and bamboo rayon rub less than linen and flannel.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Couples who disagree about heat</h3>
+
+          <p>
+            Do not try to find one fabric for both of you. Use a breathable fitted sheet that suits the warmer sleeper, then give each person their own blanket. It looks less tidy, and it ends the tug of war. If one side of the bed runs hot because of the mattress, our comparison of <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid</a> explains why foam holds more warmth.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Kids, guests and rentals</h3>
+
+          <p>
+            Choose microfiber or an easy cotton set in white or a mid color. White can take a stronger wash when there is a spill, and replacements will match. Put a waterproof protector underneath, because sheets stop nothing.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Pets</h3>
+
+          <p>
+            Tight, smooth weaves collect less hair than flannel or jersey and are harder to snag with a claw. A tightly woven cotton sateen or microfiber is the practical choice, and a washable throw on the dog's side saves a lot of laundry.
+          </p>
+        </div>
+
+        <div id="thread-count" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. What Thread Count Is Best for Sheets?
+          </h2>
+
+          <p>
+            For cotton, somewhere between about 200 and 400 is plenty, and a good percale can be lower. Above that, the number tells you more about marketing than comfort.
+          </p>
+
+          <p>
+            Thread count is the number of threads in a square inch. There is only so much room in that square, so very high figures usually come from counting each thin strand in a twisted thread. A sheet sold as 1000 can feel heavier and hotter than an honest 300. Look at the fiber, the weave and the words single-ply before you look at the number.
+          </p>
+
+          <p>
+            Thread count means nothing for microfiber, jersey and flannel. Flannel is measured by weight, in grams per square meter, and a higher figure means a thicker, warmer sheet. Linen threads are thick, so its counts are always low, and that is no fault.
+          </p>
+        </div>
+
+        <div id="fit" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. How Do You Choose Sheets That Stay On?
+          </h2>
+
+          <p>
+            Measure the mattress from the bottom seam to the highest point of the top, with any topper and protector in place. Then buy a fitted sheet with a pocket at least an inch or two deeper than that.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Your bed</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Typical height</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Pocket to look for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Sets here that fit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Thin foam mattress</td>
+                    <td class="px-4 py-4 text-gray-700">8 to 10 inches</td>
+                    <td class="px-4 py-4 text-gray-700">12 to 14 inches</td>
+                    <td class="px-4 py-4 text-gray-700">All seven</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Standard mattress</td>
+                    <td class="px-4 py-4 text-gray-700">11 to 12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">14 inches</td>
+                    <td class="px-4 py-4 text-gray-700">All seven</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Tall hybrid or pillow top</td>
+                    <td class="px-4 py-4 text-gray-700">13 to 14 inches</td>
+                    <td class="px-4 py-4 text-gray-700">16 inches</td>
+                    <td class="px-4 py-4 text-gray-700">California Design Den, Bedsure, Mellanni</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Standard mattress plus a 3-inch topper</td>
+                    <td class="px-4 py-4 text-gray-700">14 to 15 inches</td>
+                    <td class="px-4 py-4 text-gray-700">16 inches</td>
+                    <td class="px-4 py-4 text-gray-700">California Design Den, Bedsure, Mellanni</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Tall mattress plus a topper</td>
+                    <td class="px-4 py-4 text-gray-700">16 inches or more</td>
+                    <td class="px-4 py-4 text-gray-700">18 inches or deeper</td>
+                    <td class="px-4 py-4 text-gray-700">None of these, so look for extra deep sets</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A pocket that is far too deep is a nuisance as well. The extra fabric bunches under you and the elastic has nothing to grip, so do not buy the deepest sheet you can find for a thin mattress.
+          </p>
+
+          <p>
+            Cotton shrinks a little in the first washes, so a sheet that only just fits when new will pop off later. Look for elastic around the whole edge and not only at the corners. If a sheet still creeps, straps that clip under the mattress are a cheap fix.
+          </p>
+
+          <p>
+            Match the width and length to your bed as well. Queen is 60 by 80 inches and king is 76 by 80, while a California king is narrower and longer, so its sheets do not swap. Our <a href="/mattress-sizes/">mattress size chart</a> lists every size, and the <a href="/king-size-bed-dimensions/">king size bed dimensions</a> page covers sheet and comforter sizes for a king. A split king with an adjustable base needs two twin XL fitted sheets.
+          </p>
+        </div>
+
+        <div id="care" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. How Do You Make Sheets Last Longer?
+          </h2>
+
+          <p>
+            Wash them about once a week, use less detergent than you think, and own at least two sets so that each one gets a rest. Heat is what wears sheets out, so dry them on low and take them out while they are barely dry.
+          </p>
+
+          <p>
+            Wash sheets on their own or with other light fabrics. Towels are rough and zips tear. Skip fabric softener, because it leaves a coating that makes cotton and microfiber less absorbent. Follow the label on bamboo rayon and linen, which both prefer a gentle cycle. Turn pillowcases inside out if you use face creams at night.
+          </p>
+
+          <p>
+            Clean sheets also keep the mattress cleaner, but they do not replace a protector. If yours already has marks, <a href="/how-to-clean-a-mattress/">how to clean a mattress</a> explains what works on sweat, spills and smells.
+          </p>
+        </div>
+
+        <div id="when-to-replace" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. When Should You Replace Your Bed Sheets?
+          </h2>
+
+          <p>
+            Replace them when the fabric thins, pills or tears, or when the fitted sheet no longer grips. Age matters less than wear. Hold the middle of the sheet up to a window: if you can see light clearly through the spot where you lie but not at the edges, it is nearly done.
+          </p>
+
+          <p>
+            Check the elastic too. A sheet that pops off every night often has tired elastic and not a bad fit. Old flat sheets still make good dust covers, and cotton ones make excellent cleaning cloths. If your sheets wear through quickly in one place, look at the mattress under it, since a deep dip strains the fabric. Our guide to <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a> shows the other signs.
+          </p>
+        </div>
+
+        <div id="buying-online" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            11. What Should You Check Before You Order Sheets Online?
+          </h2>
+
+          <p>
+            Read the fabric line, the pocket depth and the piece count. Those three facts prevent most returns.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The fabric line</h3>
+
+          <p>
+            Words such as hotel, luxury and cooling have no fixed meaning. Look for a percentage and a fiber, like 100 percent cotton. If a set is described as cotton feel or cotton touch, it is probably polyester.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The piece count</h3>
+
+          <p>
+            A queen set normally has a fitted sheet, a flat sheet and two pillowcases. Some count extra pillowcases to reach six pieces, and a twin set usually has one pillowcase. A listing can also show one size in the title and another in your basket, so check the option you selected.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The certificate</h3>
+
+          <p>
+            GOTS means organic fiber with rules on processing. OEKO-TEX Standard 100 means the finished cloth was tested for harmful substances. It does not mean organic. A listing that shows a certificate number is easier to trust, because you can check it on the certifier's site.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The return rules</h3>
+
+          <p>
+            Many sellers will not take back sheets that have been washed. Open the package, feel the fabric and check the depth on the bed before you put anything in the machine.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            12. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Shopping by thread count</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A high number can come from thin, twisted strands. Fiber and weave tell you more.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ignoring the topper</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A 3-inch topper can push a normal mattress past a 14-inch pocket. Measure with everything in place.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying one set for the whole year</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Flannel in July and percale in January both disappoint. Two sets that suit the season work better than one expensive set.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Expecting bamboo to be natural</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Most bamboo sheets are rayon. They feel lovely, but the plant is a long way behind them.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            13. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What are the best bed sheets?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most people we suggest the California Design Den 400 Thread Count set. It is 100 percent cotton in a smooth sateen weave and fits mattresses up to 16 inches deep, per the listing. If you sleep hot, choose the Lane Linen percale instead.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What are the best sheets for hot sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Cotton percale and linen. Both let air through and take in moisture. A 2024 review reported that linen sheets improved sleep in young adults in warm conditions.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What are the best bamboo sheets?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                We suggest the Bedsure PureWoven set. It is labeled correctly as rayon derived from bamboo, has a 16-inch pocket with elastic all round, and is OEKO-TEX certified, per the listing.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is percale or sateen better?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Percale is better if you like crisp, cool sheets. Sateen is better if you like smooth, slightly heavier sheets. Both can be good quality.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a higher thread count better?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Not past a point. For cotton, about 200 to 400 is plenty, and very high numbers often come from counting each strand of a twisted thread. Fiber and weave matter more.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How often should you change your bed sheets?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                About once a week for most people. Change them more often if you sweat a lot, eat in bed or share it with a pet.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Are microfiber sheets bad?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. They are soft, easy to wash and slow to crease. They hold more heat and take in less moisture than cotton, so they suit cool sleepers and guest rooms best.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How many sets of sheets do you need?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Two per bed is enough for most homes: one on the bed and one clean. Add a third if you want flannel for winter.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Bedding Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/do-you-need-a-mattress-protector/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Protection</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Do You Need a Mattress Protector?</h3>
+              <p class="text-gray-500 text-sm mt-2">The layer that goes under your sheets.</p>
+            </a>
+            <a href="/best-mattress-topper/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress Topper</h3>
+              <p class="text-gray-500 text-sm mt-2">Seven toppers by feel and material.</p>
+            </a>
+            <a href="/mattress-sizes/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Sizes</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress Sizes</h3>
+              <p class="text-gray-500 text-sm mt-2">Every US size, so your sheets fit.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best bed sheets for most people are the California Design Den cotton sateen set. Choose Lane Linen percale or linen if you run hot, Bedsure for a silky feel, Mellanni if you never want to iron, and flannel for the winter months.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Measure your mattress with the topper on before you order. If new sheets do not solve the heat or the aches, the bed underneath may be due for a change, and our <a href="/top-rated-mattresses/" class="text-[#38BDF8]">top rated mattresses</a> are a good next stop.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Bedding" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

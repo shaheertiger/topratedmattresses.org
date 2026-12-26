@@ -3,6 +3,25 @@
 Newest first. One entry per run, written by the steps in `daily-money-pages.md`: Bing totals and the
 day they cover, what Bing likes, what it does not, what was changed, and the two new pages with keyword and volume.
 
+## 2026-12-26
+
+- **Bing** (18-24 Dec, latest day 24 Dec): 59 impressions, 0 clicks (8 the week before, when the site had just launched). The query table
+  refreshed for the first time since 22 Dec: 48 impressions across 26 queries.
+- **Likes**: `/top-rated-mattresses/` ("top rated mattresses", 17 impressions, position 7; about 30 with misspellings and variants),
+  `/king-size-bed-dimensions/` (3, position 6), `/pillow-top-mattress/` and `/do-mattress-toppers-work/` (positions 4-6).
+- **Does not like**: `/mattress-for-shoulder-pain/` ("mattress type for shoulder pain", position 9) and `/can-a-mattress-cause-back-pain/` (position 9).
+- **New pages** (Bing volume = last 4 weeks, US):
+  - `/best-king-size-mattress/`: "best king size mattress", 160; 7 Amazon products. Next to the king dimensions page Bing likes.
+  - `/best-bed-sheets/`: "best bed sheets", 306 (plus "best sheets", 251, and "best bamboo sheets", 194); 7 Amazon products.
+- **Doubled down**: the king dimensions page answers "76 x 80 bed size" and king foam mattress dimensions (both shown, not covered as
+  questions) and has a new link with its exact query; both new pages link to `/top-rated-mattresses/` with its query as anchor.
+- **Changed**: `/mattress-for-shoulder-pain/` has a new title (was set 8 Dec), description, first sentence and H2 built on "mattress type for
+  shoulder pain". Removed an unsourced "owner reports" mention there.
+- **To check**: the owner-review claims on `/top-rated-mattresses/` and in `src/data/reviews.ts` still have no source (raised 24 Dec). This
+  is now the page Bing shows most.
+- **Raw keywords**: `research/bing/2026-12-26-keywords.json`. Not used: "best air mattress" (138), "best cooling sheets" (135), "best pillow
+  for back sleepers" (130), "best memory foam mattress" (127), "best cooling mattress" (126).
+
 ## 2026-12-25
 
 - **Bing** (17-23 Dec, latest day 23 Dec): 59 impressions, 0 clicks. The period before (10-16 Dec) had 8 impressions, but the site launched

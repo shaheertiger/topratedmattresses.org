@@ -1,0 +1,889 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "King Size Bed Dimensions",
+    "url": "/king-size-bed-dimensions/"
+  },
+  {
+    "title": "California King vs King",
+    "url": "/california-king-vs-king/"
+  },
+  {
+    "title": "Top Rated Mattresses",
+    "url": "/top-rated-mattresses/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-26", modified: "2026-12-26" });
+const title = "7 Best King Size Mattresses in 2026: Picks for Couples";
+const description =
+  "The best king size mattress for most couples is the Brooklyn Bedding Signature Hybrid. Seven kings compared by feel, motion, edge and delivery for two people.";
+
+const PRODUCTS = [
+  {
+    "id": "brooklyn-bedding-signature-medium-king",
+    "brand": "Brooklyn Bedding",
+    "name": "Brooklyn Bedding Signature Hybrid King, Medium",
+    "category": "Gel Foam and Encased Coils, 13 Inches",
+    "badge": "Best King Size Mattress Overall",
+    "pros": [
+      "Medium feel is the easiest one for two people to share",
+      "Also sold in soft and firm",
+      "Encased coils limit motion and steady the edge, per the listing",
+      "365-night trial, per the listing"
+    ],
+    "cons": [
+      "One firmness across the whole bed",
+      "A king hybrid in a box is very heavy",
+      "13 inches tall, so check your sheets"
+    ],
+    "bottomLine": "The safest king for two people who do not sleep the same way.",
+    "description": "Choosing for two is mostly about finding the middle, and the medium Signature Hybrid sits there. It has a quilted top with gel swirl memory foam, a quicker layer of foam below that, and individually encased coils underneath. The foam looks after the partner who sleeps on their side. The coils hold up the one who sleeps on their back and make it easier for both to turn. Because each coil is wrapped, a movement on one side travels less than it does on old wired-together springs. The listing also mentions consistent edge stability, which on a king means you can both use the full width. The trial is what puts it first. Two people rarely agree in a week, and 365 nights gives you time to argue about it properly. If you both like a harder or softer bed, the same model comes in those versions. What it cannot do is give each of you a different feel. If one wants soft and the other wants firm, look at a split king. And get help on delivery day, because a boxed king hybrid is no job for one person.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "sealy-posturepedic-glenshaw-medium-king",
+    "brand": "Sealy",
+    "name": "Sealy Posturepedic Plus Glenshaw Medium King",
+    "category": "Memory Foam and Encased Coils, 13 Inches",
+    "badge": "Best King With Room Delivery",
+    "pros": [
+      "Free in-home delivery to the room you choose, per the listing",
+      "Old mattress can be removed at no extra cost, per the listing",
+      "Coil edge gives a solid place to sit",
+      "Made to work with an adjustable base, per the listing"
+    ],
+    "cons": [
+      "The listing we read does not mention a sleep trial",
+      "Delivery is arranged by phone",
+      "Arrives full size, so measure doors and stairs first"
+    ],
+    "bottomLine": "The king to buy if moving it is what worries you most.",
+    "description": "People tend to compare foam and coils and forget the day the thing turns up. A king is 76 inches wide and heavy, and there is often an old one in the way. Sealy's listing says an independent team will carry this one to the room you choose and take the old mattress if you ask, both at no extra cost. That is worth a lot if you live upstairs. The mattress is a medium hybrid, with memory foam over encased coils, so it eases pressure without feeling slow. A coil edge runs around the outside to give you a firm seat, and the listing says it is built to bend with an adjustable base. The top is tight and not pillowy, so there is less soft padding to wear into two separate dips, a common fate for kings. There are two cautions. It is delivered full size, so measure the stairs, the landing and every door on the way. And we found no sleep trial on the listing, so ask what happens if you do not like it before you say yes.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "nectar-classic-king",
+    "brand": "Nectar",
+    "name": "Nectar Classic Memory Foam King",
+    "category": "Memory Foam, 12 Inches, Firm Feel",
+    "badge": "Best King for Light Sleepers",
+    "pros": [
+      "All-foam build soaks up a partner's movement",
+      "365-night trial and Forever Warranty, per the listing",
+      "Flatter and firmer than many foam beds",
+      "Arrives in one box"
+    ],
+    "cons": [
+      "Foam edges give more than coils do",
+      "Holds more warmth than a hybrid",
+      "Firm feel is hard on some side sleepers"
+    ],
+    "bottomLine": "The quiet choice for couples where one person wakes at everything.",
+    "description": "Foam has no springs to pass a movement along, so when your partner turns over or gets up, you are less likely to know about it. That makes the Nectar a natural pick for couples with different bedtimes or a restless sleeper. It is 12 inches thick, with a layer of contouring memory foam over support foam and a cover meant to feel cool. The maker describes the feel as firm with a touch of comfort, while many foam beds are softer. That suits people who sleep on their back or stomach, and heavier people who sink too far into plush foam. A strict side sleeper may want the Helix instead. The trial runs for 365 nights, and the warranty is called Forever, but read the terms, since long warranties usually change after the first years. Foam is weaker at the sides, so if you both sleep near the edge to get away from the dog, a hybrid will feel more secure. It also runs warmer than coils. A breathable protector and cotton sheets help, but do not expect miracles in July.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "helix-midnight-king",
+    "brand": "Helix",
+    "name": "Helix Midnight King",
+    "category": "Memory Foam and Wrapped Coils, Medium",
+    "badge": "Best King for Side Sleepers",
+    "pros": [
+      "Designed for side sleepers, per the listing",
+      "6 out of 10 for firmness, by the maker's own scale",
+      "Reinforced sides around the coils",
+      "365-night trial and limited lifetime warranty, per the listing"
+    ],
+    "cons": [
+      "Too soft for most stomach sleepers",
+      "Heavier people may sink too far",
+      "The listing we read does not give a height"
+    ],
+    "bottomLine": "The best match when both of you sleep on your side.",
+    "description": "If you both curl up on your side, buy for that and ignore the rest. The Helix Midnight is built around it. The listing describes three foam layers for pressure relief over hundreds of individually wrapped coils, with firmer support around the outside. The maker rates it 6 out of 10, so it is a true medium with room for a shoulder and a hip to settle. Wrapped coils keep movement local, and the reinforced sides help you both use the outer few inches. You get 365 nights to try it and a limited lifetime warranty. The people to steer away are stomach sleepers and those well over about 230 pounds, because their hips can sink low enough to strain the back. If only one of you sleeps on your side, the Brooklyn Signature is a safer middle ground. Side sleepers on a king should also check their pillow. You each need one tall enough to fill the gap at the neck, and the pillow you used on a firmer bed may now be too high.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "casper-original-hybrid-king",
+    "brand": "Casper",
+    "name": "Casper Original Hybrid King",
+    "category": "Zoned Foam and Encased Coils, 11 Inches",
+    "badge": "Best King for Back Support",
+    "pros": [
+      "Firmer foam under hips, waist and lower back",
+      "Foam and encased coils absorb motion, per the listing",
+      "11 inches tall, so ordinary sheets fit",
+      "100-night trial and 10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Shorter trial than several rivals here",
+      "Medium may be too soft for some heavier people",
+      "The listing says little about the edge"
+    ],
+    "bottomLine": "A steady, lower-profile king for couples with stiff backs.",
+    "description": "Zoning means the mattress is not the same from head to foot. On the Casper, the foam is firmer under the hips, waist and lower back and gentler at the shoulders. The heaviest part of you gets held up and the widest part gets some give, and that is a sensible recipe for back sleepers who wake up stiff. It works for couples of different heights as long as your hips land in roughly the same area. The feel is medium. Foam and encased coils together keep movement down, though an all-foam bed does it better. At 11 inches it is one of the lower kings here, which is useful with a tall frame or if you like to fit normal sheets without a fight. The trial is 100 nights, which is fair but much shorter than the year you get from Brooklyn, Nectar or Helix, so make up your minds in good time. The listing does not say much about the edge. If you both sleep at the far sides, the Sealy makes a clearer promise there.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "tempur-adapt-medium-king",
+    "brand": "Tempur-Pedic",
+    "name": "TEMPUR-Adapt 2.0 Medium King",
+    "category": "TEMPUR Foam, 11 Inches",
+    "badge": "Best Premium Foam King",
+    "pros": [
+      "Slow foam isolates movement from partners, pets and kids, per the listing",
+      "Close, even pressure relief",
+      "Cover feels cool at first touch",
+      "10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Slow to respond, so turning over takes effort",
+      "The listing we read does not mention a sleep trial",
+      "Foam is dense and heavy to move"
+    ],
+    "bottomLine": "For couples who both love the deep, slow feel of Tempur foam.",
+    "description": "Few beds hide a partner's movement as well as slow, dense foam, and that is the main reason to pay for a Tempur-Pedic king. The material reacts to your weight, size and warmth, and shapes itself around you without pushing back much. If you share with somebody who gets up twice a night, or with a dog who does what it likes, that calm is hard to beat. This is the medium version, 11 inches thick, with a stretch cover that feels cool when you get in. Lie on one together in a shop first. People tend to love this feel or hate it, and it is unusual for a couple to be split and both be happy. The same slowness that isolates movement makes it harder to turn over, and some people feel stuck. Older couples and anyone with stiff joints may prefer coils. We found no trial period on the Amazon listing, so check the return terms before you order something this heavy. If the feel appeals but the commitment does not, a Tempur topper is a gentler way to try it.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "zinus-green-tea-14-king",
+    "brand": "Zinus",
+    "name": "Zinus 14 Inch Green Tea Memory Foam King",
+    "category": "Memory Foam, 14 Inches, Medium-Firm",
+    "badge": "Best Simple Foam King",
+    "pros": [
+      "Medium-firm feel that suits a mix of positions",
+      "No fiberglass, per the listing",
+      "Expands in 24 to 72 hours, per the listing",
+      "10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Listed weight limit is 500 pounds for the whole king",
+      "14 inches needs deep-pocket sheets",
+      "Foam edges and more warmth than a hybrid"
+    ],
+    "bottomLine": "A plain, boxed foam king for a guest room or a first shared home, if you are within the weight limit.",
+    "description": "Not every king needs to be a long-term investment. For a spare room, a rental or a first place together, the Zinus is a straightforward foam bed in a very large size. It is 14 inches thick, with a medium-firm feel that suits back sleepers and most people who move around. The listing says there is no fiberglass in it, which is worth knowing because some boxed foam beds use it as a fire barrier. It also gives a clear figure that couples should not skip: a king supports up to 500 pounds. That covers two people of average size and leaves little spare for children, dogs or a heavy topper. If you are close to it, choose a hybrid. The box is easier to handle than most kings, the foam takes 24 to 72 hours to expand, and the maker says any smell normally fades within one or two days. At 14 inches, ordinary sheets may be too shallow. We would choose the Nectar for an everyday bed, since it comes with a year to change your mind.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best King Size Mattress",
+    "item": "https://www.topratedmattresses.org/best-king-size-mattress/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best king size mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most couples we suggest the Brooklyn Bedding Signature Hybrid in Medium. It is a 13-inch hybrid with encased coils, it also comes in soft and firm, and the listing gives a 365-night trial."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What is the best king mattress for couples?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A medium hybrid suits most couples because it balances cushioning, edge support and airflow. If one of you is easily woken, an all-foam bed such as the Nectar or the TEMPUR-Adapt hides movement better."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What size is a king mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A standard king is 76 inches wide and 80 inches long, or about 193 by 203 centimeters. A California king is 72 by 84 inches."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a king mattress worth it?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if two of you share it and the room is big enough. Each person gets 38 inches, against 30 on a queen. For one person or a small room, a queen is better value."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a split king the same size as a king?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Two twin XL mattresses side by side measure 76 by 80 inches, the same as a king. The difference is the seam and the option to choose each side separately."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How long does a king size mattress last?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually about 7 to 10 years. Rotating it, using a frame with center support and swapping sides all help to even out the wear."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How heavy is a king size mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Many weigh between about 70 and 200 pounds. Foam is lightest, hybrids are in the middle, and latex is heaviest. Plan on two people to move one."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Do you need a box spring for a king mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not usually. Most modern kings work on a platform, slats or an adjustable base. What a king always needs is support down the center."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best king size mattress",
+  "best king mattress",
+  "best king mattresses 2026",
+  "king size mattress",
+  "best king mattress for couples",
+  "king mattress"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 7 Best <span class="text-[#38BDF8]">King Size Mattresses</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A king has to please two people, fit up the stairs and hold its shape across 76 inches. Seven picks, with what to check before a very large box arrives.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#brooklyn-bedding-signature-medium-king"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 7 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#is-king-right" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Is a King Right for You?</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 7 Best Kings</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Compare All 7</a>
+          <a href="#couples" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Choosing for Two</a>
+          <a href="#by-need" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Best by Sleeper</a>
+          <a href="#split" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. King or Split King?</a>
+          <a href="#type" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Hybrid, Foam or Innerspring</a>
+          <a href="#delivery" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Delivery and Setup</a>
+          <a href="#cost" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. What Else to Budget For</a>
+          <a href="#trial" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Using the Trial</a>
+          <a href="#care" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Making It Last</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">13. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best king size mattress for most couples is the Brooklyn Bedding Signature Hybrid in Medium, because it comes in three levels of firmness, holds up well at the edge, and gives the two of you 365 nights to agree on it. If you do not want to wrestle a king up the stairs, choose the Sealy Glenshaw, which is delivered to the room. If one of you wakes at every movement, choose the Nectar or the TEMPUR-Adapt.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="is-king-right" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Do You Need a King Size Mattress?
+          </h2>
+
+          <p>
+            Buy a king if two of you share the bed and the room is at least about 12 by 12 feet. A king is 76 inches wide and 80 inches long, which gives each person 38 inches, the same width as a twin bed. On a queen you each get 30.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Your situation</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Couple with a large bedroom</td>
+                    <td class="px-4 py-4 text-gray-700">King</td>
+                    <td class="px-4 py-4 text-gray-700">38 inches each, and room for a visiting child</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Couple in a 10 by 10 foot room</td>
+                    <td class="px-4 py-4 text-gray-700">Queen</td>
+                    <td class="px-4 py-4 text-gray-700">You need space to walk around the bed</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Someone over about 6 feet 2 inches</td>
+                    <td class="px-4 py-4 text-gray-700">California king</td>
+                    <td class="px-4 py-4 text-gray-700">4 inches longer, 4 inches narrower</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Partners who want different firmness</td>
+                    <td class="px-4 py-4 text-gray-700">Split king</td>
+                    <td class="px-4 py-4 text-gray-700">Two twin XL mattresses side by side</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">One person</td>
+                    <td class="px-4 py-4 text-gray-700">Queen or full</td>
+                    <td class="px-4 py-4 text-gray-700">A king costs more to buy and to dress</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you are still deciding, our <a href="/king-size-bed-dimensions/">king size bed dimensions</a> page has room plans, frame sizes and bedding sizes. The page on <a href="/california-king-vs-king/">California king vs king</a> settles that question, and <a href="/queen-size-bed-dimensions/">queen size bed dimensions</a> helps if the room is tight.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Are the Best King Size Mattresses in 2026?
+          </h2>
+
+          <p>
+            We compared king size mattresses sold on Amazon by reading the makers' own listings on December 26, 2026. We looked at how each one handles two people: firmness that can be shared, movement, edge support, delivery and the time you get to decide. We have not slept on or tested any of them. Every link goes to the standard king, 76 by 80 inches.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How Do the Best King Mattresses Compare?
+          </h2>
+
+          <p>
+            Details come from the Amazon listings we read. Where a listing does not say, we tell you.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Height</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Trial</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Brooklyn Signature Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Most couples</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">13 inches</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sealy Glenshaw Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Delivery to the room</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">13 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Nectar Classic</td>
+                    <td class="px-4 py-4 text-gray-700">Light sleepers</td>
+                    <td class="px-4 py-4 text-gray-700">Firm</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Helix Midnight</td>
+                    <td class="px-4 py-4 text-gray-700">Side sleepers</td>
+                    <td class="px-4 py-4 text-gray-700">Medium, 6 out of 10</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Casper Original Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Back support</td>
+                    <td class="px-4 py-4 text-gray-700">Medium, zoned</td>
+                    <td class="px-4 py-4 text-gray-700">11 inches</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">TEMPUR-Adapt 2.0</td>
+                    <td class="px-4 py-4 text-gray-700">Slow, close foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">11 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Zinus Green Tea</td>
+                    <td class="px-4 py-4 text-gray-700">Guest rooms</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">14 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A long trial matters more on a king than on any other size. Two people have to like it, and sending back something this big is a nuisance you want to do once at most.
+          </p>
+        </div>
+
+        <div id="couples" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. What Is the Best King Mattress for Couples?
+          </h2>
+
+          <p>
+            The best one for couples is a medium or medium-firm hybrid with wrapped coils, unless one of you is a very light sleeper, when foam is better. Talk through these four points before you look at brands.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Different sleep positions</h3>
+
+          <p>
+            If one of you sleeps on your side and the other on your back, medium is the usual compromise. If one sleeps on their stomach, lean firmer and add a soft topper on the side sleeper's half. Our <a href="/mattress-firmness-scale/">mattress firmness scale</a> explains where each step sits.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Different body weights</h3>
+
+          <p>
+            The same mattress feels softer to a heavier person. A difference of 80 pounds or more can turn one medium bed into two different beds. Choose the firmness that suits the heavier partner and soften the other half if you need to. If you both weigh more than about 230 pounds, start with our <a href="/best-firm-mattress/">best firm mattress</a> picks.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Movement</h3>
+
+          <p>
+            Sharing a bed does disturb sleep to some extent. <a href="https://pubmed.ncbi.nlm.nih.gov/41720659/" target="_blank" rel="noopener">A 2026 review</a> found evidence of partner disturbance in all four studies that looked for it. The picture is mixed, because some couples also got more dream sleep together than apart. One author worked for a mattress company, so bear that in mind. A king helps in the simplest way, by putting more space between you. Foam or wrapped coils do the rest.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Heat</h3>
+
+          <p>
+            Two bodies make a warm bed. Coils let air move, so a hybrid is the safer choice if either of you runs hot. Breathable bedding matters too, and our guide to the <a href="/best-bed-sheets/">best bed sheets</a> explains why percale and linen feel cooler.
+          </p>
+        </div>
+
+        <div id="by-need" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Which King Is Best for Your Situation?
+          </h2>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Best king for heavier couples</h3>
+
+          <p>
+            Look for coils, a firmer feel and a stated weight limit. The Zinus gives 500 pounds for the whole bed, which is too low for some couples. Two-sided beds built for heavy use, such as the Plank models in our firm mattress guide, list much higher figures, so compare those before you settle on foam. Whatever you buy, the frame limit counts as well, and it has to cover the mattress and both of you.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Best king for back pain</h3>
+
+          <p>
+            Start with medium-firm, or a zoned bed such as the Casper. A bed that is too soft lets the hips drop, and on a king you may each make your own hollow. Our guide to the <a href="/best-mattress-for-back-pain/">best mattress for back pain</a> covers the research and more models. See a doctor about pain that is severe, follows an injury or spreads down a leg.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Best king for side sleepers</h3>
+
+          <p>
+            The Helix Midnight is our pick, with the soft version of the Brooklyn Signature for lighter couples. We sort more choices by weight in the <a href="/best-mattress-for-side-sleepers/">best mattress for side sleepers</a> guide.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Best king for older couples</h3>
+
+          <p>
+            Put height, edge and delivery first. The Sealy Glenshaw comes with room delivery and has a firm edge to push up from. If one of you finds it hard to sit up, a split king on an adjustable base is worth the extra trouble. Our guide to the <a href="/best-mattress-for-seniors/">best mattress for seniors</a> explains how to work out the right bed height.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Best king for hot sleepers</h3>
+
+          <p>
+            Pick a hybrid over solid foam, because air can move between the coils. The Brooklyn Signature and the Sealy both fit. A king also gives you more space from a warm partner, which may help as much as any cooling label.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Best king for a family bed</h3>
+
+          <p>
+            If older children and dogs pile in at weekends, width matters more than softness. Choose a bed with reinforced sides, so nobody rolls out, and a cover you can protect. Babies are different. They should sleep on their own firm, flat surface and not in an adult bed.
+          </p>
+        </div>
+
+        <div id="split" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Should You Buy a King or a Split King?
+          </h2>
+
+          <p>
+            Buy a split king if you want different firmness on each side or an adjustable base that moves each half alone. Buy a normal king if you like to sleep close together, because a split has a seam down the middle.
+          </p>
+
+          <p>
+            A split king is simply two twin XL mattresses, each 38 by 80 inches. You can order any model twice, and the two halves do not have to match, though it helps if they are the same height. They are also far easier to carry upstairs. You will need two twin XL fitted sheets and one king flat sheet. We explain the setup in our guide to the <a href="/best-adjustable-beds/">best adjustable beds</a> and on the page about <a href="/adjustable-bed/">adjustable beds for couples, with pros and cons</a>.
+          </p>
+        </div>
+
+        <div id="type" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Which Type of King Mattress Is Best?
+          </h2>
+
+          <p>
+            A hybrid is best for most kings. It handles a wide span well, keeps its edges and stays cooler. Foam is better for hiding movement, and a pillow top is better if you both like a soft, deep surface.
+          </p>
+
+          <p>
+            Whatever you choose, look at the middle and the edges. The middle of a king is rarely slept on, so over time it can stand up as a ridge between two dips. Less loose padding and denser foam make that less likely. Our pages on <a href="/what-is-a-hybrid-mattress/">what a hybrid mattress is</a>, <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid</a> and <a href="/pillow-top-mattress/">pillow top mattress pros and cons</a> go deeper into each type.
+          </p>
+        </div>
+
+        <div id="delivery" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. How Do You Get a King Mattress Into the Bedroom?
+          </h2>
+
+          <p>
+            Measure the route before you order. A boxed king is long, narrow and very heavy, and it goes round corners well. A full-size king does not bend much and needs clear space on every landing.
+          </p>
+
+          <p>
+            Check the narrowest door, the ceiling height on the stairs and any tight turns. A king box spring is often sold as two halves for this reason. For a boxed bed, carry it to the room before you cut the plastic, because it starts to expand at once and will not go back. Have two people there. Our <a href="/mattress-in-a-box/">mattress in a box</a> guide explains how long to wait before you sleep on it.
+          </p>
+
+          <p>
+            The frame needs as much thought as the mattress. A king must have a center rail with legs that touch the floor. Without one, the middle drops, and many warranties will not cover the damage. If you have a slatted or platform base, see <a href="/do-you-need-a-box-spring/">whether you need a box spring</a> at all.
+          </p>
+        </div>
+
+        <div id="cost" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. What Else Do You Need to Buy With a King?
+          </h2>
+
+          <p>
+            Plan for a new frame, protector, sheets and probably a wider comforter, because nothing from a queen fits. Add these up before you settle on a mattress, since together they can change what you can afford.
+          </p>
+
+          <p>
+            Buy the protector first and use it from night one. A stain can end a warranty claim, and a king is an expensive thing to replace. Our page on <a href="/do-you-need-a-mattress-protector/">mattress protectors</a> covers the types. Pillows can wait, although two king pillows fill the width better than two standard ones.
+          </p>
+
+          <p>
+            If you are flexible on timing, major holiday sales are the usual moment to buy. We list them in <a href="/when-to-buy-a-mattress/">when to buy a mattress</a>, and <a href="/how-much-does-a-mattress-cost/">how much a mattress costs</a> shows how the price steps up from queen to king.
+          </p>
+        </div>
+
+        <div id="trial" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. How Should Two People Test a New King?
+          </h2>
+
+          <p>
+            Test it together and write down what each of you thinks, separately. One partner often goes along with a bed the other likes, and then complains in month five when the trial has ended.
+          </p>
+
+          <p>
+            Give it at least three or four weeks, because new foam softens and your bodies need time to adjust. In the first week, try three things. Ask one person to get in and out while the other lies still. Sit on each side in turn and see how far it squashes. Then lie at the far edges and check that you both feel safe there.
+          </p>
+
+          <p>
+            Agree on a date to decide, about two weeks before the trial runs out, and put it on the calendar. Read the return rules on the day the bed arrives. Some brands ask you to keep it for a minimum number of nights, and some arrange a pickup or donation, which is a real help with a king. If only one of you is unhappy, try a topper on that half before you send it all back. Our guide to the <a href="/best-mattress-topper/">best mattress topper</a> shows which kinds soften a bed and which do not.
+          </p>
+        </div>
+
+        <div id="care" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            11. How Do You Stop a King Mattress From Sagging?
+          </h2>
+
+          <p>
+            Turn it head to foot every three to six months, check the center support, and swap sides now and then. Two people on a king usually sleep in the same two spots, so those areas wear while the middle stays new.
+          </p>
+
+          <p>
+            Rotating shares the load, and it is a two-person job on a bed this size. If you are different weights, trading sides every few months also helps. Look under the bed once a year and make sure the center legs still touch the floor, since they can work loose. If dips have already formed, <a href="/how-to-fix-a-sagging-mattress/">how to fix a sagging mattress</a> tells you what is worth trying, and <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a> shows when to stop trying.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            12. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Measuring the bed but not the room</h3>
+              <p class="text-gray-700 text-sm m-0">
+                You need roughly 2 to 3 feet to walk around it. Mark the size on the floor with tape first.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying for one of you</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Lie on it together, at the same time, in the positions you really sleep in.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using a frame with no center legs</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A king that is held up only at the sides will sag in the middle.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Mixing up king and California king</h3>
+              <p class="text-gray-700 text-sm m-0">
+                They are different shapes. Mattresses, frames and fitted sheets do not swap.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            13. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best king size mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most couples we suggest the Brooklyn Bedding Signature Hybrid in Medium. It is a 13-inch hybrid with encased coils, it also comes in soft and firm, and the listing gives a 365-night trial.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best king mattress for couples?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A medium hybrid suits most couples because it balances cushioning, edge support and airflow. If one of you is easily woken, an all-foam bed such as the Nectar or the TEMPUR-Adapt hides movement better.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What size is a king mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A standard king is 76 inches wide and 80 inches long, or about 193 by 203 centimeters. A California king is 72 by 84 inches.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a king mattress worth it?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, if two of you share it and the room is big enough. Each person gets 38 inches, against 30 on a queen. For one person or a small room, a queen is better value.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a split king the same size as a king?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes. Two twin XL mattresses side by side measure 76 by 80 inches, the same as a king. The difference is the seam and the option to choose each side separately.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does a king size mattress last?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually about 7 to 10 years. Rotating it, using a frame with center support and swapping sides all help to even out the wear.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How heavy is a king size mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Many weigh between about 70 and 200 pounds. Foam is lightest, hybrids are in the middle, and latex is heaviest. Plan on two people to move one.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do you need a box spring for a king mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Not usually. Most modern kings work on a platform, slats or an adjustable base. What a king always needs is support down the center.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related King Size Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/king-size-bed-dimensions/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Sizes</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">King Size Bed Dimensions</h3>
+              <p class="text-gray-500 text-sm mt-2">Room plans, frames and bedding for a king.</p>
+            </a>
+            <a href="/california-king-vs-king/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Compare</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">California King vs King</h3>
+              <p class="text-gray-500 text-sm mt-2">Four inches wider or four inches longer?</p>
+            </a>
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">#1 Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses</h3>
+              <p class="text-gray-500 text-sm mt-2">Our main list for every sleeper.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best king size mattress for most couples is the Brooklyn Bedding Signature Hybrid in Medium. Choose the Sealy Glenshaw for delivery to the room, the Nectar if movement wakes you, and the Helix Midnight if you both sleep on your side.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Measure the room, the stairs and the frame before you order. If you want to compare beyond kings, our <a href="/top-rated-mattresses/" class="text-[#38BDF8]">top rated mattresses</a> cover every type of sleeper.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

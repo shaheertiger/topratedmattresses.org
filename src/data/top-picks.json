@@ -36,17 +36,29 @@
       "badge": "Best Overall for Side Sleepers",
       "guide": "7 Best Pillows for Side Sleepers"
     },
+    "best-adjustable-beds": {
+      "id": "nectar-premier-adjustable-base",
+      "name": "Nectar Premier Adjustable Base (Queen)",
+      "badge": "Best Adjustable Bed Overall",
+      "guide": "6 Best Adjustable Beds"
+    },
+    "best-bed-sheets": {
+      "id": "california-design-den-400-sateen-sheets",
+      "name": "California Design Den 400 Thread Count Cotton Sheets",
+      "badge": "Best Bed Sheets Overall",
+      "guide": "7 Best Bed Sheets"
+    },
     "best-mattress-topper": {
       "id": "viscosoft-restore-hd-topper",
       "name": "Viscosoft Restore HD 3 Inch Topper",
       "badge": "Best Mattress Topper Overall",
       "guide": "7 Best Mattress Toppers"
     },
-    "best-adjustable-beds": {
-      "id": "nectar-premier-adjustable-base",
-      "name": "Nectar Premier Adjustable Base (Queen)",
-      "badge": "Best Adjustable Bed Overall",
-      "guide": "6 Best Adjustable Beds"
+    "best-king-size-mattress": {
+      "id": "brooklyn-bedding-signature-medium-king",
+      "name": "Brooklyn Bedding Signature Hybrid King, Medium",
+      "badge": "Best King Size Mattress Overall",
+      "guide": "7 Best King Size Mattresses"
     },
     "best-mattress-for-back-pain": {
       "id": "casper-original-hybrid-back",
@@ -62,8 +74,10 @@
     }
   },
   "spokes": {
-    "mattress-pad-vs-topper": "best-mattress-topper",
     "adjustable-bed": "best-adjustable-beds",
+    "mattress-pad-vs-topper": "best-mattress-topper",
+    "california-king-vs-king": "best-king-size-mattress",
+    "king-size-bed-dimensions": "best-king-size-mattress",
     "can-a-mattress-cause-back-pain": "best-mattress-for-back-pain",
     "do-mattress-toppers-work": "best-mattress-for-back-pain",
     "firm-vs-medium-firm-mattress": "best-mattress-for-back-pain",
@@ -76,14 +90,13 @@
     "soft-vs-firm-mattress": "best-mattress-for-side-sleepers",
     "air-mattress": "best-mattress-for-back-pain",
     "bed-bugs-in-mattress": "best-mattress-for-side-sleepers",
-    "do-you-need-a-mattress-protector": "best-mattress-for-side-sleepers",
     "futon-mattress": "best-mattress-for-side-sleepers",
     "how-long-does-a-mattress-last": "best-mattress-for-back-pain",
-    "how-much-does-a-mattress-cost": "best-mattress-for-back-pain",
+    "how-much-does-a-mattress-cost": "best-king-size-mattress",
     "how-to-clean-a-mattress": "best-mattress-for-side-sleepers",
     "mattress-firmness-scale": "best-mattress-for-back-pain",
     "mattress-in-a-box": "best-mattress-for-side-sleepers",
-    "mattress-sizes": "best-mattress-for-side-sleepers",
+    "mattress-sizes": "best-king-size-mattress",
     "what-is-a-hybrid-mattress": "best-mattress-for-side-sleepers",
     "when-to-buy-a-mattress": "best-mattress-for-back-pain"
   },

@@ -6,22 +6,34 @@
     "best-mattress-topper-for-side-sleepers": "6 Best Mattress Toppers for Side Sleepers",
     "best-pillow-for-neck-pain": "7 Best Pillows for Neck Pain",
     "best-pillow-for-side-sleepers": "7 Best Pillows for Side Sleepers",
-    "best-mattress-topper": "7 Best Mattress Toppers",
     "best-adjustable-beds": "6 Best Adjustable Beds",
+    "best-bed-sheets": "7 Best Bed Sheets",
+    "best-mattress-topper": "7 Best Mattress Toppers",
+    "best-king-size-mattress": "7 Best King Size Mattresses",
     "best-mattress-for-back-pain": "7 Best Mattresses for Back Pain",
     "best-mattress-for-side-sleepers": "6 Best Mattresses for Side Sleepers"
   },
   "questions": {
+    "best-adjustable-beds": [
+      {
+        "slug": "adjustable-bed",
+        "title": "Adjustable Bed"
+      }
+    ],
     "best-mattress-topper": [
       {
         "slug": "mattress-pad-vs-topper",
         "title": "Mattress Pad vs Topper: Which Is Better in 2026?"
       }
     ],
-    "best-adjustable-beds": [
+    "best-king-size-mattress": [
       {
-        "slug": "adjustable-bed",
-        "title": "Adjustable Bed"
+        "slug": "california-king-vs-king",
+        "title": "California King vs King: Which Is Better in 2026?"
+      },
+      {
+        "slug": "king-size-bed-dimensions",
+        "title": "King Size Bed Dimensions"
       }
     ],
     "best-mattress-for-back-pain": [
@@ -61,7 +73,7 @@
       },
       {
         "slug": "mattress-for-shoulder-pain",
-        "title": "Mattress for Shoulder Pain"
+        "title": "Best Mattress Type for Shoulder Pain"
       },
       {
         "slug": "pillow-top-mattress",
