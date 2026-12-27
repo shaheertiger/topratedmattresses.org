@@ -94,6 +94,20 @@
         "url": "/best-pillow-for-side-sleepers/"
       }
     ],
+    "best-cooling-mattress": [
+      {
+        "title": "Best Bed Sheets",
+        "url": "/best-bed-sheets/"
+      },
+      {
+        "title": "Memory Foam vs Hybrid",
+        "url": "/memory-foam-vs-hybrid-mattress/"
+      },
+      {
+        "title": "Best Mattress Topper",
+        "url": "/best-mattress-topper/"
+      }
+    ],
     "best-firm-mattress": [
       {
         "title": "Firm vs Medium-Firm Mattress",
@@ -206,16 +220,20 @@
         "url": "/best-mattress-topper-for-side-sleepers/"
       },
       {
-        "title": "Do Mattress Toppers Work?",
-        "url": "/do-mattress-toppers-work/"
-      },
-      {
         "title": "Best Mattress Topper for Back Pain",
         "url": "/best-mattress-topper-for-back-pain/"
       },
       {
+        "title": "Do Mattress Toppers Work?",
+        "url": "/do-mattress-toppers-work/"
+      },
+      {
         "title": "Mattress Pad vs Topper: Which Is Better?",
         "url": "/mattress-pad-vs-topper/"
+      },
+      {
+        "title": "7 Best Cooling Mattresses for Hot Sleepers",
+        "url": "/best-cooling-mattress/"
       },
       {
         "title": "Soft vs Firm Mattress: Which Is Better?",
@@ -244,8 +262,8 @@
         "url": "/best-mattress-topper/"
       },
       {
-        "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
-        "url": "/firm-vs-medium-firm-mattress/"
+        "title": "Best Mattress Type for Shoulder Pain",
+        "url": "/mattress-for-shoulder-pain/"
       }
     ],
     "best-mattress-topper-for-side-sleepers": [
@@ -274,7 +292,7 @@
         "url": "/soft-vs-firm-mattress/"
       }
     ],
-    "best-pillow-for-neck-pain": [
+    "best-pillow-for-back-sleepers": [
       {
         "title": "Pillow Top Mattress",
         "url": "/pillow-top-mattress/"
@@ -282,6 +300,32 @@
       {
         "title": "Best Pillow for Side Sleepers",
         "url": "/best-pillow-for-side-sleepers/"
+      },
+      {
+        "title": "Best Pillow for Neck Pain",
+        "url": "/best-pillow-for-neck-pain/"
+      },
+      {
+        "title": "Best Mattress for Back Pain",
+        "url": "/best-mattress-for-back-pain/"
+      },
+      {
+        "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
+        "url": "/firm-vs-medium-firm-mattress/"
+      },
+      {
+        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
+        "url": "/best-mattress-topper-for-back-pain/"
+      }
+    ],
+    "best-pillow-for-neck-pain": [
+      {
+        "title": "Best Pillow for Side Sleepers",
+        "url": "/best-pillow-for-side-sleepers/"
+      },
+      {
+        "title": "7 Best Pillows for Back Sleepers",
+        "url": "/best-pillow-for-back-sleepers/"
       },
       {
         "title": "Mattress for Shoulder Pain",
@@ -294,12 +338,12 @@
     ],
     "best-pillow-for-side-sleepers": [
       {
-        "title": "Pillow Top Mattress",
-        "url": "/pillow-top-mattress/"
+        "title": "7 Best Pillows for Back Sleepers",
+        "url": "/best-pillow-for-back-sleepers/"
       },
       {
-        "title": "7 Best Pillows for Neck Pain",
-        "url": "/best-pillow-for-neck-pain/"
+        "title": "Pillow Top Mattress",
+        "url": "/pillow-top-mattress/"
       },
       {
         "title": "Best Mattress for Side Sleepers",
@@ -312,6 +356,10 @@
       {
         "title": "Mattress for Shoulder Pain",
         "url": "/mattress-for-shoulder-pain/"
+      },
+      {
+        "title": "7 Best Pillows for Neck Pain",
+        "url": "/best-pillow-for-neck-pain/"
       }
     ],
     "california-king-vs-king": [
@@ -508,6 +556,10 @@
       {
         "title": "Best Mattress Type for Shoulder Pain",
         "url": "/mattress-for-shoulder-pain/"
+      },
+      {
+        "title": "7 Best Pillows for Back Sleepers",
+        "url": "/best-pillow-for-back-sleepers/"
       }
     ],
     "full-size-bed-dimensions": [
@@ -690,6 +742,10 @@
         "url": "/memory-foam-vs-hybrid-mattress/"
       },
       {
+        "title": "Pillow Top Mattress",
+        "url": "/pillow-top-mattress/"
+      },
+      {
         "title": "Top Rated Mattresses of 2026",
         "url": "/top-rated-mattresses/"
       },
@@ -704,10 +760,6 @@
       {
         "title": "Do Mattress Toppers Work?",
         "url": "/do-mattress-toppers-work/"
-      },
-      {
-        "title": "Pillow Top Mattress",
-        "url": "/pillow-top-mattress/"
       }
     ],
     "mattress-firmness-scale": [
@@ -930,14 +982,6 @@
       {
         "title": "Do Mattress Toppers Work?",
         "url": "/do-mattress-toppers-work/"
-      },
-      {
-        "title": "Best Mattress Type for Shoulder Pain",
-        "url": "/mattress-for-shoulder-pain/"
-      },
-      {
-        "title": "Soft vs Firm Mattress: Which Is Better?",
-        "url": "/soft-vs-firm-mattress/"
       }
     ],
     "murphy-bed": [
@@ -964,8 +1008,8 @@
         "url": "/best-pillow-for-side-sleepers/"
       },
       {
-        "title": "7 Best Pillows for Neck Pain",
-        "url": "/best-pillow-for-neck-pain/"
+        "title": "7 Best Pillows for Back Sleepers",
+        "url": "/best-pillow-for-back-sleepers/"
       },
       {
         "title": "Top Rated Mattresses of 2026",
@@ -1056,7 +1100,7 @@
         "url": "/best-mattress-topper-for-back-pain/"
       },
       {
-        "title": "Memory Foam vs Hybrid Mattress: Which Is Better?",
+        "title": "Memory Foam vs Hybrid Mattress",
         "url": "/memory-foam-vs-hybrid-mattress/"
       }
     ],
@@ -1082,8 +1126,8 @@
         "url": "/best-king-size-mattress/"
       },
       {
-        "title": "Soft vs Firm Mattress: Which Is Better?",
-        "url": "/soft-vs-firm-mattress/"
+        "title": "7 Best Cooling Mattresses for Hot Sleepers",
+        "url": "/best-cooling-mattress/"
       }
     ],
     "twin-bed-dimensions": [
@@ -1207,6 +1251,7 @@
   "planQuestions": [
     "best-adjustable-beds",
     "best-bed-sheets",
+    "best-cooling-mattress",
     "best-firm-mattress",
     "best-king-size-mattress",
     "best-mattress-for-back-pain",
@@ -1215,6 +1260,7 @@
     "best-mattress-topper",
     "best-mattress-topper-for-back-pain",
     "best-mattress-topper-for-side-sleepers",
+    "best-pillow-for-back-sleepers",
     "best-pillow-for-neck-pain",
     "best-pillow-for-side-sleepers",
     "top-rated-mattresses"

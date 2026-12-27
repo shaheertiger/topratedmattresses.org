@@ -1,0 +1,937 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Bed Sheets",
+    "url": "/best-bed-sheets/"
+  },
+  {
+    "title": "Memory Foam vs Hybrid",
+    "url": "/memory-foam-vs-hybrid-mattress/"
+  },
+  {
+    "title": "Best Mattress Topper",
+    "url": "/best-mattress-topper/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-27", modified: "2026-12-27" });
+const title = "7 Best Cooling Mattresses in 2026 for Hot Sleepers";
+const description =
+  "The best cooling mattress for most hot sleepers is a hybrid like the Brooklyn Bedding Aurora Luxe. Seven beds compared, plus what sleep studies really show.";
+
+const PRODUCTS = [
+  {
+    "id": "brooklyn-aurora-luxe-medium",
+    "brand": "Brooklyn Bedding",
+    "name": "Brooklyn Bedding Aurora Luxe Hybrid, Medium",
+    "category": "Copper Foam and Encased Coils, 13 Inches",
+    "badge": "Best Cooling Mattress Overall",
+    "pros": [
+      "Coil core lets air move under you",
+      "Also sold in soft and firm",
+      "365-night trial, per the listing",
+      "No fiberglass, per the listing"
+    ],
+    "cons": [
+      "Memory foam in the top still hugs a little",
+      "The extra cooling cover is an add-on",
+      "13 inches needs deeper sheets"
+    ],
+    "bottomLine": "The best mix of airflow, choice of feel and time to find out whether it works for you.",
+    "description": "We put this first for a plain reason: it does the dependable things and gives you a year to judge the rest. The dependable part is the coil core. Individually encased springs leave gaps that air can pass through, while a solid block of foam does not. On top sit a quilted layer, a responsive foam with copper in it, a layer of dense memory foam and a transition foam. The maker says the materials help heat move away. We would treat the copper as a bonus and the coils as the reason to buy. The medium version suits most people who sleep on their side or back, and there are soft and firm versions if you know you need one. The trial is 365 nights, which matters more for a cooling bed than for any other kind, because you cannot judge heat in December. You want at least one warm month in it. The brand also sells a version with a special cooling cover and a thicker pillow top. Try the simpler one first. If you are heavier than about 230 pounds, choose firm, since a deeper sink means more foam around you and more heat.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "purple-original-cooling",
+    "brand": "Purple",
+    "name": "Purple Mattress With GelFlex Grid",
+    "category": "Elastic Grid Over Foam, 9.25 Inches",
+    "badge": "Best if Foam Feels Hot",
+    "pros": [
+      "Open grid under you and not solid foam",
+      "Air channels run through the comfort layer, per the listing",
+      "Medium-firm and quick to respond",
+      "Low height fits ordinary sheets"
+    ],
+    "cons": [
+      "The grid feels strange to some people at first",
+      "Solid foam below the grid, with no coils",
+      "The listing we read does not mention a sleep trial"
+    ],
+    "bottomLine": "The most different surface here, and the one to try if every foam bed has felt warm.",
+    "description": "Most cooling beds take ordinary foam and add something to it. Purple removes the foam from the place that matters. The top 2 inches are a stretchy grid with open channels, so there is far less material pressed against you to hold heat, and what heat there is has somewhere to go. The maker calls the bed temperature neutral. We like that wording, because it is a modest claim. It does not say it will make you cold. The feel is medium-firm and springy. The grid gives way under a hip or shoulder and stays firm around it, so you do not sink into a warm hollow. Some people love it on the first night and others need a couple of weeks. It is 9.25 inches tall, the lowest bed here, so your sheets will fit, though you may want a higher frame. Under the grid is solid foam, not coils, so the edges and the lower layers behave like a foam bed. We did not see a trial period on the listing, so check the return terms before you order something this unusual.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "casper-snow-hybrid-queen",
+    "brand": "Casper",
+    "name": "Casper Snow 12 Inch Hybrid",
+    "category": "Phase-Change Cover, Foam and Encased Coils",
+    "badge": "Most Cooling Technology",
+    "pros": [
+      "Phase-change material and three heat bands, per the listing",
+      "Coils for airflow under the foam",
+      "Firmer foam under hips and lower back",
+      "100-night trial and 10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "The cooling claims come from the maker",
+      "Shorter trial than the Aurora Luxe",
+      "Medium may be too soft for heavy stomach sleepers"
+    ],
+    "bottomLine": "For people who want every cooling feature in one bed and support for the lower back.",
+    "description": "If you want a bed designed around heat from the start, this is the clearest example. Casper lists three things: a cover that feels cool, a phase-change material that takes in heat as it warms, and three bands meant to carry heat away from your body. Below them are zoned foam and encased coils, so it also has the airflow of a normal hybrid. The maker claims more than 12 hours of cooler sleep. That is its own figure and we have not seen an independent test behind it, so do not base your decision on the number. What is easier to trust is the build. Zoned foam is firmer under the hips, waist and lower back, which helps back sleepers, and wrapped coils keep a partner's movement down. The trial is 100 nights. That is enough if you buy in spring and too short if you buy in November and hope to test it in July. A thicker 14-inch Snow Max exists, but the 12-inch model has the same main ideas and fits sheets more easily.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "cotton-sleep-organic-latex-hybrid",
+    "brand": "COTTON SLEEP",
+    "name": "Cotton Sleep Organic Latex Hybrid",
+    "category": "Cotton, Wool, Latex and Coils, 11 Inches, Medium",
+    "badge": "Best Natural Cooling Mattress",
+    "pros": [
+      "Cotton cover, wool and latex, with no polyurethane foam",
+      "Wrapped coils improve airflow",
+      "GOTS and GOLS certified materials, per the listing",
+      "Lifetime warranty, per the listing"
+    ],
+    "cons": [
+      "Not for anyone with a latex allergy",
+      "Latex feels bouncy, not hugging",
+      "The listing we read does not state a trial length"
+    ],
+    "bottomLine": "The best pick if you want breathable materials and not cooling additives.",
+    "description": "This mattress takes the opposite path to the Casper. There is no gel, copper or special cover. It uses cotton, New Zealand wool, natural latex and wrapped coils, and relies on what those materials do anyway. Wool can take in a good deal of moisture before it feels wet, which helps if sweat is your problem more than heat. Latex is springy, so you lie on top of the bed and leave more of your skin in the open air. Coils underneath let air through. The listing says it contains no polyurethane foam, no fiberglass and no added chemical flame retardants, and that the cotton, wool and latex carry organic certification. The feel is medium. It comes rolled, which is rare for a natural bed and makes stairs easier. There are three things to weigh. It is not suitable for anybody with a latex allergy. The lively feel is nothing like memory foam, so people who like to sink will miss that. And we did not find a trial length on the listing, only a lifetime warranty, so ask before you buy.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "brooklyn-copperflex-hybrid",
+    "brand": "Brooklyn Bedding",
+    "name": "Brooklyn Bedding CopperFlex Hybrid",
+    "category": "Copper Foam and Encased Coils, 12 Inches, 7 out of 10",
+    "badge": "Best Firmer Cooling Mattress",
+    "pros": [
+      "Medium-firm at 7 out of 10, by the maker's own scale",
+      "Extra support in the lumbar zone",
+      "Reinforced edges and encased coils",
+      "120-night trial, per the listing"
+    ],
+    "cons": [
+      "Too firm for many light side sleepers",
+      "Only one firmness",
+      "Fewer layers than the Aurora Luxe"
+    ],
+    "bottomLine": "Cooler sleep for back and stomach sleepers who do not want to sink.",
+    "description": "Firmer beds have a quiet advantage in the heat. The less you sink, the more of you is out in the air. The CopperFlex is rated 7 out of 10 by its maker, so you rest on it more than in it, and the coils below keep a path open for air. It is a simpler mattress than the Aurora Luxe from the same company. There are fewer layers, one firmness and a 120-night trial instead of a full year. In return it has something the other does not stress, a zone of extra support under the lower back. That makes it our choice for back sleepers and average-weight stomach sleepers who run warm. The foam has copper in it, which the listing says helps with moisture and temperature. As before, we would not buy it for the copper. Light side sleepers should skip it, because a bed this firm can leave the shoulder sore. If you need to soften it later, use a thin latex topper and not memory foam, or you will undo the benefit you paid for.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "sweetnight-coolnest-hybrid",
+    "brand": "Sweetnight",
+    "name": "Sweetnight CoolNest Hybrid",
+    "category": "Pillow Top, Foam and 600 Coils, 14 Inches",
+    "badge": "Best Cooling Pillow Top",
+    "pros": [
+      "Cool-feel cover over phase-change foam, per the listing",
+      "600 individually wrapped coils",
+      "Dense foam border for a steady edge",
+      "No fiberglass, per the listing"
+    ],
+    "cons": [
+      "Pillow tops can form dips over time",
+      "14 inches needs deep-pocket sheets",
+      "The performance percentages are the brand's own"
+    ],
+    "bottomLine": "A plush surface for hot sleepers who dislike a firm bed.",
+    "description": "Soft beds and cool beds usually pull in different directions, because padding holds heat. The CoolNest tries to have both. It has a pillow top with gel memory foam over a springier foam, a smooth cover meant to feel cool when you touch it, and a foam containing a material that reacts to body temperature. Under all that are 600 wrapped coils and a dense foam border, so you can sit on the edge without sliding off. The maker calls the overall feel medium-firm. If you like a hotel style bed and find the CopperFlex too plain, this is the one to look at. Be careful with the numbers on the listing. It gives percentages for pressure and motion that come from the brand, and we could not check them. Think too about how a pillow top ages. The soft layer is the first part to flatten, and rotating the bed every few months helps. At 14 inches it is the tallest here, so measure your sheets. It arrives compressed and can take up to 72 hours to open fully.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "cool-gel-12-memory-foam",
+    "brand": "COOL GEL",
+    "name": "COOL GEL 12 Inch Memory Foam Mattress",
+    "category": "Gel Memory Foam, 12 Inches",
+    "badge": "Best Cooling Memory Foam",
+    "pros": [
+      "Open-cell, ventilated foam, per the listing",
+      "All foam, so a partner's movement is muffled",
+      "Made in the USA with an imported cover, per the listing",
+      "No fiberglass, per the listing"
+    ],
+    "cons": [
+      "Any solid foam bed holds more heat than a hybrid",
+      "The title says plush but the details say medium firm",
+      "Edges squash more than a coil bed"
+    ],
+    "bottomLine": "For people who love memory foam and want the least warm version of it.",
+    "description": "We would steer most hot sleepers to a hybrid. Still, some people sleep badly on anything except memory foam, or share a bed with a partner who never lies still, and foam is the best material for hiding movement. For them, this is a reasonable compromise. The foam has gel mixed in and an open-cell, ventilated structure, which lets it breathe better than the old dense kind. It sits on a high-density base. You will still sink in and be surrounded by foam, so expect less warmth, not a cool bed. The listing disagrees with itself about the feel. The title says luxury plush, while the description says medium firm. We would trust the description, since it appears twice, but buy with the return policy in mind. It is sold in several thicknesses from 8 to 14 inches. The 12-inch is a sensible middle for one or two average-size adults. Use thin cotton or linen sheets, and skip the plastic-backed protector, because a sealed layer on top cancels out ventilated foam below.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Cooling Mattress",
+    "item": "https://www.topratedmattresses.org/best-cooling-mattress/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best cooling mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most hot sleepers we suggest the Brooklyn Bedding Aurora Luxe. It is a hybrid with a coil core that lets air move, it comes in soft, medium and firm, and the listing gives a 365-night trial."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Do cooling mattresses really work?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only modestly. A review published in 2025 looked at nine trials of cooling bedding and found signs of a lower body temperature but no clear improvement in sleep. A bed that traps less heat can still feel more comfortable."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What type of mattress is best for hot sleepers?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A hybrid is best for most hot sleepers, because air can move between the coils. Latex and open grid beds are also good. Dense memory foam is usually the warmest."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Does gel memory foam sleep cool?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can feel cooler than plain memory foam at the start of the night. Once it warms up, the difference is small, and it still holds more heat than a hybrid."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can a mattress topper make a bed cooler?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if it is latex or wool and it sits over a warm foam bed. A thick memory foam topper usually makes a bed warmer."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Why does my mattress make me so hot?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The usual reasons are dense foam that surrounds you, a plastic-backed protector, a heavy comforter or a warm room. Change the protector and the comforter first, because they are cheaper than a new bed."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Do cooling mattresses stay cool all night?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cool covers and phase-change layers work mostly in the first hours, because they warm up with you. Airflow through coils keeps going for as long as you are in bed."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best cooling mattress",
+  "cooling mattress",
+  "best mattress for hot sleepers",
+  "cooling mattress for hot sleepers",
+  "coolest mattress",
+  "best cooling mattresses 2026"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 7 Best <span class="text-[#38BDF8]">Cooling Mattresses</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Every mattress maker says its bed sleeps cool. We looked at how each one is built, what the makers promise, and what nine sleep trials actually found.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#brooklyn-aurora-luxe-medium"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 7 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#which-one" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Which One Suits You</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 7 Best Cooling Beds</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Compare All 7</a>
+          <a href="#evidence" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Do They Work?</a>
+          <a href="#materials" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Cooling Features Explained</a>
+          <a href="#layers" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Fix the Bedding First</a>
+          <a href="#choose" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. How to Choose</a>
+          <a href="#claims" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Reading the Claims</a>
+          <a href="#care" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Keep It Cool for Years</a>
+          <a href="#when-not-bed" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. When It Is Not the Bed</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best cooling mattress for most hot sleepers is the Brooklyn Bedding Aurora Luxe, a hybrid with open coils under copper-infused foam, three levels of firmness and a 365-night trial. If foam always feels hot to you, choose the Purple, which puts an open grid under your body. If you want natural materials, choose the Cotton Sleep latex hybrid. No mattress works like an air conditioner, so read the section on the evidence before you pay extra for the word cooling.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="which-one" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Which Cooling Mattress Is Right for You?
+          </h2>
+
+          <p>
+            Work out why you are hot first. A bed that traps heat, a warm room, a warm partner and night sweats all feel the same at 3 a.m., and only the first is solved by a mattress.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What happens to you</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to look for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Our pick</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">You sink into foam and feel surrounded</td>
+                    <td class="px-4 py-4 text-gray-700">A hybrid with coils</td>
+                    <td class="px-4 py-4 text-gray-700">Brooklyn Aurora Luxe</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Every foam bed has felt hot</td>
+                    <td class="px-4 py-4 text-gray-700">A grid or latex, not foam</td>
+                    <td class="px-4 py-4 text-gray-700">Purple or Cotton Sleep</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">You wake up damp</td>
+                    <td class="px-4 py-4 text-gray-700">Wool, cotton and airflow</td>
+                    <td class="px-4 py-4 text-gray-700">Cotton Sleep</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">You sleep on your back or stomach</td>
+                    <td class="px-4 py-4 text-gray-700">A firmer hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Brooklyn CopperFlex</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">You want a soft surface</td>
+                    <td class="px-4 py-4 text-gray-700">A pillow top over coils</td>
+                    <td class="px-4 py-4 text-gray-700">Sweetnight CoolNest</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Your partner keeps moving</td>
+                    <td class="px-4 py-4 text-gray-700">Ventilated foam</td>
+                    <td class="px-4 py-4 text-gray-700">COOL GEL</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Here is a cheap test. Sleep for two nights on a different bed in the same house, with your own sheets and duvet. If you are just as hot, your mattress is probably not the cause, and the money is better spent on the room or the bedding.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Are the Best Cooling Mattresses in 2026?
+          </h2>
+
+          <p>
+            We compared cooling mattresses sold on Amazon by reading the makers' own listings on December 27, 2026. We gave more weight to things that can be checked, such as coils, open grids and natural fibers, and less to cooling percentages from the brand. We have not slept on or tested any of them. Links go to the queen size.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How Do the Best Cooling Mattresses Compare?
+          </h2>
+
+          <p>
+            Details come from the Amazon listings we read. Where a listing does not say, we tell you.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How it stays cooler</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Height</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Trial</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Brooklyn Aurora Luxe</td>
+                    <td class="px-4 py-4 text-gray-700">Coils, copper foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium, also soft and firm</td>
+                    <td class="px-4 py-4 text-gray-700">13 inches</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Purple</td>
+                    <td class="px-4 py-4 text-gray-700">Open elastic grid</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">9.25 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Casper Snow Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Phase-change material, heat bands, coils</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Cotton Sleep</td>
+                    <td class="px-4 py-4 text-gray-700">Cotton, wool, latex, coils</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">11 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Brooklyn CopperFlex</td>
+                    <td class="px-4 py-4 text-gray-700">Coils, firmer surface</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm, 7 out of 10</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">120 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sweetnight CoolNest</td>
+                    <td class="px-4 py-4 text-gray-700">Cool cover, phase-change foam, coils</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">14 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">COOL GEL 12 Inch</td>
+                    <td class="px-4 py-4 text-gray-700">Ventilated gel foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium firm</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Five of the seven have coils. That is no accident. Airflow through the core is the one cooling feature that does not wear off or warm up during the night.
+          </p>
+        </div>
+
+        <div id="evidence" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Do Cooling Mattresses Really Work?
+          </h2>
+
+          <p>
+            They can lower your body temperature a little, but the proof that they improve sleep is weak. <a href="https://pubmed.ncbi.nlm.nih.gov/39708549/" target="_blank" rel="noopener">A review published in 2025</a> pooled nine randomized trials of bedding that cools the body, such as mattresses, toppers and pillows. It found no difference in how fast people fell asleep, how long they slept or how often they woke. The authors rated the evidence as low or very low in quality, and noted signs of a small drop in core temperature.
+          </p>
+
+          <p>
+            Single studies are more hopeful. In <a href="https://pubmed.ncbi.nlm.nih.gov/29247670/" target="_blank" rel="noopener">one trial of 15 healthy young men</a>, a mattress that could absorb more heat led to 16 percent more deep sleep than a normal one. That was a special mattress in a laboratory and a small group, so it does not tell you what a gel layer from a shop will do.
+          </p>
+
+          <p>
+            Notice who was studied, too. The review covered healthy adults, not people who were already too hot. If your current bed makes you sweat, moving to one that does not may well feel better than these averages suggest. That is a sensible hope and not a proven result, and it is why we care so much about trial periods.
+          </p>
+        </div>
+
+        <div id="materials" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Which Mattress Materials Sleep Coolest?
+          </h2>
+
+          <p>
+            Coils, latex and open grids sleep coolest. Dense memory foam sleeps warmest. Additives such as gel and copper come a long way behind the basic design.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Coils</h3>
+
+          <p>
+            The space between springs lets warm air out and cooler air in every time you move. This is why a hybrid is the usual advice for hot sleepers. Our guide to <a href="/what-is-a-hybrid-mattress/">what a hybrid mattress is</a> shows the layers.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Latex and grids</h3>
+
+          <p>
+            Both hold you up near the surface. Latex often has small holes molded through it, and a grid is mostly empty space. We compare the feel in <a href="/latex-vs-memory-foam-mattress/">latex vs memory foam</a>.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Gel, copper and graphite</h3>
+
+          <p>
+            These are mixed into foam to help spread heat. They can make a bed feel cooler for the first part of the night. Once the foam has warmed to your temperature, there is little left for them to do.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Phase-change material</h3>
+
+          <p>
+            This takes in heat as it softens and gives it back as it sets. It is real science, used in many products, but a thin layer can only hold so much heat. Expect a cooler start more than a cooler dawn.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Cool-touch covers</h3>
+
+          <p>
+            Smooth, dense fibers draw heat from your hand, so the cover feels cold in a shop. Your sheet goes on top of it, and that feeling mostly disappears. Do not choose a mattress by touching it for ten seconds.
+          </p>
+        </div>
+
+        <div id="layers" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Can You Make Your Current Mattress Cooler?
+          </h2>
+
+          <p>
+            Often, yes, and for much less than a new bed. Work from the top down, one change at a time, so you know what helped.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">1. Lighten what is over you</h3>
+
+          <p>
+            Swap a thick comforter for a light blanket you can push off. Most people overheat because of what is on top of them, not what is below.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">2. Change the sheets</h3>
+
+          <p>
+            Cotton percale and linen let more air through than microfiber. In <a href="https://pubmed.ncbi.nlm.nih.gov/41425186/" target="_blank" rel="noopener">a 2025 pilot study</a> of 64 people who sleep hot, fewer reported trouble sleeping from heat after switching to one brand of cooling sheets. It had no comparison group and the sheet brand supported it, so take it as a hint. Our <a href="/best-bed-sheets/">best bed sheets</a> guide has a percale set and a linen set.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">3. Check the protector</h3>
+
+          <p>
+            A plastic-backed protector blocks air and moisture. Replace it with a breathable one before you blame the mattress. We explain the types in <a href="/do-you-need-a-mattress-protector/">do you need a mattress protector</a>.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">4. Add a cooler layer</h3>
+
+          <p>
+            If you lie on dense foam, a latex or wool topper puts something more breathable between you and it. Avoid adding another 3 inches of memory foam. See the latex pick in our <a href="/best-mattress-topper/">best mattress topper</a> guide.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">5. Let the bed breathe from below</h3>
+
+          <p>
+            A mattress on the floor or on a solid board cannot lose heat downward. Slats with gaps help, and they also keep moisture from collecting underneath.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">6. Cool the room</h3>
+
+          <p>
+            Turn the heating down at night, open a window or run a fan. A mattress can only pass your heat to the air around it. If that air is warm, nothing in the bed can help much.
+          </p>
+        </div>
+
+        <div id="choose" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. How Do You Choose a Cooling Mattress?
+          </h2>
+
+          <p>
+            Get the firmness right first, then look for airflow, then a long trial. A cool bed that hurts your hip is still a bad bed.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Firmness and body weight</h3>
+
+          <p>
+            The deeper you sink, the more material touches you and the warmer you get. Heavier people should go one step firmer than their sleep position suggests. Our <a href="/mattress-firmness-scale/">mattress firmness scale</a> explains the numbers, and people over about 230 pounds should also look at our <a href="/best-firm-mattress/">best firm mattress</a> picks.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Sleep position</h3>
+
+          <p>
+            Side sleepers need some give at the shoulder, so a medium hybrid is the coolest bed that will still be comfortable. Our guide to the <a href="/best-mattress-for-side-sleepers/">best mattress for side sleepers</a> has more. Back and stomach sleepers can go firmer.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Sharing the bed</h3>
+
+          <p>
+            Two people make more heat than one. A wider bed gives it more room to escape, so moving from a queen to a king can help as much as a new cover. See the <a href="/best-king-size-mattress/">best king size mattress</a> guide if you have the space.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What you can spend</h3>
+
+          <p>
+            Do not pay more only for a cooling version of a bed you would otherwise buy plain. A normal hybrid with a breathable cover gets you most of the airflow. Spend the difference on percale sheets and a fan, then see whether you still want more.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The trial and the season</h3>
+
+          <p>
+            Buy so that the trial includes warm nights. If you order in winter, choose a 365-night trial, or wait until spring for a bed with 100 nights. Keep a short note of the room temperature and how you slept for the first two weeks. It is easy to forget that the night you slept badly was also the warmest one of the month.
+          </p>
+        </div>
+
+        <div id="claims" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. How Do You Read a Cooling Claim on a Mattress Listing?
+          </h2>
+
+          <p>
+            Ask three questions of every claim: what was measured, for how long, and by whom. Most listings answer none of them.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What the listing says</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it may mean</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to ask</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Cool to the touch</td>
+                    <td class="px-4 py-4 text-gray-700">The cover draws heat from your hand for a moment</td>
+                    <td class="px-4 py-4 text-gray-700">Does it still work under a sheet?</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sleeps several degrees cooler</td>
+                    <td class="px-4 py-4 text-gray-700">Measured on the surface, often in the maker's own lab</td>
+                    <td class="px-4 py-4 text-gray-700">Cooler than which mattress, and after how many hours?</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Temperature neutral</td>
+                    <td class="px-4 py-4 text-gray-700">Tries not to trap heat, with no promise of cold</td>
+                    <td class="px-4 py-4 text-gray-700">What lets the heat out?</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Infused with gel or copper</td>
+                    <td class="px-4 py-4 text-gray-700">A small amount mixed into foam</td>
+                    <td class="px-4 py-4 text-gray-700">How thick is the layer, and is it near the top?</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Breathable</td>
+                    <td class="px-4 py-4 text-gray-700">Almost anything</td>
+                    <td class="px-4 py-4 text-gray-700">Are there coils, holes or open channels?</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Be wary of a precise figure with no source. In this guide we left out percentages and degrees that came only from the brand, except where we tell you it is the brand's claim. A maker that explains the build in plain words usually gives you more to go on than one with a big number.
+          </p>
+        </div>
+
+        <div id="care" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. How Do You Keep a Mattress Cool Over Time?
+          </h2>
+
+          <p>
+            Keep the air paths open and stop it from sagging. A bed that forms a dip will hold you in it, and more of your body ends up wrapped in warm foam.
+          </p>
+
+          <p>
+            Turn the mattress head to foot every three to six months so that the same area does not flatten. Pull back the covers for half an hour each morning and let moisture dry out before you make the bed. Clear storage boxes away from the slats now and then, since a packed space under the bed blocks air. If yours already has a hollow, look at <a href="/how-to-fix-a-sagging-mattress/">how to fix a sagging mattress</a>.
+          </p>
+
+          <p>
+            Wash the sheets and the protector often if you sweat, because skin oil and residue make fabric less able to take in moisture. Do not iron or wash a cool-touch cover unless the label allows it. If the whole bed seems to run hotter than it did when it was new, age may be the reason. Our guide to <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a> lists the signs that it is time to replace it.
+          </p>
+        </div>
+
+        <div id="when-not-bed" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. What if You Still Wake Up Sweating?
+          </h2>
+
+          <p>
+            If you soak your sheets in a cool room, talk to a doctor. The NHS lists <a href="https://www.nhs.uk/symptoms/night-sweats/" target="_blank" rel="noopener">the common reasons for night sweats</a>: menopause, anxiety, some medicines, low blood sugar, alcohol or drug use, and a harmless condition that makes you sweat too much. No mattress will fix those.
+          </p>
+
+          <p>
+            Go if you also have a very high temperature, a cough or diarrhea, or if you are losing weight for no reason. Do not stop a medicine on your own because you think it is the cause. In the meantime, layers help: a fitted sheet in cotton or linen, a flat sheet, and a light blanket each if you share the bed.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            11. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying a word</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Cooling has no fixed meaning on a mattress. Ask what the bed is made of and how air gets out.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Judging it by touch</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A cover that feels cold in a shop tells you about the first minute and nothing about the fifth hour.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Covering it with plastic</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A sealed protector turns an airy hybrid into a warm one.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Testing it in winter only</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Any bed can feel cool in January. Make sure your trial runs into warm weather.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            12. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best cooling mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most hot sleepers we suggest the Brooklyn Bedding Aurora Luxe. It is a hybrid with a coil core that lets air move, it comes in soft, medium and firm, and the listing gives a 365-night trial.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do cooling mattresses really work?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Only modestly. A review published in 2025 looked at nine trials of cooling bedding and found signs of a lower body temperature but no clear improvement in sleep. A bed that traps less heat can still feel more comfortable.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What type of mattress is best for hot sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A hybrid is best for most hot sleepers, because air can move between the coils. Latex and open grid beds are also good. Dense memory foam is usually the warmest.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Does gel memory foam sleep cool?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It can feel cooler than plain memory foam at the start of the night. Once it warms up, the difference is small, and it still holds more heat than a hybrid.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a mattress topper make a bed cooler?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, if it is latex or wool and it sits over a warm foam bed. A thick memory foam topper usually makes a bed warmer.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Why does my mattress make me so hot?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The usual reasons are dense foam that surrounds you, a plastic-backed protector, a heavy comforter or a warm room. Change the protector and the comforter first, because they are cheaper than a new bed.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do cooling mattresses stay cool all night?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Cool covers and phase-change layers work mostly in the first hours, because they warm up with you. Airflow through coils keeps going for as long as you are in bed.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/memory-foam-vs-hybrid-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Compare</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Memory Foam vs Hybrid</h3>
+              <p class="text-gray-500 text-sm mt-2">Heat, feel and support side by side.</p>
+            </a>
+            <a href="/best-bed-sheets/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Bed Sheets</h3>
+              <p class="text-gray-500 text-sm mt-2">Percale and linen for warm nights.</p>
+            </a>
+            <a href="/top-rated-mattresses/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">#1 Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Top Rated Mattresses</h3>
+              <p class="text-gray-500 text-sm mt-2">Our main list for every sleeper.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best cooling mattress for most hot sleepers is the Brooklyn Bedding Aurora Luxe. Choose the Purple if foam always feels warm, the Cotton Sleep if you want natural materials, and the CopperFlex if you like a firmer bed.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Change the sheets and the protector before you replace the mattress. If you do need a new bed and heat is not your only worry, compare the <a href="/top-rated-mattresses/" class="text-[#38BDF8]">best rated mattresses</a> on our main list.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

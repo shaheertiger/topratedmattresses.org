@@ -3,6 +3,23 @@
 Newest first. One entry per run, written by the steps in `daily-money-pages.md`: Bing totals and the
 day they cover, what Bing likes, what it does not, what was changed, and the two new pages with keyword and volume.
 
+## 2026-12-27
+
+- **Bing** (19-25 Dec, latest day 25 Dec): 48 impressions, 0 clicks (21 the week before). The page and query tables have not changed since
+  26 Dec, so the likes are the same: `/top-rated-mattresses/`, `/king-size-bed-dimensions/`, `/pillow-top-mattress/`,
+  `/do-mattress-toppers-work/`.
+- **New pages** (Bing volume = last 4 weeks, US):
+  - `/best-cooling-mattress/`: "best cooling mattress", 126 (plus "best mattress for hot sleepers", 54); 7 Amazon products.
+  - `/best-pillow-for-back-sleepers/`: "best pillow for back sleepers", 130; 7 Amazon products.
+- **Doubled down**: `/top-rated-mattresses/` answers "Which top rated mattresses are made in the USA?" (Bing showed it for "top rated mattresses
+  2026 usa"; answer taken from the Amazon listings). New links to it use "best rated mattresses" (737) and "top rated mattresses".
+- **Changed**: `/memory-foam-vs-hybrid-mattress/` ("memory foam vs hybrid mattress", 142) has no impressions 19 days after publishing. New title
+  with the answer in it (old one set 8 Dec) and a query-first opening. No page strictly meets the runbook's "does not like" rule yet;
+  this one is two days short of the 21-day mark. `/can-a-mattress-cause-back-pain/` stays as it is: its title changed within the last 14 days.
+- **To check**: the unsourced owner-review claims on `/top-rated-mattresses/` and in `src/data/reviews.ts` (raised 24 Dec) are still open.
+- **Raw keywords**: `research/bing/2026-12-27-keywords.json`. Not used: "best pillows" (843, broad), "best air mattress" (138), "best cooling
+  sheets" (135), "best memory foam mattress" (127), "best body pillow" (110), "best mattress for heavy people" (108).
+
 ## 2026-12-26
 
 - **Bing** (18-24 Dec, latest day 24 Dec): 59 impressions, 0 clicks (8 the week before, when the site had just launched). The query table

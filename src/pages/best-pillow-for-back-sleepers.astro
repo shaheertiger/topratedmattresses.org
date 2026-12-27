@@ -1,0 +1,963 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Pillow for Side Sleepers",
+    "url": "/best-pillow-for-side-sleepers/"
+  },
+  {
+    "title": "Best Pillow for Neck Pain",
+    "url": "/best-pillow-for-neck-pain/"
+  },
+  {
+    "title": "Best Mattress for Back Pain",
+    "url": "/best-mattress-for-back-pain/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-27", modified: "2026-12-27" });
+const title = "7 Best Pillows for Back Sleepers in 2026: Medium Height";
+const description =
+  "The best pillow for back sleepers is medium in height and fills the curve of the neck. Seven pillows compared by shape, fill and how you can adjust them.";
+
+const PRODUCTS = [
+  {
+    "id": "coop-original-for-back-sleepers",
+    "brand": "Coop Home Goods",
+    "name": "Coop Original Adjustable Pillow",
+    "category": "Cross-Cut Memory Foam and Microfiber, Adjustable",
+    "badge": "Best Pillow for Back Sleepers Overall",
+    "pros": [
+      "Add or remove fill to set the height",
+      "Comes with a bag of extra fill",
+      "Medium-firm feel that still molds",
+      "CertiPUR-US and GREENGUARD Gold certified, per the listing"
+    ],
+    "cons": [
+      "Usually needs fill removed for back sleeping",
+      "Loose fill shifts, so you have to fluff it",
+      "Foam can feel firmer in a cold room, as the maker says"
+    ],
+    "bottomLine": "The easiest pillow to get right, because you set the height yourself.",
+    "description": "Nobody can tell you the exact height your neck needs, so a pillow you can change is the safest one to buy. The Coop is filled with small pieces of memory foam mixed with microfiber. You open the zip and take some out or put some in. Many adjustable pillows arrive full enough for a side sleeper, so plan to remove some. Take out a handful, sleep on it for two nights, and repeat until your face points straight at the ceiling. The pieces mold around the back of your head and can be pushed up under your neck, which is where back sleepers need support most. It comes with a spare bag of filling, handy if the pillow settles after a year or your habits change. Two warnings. Loose fill moves about, so give it a shake each morning. And the maker says the foam may feel harder in a cold room, so do not judge it on the first chilly night. If you never want to fuss with a pillow, the contour models below stay in one shape.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "royal-therapy-contour-pillow",
+    "brand": "Royal Therapy",
+    "name": "Royal Therapy Contour Memory Foam Pillow",
+    "category": "Contoured Memory Foam, 24 x 14 x 5 Inches",
+    "badge": "Best Contour Pillow for Back Sleepers",
+    "pros": [
+      "Raised edge fills the hollow of the neck",
+      "Middle layer comes out to lower it",
+      "Medium firmness, per the listing",
+      "Washable cover"
+    ],
+    "cons": [
+      "5 inches is tall for many back sleepers until you remove a layer",
+      "Only 14 inches deep, so less room to move",
+      "Fixed shape will not suit everyone"
+    ],
+    "bottomLine": "Steady support under the neck, with a simple way to make it lower.",
+    "description": "A contour pillow has a raised roll along the edge and a dip where your head goes. On your back, the roll sits under your neck and the dip lets your head rest a little lower. That is the shape most back sleepers try to make by bunching up a normal pillow. This one is built from three layers of memory foam. Take out the middle layer and the whole pillow gets lower, which is what we would try first, since the full 5 inches is a lot for someone on their back. Leave it in if you are broad or have a soft mattress that lets your shoulders sink. The foam is medium in firmness and holds its shape all night. It is a compact pillow at 24 by 14 inches. That is fine if you lie still and annoying if you roam. Expect a week or two to get used to it, and make sure the roll is under your neck and not under your skull. If your neck already hurts, read our neck pain guide first, because the right shape depends on where it hurts.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "nextsleep-back-sleeper-pillow",
+    "brand": "NextSleep",
+    "name": "NextSleep Back Sleeper Pillow",
+    "category": "Shaped Memory Foam With Height Insert",
+    "badge": "Best for Learning to Sleep on Your Back",
+    "pros": [
+      "Curved sides wrap around the neck and shoulders",
+      "Height insert included",
+      "100-night trial, per the listing",
+      "Comes with a washable cover and a satin one"
+    ],
+    "cons": [
+      "Made for one position only",
+      "The listing we read gives no height in inches",
+      "Wrinkle claims are the maker's own"
+    ],
+    "bottomLine": "A specialist pillow for people who want to stay on their back.",
+    "description": "Most pillows say they suit every position. This one does not, and that is why it is here. The NextSleep curves around the neck and the top of the shoulders, so your head sits in a cradle and is less likely to roll to one side. That helps if you are trying to change your habits, perhaps because of a sore shoulder or simply because you wake up twisted. It has a removable insert to change the height, and you get both a soft washable cover and a satin one. The seller gives a 100-night trial, longer than most pillows have, and you will want it, because a shaped pillow is a gamble. The listing talks about preventing wrinkles. We have not seen proof of that, so treat it as a possible extra and not a reason to buy. It is also the wrong choice if you turn on your side for half the night. The raised sides that hold you in place will be in your way. People who snore should think twice as well, since you are more likely to snore on your back.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "purple-pillow-gelflex-boosters",
+    "brand": "Purple",
+    "name": "Purple Pillow With Boosters",
+    "category": "GelFlex Grid, 24 x 16 Inches, Two Height Boosters",
+    "badge": "Best Cooling Pillow for Back Sleepers",
+    "pros": [
+      "1-inch and half-inch boosters change the height",
+      "Maker says to keep it low for back sleepers",
+      "Open channels let heat out",
+      "Does not flatten or need fluffing, per the listing"
+    ],
+    "cons": [
+      "Firm and springy, with nothing to scrunch",
+      "No raised edge for the neck",
+      "Standard size only on this listing"
+    ],
+    "bottomLine": "Firm, airy and exact about height, for warm sleepers who like a flat surface.",
+    "description": "If your pillow is hot and flat by 3 a.m., this fixes both complaints. The Purple Pillow is made of the same stretchy open grid as the brand's mattresses. Air passes through the channels, and the grid springs back, so there is no foam to pack down. What makes it useful for back sleepers is the way you set the height. It comes with two thin boosters, one of 1 inch and one of half an inch, and the maker's own advice is to keep it low for back and stomach sleeping. Start with both out. If your head tips back, add the thin one. It is a much neater method than pulling out foam by the handful. The feel is the catch. It is firm and bouncy, it does not fill the hollow of your neck the way a contour does, and you cannot fold or bunch it. If you need more under the neck, roll a small hand towel inside the pillowcase along the bottom edge. People who love soft, squashy pillows should pass on this and look at the Casper.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "casper-original-pillow",
+    "brand": "Casper",
+    "name": "Casper Original Pillow",
+    "category": "Down-Alternative, Pillow in a Pillow, Medium Loft",
+    "badge": "Best Soft Pillow for Back Sleepers",
+    "pros": [
+      "Medium loft, which suits most back sleepers",
+      "Firmer inner pillow inside a softer outer one",
+      "Cotton percale cover",
+      "Machine washable, per the listing"
+    ],
+    "cons": [
+      "Height cannot be adjusted",
+      "Medium-soft feel may be low for broad shoulders",
+      "Fiber fill flattens sooner than foam"
+    ],
+    "bottomLine": "A classic, soft pillow at about the right height, with no foam.",
+    "description": "Not everyone wants a block of foam or a bag of shredded pieces. If you like a normal pillow, this is a good normal pillow. It is really two in one: a supportive inner pillow and a softer one around it. You get the plump feel at the surface, while the middle stops your head from sinking all the way to the mattress. The maker calls the height medium, and that is where most people on their back want to be. The cover is cotton percale, a crisp weave that breathes, and the listing says the whole thing can go in the washing machine. That is a real advantage over foam, which cannot. You cannot change the height, so if it is wrong for you, it stays wrong. Broad-shouldered people and those on a firm mattress may find it a little low. Fiber filling also clumps and flattens with time, so fluff it daily and expect to replace it sooner than a foam pillow. If you like to tuck a pillow under your neck with your hands, this one lets you do it.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "dreamyblue-signature-pillow",
+    "brand": "DreamyBlue",
+    "name": "DreamyBlue Signature Adjustable Pillow",
+    "category": "Shredded Memory Foam and Fiber, Adjustable",
+    "badge": "Best for Changing Positions",
+    "pros": [
+      "Foam and fluffy fiber mix moves more easily than plain foam",
+      "Extra bag of fill included",
+      "Cover made from bamboo rayon",
+      "CertiPUR-US certified foam, per the listing"
+    ],
+    "cons": [
+      "You have to find the right amount yourself",
+      "Lumps if you do not shake it",
+      "Shredded foam is messy to remove"
+    ],
+    "bottomLine": "A softer adjustable pillow for back sleepers who also turn on their side.",
+    "description": "Plenty of back sleepers do not stay there. If you start on your back and finish on your side, you need a pillow that can be low in one place and high in another. DreamyBlue mixes shredded memory foam with tufts of soft fiber, so the filling slides about more like down and still holds you up like foam. Push the middle flat for your back, and bunch up the end for your side. As with the Coop, you unzip it and take filling out, and a spare bag comes in the box. The maker suggests plenty of filling for side sleepers, very little for stomach sleepers and something in the middle for people on their back. The two pillows are close. We put the Coop first because it is a little firmer and holds its shape under the neck. Choose this one if you like a softer, looser feel. Do the first adjustment over a bath or a clean sheet, because the small pieces cling to everything. Give it a good shake each morning, or it will settle into lumps.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "amazon-basics-medium-pillow-2-pack",
+    "brand": "Amazon Basics",
+    "name": "Amazon Basics Medium Density Pillows, 2-Pack",
+    "category": "Down-Alternative, Polyester Fill",
+    "badge": "Best Simple 2-Pack",
+    "pros": [
+      "Medium density made for back and side sleepers, per the listing",
+      "Two queen pillows in the pack",
+      "No foam smell",
+      "Easy to replace"
+    ],
+    "cons": [
+      "Height is not adjustable or stated",
+      "Polyester holds more warmth than cotton",
+      "Will flatten faster than foam"
+    ],
+    "bottomLine": "Plain pillows for a guest bed or for finding out what you like.",
+    "description": "Sometimes you just need two decent pillows. Amazon sells this line in more than one density, and the version we link to is the medium one, which the listing says is for back and side sleepers. Check the density in the title when you order. The filling is a fluffy polyester made to feel like down, with no feathers to poke you. Shake them when they arrive and wait up to 48 hours for them to fill out. We would not expect these to last as long as a foam pillow, and the listing does not give a height, so you are trusting the word medium. Even so, they are a sensible way to learn. Sleep on one for a week. If your chin is pushed down, you know you need lower and can move to an adjustable pillow. If your head falls back, you need more under your neck. They also do two other jobs well. One makes a good knee support when you lie on your back, and a pair is enough for a spare room.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Pillow for Back Sleepers",
+    "item": "https://www.topratedmattresses.org/best-pillow-for-back-sleepers/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best pillow for back sleepers?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most people we suggest the Coop Original Adjustable Pillow, because you can add or remove filling until your head is level. If you want a shaped pillow, choose the Royal Therapy contour and take out the middle layer if it feels high."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Should back sleepers use a thick or thin pillow?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Something in between. A thick pillow pushes your chin down and a very thin one lets your head tip back. Your face should point straight at the ceiling."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Are contour pillows good for back sleepers?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if the height is right. The raised edge fills the curve of the neck while the head rests lower. Look for one with a removable layer."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is it better to sleep on your back without a pillow?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most people, no. Without a pillow your head often tips back and your neck has no support. A low pillow or a rolled towel under the neck usually feels better."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How do you train yourself to sleep on your back?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Put one pillow under your knees and one on each side of your body, and begin with naps or the first part of the night. Expect it to take a few weeks."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What pillow is best for back and side sleepers?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Choose an adjustable pillow with filling you can push around, such as the DreamyBlue or the Coop. Keep the middle lower for your back and the end fuller for your side."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Does sleeping on your back cause snoring?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You are more likely to snore on your back, according to the NHS. If you also gasp, stop breathing or feel sleepy in the day, see a doctor about sleep apnea."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best pillow for back sleepers",
+  "best pillows for back sleepers",
+  "back sleeper pillow",
+  "pillow for back sleepers",
+  "best pillow for sleeping on your back",
+  "back sleeping pillow"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 7 Best <span class="text-[#38BDF8]">Pillows for Back Sleepers</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          On your back, a tall pillow pushes your chin to your chest and a flat one lets your head drop. Seven pillows that land in between, and an easy way to check yours tonight.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#coop-original-for-back-sleepers"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 7 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#which-one" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Which One Suits You</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 7 Best Pillows</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Compare All 7</a>
+          <a href="#height" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. How High Should It Be?</a>
+          <a href="#test" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. A 2-Minute Test</a>
+          <a href="#type" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Which Type Is Best?</a>
+          <a href="#knees" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. The Second Pillow</a>
+          <a href="#adjust" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Set Up a New Pillow</a>
+          <a href="#body" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. By Body Type and Bed</a>
+          <a href="#good-or-bad" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Is Back Sleeping Good?</a>
+          <a href="#care" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Care and Replacement</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">13. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best pillow for back sleepers is one of medium height that fills the curve of your neck without tipping your head forward. For most people that is the Coop Original, because you can take filling out until it is right. If you want a shaped pillow that holds your neck in place, choose the Royal Therapy. If you are teaching yourself to stay on your back, choose the NextSleep, which is made for that one position.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="which-one" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Which Pillow Is Right for a Back Sleeper Like You?
+          </h2>
+
+          <p>
+            Choose by what goes wrong with the pillow you have now. Back sleepers tend to have one of a few complaints, and each points to a different design.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Your problem</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What you need</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Our pick</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Not sure what height you need</td>
+                    <td class="px-4 py-4 text-gray-700">Adjustable fill</td>
+                    <td class="px-4 py-4 text-gray-700">Coop Original</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A gap under your neck</td>
+                    <td class="px-4 py-4 text-gray-700">A raised edge</td>
+                    <td class="px-4 py-4 text-gray-700">Royal Therapy</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">You keep rolling over</td>
+                    <td class="px-4 py-4 text-gray-700">Curved sides</td>
+                    <td class="px-4 py-4 text-gray-700">NextSleep</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Your pillow gets hot</td>
+                    <td class="px-4 py-4 text-gray-700">An open grid</td>
+                    <td class="px-4 py-4 text-gray-700">Purple Pillow</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">You hate foam</td>
+                    <td class="px-4 py-4 text-gray-700">Soft fiber fill, medium height</td>
+                    <td class="px-4 py-4 text-gray-700">Casper Original</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">You turn on your side as well</td>
+                    <td class="px-4 py-4 text-gray-700">Fill you can push around</td>
+                    <td class="px-4 py-4 text-gray-700">DreamyBlue</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you spend more of the night on your side, stop here and read our guide to the <a href="/best-pillow-for-side-sleepers/">best pillow for side sleepers</a>. You need a taller pillow than anything a pure back sleeper should use.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Are the Best Pillows for Back Sleepers in 2026?
+          </h2>
+
+          <p>
+            We compared pillows sold on Amazon by reading the makers' own listings on December 27, 2026. We looked for a medium height or a way to change it, something to fill the curve of the neck, and an honest statement about who the pillow is for. We have not slept on or tested any of them. Links go to queen or standard size, so check the size and count before you pay.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How Do the Best Pillows for Back Sleepers Compare?
+          </h2>
+
+          <p>
+            Details come from the Amazon listings we read. Where a listing gives no height, we say so.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Pillow</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fill</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Shape</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Can you change the height?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Coop Original</td>
+                    <td class="px-4 py-4 text-gray-700">Foam pieces and microfiber</td>
+                    <td class="px-4 py-4 text-gray-700">Classic</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, add or remove fill</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Royal Therapy</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam, 5 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Contour</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, remove the middle layer</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">NextSleep</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam, height not stated</td>
+                    <td class="px-4 py-4 text-gray-700">Curved cradle</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, with an insert</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Purple Pillow</td>
+                    <td class="px-4 py-4 text-gray-700">Elastic grid</td>
+                    <td class="px-4 py-4 text-gray-700">Flat</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, 1-inch and half-inch boosters</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Casper Original</td>
+                    <td class="px-4 py-4 text-gray-700">Down alternative, medium loft</td>
+                    <td class="px-4 py-4 text-gray-700">Classic</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">DreamyBlue Signature</td>
+                    <td class="px-4 py-4 text-gray-700">Foam pieces and soft fiber</td>
+                    <td class="px-4 py-4 text-gray-700">Classic</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, add or remove fill</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Amazon Basics Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Polyester, height not stated</td>
+                    <td class="px-4 py-4 text-gray-700">Classic</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Five of the seven can be adjusted. We leaned that way on purpose, because the right height depends on your body and your mattress as much as on the pillow.
+          </p>
+        </div>
+
+        <div id="height" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. How High Should a Pillow Be for a Back Sleeper?
+          </h2>
+
+          <p>
+            Medium, and usually lower than you think. Your face should point straight up at the ceiling, with your chin neither tucked in nor tipped back. There is no exact number that works for everybody.
+          </p>
+
+          <p>
+            Researchers have looked for one. <a href="https://pubmed.ncbi.nlm.nih.gov/34683013/" target="_blank" rel="noopener">A 2021 review</a> went through studies on pillow height published since 1997. It agreed that height affects how the neck lines up and how hard its muscles work. It also said there is still no firm conclusion about the best height for people lying on their back or their side. Two of the authors worked for a private company, and even they did not name a magic figure.
+          </p>
+
+          <p>
+            So use your body as the measure, and let these four things guide your first guess.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Your build</h3>
+
+          <p>
+            A larger chest and upper back lift your shoulders off the bed, so your head needs more under it. A slim person needs less.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Your mattress</h3>
+
+          <p>
+            On a soft bed your shoulders sink and your head stays higher, so choose a lower pillow. On a firm bed you need a bit more height. If you change your mattress, check your pillow again.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The filling</h3>
+
+          <p>
+            Soft pillows squash. A pillow that is 6 inches tall on the shelf may be 3 inches under your head. Solid foam loses much less, so a foam pillow should look lower to begin with.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The curve of your neck</h3>
+
+          <p>
+            Your neck needs more height than your head does. That is the whole idea of a contour, and you can copy it with a rolled towel.
+          </p>
+        </div>
+
+        <div id="test" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. How Can You Tell if Your Pillow Is Wrong?
+          </h2>
+
+          <p>
+            Lie on your back in your usual spot and ask someone to take a photo from the side, level with the mattress. Your forehead and chin should be about the same height.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What the photo shows</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What it means</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to do</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Chin lower than forehead, pointing at your chest</td>
+                    <td class="px-4 py-4 text-gray-700">Pillow is too high</td>
+                    <td class="px-4 py-4 text-gray-700">Take fill out or go one size lower</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Chin higher than forehead, throat stretched</td>
+                    <td class="px-4 py-4 text-gray-700">Pillow is too low</td>
+                    <td class="px-4 py-4 text-gray-700">Add fill or a thin booster</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Face level, gap under the neck</td>
+                    <td class="px-4 py-4 text-gray-700">Head is fine, neck has no support</td>
+                    <td class="px-4 py-4 text-gray-700">Try a contour or a rolled towel</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Shoulders are on the pillow</td>
+                    <td class="px-4 py-4 text-gray-700">You are lying too far down the bed</td>
+                    <td class="px-4 py-4 text-gray-700">Move up so only your head and neck are on it</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you live alone, set a phone timer and prop it on a chair. You can also slide your fingers under your neck. There should be no space, but you should not feel pushed either. Check once more after ten minutes, since foam and fiber keep sinking for a while.
+          </p>
+        </div>
+
+        <div id="type" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. What Type of Pillow Is Best for Sleeping on Your Back?
+          </h2>
+
+          <p>
+            Adjustable shredded foam is best for most people, and a contour is best if you have a deep curve in your neck. The rest comes down to feel.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Shredded or adjustable fill</h3>
+
+          <p>
+            Good for finding your height and for people who change position. It needs a daily shake.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Contour or cervical</h3>
+
+          <p>
+            Good for people who lie still. It is no use if the height is wrong, because you cannot fluff your way out of it. Always buy one with a removable layer or a clear return policy.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Down alternative</h3>
+
+          <p>
+            Soft, light and washable. Choose a medium one. It will flatten over time, so replace it when it no longer springs back after you fold it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Latex and grids</h3>
+
+          <p>
+            Springy and cooler than foam. They hold a steady height, which is helpful once you know your number. Do not buy latex if you have an allergy to it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What to skip</h3>
+
+          <p>
+            Skip big, overstuffed hotel pillows and stacks of two. Both push your head forward. Tall wedges have their uses, but they are not everyday pillows.
+          </p>
+        </div>
+
+        <div id="knees" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Should You Put a Pillow Under Your Knees?
+          </h2>
+
+          <p>
+            Try it if your lower back feels tight when you lie flat. A pillow under the knees bends your legs a little, which can ease the pull on the lower back.
+          </p>
+
+          <p>
+            Use an old, medium pillow or a rolled blanket. It should lift your knees gently and support your calves, not hold your legs up in the air. If your back still complains in the morning, the mattress may be the reason. A bed that lets your hips drop will undo anything a pillow can do. Our guide to the <a href="/best-mattress-for-back-pain/">best mattress for back pain</a> explains what firmness suits back sleepers, and <a href="/how-to-fix-a-sagging-mattress/">how to fix a sagging mattress</a> shows how to check for a dip.
+          </p>
+        </div>
+
+        <div id="adjust" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. How Do You Adjust a Pillow for Back Sleeping?
+          </h2>
+
+          <p>
+            Start a little too high and work down in small steps, with two nights at each height. One night is not enough, because any change feels odd at first.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Pillows with loose fill</h3>
+
+          <p>
+            Open the zip over a bath or a clean sheet. Take out a loose handful, close it, shake the pillow and lie down for ten minutes. Then do the photo test. Keep whatever you remove in a sealed bag, because you may want some of it back when the filling settles. Push a little extra toward the bottom edge so that it sits under your neck.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Pillows with layers or boosters</h3>
+
+          <p>
+            Begin with the thickest layer out. Sleep on it for two nights, and add a layer only if your head tips back. Check which way round a contour pillow goes, too. If it has a high side and a low side, most people on their back are happier with the low side under the neck.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Pillows you cannot change</h3>
+
+          <p>
+            You can still make small corrections. Too low? Lay a folded towel flat underneath the pillow. No support at the neck? Roll a hand towel to about the thickness of your wrist and slide it into the pillowcase along the bottom edge. Too high? There is no good fix, so send it back.
+          </p>
+
+          <p>
+            Whatever you change, change one thing at a time. If you swap the pillow and the mattress in the same week and wake up sore, you will not know which one to blame.
+          </p>
+        </div>
+
+        <div id="body" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. Which Pillow Height Suits Your Build and Mattress?
+          </h2>
+
+          <p>
+            Use this as a starting point and let the photo test decide. The words low, medium and high here mean the height with your head on the pillow and not the height in the shop.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">You are</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">On a soft bed</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">On a firm bed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Slim, with narrow shoulders</td>
+                    <td class="px-4 py-4 text-gray-700">Low</td>
+                    <td class="px-4 py-4 text-gray-700">Low to medium</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Average build</td>
+                    <td class="px-4 py-4 text-gray-700">Low to medium</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Broad, with a deep chest</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Medium to high</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Rounded upper back</td>
+                    <td class="px-4 py-4 text-gray-700">Medium to high</td>
+                    <td class="px-4 py-4 text-gray-700">High enough that your chin does not tip up</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The last row matters for many older adults. If your upper back is rounded, your head sits forward even when you lie flat, and a low pillow leaves it hanging. A taller pillow that meets your head where it is will be more comfortable than forcing it back. Our guide to the <a href="/best-mattress-for-seniors/">best mattress for seniors</a> covers the rest of the bed.
+          </p>
+        </div>
+
+        <div id="good-or-bad" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. Is Sleeping on Your Back Good for You?
+          </h2>
+
+          <p>
+            It is a comfortable position for many people, because your weight is spread evenly and nothing presses on a shoulder. It does not suit everyone.
+          </p>
+
+          <p>
+            You are <a href="https://www.nhs.uk/conditions/snoring/" target="_blank" rel="noopener">more likely to snore</a> if you sleep on your back, according to the NHS. If someone tells you that you gasp or stop breathing at night, or you feel sleepy during the day, see a doctor, because those can be signs of sleep apnea. A pillow is not a treatment for that.
+          </p>
+
+          <p>
+            If you are pregnant, <a href="https://www.nhs.uk/pregnancy/common-symptoms/tiredness/" target="_blank" rel="noopener">the NHS advice</a> is to go to sleep on your side, because falling asleep on your back after 28 weeks is linked to a higher risk of stillbirth. Do not worry if you wake up on your back. Just turn onto your side again.
+          </p>
+
+          <p>
+            If you want to learn to sleep on your back, start with a nap or the first hour of the night. Put a pillow under your knees and another along each side of you, so you are less likely to roll. You will probably still wake up on your side for the first few weeks. That is normal, and there is no need to force it if you slept well before.
+          </p>
+        </div>
+
+        <div id="care" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            11. When Should Back Sleepers Replace a Pillow?
+          </h2>
+
+          <p>
+            Replace it when it stays folded after you bend it in half, or when you wake up with a stiff neck that goes away by lunch. Fiber pillows often go first. Solid foam and latex last longer.
+          </p>
+
+          <p>
+            Use a zipped protector under the pillowcase and wash it every month or so. Down-alternative pillows can usually go in the machine, but foam should only be wiped clean and aired. Read the label before you wash anything. If a new pillow does not feel right after two or three weeks, change the height before you give up on it. When neck pain is the reason you are shopping, our guide to the <a href="/best-pillow-for-neck-pain/">best pillow for neck pain</a> covers what the trials say and when to see someone about it.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            12. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using a side sleeper's pillow</h3>
+              <p class="text-gray-700 text-sm m-0">
+                It is too tall for your back. Your chin ends up on your chest.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Putting your shoulders on it</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Only your head and neck belong on the pillow. Shoulders lift the whole thing and bend your neck.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying by the word firm</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Firmness is about how much it squashes. Height is what lines up your neck.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Forgetting the mattress</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A softer or firmer bed changes how high your pillow should be. Check again after any change.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            13. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best pillow for back sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most people we suggest the Coop Original Adjustable Pillow, because you can add or remove filling until your head is level. If you want a shaped pillow, choose the Royal Therapy contour and take out the middle layer if it feels high.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Should back sleepers use a thick or thin pillow?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Something in between. A thick pillow pushes your chin down and a very thin one lets your head tip back. Your face should point straight at the ceiling.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Are contour pillows good for back sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, if the height is right. The raised edge fills the curve of the neck while the head rests lower. Look for one with a removable layer.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is it better to sleep on your back without a pillow?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most people, no. Without a pillow your head often tips back and your neck has no support. A low pillow or a rolled towel under the neck usually feels better.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How do you train yourself to sleep on your back?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Put one pillow under your knees and one on each side of your body, and begin with naps or the first part of the night. Expect it to take a few weeks.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What pillow is best for back and side sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Choose an adjustable pillow with filling you can push around, such as the DreamyBlue or the Coop. Keep the middle lower for your back and the end fuller for your side.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Does sleeping on your back cause snoring?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                You are more likely to snore on your back, according to the NHS. If you also gasp, stop breathing or feel sleepy in the day, see a doctor about sleep apnea.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Pillow Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-pillow-for-side-sleepers/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Pillow for Side Sleepers</h3>
+              <p class="text-gray-500 text-sm mt-2">Seven taller pillows for your side.</p>
+            </a>
+            <a href="/best-pillow-for-neck-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Pillow for Neck Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">Pillows matched to how you sleep.</p>
+            </a>
+            <a href="/best-mattress-for-back-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress for Back Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">The support under everything else.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best pillow for back sleepers is the Coop Original for most people, since you can set the height yourself. Choose the Royal Therapy if you want a raised edge under your neck, the Purple if you sleep warm, and the NextSleep if you are learning to stay on your back.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Take the side photo tonight before you spend anything. If your pillow looks fine and you still wake up stiff, compare our <a href="/top-rated-mattresses/" class="text-[#38BDF8]">top rated mattresses</a>.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Pillows" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

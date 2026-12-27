@@ -24,6 +24,12 @@
       "badge": "Best Overall for Side Sleepers",
       "guide": "6 Best Mattress Toppers for Side Sleepers"
     },
+    "best-pillow-for-back-sleepers": {
+      "id": "coop-original-for-back-sleepers",
+      "name": "Coop Original Adjustable Pillow",
+      "badge": "Best Pillow for Back Sleepers Overall",
+      "guide": "7 Best Pillows for Back Sleepers"
+    },
     "best-pillow-for-neck-pain": {
       "id": "mediflow-fiber-water-pillow",
       "name": "Mediflow Fiber Water Pillow",
@@ -47,6 +53,12 @@
       "name": "California Design Den 400 Thread Count Cotton Sheets",
       "badge": "Best Bed Sheets Overall",
       "guide": "7 Best Bed Sheets"
+    },
+    "best-cooling-mattress": {
+      "id": "brooklyn-aurora-luxe-medium",
+      "name": "Brooklyn Bedding Aurora Luxe Hybrid, Medium",
+      "badge": "Best Cooling Mattress Overall",
+      "guide": "7 Best Cooling Mattresses for Hot Sleepers"
     },
     "best-mattress-topper": {
       "id": "viscosoft-restore-hd-topper",
@@ -97,7 +109,7 @@
     "mattress-firmness-scale": "best-mattress-for-back-pain",
     "mattress-in-a-box": "best-mattress-for-side-sleepers",
     "mattress-sizes": "best-king-size-mattress",
-    "what-is-a-hybrid-mattress": "best-mattress-for-side-sleepers",
+    "what-is-a-hybrid-mattress": "best-cooling-mattress",
     "when-to-buy-a-mattress": "best-mattress-for-back-pain"
   },
   "categories": {}
