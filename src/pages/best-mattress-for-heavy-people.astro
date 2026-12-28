@@ -1,0 +1,980 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Firm Mattress",
+    "url": "/best-firm-mattress/"
+  },
+  {
+    "title": "Firm vs Medium-Firm",
+    "url": "/firm-vs-medium-firm-mattress/"
+  },
+  {
+    "title": "Best King Size Mattress",
+    "url": "/best-king-size-mattress/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-28", modified: "2026-12-28" });
+const title = "7 Best Mattresses for Heavy People in 2026: Up to 1,000 lb";
+const description =
+  "The best mattress for heavy people is a thick hybrid with strong coils, like the Brooklyn Bedding Titan Luxe, listed for 1,000 lb. Seven picks compared.";
+
+const PRODUCTS = [
+  {
+    "id": "brooklyn-titan-hybrid-luxe",
+    "brand": "Brooklyn Bedding",
+    "name": "Brooklyn Bedding Titan Hybrid Luxe",
+    "category": "High-Density Foam and Coils, 13 Inches, 6 out of 10",
+    "badge": "Best Mattress for Heavy People Overall",
+    "pros": [
+      "Made for plus-size sleepers, not adapted from a standard bed",
+      "Listed to support 1,000 pounds",
+      "Medium-firm feel that suits a mix of positions",
+      "Good match when partners are different sizes, per the maker"
+    ],
+    "cons": [
+      "Stomach sleepers may want something firmer",
+      "No trial length on the listing we read",
+      "Heavy to move, so get help"
+    ],
+    "bottomLine": "Real strength without the feeling of sleeping on a plank.",
+    "description": "A lot of beds sold to bigger people are simply hard. The Titan Luxe takes a better approach. It is built from high-density foams over coils and listed to support 1,000 pounds, and the maker rates the feel at 6 out of 10. That number is its own scale, and the same bed will feel softer to you than to a lighter person, which is what makes 6 a clever choice. It leaves room for a hip and shoulder to settle, and the dense layers stop you going all the way through. The listing names two groups it was designed for: plus-size sleepers who want support without a very firm bed, and plus-size sleepers whose partner is not. If you share a bed with a smaller person, that is worth a lot. It is 13 inches thick, so there is plenty between you and the base. Stomach sleepers should look at the Titan Core or the Plank, because hips sink most in that position. We saw no trial length on this listing, though the brand's other Titan beds show 120 nights, so confirm it before you order.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "brooklyn-titan-elite",
+    "brand": "Brooklyn Bedding",
+    "name": "Brooklyn Bedding Titan Elite",
+    "category": "High-Density Foam and Heavy-Duty Coils, 14.5 Inches, 7 out of 10",
+    "badge": "Best for Heavy Hot Sleepers",
+    "pros": [
+      "Heavy-duty coils and high-density foams, per the listing",
+      "Listed to support 1,000 pounds",
+      "Cooling cover included",
+      "120-night trial, per the listing"
+    ],
+    "cons": [
+      "14.5 inches needs deep-pocket sheets",
+      "A tall bed can be hard to get out of",
+      "The cooling claims are the maker's own"
+    ],
+    "bottomLine": "The thickest, best-equipped bed here for people who also run warm.",
+    "description": "The more you sink into a bed, the more of it is wrapped around you, and the hotter you get. That is why bigger people so often complain about heat. The Titan Elite tackles it from two sides. It is a step firmer than the Luxe, at 7 out of 10 on the maker's scale, so more of your body stays on the surface. It also has a cover that feels cool, gel in the foam and a coil core that lets air pass. We would count on the coils and the firmness and treat the rest as a bonus. At 14.5 inches it has the most material of any bed in this guide, with stacked dense foams over heavy-duty coils, and the listing gives the same 1,000-pound figure. There is a 120-night trial. The height is the thing to think about. Add a normal base and you could be sitting well above 25 inches, which is awkward for shorter people or anyone with sore knees. Choose a low foundation. You will need deep sheets as well.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "brooklyn-titan-core-firm",
+    "brand": "Brooklyn Bedding",
+    "name": "Brooklyn Bedding Titan Core",
+    "category": "Dense Gel Foam and Up to 900 Coils, 12 Inches, 9 out of 10",
+    "badge": "Best Firm Mattress for Heavy People",
+    "pros": [
+      "9 out of 10 for firmness, by the maker's scale",
+      "Up to 900 individually wrapped steel coils",
+      "Strong edge support, per the listing",
+      "120-night trial, per the listing"
+    ],
+    "cons": [
+      "Too hard for many side sleepers",
+      "No weight figure on the listing we read",
+      "Little cushion for sore shoulders"
+    ],
+    "bottomLine": "Flat, firm support for back and stomach sleepers.",
+    "description": "If your hips always end up lower than your shoulders, softness is the problem and this is the cure. The Titan Core is rated 9 out of 10 by its maker. It has dense, firm foams over as many as 900 wrapped coils, and very little padding to flatten out. That makes it our choice for heavier stomach sleepers, who need the flattest surface of anyone, and for back sleepers who have worn a hollow into every bed they have owned. At your weight it will not feel as hard as the number suggests, but it is still firm. The wrapped coils mean your partner should feel less of your movement, and the listing stresses the edges, which helps when you sit down to put on shoes. We noticed that this listing does not give a pound limit, while the other two Titan models do. It is sold for plus-size sleepers all the same, so ask the seller if you need a figure in writing. Side sleepers should start with the Luxe. A sore shoulder is a poor swap for a straight back.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "brooklyn-plank-firm-luxe-heavy",
+    "brand": "Brooklyn Bedding",
+    "name": "Brooklyn Bedding Plank Firm Luxe",
+    "category": "Two-Sided Hybrid, 13.25 Inches",
+    "badge": "Best if You Are Not Sure How Firm to Go",
+    "pros": [
+      "Extra firm on one side, medium-firm on the other",
+      "Listed to support up to 950 pounds",
+      "365-night trial, per the listing",
+      "Two sleeping sides to share the wear"
+    ],
+    "cons": [
+      "Both sides are on the firm end",
+      "Turning a mattress this size takes two people",
+      "The version we link to has the cooling top, so check the title"
+    ],
+    "bottomLine": "Two chances to get the firmness right, and a year to decide.",
+    "description": "Guessing your firmness is harder when most ratings were written with a smaller person in mind. This bed takes away some of the risk. One side is extra firm and the other is medium-firm, and you change over by flipping it. If the first side leaves your shoulder sore, turn it and try again. You have 365 nights to do that, the longest trial in this guide. It is a proper hybrid, with foam on both faces and wrapped coils between them, and the listing gives a limit of 950 pounds. There is another advantage that suits heavier people. A two-sided mattress can be flipped as well as rotated, so two surfaces share the wear and not one. The maker makes the same point. Bring a helper, because this is a heavy object and awkward to turn. Be aware that medium-firm here still means firm. Nobody who wants to sink in will be happy. The maker mentions a chiropractors' group and a study on back pain. We have not seen that study, so it did not affect our ranking.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "sleep-on-latex-pure-green-firm-heavy",
+    "brand": "Sleep On Latex",
+    "name": "Pure Green Organic Latex Mattress, Firm",
+    "category": "8 Inches of Organic Latex, Cotton and Wool Cover",
+    "badge": "Best Coil-Free Option",
+    "pros": [
+      "Solid latex, which springs back quickly",
+      "Organic latex, cotton and wool, per the listing",
+      "Easy to turn over on",
+      "Made in Chicago, per the listing"
+    ],
+    "cons": [
+      "No weight limit on the listing we read",
+      "Not for anyone with a latex allergy",
+      "Thinner than the hybrids here"
+    ],
+    "bottomLine": "A springy, long-wearing kind of foam for people who do not want coils.",
+    "description": "Ordinary foam is usually the wrong choice at higher weights, because it softens and stays soft. Latex is the exception worth knowing about. It pushes back as you press on it, so you rest near the surface and can turn over without a struggle. This one is a single 8-inch block of firm organic latex in a cotton and wool cover. There are no springs to squeak or poke through. It suits a heavier person who sleeps on their back, or who finds hybrids too bouncy and memory foam too swampy. Two things made us place it lower. It is thinner than the hybrids, and the listing does not give a weight figure. If you are over about 300 pounds, or two of you are, ask the seller for one. Choose the firm version, and put it on strong, closely spaced slats. It arrives rolled up and is a dense, heavy bundle, so do not try to carry it alone. Anyone with a latex allergy should skip it completely.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "bear-elite-hybrid-firm",
+    "brand": "Bear",
+    "name": "Bear Elite Hybrid, Firm",
+    "category": "Copper Memory Foam and Five-Zone Coils, 14 Inches",
+    "badge": "Best With a Quilted Top",
+    "pros": [
+      "Firm version of a cushioned hybrid",
+      "Five coil zones with extra lumbar support",
+      "Reinforced edges, per the listing",
+      "Also made in soft and medium"
+    ],
+    "cons": [
+      "No weight limit or trial length on the listing we read",
+      "Not designed only for heavier people",
+      "The recovery claims about its cover are the maker's own"
+    ],
+    "bottomLine": "A more cushioned firm bed for people in the 230 to 300 pound range.",
+    "description": "Some people need more support than average and still want a bed that looks and feels inviting. The Bear Elite in Firm has a plush quilted top, copper-infused memory foam and a coil system split into five zones, with more push under the lower back. At 14 inches it is thick enough that you are unlikely to feel the base. We think it fits best at the lower end of this guide, roughly 230 to 300 pounds. That is our judgment, not a figure from the maker, because the listing gives no weight limit. If you are above that, the Titan beds were built with you in mind, and this one was not. Make sure you pick Firm when you order, as the soft and medium versions share the same photos and would be a mistake for most readers here. The listing also says a lot about an infrared cover that helps recovery. We would not pay extra on the strength of that. Buy it for the zones, the edges and the padding, if at all.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "serta-clarks-hill-elite-firm",
+    "brand": "Serta",
+    "name": "Serta Classic Clarks Hill Elite 2.0 Firm",
+    "category": "Zoned Individually Wrapped Coils, 13 Inches",
+    "badge": "Best From a Traditional Brand",
+    "pros": [
+      "Maker says it has extra support for heavier sleepers",
+      "Three zones of lower back support",
+      "Individually wrapped coils for less motion",
+      "100-night trial and 10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "No pound limit on the listing",
+      "Few details about the foams",
+      "Firm feel suits back and stomach sleepers more than side sleepers"
+    ],
+    "bottomLine": "A familiar name and a fair trial, for heavier back and stomach sleepers.",
+    "description": "Plenty of people would rather buy from a brand they have known for years. Most big-name listings never mention weight. This one does. Serta says the firm Clarks Hill Elite is ideal for back and stomach sleepers, with extra support for heavier people. It uses individually wrapped coils in three zones that give the lower back more help, and it stands 13 inches tall. The wrapped coils also keep your movements from traveling across the bed. What the listing does not tell you is how much weight it is built for or how dense the foams are, and at higher weights those are the details that count. So we see this as a good choice for someone a little above average, and the Titan range as the better one if you need a stated limit. You do get a 100-night trial and a 10-year limited warranty. Read the warranty for the depth of sag it covers, and check whether it requires a certain kind of base, because that is where claims are often turned down.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Mattress for Heavy People",
+    "item": "https://www.topratedmattresses.org/best-mattress-for-heavy-people/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best mattress for heavy people?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most people over about 230 pounds we suggest the Brooklyn Bedding Titan Hybrid Luxe. It is made for plus-size sleepers, is listed to support 1,000 pounds, and has a medium-firm feel."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What type of mattress is best for a heavy person?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A hybrid with strong wrapped coils and dense foam. Coils keep their support longer than foam alone and let more air through. Firm latex is a good coil-free choice."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is memory foam good for heavy people?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually not by itself. It lets you sink deeper, holds heat and can soften early. It works better as a layer in a hybrid with a strong coil base."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What is the weight limit of a mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It varies a lot, and many listings do not say. Among our picks, two list 1,000 pounds and one lists 950 pounds. Always check the frame limit as well."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What firmness is best for a 300 pound person?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 6 to 7 out of 10 for side and back sleepers and 8 or more for stomach sleepers. Beds feel softer the more you weigh, so go about one step firmer than standard advice."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How thick should a mattress be for a heavy person?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At least 12 inches for a hybrid is a good rule. A thinner bed may let you press through the soft layers to the base."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Do heavy people need a king size bed?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If you share, a king is the better choice. It gives each person 38 inches, while a queen gives 30. If you sleep alone, a queen is usually wide enough."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best mattress for heavy people",
+  "best mattress for heavy person",
+  "mattress for heavy people",
+  "best mattress for plus size",
+  "best mattress for big people",
+  "mattress weight limit"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 7 Best <span class="text-[#38BDF8]">Mattresses for Heavy People</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Most mattresses are rated for an average-weight sleeper. If you weigh more than about 230 pounds, you need stronger coils, denser foam and a firmer feel. Seven that offer it.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#brooklyn-titan-hybrid-luxe"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 7 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#which-one" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Which One Suits You</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 7 Best Picks</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Compare All 7</a>
+          <a href="#what-to-look-for" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. What to Look For</a>
+          <a href="#firmness" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. How Firm to Go</a>
+          <a href="#size" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. What Size to Buy</a>
+          <a href="#couples" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. If You Share the Bed</a>
+          <a href="#positions" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Sleep Comfort Tips</a>
+          <a href="#frame" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Frame and Base</a>
+          <a href="#lifespan" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. How Long It Will Last</a>
+          <a href="#questions" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Questions for the Seller</a>
+          <a href="#avoid" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. What to Avoid</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">13. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">14. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best mattress for heavy people is the Brooklyn Bedding Titan Luxe for most, because it is built for plus-size sleepers, listed to support 1,000 pounds, and still has a medium-firm feel that is kind to the shoulders. If you want a much firmer bed, choose the Titan Core. If you are not sure how firm to go, choose the Plank Firm Luxe, which has a different firmness on each side. A strong frame matters just as much, and we cover that below.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="which-one" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Which Mattress Is Right for Your Weight and Sleep Position?
+          </h2>
+
+          <p>
+            Use your weight to choose the type of bed and your sleep position to choose the firmness. These bands are our own guide, not a medical standard.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Your weight</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">On your side</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">On your back</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">On your stomach</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">About 230 to 300 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Titan Luxe</td>
+                    <td class="px-4 py-4 text-gray-700">Titan Luxe or Bear Elite Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Titan Core or Serta Firm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">About 300 to 400 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Titan Luxe</td>
+                    <td class="px-4 py-4 text-gray-700">Titan Elite</td>
+                    <td class="px-4 py-4 text-gray-700">Titan Core or Plank, firm side</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Over 400 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Titan Luxe or Elite</td>
+                    <td class="px-4 py-4 text-gray-700">Titan Elite</td>
+                    <td class="px-4 py-4 text-gray-700">Plank, firm side</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If two of you share the bed, add your weights together and compare the total with the limit for the mattress and for the frame. Leave some room to spare. A bed that is always near its limit wears out sooner.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Are the Best Mattresses for Heavy People in 2026?
+          </h2>
+
+          <p>
+            We compared mattresses sold on Amazon by reading the makers' own listings on December 28, 2026. We looked for a stated weight limit, dense foam, strong coils, firm edges and a fair trial. Four of our seven picks come from Brooklyn Bedding, because it was the only brand we found whose listings give clear figures for beds this strong. We have not slept on or tested any of them. Links go to the queen size.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How Do the Best Mattresses for Heavy People Compare?
+          </h2>
+
+          <p>
+            Details come from the Amazon listings we read. Where a listing gives no weight figure, we say so.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Listed to support</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Firmness</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Height</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Trial</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Titan Hybrid Luxe</td>
+                    <td class="px-4 py-4 text-gray-700">1,000 lb</td>
+                    <td class="px-4 py-4 text-gray-700">6 out of 10</td>
+                    <td class="px-4 py-4 text-gray-700">13 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Titan Elite</td>
+                    <td class="px-4 py-4 text-gray-700">1,000 lb</td>
+                    <td class="px-4 py-4 text-gray-700">7 out of 10</td>
+                    <td class="px-4 py-4 text-gray-700">14.5 inches</td>
+                    <td class="px-4 py-4 text-gray-700">120 nights</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Titan Core</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">9 out of 10</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">120 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Plank Firm Luxe</td>
+                    <td class="px-4 py-4 text-gray-700">950 lb</td>
+                    <td class="px-4 py-4 text-gray-700">Extra firm and medium-firm sides</td>
+                    <td class="px-4 py-4 text-gray-700">13.25 inches</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pure Green Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">Firm</td>
+                    <td class="px-4 py-4 text-gray-700">8 inches of latex</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bear Elite Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">Firm</td>
+                    <td class="px-4 py-4 text-gray-700">14 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Serta Clarks Hill Elite</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">Firm</td>
+                    <td class="px-4 py-4 text-gray-700">13 inches</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Only three listings give a number. When one is missing, it does not mean the bed is weak. It means you should ask, and keep the answer in writing in case you ever need the warranty.
+          </p>
+        </div>
+
+        <div id="what-to-look-for" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. What Should a Heavy Person Look for in a Mattress?
+          </h2>
+
+          <p>
+            Look for strong coils, dense foam, enough thickness and a firm edge, in that order. Those four decide whether the bed still holds you up in year five.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Coils</h3>
+
+          <p>
+            A hybrid is the safest type, because steel does not go soft the way foam does. Thicker wire is stronger. Wire is measured in gauge, and a lower number means a thicker wire. Wrapped coils also stop your movements from shaking the whole bed.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Foam density</h3>
+
+          <p>
+            Density is the weight of a cubic foot of foam. Denser foam keeps its shape longer. Listings rarely give the figure, so look for the words high-density and ask for the number. Do not confuse it with firmness, since a foam can be dense and still soft.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Thickness</h3>
+
+          <p>
+            We suggest 12 inches or more. You press deeper than a lighter person, and a thin bed can leave you resting on the hard base layer. Latex is an exception, because it pushes back harder for its height.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Edges</h3>
+
+          <p>
+            Sitting on the side of the bed puts all your weight on a small area. Reinforced edges stop you sliding off and make it easier to stand up.
+          </p>
+        </div>
+
+        <div id="firmness" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. How Firm Should a Mattress Be for a Heavy Person?
+          </h2>
+
+          <p>
+            About one step firmer than the usual advice for your sleep position. Ratings from 1 to 10 are written for a person of average weight, and every bed feels softer as you get heavier.
+          </p>
+
+          <p>
+            So a side sleeper who would normally be told 5 should look at 6. A back sleeper should look at 7, and a stomach sleeper at 8 or more. Do not jump straight to the hardest bed. Your shoulder and hip still need to sink a little, and pressure is higher when you weigh more. Our <a href="/mattress-firmness-scale/">mattress firmness scale</a> shows how the numbers shift, and <a href="/firm-vs-medium-firm-mattress/">firm vs medium-firm</a> helps if you are stuck between the two.
+          </p>
+
+          <p>
+            Check yourself with a photo. Lie in your normal position and ask someone to take a picture from behind or from the side. If your hips hang below the line of your shoulders, go firmer. If your waist is bridging a gap, go softer or add a thin topper.
+          </p>
+        </div>
+
+        <div id="size" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. What Size Mattress Is Best for a Heavy Person?
+          </h2>
+
+          <p>
+            Buy one size wider than you think you need. Turning over takes more room when you are bigger, and there is research on how much.
+          </p>
+
+          <p>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/28968285/" target="_blank" rel="noopener">A 2017 laboratory study</a> measured the space 47 adults needed to turn from their back onto their side. Body mass index was a strong guide to it. People with a BMI up to 35 could turn both ways on a bed 36 inches wide. Up to 45, they could turn only one way in that width. It was done for hospital beds, and the authors worked for a company that makes them, but the measurement is useful at home as well.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Bed size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Width for you if you share</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Compared with 36 inches</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full</td>
+                    <td class="px-4 py-4 text-gray-700">27 inches each</td>
+                    <td class="px-4 py-4 text-gray-700">9 inches less</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen</td>
+                    <td class="px-4 py-4 text-gray-700">30 inches each</td>
+                    <td class="px-4 py-4 text-gray-700">6 inches less</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">King</td>
+                    <td class="px-4 py-4 text-gray-700">38 inches each</td>
+                    <td class="px-4 py-4 text-gray-700">2 inches more</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen, sleeping alone</td>
+                    <td class="px-4 py-4 text-gray-700">60 inches</td>
+                    <td class="px-4 py-4 text-gray-700">24 inches more</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            That table explains why so many couples feel cramped in a queen. If you share, a king is the first size that gives each person more than 36 inches. Our <a href="/best-king-size-mattress/">best king size mattress</a> guide covers those, and <a href="/king-size-bed-dimensions/">king size bed dimensions</a> tells you if your room can take one.
+          </p>
+        </div>
+
+        <div id="couples" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. What if Your Partner Weighs Much Less Than You?
+          </h2>
+
+          <p>
+            Choose the bed for the heavier person and soften the lighter person's half. It does not work the other way round, because you can add softness to a firm bed and cannot add strength to a weak one.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Start with a medium-firm hybrid</h3>
+
+          <p>
+            The Titan Luxe was designed with this in mind, according to its maker. The heavier sleeper presses through to the supportive layers, while the lighter one rests more on the top and may find it firm at first.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Add a topper to one side</h3>
+
+          <p>
+            A twin XL topper covers exactly half of a king. A 2-inch latex or soft foam layer on the lighter side can settle the argument for far less than a second mattress.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Or split it</h3>
+
+          <p>
+            A split king is two twin XL mattresses side by side, so each of you gets your own firmness. It also stops the lighter person from rolling toward the middle, which often happens when one side sinks deeper than the other. Check the weight limit for a twin XL before you buy, because it can be lower than the limit for a queen or king in the same model.
+          </p>
+        </div>
+
+        <div id="positions" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. How Can Heavy People Sleep More Comfortably?
+          </h2>
+
+          <p>
+            Fill the gaps your mattress leaves, and make turning over easy. Pillows do as much here as the bed.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">On your side</h3>
+
+          <p>
+            Put a firm pillow between your knees so that the top leg does not pull your hips forward. Use a taller pillow for your head, since broad shoulders leave a bigger space to fill. Our guide to the <a href="/best-pillow-for-side-sleepers/">best pillow for side sleepers</a> gives heights.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">On your back</h3>
+
+          <p>
+            Try a pillow under your knees if your lower back feels tight. Some people breathe more easily with their head and chest raised, which an adjustable base does better than a stack of pillows. If you snore loudly, gasp or feel sleepy in the day, ask a doctor about sleep apnea.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">On your stomach</h3>
+
+          <p>
+            Use a very flat pillow, or none, and put a thin one under your hips if they sink. If your lower back is sore each morning, this position is worth changing first.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">If you get hot</h3>
+
+          <p>
+            Go firmer, choose coils over solid foam and use cotton or linen sheets. We compare more beds in our <a href="/best-cooling-mattress/">best cooling mattress</a> guide.
+          </p>
+        </div>
+
+        <div id="frame" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. What Bed Frame Does a Heavy Person Need?
+          </h2>
+
+          <p>
+            One with a stated weight limit above the total of you, your partner, the mattress and the bedding. A frame that bends will ruin a good mattress, and most warranties will not pay for it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Look underneath</h3>
+
+          <p>
+            You want a center rail with legs that touch the floor on any bed that is queen size or wider. More legs are better. Metal or thick wood slats should be no more than about 3 inches apart.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Check the number twice</h3>
+
+          <p>
+            Some frames give a total weight and others a weight for people only. A queen hybrid can weigh over 100 pounds by itself, so read the small print.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Test for noise and movement</h3>
+
+          <p>
+            Sit on each corner. If it rocks or creaks on day one, it will not get better. Tighten every bolt after the first two weeks and once or twice a year after that.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Adjustable bases</h3>
+
+          <p>
+            They have limits too, and those limits usually include the mattress. See our <a href="/best-adjustable-beds/">best adjustable beds</a> guide before you match one with a heavy hybrid.
+          </p>
+        </div>
+
+        <div id="lifespan" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. How Long Does a Mattress Last for a Heavy Person?
+          </h2>
+
+          <p>
+            Usually less time than the brochure says. More weight presses harder on the same foam, so expect the comfort layers to soften sooner, especially on an ordinary bed.
+          </p>
+
+          <p>
+            You can slow this down. Rotate the mattress every two to three months. Flip it as well if it has two sides. Do not sit in the same place each morning. Use a strong base from the first day. If a hollow deeper than about an inch appears, measure it with a straight stick and a ruler and read your warranty, because many cover sagging beyond a set depth. Our page on <a href="/how-to-fix-a-sagging-mattress/">how to fix a sagging mattress</a> shows how, and <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a> compares the types.
+          </p>
+        </div>
+
+        <div id="questions" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            11. What Should You Ask the Seller Before You Buy?
+          </h2>
+
+          <p>
+            Send a short message and save the reply. A seller who knows the product can answer all five of these.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Ask this</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why it matters</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">What is the weight limit for this size?</td>
+                    <td class="px-4 py-4 text-gray-700">Limits often change between twin, queen and king</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Is that per person or for the whole bed?</td>
+                    <td class="px-4 py-4 text-gray-700">The two readings differ by a factor of two</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">How dense are the comfort foams?</td>
+                    <td class="px-4 py-4 text-gray-700">Denser foam keeps its shape longer under load</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">How deep must a sag be for the warranty to pay?</td>
+                    <td class="px-4 py-4 text-gray-700">A shallower figure is better for you</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Which bases keep the warranty valid?</td>
+                    <td class="px-4 py-4 text-gray-700">A missing center support is a common reason for refusal</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If the answer to the first question is vague, move on. There are beds with a clear figure, and you should not have to guess.
+          </p>
+        </div>
+
+        <div id="avoid" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            12. Which Mattresses Should Heavy People Avoid?
+          </h2>
+
+          <p>
+            Avoid thin all-foam beds, very soft pillow tops and any mattress whose stated limit is close to your weight.
+          </p>
+
+          <p>
+            Limits on boxed foam beds can be lower than you expect. One popular foam king we read about in our king guide lists 500 pounds for the whole bed, which two bigger adults can reach. Thick, fluffy tops are the other trap. They feel lovely in a shop and form a dip early. If you do want a softer surface, buy a firm hybrid and put a latex topper on it. You can change the topper when it wears, and the bed under it stays flat. We explain the types in our <a href="/best-mattress-topper/">best mattress topper</a> guide.
+          </p>
+
+          <p>
+            If you wake up with back pain, numb arms or breathlessness when you lie flat, talk to a doctor. A new bed may make you more comfortable, but it should not be the only thing you try.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            13. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying the hardest bed you can find</h3>
+              <p class="text-gray-700 text-sm m-0">
+                You still need some give at the shoulder and hip. Go one step firmer, not five.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Forgetting the frame</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A 1,000-pound mattress on a weak frame is only as strong as the frame.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Squeezing into a queen</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Two bigger people get 30 inches each. A king gives 38.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Trusting a rating on its own</h3>
+              <p class="text-gray-700 text-sm m-0">
+                The numbers were made for average-weight sleepers. Use the trial and a photo to judge.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            14. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best mattress for heavy people?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most people over about 230 pounds we suggest the Brooklyn Bedding Titan Hybrid Luxe. It is made for plus-size sleepers, is listed to support 1,000 pounds, and has a medium-firm feel.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What type of mattress is best for a heavy person?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A hybrid with strong wrapped coils and dense foam. Coils keep their support longer than foam alone and let more air through. Firm latex is a good coil-free choice.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is memory foam good for heavy people?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually not by itself. It lets you sink deeper, holds heat and can soften early. It works better as a layer in a hybrid with a strong coil base.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the weight limit of a mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It varies a lot, and many listings do not say. Among our picks, two list 1,000 pounds and one lists 950 pounds. Always check the frame limit as well.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What firmness is best for a 300 pound person?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                About 6 to 7 out of 10 for side and back sleepers and 8 or more for stomach sleepers. Beds feel softer the more you weigh, so go about one step firmer than standard advice.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How thick should a mattress be for a heavy person?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                At least 12 inches for a hybrid is a good rule. A thinner bed may let you press through the soft layers to the base.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do heavy people need a king size bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                If you share, a king is the better choice. It gives each person 38 inches, while a queen gives 30. If you sleep alone, a queen is usually wide enough.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-firm-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Firm Mattress</h3>
+              <p class="text-gray-500 text-sm mt-2">Seven firm and extra-firm beds.</p>
+            </a>
+            <a href="/best-king-size-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best King Size Mattress</h3>
+              <p class="text-gray-500 text-sm mt-2">More room for two people.</p>
+            </a>
+            <a href="/firm-vs-medium-firm-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Compare</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Firm vs Medium-Firm</h3>
+              <p class="text-gray-500 text-sm mt-2">How your weight changes the answer.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best mattress for heavy people is the Brooklyn Bedding Titan Luxe for most, with the Titan Elite if you sleep hot and the Titan Core if you need it firm. If you cannot decide, the two-sided Plank Firm Luxe gives you another chance to get it right.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Check the frame before the mattress arrives. If you are close to average weight, you have more choice, and our <a href="/top-rated-mattresses/" class="text-[#38BDF8]">top rated mattresses</a> are the better place to look.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

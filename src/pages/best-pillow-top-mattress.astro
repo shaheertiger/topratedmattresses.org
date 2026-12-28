@@ -1,0 +1,968 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Pillow Top Mattress: Pros and Cons",
+    "url": "/pillow-top-mattress/"
+  },
+  {
+    "title": "Best Mattress Topper",
+    "url": "/best-mattress-topper/"
+  },
+  {
+    "title": "Top Rated Mattresses",
+    "url": "/top-rated-mattresses/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-28", modified: "2026-12-28" });
+const title = "7 Best Pillow Top Mattresses in 2026: Plush to Firm";
+const description =
+  "The best pillow top mattress for most people is the Beautyrest Days End Medium Firm. Seven beds compared by feel and build, plus how to stop early dips.";
+
+const PRODUCTS = [
+  {
+    "id": "beautyrest-days-end-medium-firm-pillow-top",
+    "brand": "Beautyrest",
+    "name": "Beautyrest Days End Medium Firm Pillow Top",
+    "category": "Gel Memory Foam and Pocketed Coils, 14.75 Inches",
+    "badge": "Best Pillow Top Mattress Overall",
+    "pros": [
+      "Medium-firm feel under a soft top layer",
+      "Pocketed coils limit movement from a partner",
+      "100-night trial and 10-year limited warranty, per the listing",
+      "Works with an adjustable base, per the listing"
+    ],
+    "cons": [
+      "Arrives full size and not in a box",
+      "14.75 inches tall, so you need deep sheets",
+      "Too firm for some light side sleepers"
+    ],
+    "bottomLine": "The soft surface people want from a pillow top, with enough support below it.",
+    "description": "Most people who regret a pillow top bought one that was soft all the way down. This one is not. The top has gel memory foam quilted into it, so you feel cushioning the moment you lie down. Under that is a slower memory foam, and then a base of pocketed coils that move one by one. The maker calls the whole thing medium-firm and says it is for the person who likes that kind of support with a lush top layer. That balance is why it is our first choice. Back sleepers get their hips held up, side sleepers get some give, and couples do not feel each other as much as they would on an old wired spring. It is a traditional mattress, so it is never squeezed into a box. That saves you from waiting for it to expand, but somebody has to carry a full-size queen up the stairs. Ask how delivery works before you order. At nearly 15 inches it also stands tall. Measure your fitted sheets, and if you have short legs or stiff knees, think about a lower base.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "serta-perfect-sleeper-ultimate-plush-pillow-top",
+    "brand": "Serta",
+    "name": "Serta Perfect Sleeper Ultimate Plush Pillow Top",
+    "category": "Gel Memory Foam and Zoned Coils, 15 Inches",
+    "badge": "Best Plush Pillow Top for Side Sleepers",
+    "pros": [
+      "Plush feel with an extra inch of soft foam",
+      "Three coil zones support the lower back and hips more",
+      "Fits most frames, box springs and adjustable bases, per the listing",
+      "100-night trial, per the listing"
+    ],
+    "cons": [
+      "Too soft for most stomach sleepers",
+      "Thick soft layers show dips sooner",
+      "15 inches is one of the tallest here"
+    ],
+    "bottomLine": "A deep, soft bed for side sleepers that still pays attention to the hips.",
+    "description": "If you sleep on your side and wake up with a sore shoulder, you want more softness than the Beautyrest gives. The Serta adds it with gel memory foam and a separate 1-inch layer of very soft, rippled foam. What keeps it from turning into a hammock is the coil system. It is split into three zones, with more support under the lower back and hips and a gentler feel elsewhere. In plain terms, your shoulder can sink while your middle is held up. That is the job a side sleeper needs done. The listing says it works with traditional frames, box springs, platforms, slats and adjustable bases, so you are unlikely to need a new base. The other side of a plush bed is wear. The more soft foam there is, the sooner you see a hollow where you sleep, and turning the bed head to foot matters more here than on a firmer model. If you are well over 230 pounds or sleep on your stomach, pass on this one. Serta sells a firm pillow top version of the same mattress that may suit you better.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "beautyrest-black-series-one-plush-pillow-top",
+    "brand": "Beautyrest",
+    "name": "Beautyrest Black Series One Plush Pillow Top",
+    "category": "Gel Foam and Triple-Stranded Coils, 14.5 Inches",
+    "badge": "Best Luxury Pillow Top",
+    "pros": [
+      "Three-wire coils made for close support",
+      "Soft but responsive feel",
+      "Several cooling materials in the top",
+      "100-night trial and 10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "A higher-end range, so expect to pay for it",
+      "Plush feel is wrong for stomach sleepers",
+      "Extra features do not promise extra years"
+    ],
+    "bottomLine": "The hotel-style choice for couples who want soft without feeling every movement.",
+    "description": "This is the bed for people who loved a mattress in a good hotel and want that at home. Beautyrest builds each coil in this range from three thin wires twisted together. The idea is a spring that bends easily for a light touch and pushes back when you put weight on it, while keeping one side of the bed from shaking the other. Above the coils is a mix of gel foam, contouring foam and open-celled foam, with fibers and a surface treatment meant to carry heat away. The maker describes it as cushy comfort that responds when you move, and that second part matters. Pure memory foam holds on to you, and coils with a soft top let you roll over. Be honest with yourself about what the extra money buys. You are paying for a nicer surface and more refined springs. The warranty is the same 10 years you get with the Days End, so do not assume it will last longer. If you mainly want good support with some softness, our top pick covers it.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "brooklyn-aurora-luxe-cloud-pillowtop",
+    "brand": "Brooklyn Bedding",
+    "name": "Brooklyn Bedding Aurora Luxe With Cloud Pillowtop",
+    "category": "Copper Foam and Encased Coils, 14 Inches, Medium",
+    "badge": "Best Trial Period",
+    "pros": [
+      "365-night trial, per the listing",
+      "Also made in soft and firm",
+      "Arrives compressed, so it is easier to carry",
+      "No fiberglass, per the listing"
+    ],
+    "cons": [
+      "Many foam layers, so it hugs more than a classic innerspring",
+      "Several near-identical versions, so check the title",
+      "14 inches needs deep-pocket sheets"
+    ],
+    "bottomLine": "The low-risk way to find out whether you like a pillow top at all.",
+    "description": "Pillow tops change more in the first few months than most beds, because the padding settles. That makes a long trial worth more here than anywhere else, and 365 nights is the longest in this guide. The bed itself is a modern hybrid with a double layer of soft foam added on top. Below the pillow top you have a responsive foam with copper in it, dense memory foam, a transition layer and individually encased coils. It feels more like foam than the Beautyrest or Sealy, with a slower sink and a closer hug. It is also designed for people who sleep warm, and the coils let air through. We link to the medium. There are soft and firm versions, and a 13-inch model without the pillow top that looks almost the same in the photos. Read the title before you pay and make sure it says Cloud Pillowtop. If you decide you like the bed and not the softness, that plain version is a sensible swap. It ships rolled, so two people can get it up a narrow stair.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "sealy-response-premium-cushion-firm-pillow-top",
+    "brand": "Sealy",
+    "name": "Sealy Response Premium Cushion Firm Pillow Top",
+    "category": "Fabric-Encased Coils and Foam, 14 Inches",
+    "badge": "Best Traditional Innerspring Feel",
+    "pros": [
+      "Traditional spring feel, so you sleep on top of it",
+      "Reinforced coil border for a steady edge",
+      "More support under the heaviest part of the body",
+      "Breathable, protective cover, per the listing"
+    ],
+    "cons": [
+      "The listing calls it both cushion firm and medium",
+      "No trial period mentioned on the listing we read",
+      "Less contouring than the foam-heavy beds"
+    ],
+    "bottomLine": "For people who miss the bed they grew up with and want it a little softer.",
+    "description": "Some people never warm to memory foam. They want to lie on a mattress and not in it, and to turn over without climbing out of a hole. The Sealy is for them. It is a classic innerspring with coils wrapped in fabric, a modest amount of foam and a pillow top to take the hard edge off. The listing uses the phrase sleep-on-top feeling, and that is the right way to think of it. There is extra support where your body is heaviest, and a border of coils that makes the edge firm enough to sit on while you put on your shoes. We noticed that the listing gives two names for the feel. The title says cushion firm, and the first line of the details says medium. We would expect something in between, softer than a firm bed and flatter than the plush Serta. We did not see a trial period in the listing, so check the return rules first. It is a full-size mattress, so make sure of the route to the bedroom too.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "vibe-quilted-hybrid-pillow-top",
+    "brand": "Vibe",
+    "name": "Vibe 12 Inch Quilted Hybrid Pillow Top",
+    "category": "Gel Memory Foam and Encased Coils, 12 Inches",
+    "badge": "Best Pillow Top in a Box",
+    "pros": [
+      "Arrives in a box and expands in 24 to 72 hours, per the listing",
+      "12 inches fits most ordinary sheets",
+      "9 inches of wrapped coils",
+      "No fiberglass, per the listing"
+    ],
+    "cons": [
+      "Thinner top than the taller beds here",
+      "The pillow top is quilted, not a deep separate layer",
+      "No trial period mentioned on the listing we read"
+    ],
+    "bottomLine": "A simple, easier-to-carry pillow top for a guest room or an apartment.",
+    "description": "Not everyone needs 15 inches of mattress. The Vibe is 12 inches tall, and 9 of those are individually wrapped coils. That leaves about 3 inches for gel memory foam and the quilted top, so expect a soft surface and not a deep cushion. For a lot of people that is the better deal, because there is less padding to go flat. The low height is useful too. Normal sheets fit, and it is easier to get in and out of. It comes compressed in a box, which matters if you live up several flights or plan to move again. The listing says it takes 24 to 72 hours to open fully, so do not order it the day before guests arrive. It is assembled in Tennessee from American and imported parts, and it bends with an adjustable base. We would choose the Beautyrest for a main bedroom that gets used every night by two adults. For a spare room, a first apartment or a lighter sleeper, this does the job without any delivery drama.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "serta-clarks-hill-plush-euro-top",
+    "brand": "Serta",
+    "name": "Serta Classic Clarks Hill 2.0 Plush Euro Top",
+    "category": "Zoned Individually Wrapped Coils, 12.5 Inches",
+    "badge": "Best Euro Top",
+    "pros": [
+      "Euro top sits flush, so the edges feel more even",
+      "Extra comfort at shoulders, hips and lower back",
+      "Three support zones, per the listing",
+      "100-night trial and 10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Plush feel will not suit stomach sleepers",
+      "The listing gives few details about the foams",
+      "Less cushion than a thick pillow top"
+    ],
+    "bottomLine": "A neat, lower-profile plush bed for side sleepers.",
+    "description": "A euro top is the tidy cousin of a pillow top. The soft layer is sewn level with the sides of the mattress and does not sit on it like a separate cushion. There is no gap around the edge, so the top tends to feel more even from the middle to the side. Serta says this one suits side sleepers and has added comfort at the shoulders, hips and lower back. The coils are individually wrapped and arranged in three zones, which gives more support to the lower back and keeps a partner's movement down. It is 12.5 inches tall, more than 2 inches lower than the Perfect Sleeper, and that will please anybody who finds modern beds too high. The listing does not say much about what the foams are made of. That is our main reservation, because the quality of the top layer decides how long a plush bed stays comfortable. Keep the 100-night trial in mind and look hard for early dips. If you want a softer, deeper surface and do not mind the height, the plush Perfect Sleeper is the better choice.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Pillow Top Mattress",
+    "item": "https://www.topratedmattresses.org/best-pillow-top-mattress/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best pillow top mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most people we suggest the Beautyrest Days End Medium Firm Pillow Top. It has gel memory foam in the top, pocketed coils below, a 100-night trial and a 10-year limited warranty, per the listing."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What is the best pillow top mattress for side sleepers?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Serta Perfect Sleeper Ultimate in Plush. It has an extra layer of soft foam for the shoulder and a coil system with more support under the lower back and hips."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Do pillow top mattresses last?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The coils usually outlast the soft layer. Rotate the bed often, use a base with center support, and choose dense foam or latex in the top if you can."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a euro top better than a pillow top?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is neater and more even at the edge, because the soft layer is sewn flush with the sides. A pillow top feels deeper. Quality depends on the foam, not the stitching."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Are pillow top mattresses good for back pain?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only if the bed is medium-firm under the soft layer. A thick, plush top can let your hips drop. See a doctor about pain that is severe, new or getting worse."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can you use a pillow top on any mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A true pillow top is sewn on and cannot be added. You can get a similar feel with a removable topper, as long as the mattress under it is flat and supportive."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What sheets fit a pillow top mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Look for deep-pocket fitted sheets. Many pillow tops are 14 to 15 inches tall, so choose a pocket of at least 16 inches."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best pillow top mattress",
+  "best pillow top mattresses",
+  "pillow top mattress queen",
+  "best plush pillow top mattress",
+  "best euro top mattress",
+  "pillow top mattress 2026"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 7 Best <span class="text-[#38BDF8]">Pillow Top Mattresses</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A pillow top gives you that hotel softness, and it is also the first part of a bed to wear out. Seven picks from plush to firm, and how to choose one that lasts.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#beautyrest-days-end-medium-firm-pillow-top"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 7 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#which-one" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Which One Suits You</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 7 Best Pillow Tops</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Compare All 7</a>
+          <a href="#pillow-vs-euro" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Pillow Top or Euro Top?</a>
+          <a href="#firmness" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Plush, Medium or Firm</a>
+          <a href="#dips" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Avoiding Dips</a>
+          <a href="#topper" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Pillow Top or Topper?</a>
+          <a href="#materials" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. What Is Inside the Top</a>
+          <a href="#couples" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Sharing a Pillow Top</a>
+          <a href="#using-one" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Using a Pillow Top on a Bed</a>
+          <a href="#shopping" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Before You Order</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">13. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best pillow top mattress for most people is the Beautyrest Days End Medium Firm, because it has a soft top layer over pocketed coils and is firm enough underneath to keep your hips up. Side sleepers who want a deeper cushion should choose the Serta Perfect Sleeper in Plush. If you need a year to decide, choose the Brooklyn Bedding Aurora Luxe with the pillow top upgrade. Softer is not better for everyone, so match the feel to how you sleep.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="which-one" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Which Pillow Top Mattress Is Right for You?
+          </h2>
+
+          <p>
+            Pick the firmness of the whole bed first and the softness of the top second. A pillow top can be plush, medium or firm, and the same words on two brands can feel quite different.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How you sleep</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel to look for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Our pick</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">On your side</td>
+                    <td class="px-4 py-4 text-gray-700">Plush</td>
+                    <td class="px-4 py-4 text-gray-700">Serta Perfect Sleeper Plush</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">On your back</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Beautyrest Days End</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">In several positions</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm or medium</td>
+                    <td class="px-4 py-4 text-gray-700">Beautyrest Days End or Aurora Luxe</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">On your stomach</td>
+                    <td class="px-4 py-4 text-gray-700">A firm pillow top, or none at all</td>
+                    <td class="px-4 py-4 text-gray-700">See the firm section below</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">With a restless partner</td>
+                    <td class="px-4 py-4 text-gray-700">Plush over fine coils</td>
+                    <td class="px-4 py-4 text-gray-700">Beautyrest Black</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">On an old-style spring bed</td>
+                    <td class="px-4 py-4 text-gray-700">Cushion firm</td>
+                    <td class="px-4 py-4 text-gray-700">Sealy Response Premium</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you are still wondering whether the style is right for you at all, start with our page on <a href="/pillow-top-mattress/">pillow top mattress pros and cons</a>. It explains how they are made and who should avoid them. This page is for people who have decided and want to pick one.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Are the Best Pillow Top Mattresses in 2026?
+          </h2>
+
+          <p>
+            We compared pillow top and euro top mattresses sold on Amazon by reading the makers' own listings on December 28, 2026. We looked at how firm the bed is under the padding, what kind of coils it has, how tall it is, and how long you get to change your mind. We have not slept on or tested any of them. Links go to the queen size.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How Do the Best Pillow Top Mattresses Compare?
+          </h2>
+
+          <p>
+            Details come from the Amazon listings we read. Where a listing does not say, we tell you.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Height</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How it arrives</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Trial</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Beautyrest Days End</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">14.75 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Full size</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Serta Perfect Sleeper Ultimate</td>
+                    <td class="px-4 py-4 text-gray-700">Plush</td>
+                    <td class="px-4 py-4 text-gray-700">15 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Beautyrest Black Series One</td>
+                    <td class="px-4 py-4 text-gray-700">Plush</td>
+                    <td class="px-4 py-4 text-gray-700">14.5 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Brooklyn Aurora Luxe Cloud</td>
+                    <td class="px-4 py-4 text-gray-700">Medium, also soft and firm</td>
+                    <td class="px-4 py-4 text-gray-700">14 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Compressed</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sealy Response Premium</td>
+                    <td class="px-4 py-4 text-gray-700">Cushion firm</td>
+                    <td class="px-4 py-4 text-gray-700">14 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Vibe Quilted Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Plush surface</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">In a box</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Serta Clarks Hill Euro Top</td>
+                    <td class="px-4 py-4 text-gray-700">Plush</td>
+                    <td class="px-4 py-4 text-gray-700">12.5 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            All seven have coils. A pillow top is a soft layer, and it needs something springy and steady below it. We left out all-foam beds that only have a puffy cover.
+          </p>
+        </div>
+
+        <div id="pillow-vs-euro" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Is a Pillow Top or a Euro Top Better?
+          </h2>
+
+          <p>
+            A pillow top feels softer and more separate, and a euro top feels more even and has neater edges. Neither is better quality by itself. The foam inside counts for more than the way it is sewn on.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm"></th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Pillow top</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Euro top</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Tight top</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Where the soft layer sits</td>
+                    <td class="px-4 py-4 text-gray-700">On top, with a visible gap</td>
+                    <td class="px-4 py-4 text-gray-700">Flush with the sides</td>
+                    <td class="px-4 py-4 text-gray-700">No separate layer</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Feel</td>
+                    <td class="px-4 py-4 text-gray-700">Deepest cushion</td>
+                    <td class="px-4 py-4 text-gray-700">Soft but level</td>
+                    <td class="px-4 py-4 text-gray-700">Flatter and firmer</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Edge of the bed</td>
+                    <td class="px-4 py-4 text-gray-700">Can slope a little</td>
+                    <td class="px-4 py-4 text-gray-700">More even</td>
+                    <td class="px-4 py-4 text-gray-700">Firmest</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Signs of wear</td>
+                    <td class="px-4 py-4 text-gray-700">Show first</td>
+                    <td class="px-4 py-4 text-gray-700">Show later</td>
+                    <td class="px-4 py-4 text-gray-700">Show least</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you often sit on the side of the bed or sleep close to it, lean toward a euro top. If you want to feel wrapped up, choose a pillow top. If you like a flat surface and just want less pressure on your shoulder, a tight top hybrid may be all you need. Our guide to <a href="/what-is-a-hybrid-mattress/">what a hybrid mattress is</a> covers those.
+          </p>
+        </div>
+
+        <div id="firmness" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. How Firm Should a Pillow Top Mattress Be?
+          </h2>
+
+          <p>
+            Medium-firm suits most people. In <a href="https://pubmed.ncbi.nlm.nih.gov/34878594/" target="_blank" rel="noopener">a 2021 review of 39 studies</a>, the authors concluded that a medium-firm mattress promotes comfort, sleep quality and good spine alignment. That is a finding about mattresses in general, not pillow tops, but it is a good reason not to buy the softest one in the shop.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Plush</h3>
+
+          <p>
+            Best for side sleepers under about 230 pounds. The shoulder and hip can settle in. Back sleepers may find that their middle drops.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Medium and medium-firm</h3>
+
+          <p>
+            Best for back sleepers, couples and people who move around. You still feel the soft layer when you lie down, and the coils take over below it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Firm</h3>
+
+          <p>
+            Yes, firm pillow tops exist. Serta and Beautyrest both sell them. They have a thin soft layer over a hard core, and they suit stomach sleepers and heavier people who want a gentler surface. If you do not care about the padding, a plain firm bed is simpler, and we rank those in our <a href="/best-firm-mattress/">best firm mattress</a> guide.
+          </p>
+
+          <p>
+            Your weight changes all of this. The same bed feels softer to a heavier person, so go one step firmer if you are over about 230 pounds and read our picks for the <a href="/best-mattress-for-heavy-people/">best mattress for heavy people</a>.
+          </p>
+        </div>
+
+        <div id="dips" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. How Do You Stop a Pillow Top From Sagging?
+          </h2>
+
+          <p>
+            You cannot stop it completely, but you can slow it down. The soft layer is squashed for eight hours a night in the same place, and it will settle. What you want is for it to settle evenly.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Turn it often</h3>
+
+          <p>
+            Rotate the bed head to foot every month for the first six months, and every three months after that. Do not flip it. Nearly all pillow tops are made to be used on one side only.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Support the middle</h3>
+
+          <p>
+            Use a frame with a center rail and legs that reach the floor, or slats that are close together. A weak base shows up as a dip in the bed, and people blame the mattress.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Spread the load</h3>
+
+          <p>
+            Do not sit on the same spot to get dressed every morning. If you sleep alone in a queen, change sides now and then.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Know your warranty</h3>
+
+          <p>
+            Warranties normally cover a sag only when it is deeper than a stated depth with nobody on the bed. Read that number before you buy, and take a photo with a ruler and a straight stick if you ever need to make a claim. Our page on <a href="/how-to-fix-a-sagging-mattress/">how to fix a sagging mattress</a> shows how to measure it.
+          </p>
+        </div>
+
+        <div id="topper" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Should You Buy a Pillow Top or Add a Topper?
+          </h2>
+
+          <p>
+            If your current mattress is flat and only a bit too hard, buy a topper. It costs far less, and you can replace it when it wears out. If the mattress is old or has a dip, a topper will follow the dip, so a new bed is the better use of the money.
+          </p>
+
+          <p>
+            There is a third option that people forget. Buy a medium-firm mattress with a tight top and put a soft topper on it. You get a similar feel, and when the soft part goes flat in a few years, you change only that part. We compare seven in our <a href="/best-mattress-topper/">best mattress topper</a> guide, and <a href="/do-mattress-toppers-work/">do mattress toppers work</a> explains what they can and cannot fix.
+          </p>
+
+          <p>
+            The case for a real pillow top is comfort and neatness. Nothing slides around, the layers were chosen to work together, and you make one purchase. If that sounds like you, go ahead and enjoy it.
+          </p>
+        </div>
+
+        <div id="materials" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. What Is the Best Filling for a Pillow Top?
+          </h2>
+
+          <p>
+            Latex lasts longest, dense foam is a good middle, and loose fiber feels lovely but flattens first. Most beds mix two or three, so ask which one is thickest.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Filling</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How it feels</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How it ages</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Polyester or cotton fiber</td>
+                    <td class="px-4 py-4 text-gray-700">Fluffy, like a quilt</td>
+                    <td class="px-4 py-4 text-gray-700">Packs down soonest</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Soft foam</td>
+                    <td class="px-4 py-4 text-gray-700">Airy and light</td>
+                    <td class="px-4 py-4 text-gray-700">Softens over a few years</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Gel memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Slow, close hug</td>
+                    <td class="px-4 py-4 text-gray-700">Better if it is dense</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Springy, less sink</td>
+                    <td class="px-4 py-4 text-gray-700">Holds its shape best</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Gel is there to carry heat away, and it helps most at the start of the night. If you usually sleep hot, the coils below will do more for you than anything in the top. Our guide to the <a href="/best-cooling-mattress/">best cooling mattress</a> explains which features are worth paying for.
+          </p>
+        </div>
+
+        <div id="couples" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. Are Pillow Top Mattresses Good for Couples?
+          </h2>
+
+          <p>
+            Yes, if the coils are wrapped one by one and you are of similar weight. The soft layer soaks up small movements, and separate coils stop the larger ones from traveling.
+          </p>
+
+          <p>
+            The trouble comes with time. Two people sleep in the same two places, and the padding between them stays new. After a year or two you can end up with a ridge in the middle and a dip on each side. A firmer version slows this down, and so does swapping sides when you rotate the bed.
+          </p>
+
+          <p>
+            If one of you is much heavier, that side will flatten sooner. Think about a bed with a flatter top and a separate topper on one half, so each side can be replaced alone. A wider bed helps as well, since you are less likely to roll toward each other. Our <a href="/best-king-size-mattress/">best king size mattress</a> guide has seven that suit two people.
+          </p>
+        </div>
+
+        <div id="using-one" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. What Do You Need to Use a Pillow Top Mattress?
+          </h2>
+
+          <p>
+            A strong base, deep sheets and a breathable protector. The mattress goes straight on the base, the protector goes over the pillow top, and the sheet goes on last.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The base</h3>
+
+          <p>
+            Coil mattresses work on a box spring, a platform or close slats. If you use an adjustable base, check that the listing says the bed is compatible, as the Days End, the Vibe and the Serta Perfect Sleeper do. We explain when you need one in <a href="/do-you-need-a-box-spring/">do you need a box spring</a>.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The sheets</h3>
+
+          <p>
+            Most of these beds are 14 to 15 inches tall. Buy fitted sheets with a pocket of at least 16 inches, and more if you add a topper. Our <a href="/best-bed-sheets/">best bed sheets</a> guide lists the pocket depth of each set.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The height</h3>
+
+          <p>
+            Add the base and the mattress together. If the total comes above the back of your knee, you will be climbing into bed. A low-profile foundation solves that.
+          </p>
+        </div>
+
+        <div id="shopping" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            11. What Should You Check Before You Buy a Pillow Top?
+          </h2>
+
+          <p>
+            Check the exact name first. Brands sell the same bed as plush, medium, firm, pillow top and tight top, and the photos look alike. Match the words in the title to the words in your cart.
+          </p>
+
+          <p>
+            Next, look at what is inside the top. Latex and dense foam hold their shape longer than fluffy fiber. If the listing does not say what the soft layer is made of, ask the seller. Then find out how the bed arrives. A boxed mattress is easy to carry and hard to send back. A full-size one is the opposite, and it needs a clear path up the stairs.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Can you get in and out of it easily?</h3>
+
+          <p>
+            Sit on the edge of a bed of a similar height before you commit. Your feet should be flat on the floor and your knees about level with your hips. A thick, soft top squashes when you sit on it, so you may slide forward. Older adults and anyone with sore knees should lean toward the 12 to 12.5 inch beds here, or a firmer edge like the Sealy's. Our guide to the <a href="/best-mattress-for-seniors/">best mattress for seniors</a> explains how to work out the right height.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">How will you use the trial?</h3>
+
+          <p>
+            Use the trial properly. Give the padding a month to settle, then judge it. Lie in your usual position and ask someone to look at your spine from behind. If your middle hangs lower than your shoulders, the bed is too soft for you, however nice it felt on the first night.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            12. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Judging it in the first minute</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Every pillow top feels wonderful at first. What matters is how your back feels in week five.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying plush because it is on show</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Go by your sleep position. Back and stomach sleepers usually need a firmer bed under the soft layer.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Never turning it</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A pillow top that is not rotated will show a body-shaped dip much sooner.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using a thin, old frame</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A center gap in the base lets the mattress drop in the middle and can cost you the warranty.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            13. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best pillow top mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most people we suggest the Beautyrest Days End Medium Firm Pillow Top. It has gel memory foam in the top, pocketed coils below, a 100-night trial and a 10-year limited warranty, per the listing.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best pillow top mattress for side sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The Serta Perfect Sleeper Ultimate in Plush. It has an extra layer of soft foam for the shoulder and a coil system with more support under the lower back and hips.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do pillow top mattresses last?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The coils usually outlast the soft layer. Rotate the bed often, use a base with center support, and choose dense foam or latex in the top if you can.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a euro top better than a pillow top?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It is neater and more even at the edge, because the soft layer is sewn flush with the sides. A pillow top feels deeper. Quality depends on the foam, not the stitching.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Are pillow top mattresses good for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Only if the bed is medium-firm under the soft layer. A thick, plush top can let your hips drop. See a doctor about pain that is severe, new or getting worse.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you use a pillow top on any mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A true pillow top is sewn on and cannot be added. You can get a similar feel with a removable topper, as long as the mattress under it is flat and supportive.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What sheets fit a pillow top mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Look for deep-pocket fitted sheets. Many pillow tops are 14 to 15 inches tall, so choose a pocket of at least 16 inches.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/pillow-top-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Pillow Top Mattress: Pros and Cons</h3>
+              <p class="text-gray-500 text-sm mt-2">How they are made and who should skip them.</p>
+            </a>
+            <a href="/best-mattress-topper/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress Topper</h3>
+              <p class="text-gray-500 text-sm mt-2">Soft layers you can replace.</p>
+            </a>
+            <a href="/best-mattress-for-side-sleepers/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress for Side Sleepers</h3>
+              <p class="text-gray-500 text-sm mt-2">More beds that spare the shoulder.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best pillow top mattress for most people is the Beautyrest Days End Medium Firm. Choose the Serta Perfect Sleeper Plush if you sleep on your side, the Aurora Luxe if you want a year to decide, and the Vibe if you need a bed in a box.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Turn it often and give it a proper base. If you are not sure you want the extra padding, our <a href="/top-rated-mattresses/" class="text-[#38BDF8]">top rated mattresses</a> include beds with a flatter top.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

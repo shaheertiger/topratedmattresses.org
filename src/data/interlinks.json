@@ -5,7 +5,6 @@
     "can-a-mattress-cause-back-pain": "best-mattress-for-back-pain",
     "do-mattress-toppers-work": "best-mattress-for-back-pain",
     "firm-vs-medium-firm-mattress": "best-mattress-for-back-pain",
-    "full-size-bed-dimensions": "best-king-size-mattress",
     "how-to-fix-a-sagging-mattress": "best-mattress-for-back-pain",
     "king-size-bed-dimensions": "best-king-size-mattress",
     "latex-vs-memory-foam-mattress": "best-mattress-for-side-sleepers",
@@ -140,10 +139,6 @@
         "url": "/top-rated-mattresses/"
       },
       {
-        "title": "Full Size Bed Dimensions",
-        "url": "/full-size-bed-dimensions/"
-      },
-      {
         "title": "Queen Size Bed Dimensions",
         "url": "/queen-size-bed-dimensions/"
       }
@@ -172,6 +167,20 @@
       {
         "title": "Can a Mattress Cause Back Pain?",
         "url": "/can-a-mattress-cause-back-pain/"
+      }
+    ],
+    "best-mattress-for-heavy-people": [
+      {
+        "title": "Best Firm Mattress",
+        "url": "/best-firm-mattress/"
+      },
+      {
+        "title": "Firm vs Medium-Firm",
+        "url": "/firm-vs-medium-firm-mattress/"
+      },
+      {
+        "title": "Best King Size Mattress",
+        "url": "/best-king-size-mattress/"
       }
     ],
     "best-mattress-for-seniors": [
@@ -294,6 +303,10 @@
     ],
     "best-pillow-for-back-sleepers": [
       {
+        "title": "7 Best Pillow Top Mattresses",
+        "url": "/best-pillow-top-mattress/"
+      },
+      {
         "title": "Pillow Top Mattress",
         "url": "/pillow-top-mattress/"
       },
@@ -312,20 +325,16 @@
       {
         "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
         "url": "/firm-vs-medium-firm-mattress/"
-      },
-      {
-        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
-        "url": "/best-mattress-topper-for-back-pain/"
       }
     ],
     "best-pillow-for-neck-pain": [
       {
-        "title": "Best Pillow for Side Sleepers",
-        "url": "/best-pillow-for-side-sleepers/"
+        "title": "7 Best Pillow Top Mattresses",
+        "url": "/best-pillow-top-mattress/"
       },
       {
-        "title": "7 Best Pillows for Back Sleepers",
-        "url": "/best-pillow-for-back-sleepers/"
+        "title": "Best Pillow for Side Sleepers",
+        "url": "/best-pillow-for-side-sleepers/"
       },
       {
         "title": "Mattress for Shoulder Pain",
@@ -334,6 +343,10 @@
       {
         "title": "Best Mattress for Back Pain",
         "url": "/best-mattress-for-back-pain/"
+      },
+      {
+        "title": "7 Best Pillows for Back Sleepers",
+        "url": "/best-pillow-for-back-sleepers/"
       }
     ],
     "best-pillow-for-side-sleepers": [
@@ -342,8 +355,8 @@
         "url": "/best-pillow-for-back-sleepers/"
       },
       {
-        "title": "Pillow Top Mattress",
-        "url": "/pillow-top-mattress/"
+        "title": "7 Best Pillow Top Mattresses",
+        "url": "/best-pillow-top-mattress/"
       },
       {
         "title": "Best Mattress for Side Sleepers",
@@ -356,6 +369,32 @@
       {
         "title": "Mattress for Shoulder Pain",
         "url": "/mattress-for-shoulder-pain/"
+      },
+      {
+        "title": "Pillow Top Mattress",
+        "url": "/pillow-top-mattress/"
+      }
+    ],
+    "best-pillow-top-mattress": [
+      {
+        "title": "7 Best Pillows for Back Sleepers",
+        "url": "/best-pillow-for-back-sleepers/"
+      },
+      {
+        "title": "7 Best Pillows for Side Sleepers",
+        "url": "/best-pillow-for-side-sleepers/"
+      },
+      {
+        "title": "Pillow Top Mattress: Pros and Cons",
+        "url": "/pillow-top-mattress/"
+      },
+      {
+        "title": "Best Mattress Topper",
+        "url": "/best-mattress-topper/"
+      },
+      {
+        "title": "Top Rated Mattresses",
+        "url": "/top-rated-mattresses/"
       },
       {
         "title": "7 Best Pillows for Neck Pain",
@@ -564,10 +603,6 @@
     ],
     "full-size-bed-dimensions": [
       {
-        "title": "7 Best King Size Mattresses",
-        "url": "/best-king-size-mattress/"
-      },
-      {
         "title": "King Size Bed Dimensions",
         "url": "/king-size-bed-dimensions/"
       },
@@ -704,10 +739,6 @@
         "url": "/best-king-size-mattress/"
       },
       {
-        "title": "Full Size Bed Dimensions",
-        "url": "/full-size-bed-dimensions/"
-      },
-      {
         "title": "Queen Size Bed Dimensions",
         "url": "/queen-size-bed-dimensions/"
       },
@@ -722,6 +753,10 @@
       {
         "title": "How Much Does a Mattress Cost?",
         "url": "/how-much-does-a-mattress-cost/"
+      },
+      {
+        "title": "Full Size Bed Dimensions",
+        "url": "/full-size-bed-dimensions/"
       },
       {
         "title": "Twin Bed Dimensions",
@@ -822,12 +857,12 @@
         "url": "/latex-vs-memory-foam-mattress/"
       },
       {
-        "title": "Mattress Firmness Scale",
-        "url": "/mattress-firmness-scale/"
-      },
-      {
         "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
         "url": "/best-mattress-topper-for-back-pain/"
+      },
+      {
+        "title": "Mattress Firmness Scale",
+        "url": "/mattress-firmness-scale/"
       }
     ],
     "mattress-for-shoulder-pain": [
@@ -946,10 +981,6 @@
         "url": "/queen-size-bed-dimensions/"
       },
       {
-        "title": "Full Size Bed Dimensions",
-        "url": "/full-size-bed-dimensions/"
-      },
-      {
         "title": "Twin Bed Dimensions",
         "url": "/twin-bed-dimensions/"
       }
@@ -1032,8 +1063,8 @@
         "url": "/how-long-does-a-mattress-last/"
       },
       {
-        "title": "Latex vs Memory Foam Mattress: Which Is Better?",
-        "url": "/latex-vs-memory-foam-mattress/"
+        "title": "7 Best Pillow Top Mattresses",
+        "url": "/best-pillow-top-mattress/"
       }
     ],
     "queen-size-bed-dimensions": [
@@ -1042,12 +1073,12 @@
         "url": "/best-king-size-mattress/"
       },
       {
-        "title": "Full Size Bed Dimensions",
-        "url": "/full-size-bed-dimensions/"
-      },
-      {
         "title": "King Size Bed Dimensions",
         "url": "/king-size-bed-dimensions/"
+      },
+      {
+        "title": "Full Size Bed Dimensions",
+        "url": "/full-size-bed-dimensions/"
       },
       {
         "title": "Mattress Sizes and Dimensions",
@@ -1120,10 +1151,6 @@
       {
         "title": "How Much Does a Mattress Cost?",
         "url": "/how-much-does-a-mattress-cost/"
-      },
-      {
-        "title": "7 Best King Size Mattresses",
-        "url": "/best-king-size-mattress/"
       },
       {
         "title": "7 Best Cooling Mattresses for Hot Sleepers",
@@ -1255,6 +1282,7 @@
     "best-firm-mattress",
     "best-king-size-mattress",
     "best-mattress-for-back-pain",
+    "best-mattress-for-heavy-people",
     "best-mattress-for-seniors",
     "best-mattress-for-side-sleepers",
     "best-mattress-topper",
@@ -1263,6 +1291,7 @@
     "best-pillow-for-back-sleepers",
     "best-pillow-for-neck-pain",
     "best-pillow-for-side-sleepers",
+    "best-pillow-top-mattress",
     "top-rated-mattresses"
   ]
 }

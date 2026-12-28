@@ -42,17 +42,17 @@
       "badge": "Best Overall for Side Sleepers",
       "guide": "7 Best Pillows for Side Sleepers"
     },
+    "best-pillow-top-mattress": {
+      "id": "beautyrest-days-end-medium-firm-pillow-top",
+      "name": "Beautyrest Days End Medium Firm Pillow Top",
+      "badge": "Best Pillow Top Mattress Overall",
+      "guide": "7 Best Pillow Top Mattresses"
+    },
     "best-adjustable-beds": {
       "id": "nectar-premier-adjustable-base",
       "name": "Nectar Premier Adjustable Base (Queen)",
       "badge": "Best Adjustable Bed Overall",
       "guide": "6 Best Adjustable Beds"
-    },
-    "best-bed-sheets": {
-      "id": "california-design-den-400-sateen-sheets",
-      "name": "California Design Den 400 Thread Count Cotton Sheets",
-      "badge": "Best Bed Sheets Overall",
-      "guide": "7 Best Bed Sheets"
     },
     "best-cooling-mattress": {
       "id": "brooklyn-aurora-luxe-medium",
@@ -60,11 +60,23 @@
       "badge": "Best Cooling Mattress Overall",
       "guide": "7 Best Cooling Mattresses for Hot Sleepers"
     },
+    "best-mattress-for-heavy-people": {
+      "id": "brooklyn-titan-hybrid-luxe",
+      "name": "Brooklyn Bedding Titan Hybrid Luxe",
+      "badge": "Best Mattress for Heavy People Overall",
+      "guide": "7 Best Mattresses for Heavy People"
+    },
     "best-mattress-topper": {
       "id": "viscosoft-restore-hd-topper",
       "name": "Viscosoft Restore HD 3 Inch Topper",
       "badge": "Best Mattress Topper Overall",
       "guide": "7 Best Mattress Toppers"
+    },
+    "best-bed-sheets": {
+      "id": "california-design-den-400-sateen-sheets",
+      "name": "California Design Den 400 Thread Count Cotton Sheets",
+      "badge": "Best Bed Sheets Overall",
+      "guide": "7 Best Bed Sheets"
     },
     "best-king-size-mattress": {
       "id": "brooklyn-bedding-signature-medium-king",
@@ -102,8 +114,9 @@
     "soft-vs-firm-mattress": "best-mattress-for-side-sleepers",
     "air-mattress": "best-mattress-for-back-pain",
     "bed-bugs-in-mattress": "best-mattress-for-side-sleepers",
+    "full-size-bed-dimensions": "best-bed-sheets",
     "futon-mattress": "best-mattress-for-side-sleepers",
-    "how-long-does-a-mattress-last": "best-mattress-for-back-pain",
+    "how-long-does-a-mattress-last": "best-mattress-for-heavy-people",
     "how-much-does-a-mattress-cost": "best-king-size-mattress",
     "how-to-clean-a-mattress": "best-mattress-for-side-sleepers",
     "mattress-firmness-scale": "best-mattress-for-back-pain",

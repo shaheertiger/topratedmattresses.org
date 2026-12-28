@@ -3,6 +3,25 @@
 Newest first. One entry per run, written by the steps in `daily-money-pages.md`: Bing totals and the
 day they cover, what Bing likes, what it does not, what was changed, and the two new pages with keyword and volume.
 
+## 2026-12-28
+
+- **Bing** (20-26 Dec, latest day 26 Dec): 23 impressions, 0 clicks (43 the week before). The page table refreshed: `/` 37 impressions (position 6),
+  `/king-size-bed-dimensions/` 8 (6), `/pillow-top-mattress/` 6 (4.5), `/queen-size-bed-dimensions/` 5 (4), `/do-mattress-toppers-work/` 4 (5.3).
+  The query table has not changed since 26 Dec.
+- **New pages** (Bing volume = last 4 weeks, US):
+  - `/best-mattress-for-heavy-people/`: "best mattress for heavy people", 108; 7 Amazon products (4 from one brand, said on the page).
+  - `/best-pillow-top-mattress/`: "best pillow top mattress", 71; 7 Amazon products. Next to `/pillow-top-mattress/`, which Bing likes.
+- **Doubled down**: `/queen-size-bed-dimensions/` answers "50 x 60" and queen foam size, `/top-rated-mattresses/` answers "top rated mattresses at
+  great prices", and `/pillow-top-mattress/` links to the new guide with its exact query.
+- **Changed**: `/mattress-in-a-box/` (no impressions 20 days after publishing, one day short of the 21-day mark) has a new title (old one set
+  8 Dec), description and opening that answer the question first.
+- **Note on demand**: over 90 days Bing shows 220,673 searches for "top rated mattresses" and 142,855 for "top rated mattresses at great
+  prices", next to phrases like "search on bing to find top-rated mattresses at great prices". That wording looks like a Bing
+  rewards or ad prompt, so many of these searchers may not be shopping. This is a guess from the wording. Judge the term by clicks.
+- **To check**: the unsourced owner-review claims on `/top-rated-mattresses/` and in `src/data/reviews.ts` (raised 24 Dec) are still open.
+- **Raw keywords**: `research/bing/2026-12-28-keywords.json`. Not used: "best pillows" (745, broad), "best air mattress" (126), "best mattress for
+  lower back pain" (116), "best memory foam mattress" (112), "best body pillow" (110), "best hybrid mattress" (107), "best rv mattress" (91).
+
 ## 2026-12-27
 
 - **Bing** (19-25 Dec, latest day 25 Dec): 48 impressions, 0 clicks (21 the week before). The page and query tables have not changed since

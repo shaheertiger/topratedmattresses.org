@@ -10,6 +10,8 @@ export const NAV_GROUPS: NavGroup[] = [
       { title: 'Top Rated Mattresses of 2026', href: '/top-rated-mattresses/' },
       { title: 'Best Mattress for Back Pain', href: '/best-mattress-for-back-pain/' },
       { title: 'Best Firm Mattress', href: '/best-firm-mattress/' },
+      { title: 'Best Mattress for Heavy People', href: '/best-mattress-for-heavy-people/' },
+      { title: 'Best Pillow Top Mattress', href: '/best-pillow-top-mattress/' },
       { title: 'Best King Size Mattress', href: '/best-king-size-mattress/' },
       { title: 'Best Cooling Mattress', href: '/best-cooling-mattress/' },
       { title: 'Best Mattress for Seniors', href: '/best-mattress-for-seniors/' },
