@@ -1,5 +1,17 @@
 {
   "pillars": {
+    "best-body-pillow": {
+      "id": "coop-original-adjustable-body-pillow",
+      "name": "Coop Home Goods Original Adjustable Body Pillow",
+      "badge": "Best Body Pillow Overall",
+      "guide": "8 Best Body Pillows"
+    },
+    "best-cooling-mattress": {
+      "id": "brooklyn-aurora-luxe-medium",
+      "name": "Brooklyn Bedding Aurora Luxe Hybrid, Medium",
+      "badge": "Best Cooling Mattress Overall",
+      "guide": "7 Best Cooling Mattresses for Hot Sleepers"
+    },
     "best-firm-mattress": {
       "id": "brooklyn-bedding-plank-firm",
       "name": "Brooklyn Bedding Plank Firm",
@@ -54,11 +66,11 @@
       "badge": "Best Adjustable Bed Overall",
       "guide": "6 Best Adjustable Beds"
     },
-    "best-cooling-mattress": {
-      "id": "brooklyn-aurora-luxe-medium",
-      "name": "Brooklyn Bedding Aurora Luxe Hybrid, Medium",
-      "badge": "Best Cooling Mattress Overall",
-      "guide": "7 Best Cooling Mattresses for Hot Sleepers"
+    "best-bed-sheets": {
+      "id": "california-design-den-400-sateen-sheets",
+      "name": "California Design Den 400 Thread Count Cotton Sheets",
+      "badge": "Best Bed Sheets Overall",
+      "guide": "7 Best Bed Sheets"
     },
     "best-mattress-for-heavy-people": {
       "id": "brooklyn-titan-hybrid-luxe",
@@ -72,17 +84,17 @@
       "badge": "Best Mattress Topper Overall",
       "guide": "7 Best Mattress Toppers"
     },
-    "best-bed-sheets": {
-      "id": "california-design-den-400-sateen-sheets",
-      "name": "California Design Den 400 Thread Count Cotton Sheets",
-      "badge": "Best Bed Sheets Overall",
-      "guide": "7 Best Bed Sheets"
-    },
     "best-king-size-mattress": {
       "id": "brooklyn-bedding-signature-medium-king",
       "name": "Brooklyn Bedding Signature Hybrid King, Medium",
       "badge": "Best King Size Mattress Overall",
       "guide": "7 Best King Size Mattresses"
+    },
+    "best-queen-size-mattress": {
+      "id": "leesa-sapira-hybrid-11-queen",
+      "name": "Leesa Sapira Hybrid",
+      "badge": "Best Queen Size Mattress Overall",
+      "guide": "7 Best Queen Size Mattresses"
     },
     "best-mattress-for-back-pain": {
       "id": "casper-original-hybrid-back",
@@ -102,6 +114,7 @@
     "mattress-pad-vs-topper": "best-mattress-topper",
     "california-king-vs-king": "best-king-size-mattress",
     "king-size-bed-dimensions": "best-king-size-mattress",
+    "queen-size-bed-dimensions": "best-queen-size-mattress",
     "can-a-mattress-cause-back-pain": "best-mattress-for-back-pain",
     "do-mattress-toppers-work": "best-mattress-for-back-pain",
     "firm-vs-medium-firm-mattress": "best-mattress-for-back-pain",
@@ -114,15 +127,14 @@
     "soft-vs-firm-mattress": "best-mattress-for-side-sleepers",
     "air-mattress": "best-mattress-for-back-pain",
     "bed-bugs-in-mattress": "best-mattress-for-side-sleepers",
-    "full-size-bed-dimensions": "best-bed-sheets",
     "futon-mattress": "best-mattress-for-side-sleepers",
     "how-long-does-a-mattress-last": "best-mattress-for-heavy-people",
     "how-much-does-a-mattress-cost": "best-king-size-mattress",
     "how-to-clean-a-mattress": "best-mattress-for-side-sleepers",
     "mattress-firmness-scale": "best-mattress-for-back-pain",
     "mattress-in-a-box": "best-mattress-for-side-sleepers",
-    "mattress-sizes": "best-king-size-mattress",
-    "what-is-a-hybrid-mattress": "best-cooling-mattress",
+    "mattress-sizes": "best-queen-size-mattress",
+    "what-is-a-hybrid-mattress": "best-queen-size-mattress",
     "when-to-buy-a-mattress": "best-mattress-for-back-pain"
   },
   "categories": {}

@@ -3,6 +3,23 @@
 Newest first. One entry per run, written by the steps in `daily-money-pages.md`: Bing totals and the
 day they cover, what Bing likes, what it does not, what was changed, and the two new pages with keyword and volume.
 
+## 2026-12-29
+
+- **Bing** (21-27 Dec, latest day 27 Dec): 20 impressions, 0 clicks (47 the week before). The page table is the same as on 28 Dec: `/` 37,
+  `/king-size-bed-dimensions/` 8, `/pillow-top-mattress/` 6, `/queen-size-bed-dimensions/` 5, `/do-mattress-toppers-work/` 4.
+- **New pages** (Bing volume = last 4 weeks, US):
+  - `/best-queen-size-mattress/`: "best queen size mattress" 161, "best queen mattress" 70; 7 Amazon products. Next to the queen size page Bing shows.
+  - `/best-body-pillow/`: "best body pillow" 110 (also "body pillow" 1,114 and "pregnancy pillow" 653, both broader); 8 Amazon products.
+    Pregnancy and infant statements cite NHS pages and PubMed abstracts read today.
+- **Doubled down**: the home page answers "What are the top rated mattresses in 2026?" (picks match `home-picks.ts`), and the queen and king
+  size pages link to the new queen guide with its exact query.
+- **Changed** (no impressions 21 days after publishing on 8 Dec, titles from 8 Dec):
+  - `/twin-vs-twin-xl/` ("twin vs twin xl" 165): title and first sentence now give the answer.
+  - `/california-king-vs-king/` ("california king vs king" 37): title and first sentence now give the answer.
+- **To check**: the unsourced owner-review claims on `/top-rated-mattresses/` and in `src/data/reviews.ts` (raised 24 Dec) are still open.
+- **Raw keywords**: `research/bing/2026-12-29-keywords.json`. Not used: "best pillows" (745, broad), "best memory foam mattress" (112), "best hybrid
+  mattress" (107), "best rv mattress" (91), "best twin mattress" (90), "best mattress for stomach sleepers" (83), "best latex mattress" (65).
+
 ## 2026-12-28
 
 - **Bing** (20-26 Dec, latest day 26 Dec): 23 impressions, 0 clicks (43 the week before). The page table refreshed: `/` 37 impressions (position 6),

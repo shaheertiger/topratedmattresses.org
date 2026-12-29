@@ -1,0 +1,1037 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Queen Size Bed Dimensions",
+    "url": "/queen-size-bed-dimensions/"
+  },
+  {
+    "title": "Best King Size Mattress",
+    "url": "/best-king-size-mattress/"
+  },
+  {
+    "title": "Top Rated Mattresses",
+    "url": "/top-rated-mattresses/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-29", modified: "2026-12-29" });
+const title = "7 Best Queen Size Mattresses in 2026: Hybrid, Foam, Latex";
+const description =
+  "The best queen size mattress for most people is the Leesa Sapira Hybrid, a medium-firm 11-inch bed. Seven queens compared, plus how to make 60 inches work.";
+
+const PRODUCTS = [
+  {
+    "id": "leesa-sapira-hybrid-11-queen",
+    "brand": "Leesa",
+    "name": "Leesa Sapira Hybrid",
+    "category": "Foam and Pocket Springs, 11 Inches, Medium-Firm",
+    "badge": "Best Queen Size Mattress Overall",
+    "pros": [
+      "Medium-firm feel that suits most positions",
+      "Up to 1,032 wrapped springs help limit motion",
+      "365-night trial and limited lifetime warranty, per the listing",
+      "11 inches fits most fitted sheets"
+    ],
+    "cons": [
+      "Light side sleepers may want something softer",
+      "Several Sapira versions look alike, so check the title",
+      "Foam on top still holds some warmth"
+    ],
+    "bottomLine": "The queen we would suggest to two people who cannot agree on a feel.",
+    "description": "Most people buying a queen are buying for two, and two people rarely like the same bed. That is why the best starting point is something in the middle that does not pass movement across. The Sapira does both jobs. The maker calls it medium-firm, with foam cushioning over individually wrapped springs. When one of you turns over, only the springs under that person need to move. The foam on top is open and has channels to let heat out, and the cover is made to pull moisture away. It is 11 inches tall, which is a sensible height. Ordinary sheets fit, and you will not need a step to climb in. What puts it first is the time you get. A 365-night trial lets you sleep through a hot summer and a cold winter before you decide. Leesa also sells a taller Sapira Chill in three feels, and the names are easy to mix up, so read the title before you pay. If you weigh under about 130 pounds and sleep on your side, this may feel firm, and the Tuft & Needle is a kinder choice.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "tuft-needle-original-hybrid-legacy-queen",
+    "brand": "Tuft & Needle",
+    "name": "Tuft & Needle Original Hybrid, Medium",
+    "category": "Cooling Foam and Wrapped Coils, Medium",
+    "badge": "Best Queen for Side Sleepers",
+    "pros": [
+      "Medium feel with some give for shoulders and hips",
+      "Foam firms up as you press deeper, per the listing",
+      "Graphite and gel in the foam help move heat",
+      "100-night trial and 10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Too soft for many stomach sleepers",
+      "The maker asks for two weeks to break in",
+      "Height is not stated on the listing we read"
+    ],
+    "bottomLine": "A softer queen that still has springs under it.",
+    "description": "Side sleepers need the shoulder to sink a little and the waist to be held. A medium hybrid is usually the easiest way to get both. This one uses the brand's own foam, which it says pushes back more as you settle deeper. Below that are wrapped coils, so it has more bounce than an all-foam bed, and it is easier to turn over on. The foam has gel and graphite in it to draw heat away from you. The maker says it has up to 15 percent better airflow than its all-foam Original. That compares it with their own bed and not with anyone else's, so treat it as a small plus. The word Legacy in the title means there are other versions around, so check that you have the hybrid and not the foam one. The listing asks you to give it two weeks to break in and air out, and we think that is honest advice for any boxed bed. If you sleep on your stomach or weigh more than about 230 pounds, go firmer.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "dreamcloud-classic-12-queen",
+    "brand": "DreamCloud",
+    "name": "DreamCloud Classic 12 Inch",
+    "category": "Quilted Memory Foam Hybrid, 12 Inches, Medium-Firm",
+    "badge": "Best Queen for Back and Stomach Sleepers",
+    "pros": [
+      "Firmish surface with little sink, per the listing",
+      "Quilted top takes the hard edge off",
+      "365-night trial and a warranty the maker calls forever",
+      "Fiberglass free, per the listing"
+    ],
+    "cons": [
+      "Side sleepers may find it flat",
+      "The listing mixes up two model names",
+      "It does not describe the coils in detail"
+    ],
+    "bottomLine": "A steady, level queen with a year to change your mind.",
+    "description": "If you sleep on your back or front, your hips are what you need to watch. They are heavy, and a soft bed lets them drop. The maker describes the DreamCloud Classic as having a solid surface with little contouring, and says that suits back and stomach sleepers. We agree with the logic. A quilted cover and 2 inches of memory foam stop it from feeling like a board, and the layers under them keep you level. You get 365 nights to try it, which matters more with a firmer bed, since stiffness can take a few weeks to show up or go away. Now the part we did not like. The listing is for the Classic, but one line describes the Premier Hybrid, which is a different DreamCloud. It also talks about a stable foam base and never explains the coils, even though the title says hybrid. Ask the seller which layers are in the bed you will get. If a clear description matters to you, the Leesa and the Sealy listings are better written, and both beds are close to this one in feel.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "sealy-dreamlife-12-hybrid-queen",
+    "brand": "Sealy",
+    "name": "Sealy Dreamlife 12 Inch Hybrid",
+    "category": "Gel Memory Foam and Encased Coils, 12 Inches",
+    "badge": "Best From a Traditional Brand",
+    "pros": [
+      "The listing gives the depth of every main layer",
+      "7 inches of individually encased coils",
+      "High-density transition foam between the coils and the top",
+      "Arrives in a box"
+    ],
+    "cons": [
+      "No firmness rating on the listing we read",
+      "No trial length on the listing we read",
+      "Memory foam on top can feel slow"
+    ],
+    "bottomLine": "A clearly described boxed queen from a name you know.",
+    "description": "We like a listing that tells you what is in the bed. This one does. There are 2 inches of gel memory foam on top, 2.25 inches of denser foam in the middle, and 7 inches of coils in their own pockets. That is a sensible recipe. The memory foam gives the close feel people like, the middle layer keeps you from dropping onto the springs, and the coils carry the weight and let air through. For couples, the separate coils mean less movement gets passed along. Being able to buy a boxed bed from an old mattress company will also reassure some people. What the listing leaves out is how firm it is. From the layers we would guess somewhere in the middle, but that is a guess, and you should ask. We did not see a trial length either, so read the return terms before you order, because a rolled mattress is hard to send back. The same line comes in all-foam and in a 14-inch version. The foam one will be quieter and warmer. The taller one needs deeper sheets.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "awara-essential-10-hybrid-queen",
+    "brand": "AWARA",
+    "name": "AWARA Essential 10 Inch Hybrid",
+    "category": "Latex, Wool and Wrapped Coils, 10 Inches, Medium",
+    "badge": "Best Queen With Latex",
+    "pros": [
+      "Latex springs back quickly, so turning is easy",
+      "8 inches of individually wrapped springs",
+      "Wool in the cover helps with moisture",
+      "365-night trial, per the listing"
+    ],
+    "cons": [
+      "Not for anyone with a latex allergy",
+      "Only about 2 inches above the coils",
+      "Couples may notice more bounce than on memory foam"
+    ],
+    "bottomLine": "For people who dislike memory foam and sleep warm.",
+    "description": "Some people lie down on memory foam and feel stuck. If that is you, try latex. It gives under your shoulder and then pushes straight back, so you rest on the bed and not in it. The Awara puts a layer of it over 8 inches of wrapped springs, under a cover quilted with wool. Air moves easily through all of that, which makes this our pick for people who get hot but do not want a bed full of gel. The listing gives 10 inches in total, so there are only about 2 inches of soft material over the springs. That is fine for an average or light person. A bigger person may feel the coils sooner, and should look at a thicker bed. The bounce has a downside too, since a restless partner is easier to notice on latex than on slow foam. You have 365 nights to find out if that bothers you. The listing makes several green claims. We have not checked them, so look for the certificates if they are your reason to buy. Do not buy it if anyone in the bed has a latex allergy.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "siena-signature-12-foam-queen",
+    "brand": "Siena",
+    "name": "Siena Signature 12 Inch Memory Foam",
+    "category": "Five-Layer Memory Foam, 12 Inches, Medium-Firm",
+    "badge": "Best All-Foam Queen",
+    "pros": [
+      "All foam, so it stays quiet and still",
+      "Medium-firm feel",
+      "180-night trial and 10-year warranty, per the listing",
+      "Ready to sleep on in 24 hours, per the listing"
+    ],
+    "cons": [
+      "Foam sleeps warmer than coils",
+      "Edges are usually softer than on a hybrid",
+      "Not the best choice over about 230 pounds"
+    ],
+    "bottomLine": "The queen for light sleepers with a restless partner.",
+    "description": "Nothing stops movement like foam. With no springs to bounce, one person can get up at five in the morning and the other may never know. The Siena has five layers and a medium-firm feel, and at 12 inches it is thick enough for two adults. The trial is 180 nights, about half a year, and the listing says you can sleep on it after 24 hours. We would still give it two or three days for the corners. There are trade-offs with any all-foam bed in a queen. You sleep closer together than in a king, so there is more body heat, and foam gives it fewer ways to escape. Foam edges are also softer, and in a queen you use the edges more, because there is less middle to go round. If one of you sleeps right on the side, or both of you run hot, the Leesa or Awara is the safer pick. The brand sells 8, 10, 12 and 14-inch versions. For two adults we would not go below 10.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "linenspa-8-hybrid-queen",
+    "brand": "Linenspa",
+    "name": "Linenspa 8 Inch Hybrid",
+    "category": "Memory Foam and Steel Coils, 8 Inches, Medium-Firm",
+    "badge": "Best Queen for a Guest Room",
+    "pros": [
+      "Low profile suits guest rooms, trundles and lofts",
+      "Medium-firm feel",
+      "Coils give it some bounce and airflow",
+      "10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Too thin for two adults every night",
+      "No trial length on the listing we read",
+      "Can take up to 72 hours to expand"
+    ],
+    "bottomLine": "Just enough bed for people who stay a few nights.",
+    "description": "A spare bed has a different job. It has to be comfortable for a weekend, light enough to move and not so dear that you regret it when nobody visits. The Linenspa suits that. It is only 8 inches tall, with a thin layer of memory foam over steel coils, and it feels medium-firm. The maker suggests it for guest rooms, youth rooms, bunk beds and trundles. Medium-firm is also the safest choice when you do not know how your guests sleep. We would not put it in a main bedroom. There is not much foam between you and the springs, and two adults using it every night will wear it out sooner than a thicker bed. The brand also makes 10 and 12-inch versions that are softer, and those make more sense for daily use by one person. Unroll it well before your visitors come, because the listing says it needs 24 to 72 hours to open fully. Put a protector on it from the first day, since guests and spills go together, and keep the box label for the warranty.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Queen Size Mattress",
+    "item": "https://www.topratedmattresses.org/best-queen-size-mattress/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best queen size mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most people we suggest the Leesa Sapira Hybrid. It is medium-firm, 11 inches tall, has individually wrapped springs that limit motion, and comes with a 365-night trial, per the listing."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What size is a queen mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A standard queen is 60 inches wide and 80 inches long, or 5 feet by 6 feet 8 inches. An Olympic queen is wider and an RV short queen is shorter, so check before you order."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a queen mattress big enough for a couple?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most couples, yes. Each person gets 30 inches. If you share with children or pets, or one of you moves a lot, a king gives 38 inches each."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How thick should a queen mattress be?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "10 to 14 inches suits most adults. An 8-inch bed is fine for guests or children. Two adults over about 230 pounds should look for 12 inches or more."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a hybrid or memory foam queen better?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A hybrid is better for most couples, because it has firmer edges and sleeps cooler. Memory foam is better if one of you wakes when the other moves."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Does a queen mattress need a box spring?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually not. Most boxed foam and hybrid beds work on a platform or close slats. A queen does need support in the middle, so use a frame with a center leg."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "When is the best time to buy a queen mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Holiday weekends such as Presidents Day, Memorial Day, Labor Day and Black Friday usually bring the biggest sales. Pick the model first, then compare the price of that exact bed."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best queen size mattress",
+  "best queen mattress",
+  "queen mattress",
+  "best queen mattress 2026",
+  "queen size mattress in a box",
+  "best queen mattress for couples"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 7 Best <span class="text-[#38BDF8]">Queen Size Mattresses</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A queen is 60 by 80 inches, which gives each of two sleepers 30 inches. The right bed makes that feel like plenty. Seven picks by feel, sleeper and room.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#leesa-sapira-hybrid-11-queen"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 7 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#which-one" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Which One Suits You</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 7 Best Queens</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Compare All 7</a>
+          <a href="#queen-or-not" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Is a Queen the Right Size?</a>
+          <a href="#type" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Hybrid, Foam or Latex</a>
+          <a href="#firmness" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. How Firm to Go</a>
+          <a href="#motion-edges" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Motion and Edges</a>
+          <a href="#who" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Queens by Household</a>
+          <a href="#value" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Where Your Money Goes</a>
+          <a href="#setup" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Frame, Sheets and Setup</a>
+          <a href="#odd-sizes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Olympic, Short and Split Queens</a>
+          <a href="#buying" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. Before You Buy</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">13. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">14. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best queen size mattress for most people is the Leesa Sapira Hybrid, because it is medium-firm, has wrapped springs that keep movement down for couples, and comes with a 365-night trial. Side sleepers who want a softer bed should choose the Tuft & Needle Original Hybrid. For a guest room, the 8-inch Linenspa Hybrid is enough. All seven measure 60 by 80 inches, so choose by feel and not by size.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="which-one" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Which Queen Size Mattress Is Right for You?
+          </h2>
+
+          <p>
+            Start with how you sleep, then think about who shares the bed. If you and your partner need different things, choose for the person with the sorer back.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">If you...</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Look for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Our pick</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sleep in different positions as a couple</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Leesa Sapira</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sleep on your side</td>
+                    <td class="px-4 py-4 text-gray-700">Medium hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Tuft &amp; Needle Original Hybrid</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sleep on your back or stomach</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm, little sink</td>
+                    <td class="px-4 py-4 text-gray-700">DreamCloud Classic</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Wake up when your partner moves</td>
+                    <td class="px-4 py-4 text-gray-700">All foam</td>
+                    <td class="px-4 py-4 text-gray-700">Siena Signature</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Get hot or hate memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Latex over coils</td>
+                    <td class="px-4 py-4 text-gray-700">AWARA Essential</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Want a brand from the furniture store</td>
+                    <td class="px-4 py-4 text-gray-700">Boxed hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Sealy Dreamlife</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Need a spare bed</td>
+                    <td class="px-4 py-4 text-gray-700">Thin hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Linenspa 8 Inch</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you are not sure a queen will fit your room, check <a href="/queen-size-bed-dimensions/">queen size bed dimensions</a> first. That page has the measurements in feet and centimeters, plus the room size you need.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Are the Best Queen Size Mattresses in 2026?
+          </h2>
+
+          <p>
+            We compared queen mattresses sold on Amazon by reading the makers' own listings on December 29, 2026. We looked at feel, layers, height, how well each one should handle two people, and how long you get to decide. We have not slept on or tested any of them. Every link goes to the queen, which is 60 by 80 inches.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How Do the Best Queen Mattresses Compare?
+          </h2>
+
+          <p>
+            Details come from the Amazon listings we read. Where a listing does not say, we tell you.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Height</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Trial</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Leesa Sapira Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Foam and springs</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">11 inches</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Tuft &amp; Needle Original Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Foam and coils</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">DreamCloud Classic</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sealy Dreamlife Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Gel foam and coils</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">AWARA Essential</td>
+                    <td class="px-4 py-4 text-gray-700">Latex and coils</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">10 inches</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Siena Signature</td>
+                    <td class="px-4 py-4 text-gray-700">All foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">180 nights</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Linenspa 8 Inch</td>
+                    <td class="px-4 py-4 text-gray-700">Foam and steel coils</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">8 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            All seven are sold in other sizes too. We leave out prices because they change from day to day, so check the listing before you decide.
+          </p>
+        </div>
+
+        <div id="queen-or-not" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Is a Queen Mattress Big Enough for Two?
+          </h2>
+
+          <p>
+            Yes for most couples, if neither of you is very tall, very broad or a wild sleeper. Each person gets 30 inches of width. That is 8 inches less than a child has in a twin bed, so it only works when you do not mind being close.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Measurements</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Width each for two</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full</td>
+                    <td class="px-4 py-4 text-gray-700">54 x 75 inches</td>
+                    <td class="px-4 py-4 text-gray-700">27 inches</td>
+                    <td class="px-4 py-4 text-gray-700">One adult</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Queen</td>
+                    <td class="px-4 py-4 text-gray-700">60 x 80 inches</td>
+                    <td class="px-4 py-4 text-gray-700">30 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Most couples, one adult who likes space</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">King</td>
+                    <td class="px-4 py-4 text-gray-700">76 x 80 inches</td>
+                    <td class="px-4 py-4 text-gray-700">38 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Couples with kids, pets or different habits</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">California king</td>
+                    <td class="px-4 py-4 text-gray-700">72 x 84 inches</td>
+                    <td class="px-4 py-4 text-gray-700">36 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Couples with a very tall sleeper</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Think about who else ends up in the bed. A dog or a toddler takes more room than you would expect, and that is when couples start shopping for a king. If your room can take one, compare our <a href="/best-king-size-mattress/">best king size mattress</a> picks before you commit. If you are single and the room is small, a <a href="/full-size-bed-dimensions/">full size bed</a> saves 6 inches of width and 5 of length.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What about height?</h3>
+
+          <p>
+            A queen is 6 feet 8 inches long. That is comfortable up to about 6 feet 2 or 6 feet 3. Taller than that, your feet will find the end, particularly if you sleep on your stomach.
+          </p>
+        </div>
+
+        <div id="type" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. What Type of Queen Mattress Is Best?
+          </h2>
+
+          <p>
+            A hybrid is the safest choice for two people in a queen. The coils keep the edges firmer and let heat out, and both of those matter more when space is tight.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Hybrid</h3>
+
+          <p>
+            Foam or latex on top of wrapped springs. It is good for couples, warm sleepers and people who like to move around. Our page on <a href="/what-is-a-hybrid-mattress/">what a hybrid mattress is</a> explains the layers.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">All foam</h3>
+
+          <p>
+            Best when one of you wakes easily. It is quiet and still, and it usually costs less. The cost is warmth and softer sides. See <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid</a> if you are torn.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Latex</h3>
+
+          <p>
+            Springy and cooler than memory foam, and it tends to last. It weighs more and moves more when your partner turns.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Old-style innerspring</h3>
+
+          <p>
+            Fine for a spare room. In a shared bed, coils that are wired together pass every movement along.
+          </p>
+        </div>
+
+        <div id="firmness" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. How Firm Should a Queen Mattress Be?
+          </h2>
+
+          <p>
+            Medium-firm is the best starting point, especially if you share. In <a href="https://pubmed.ncbi.nlm.nih.gov/34878594/" target="_blank" rel="noopener">a 2021 review of 39 studies</a>, the authors concluded that a medium-firm mattress promotes comfort, sleep quality and good spine alignment.
+          </p>
+
+          <p>
+            Then adjust. Go softer if you are light or sleep on your side. Go firmer if you sleep on your stomach or weigh more than about 230 pounds. There is no official scale, so one brand's medium is another's medium-firm. Our <a href="/mattress-firmness-scale/">mattress firmness scale</a> turns the words into numbers.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">When you cannot agree</h3>
+
+          <p>
+            In a king you can split the bed in two. A normal queen gives you no such option, so buy for the person who needs the firmer bed and soften the other half with a topper. A twin topper is 38 inches wide and will be too big for half a queen, so look for one you can cut down to 30 inches.
+          </p>
+        </div>
+
+        <div id="motion-edges" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. What Matters Most in a Queen for Couples?
+          </h2>
+
+          <p>
+            Motion control and edge strength. You sleep 8 inches closer together than you would in a king, so you feel more of each other and spend more of the night near the side.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Check the motion</h3>
+
+          <p>
+            Look for the words individually wrapped, pocketed or encased. They all mean that each spring moves alone. When the bed arrives, have one person lie down and the other sit up quickly. If you can feel it, you will feel it at three in the morning too.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Check the edge</h3>
+
+          <p>
+            Lie on your back right at the side of the bed. If you feel as if you might roll off, the edge is weak, and you have lost a few inches of usable bed on each side.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Check the heat</h3>
+
+          <p>
+            Two people close together make a warm bed. Coils help, and so do cotton sheets and a light blanket for each person. Our <a href="/best-cooling-mattress/">best cooling mattress</a> guide goes further if this is your main problem.
+          </p>
+        </div>
+
+        <div id="who" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Which Queen Works Best for Your Home?
+          </h2>
+
+          <p>
+            The same mattress can be right in one home and wrong in another. Think about what the bed has to put up with, and not only about the first night.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">One person</h3>
+
+          <p>
+            A queen gives a single sleeper as much room as anyone needs. Buy for your own body and ignore motion control. You can also save money, because one person wears a bed out more slowly. Change sides every few months so that you do not press a dip into one half.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Two people who work different hours</h3>
+
+          <p>
+            Put stillness first. The Siena will hide most movement, and the Leesa comes next while sleeping cooler. Two separate blankets help as much as the mattress does.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Parents with small children</h3>
+
+          <p>
+            You need a firm edge, since you will both be pushed toward it. Choose a hybrid and add a waterproof protector on day one. <a href="https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/" target="_blank" rel="noopener">The NHS</a> says the safest place for a baby to sleep is a separate cot or Moses basket, on a firm, flat mattress and free from pillows, blankets and toys. A new family bed does not change that.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Older adults</h3>
+
+          <p>
+            Look at the total height. Your feet should be flat on the floor when you sit on the side. Very soft edges make standing up harder. Our guide to the <a href="/best-mattress-for-seniors/">best mattress for seniors</a> has more on this.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Renters and people who move often</h3>
+
+          <p>
+            A bed of 8 to 11 inches is easier to turn on stairs than a 14-inch one. Keep in mind that a rolled mattress only comes rolled once. After that you will be moving it flat, so buy a mattress bag for the day you leave.
+          </p>
+        </div>
+
+        <div id="value" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. How Do You Get a Good Queen Mattress for Less?
+          </h2>
+
+          <p>
+            Choose the model first and wait for the price to move. Mattress brands run sales on most holiday weekends, so a price that ends tonight is often back within a few weeks. Our <a href="/when-to-buy-a-mattress/">when to buy a mattress</a> calendar shows the best times.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Worth paying for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Easy to skip</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Individually wrapped coils if you share</td>
+                    <td class="px-4 py-4 text-gray-700">Free pillows you did not choose</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Denser foam near the top</td>
+                    <td class="px-4 py-4 text-gray-700">Cooling words with no explanation</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A trial of 100 nights or more</td>
+                    <td class="px-4 py-4 text-gray-700">A long warranty with a deep sag limit</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A frame with a center leg</td>
+                    <td class="px-4 py-4 text-gray-700">A matching box spring you do not need</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Do not count the free gifts as part of the value. Compare the price of the mattress alone, in the queen size, with delivery and any return fee added. For typical prices by type, see <a href="/how-much-does-a-mattress-cost/">how much a mattress costs</a>.
+          </p>
+        </div>
+
+        <div id="setup" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. What Else Do You Need With a Queen Mattress?
+          </h2>
+
+          <p>
+            A frame with a center leg, sheets that match the height, and a protector. Get these ready before the mattress comes.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The frame</h3>
+
+          <p>
+            A queen is wide enough to dip in the middle without help. Choose a base with a center rail and at least one leg under it. Slats should be no more than about 3 inches apart. Most boxed mattresses do not need a box spring, as we explain in <a href="/do-you-need-a-box-spring/">do you need a box spring</a>.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The sheets</h3>
+
+          <p>
+            Queen fitted sheets are cut for 60 by 80 inches, but the pocket depth varies. Measure the mattress with any topper on it and add about 2 inches. Our <a href="/best-bed-sheets/">best bed sheets</a> guide lists the depth of each pick.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The way in</h3>
+
+          <p>
+            A rolled queen gets round corners that a flat one cannot. Even so, it is heavy, so have two people ready. Carry the box to the bedroom before you open it. Once it has expanded, it will not go back in.
+          </p>
+        </div>
+
+        <div id="odd-sizes" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            11. Which Queen Sizes Can Catch You Out?
+          </h2>
+
+          <p>
+            Not everything with queen in the name is 60 by 80 inches. Check the numbers before you order a mattress to go on an old frame, in a camper or on an adjustable base.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Name</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Usual size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Where you find it</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Standard queen</td>
+                    <td class="px-4 py-4 text-gray-700">60 x 80 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Nearly all homes and stores</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Short queen</td>
+                    <td class="px-4 py-4 text-gray-700">60 x 75 inches</td>
+                    <td class="px-4 py-4 text-gray-700">RVs and campers</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Olympic queen</td>
+                    <td class="px-4 py-4 text-gray-700">66 x 80 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Some older bed sets</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Split queen</td>
+                    <td class="px-4 py-4 text-gray-700">Two halves, 30 x 80 inches each</td>
+                    <td class="px-4 py-4 text-gray-700">Adjustable bases</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Measure the inside of your frame, not the old mattress, since old mattresses spread. If your frame is one of the odd sizes, a standard queen will leave a gap or hang over. For every other size, see our <a href="/mattress-sizes/">mattress sizes</a> chart.
+          </p>
+        </div>
+
+        <div id="buying" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            12. What Should You Check Before You Order?
+          </h2>
+
+          <p>
+            Check the size, the model name, the trial and the way back. It takes five minutes and saves most of the trouble people have.
+          </p>
+
+          <p>
+            Size menus on shopping sites often jump back to twin or full, so look at the size in your cart and not only on the page. Copy the exact model name and compare it with the maker's own site. Read who sells the bed, because the trial may only count if you buy from the brand or its own store. Find out what happens in a return. Some companies collect the bed or ask you to donate it, and others expect you to send it back.
+          </p>
+
+          <p>
+            Then give it a fair go. Your body needs time to get used to a new surface, so wait about 30 nights unless you are in pain. If you are still waking up stiff after that, use the trial. That is what it is for.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            13. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying a queen because everyone does</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Measure the room and think about pets and children. A full or a king may suit you better.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Skipping the center leg</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A queen frame with no support in the middle will let a good mattress sag.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Going too thin for two adults</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Eight inches is fine for guests. For every night, start at 10 inches and preferably more.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Choosing on brand alone</h3>
+              <p class="text-gray-700 text-sm m-0">
+                One brand can sell soft, medium and firm beds under nearly the same name.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            14. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best queen size mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most people we suggest the Leesa Sapira Hybrid. It is medium-firm, 11 inches tall, has individually wrapped springs that limit motion, and comes with a 365-night trial, per the listing.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What size is a queen mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A standard queen is 60 inches wide and 80 inches long, or 5 feet by 6 feet 8 inches. An Olympic queen is wider and an RV short queen is shorter, so check before you order.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a queen mattress big enough for a couple?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most couples, yes. Each person gets 30 inches. If you share with children or pets, or one of you moves a lot, a king gives 38 inches each.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How thick should a queen mattress be?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                10 to 14 inches suits most adults. An 8-inch bed is fine for guests or children. Two adults over about 230 pounds should look for 12 inches or more.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a hybrid or memory foam queen better?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A hybrid is better for most couples, because it has firmer edges and sleeps cooler. Memory foam is better if one of you wakes when the other moves.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Does a queen mattress need a box spring?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually not. Most boxed foam and hybrid beds work on a platform or close slats. A queen does need support in the middle, so use a frame with a center leg.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">When is the best time to buy a queen mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Holiday weekends such as Presidents Day, Memorial Day, Labor Day and Black Friday usually bring the biggest sales. Pick the model first, then compare the price of that exact bed.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/queen-size-bed-dimensions/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Size Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Queen Size Bed Dimensions</h3>
+              <p class="text-gray-500 text-sm mt-2">Inches, feet, centimeters and room size.</p>
+            </a>
+            <a href="/best-king-size-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best King Size Mattress</h3>
+              <p class="text-gray-500 text-sm mt-2">When 30 inches each is not enough.</p>
+            </a>
+            <a href="/memory-foam-vs-hybrid-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Compare</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Memory Foam vs Hybrid</h3>
+              <p class="text-gray-500 text-sm mt-2">The two main types side by side.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best queen size mattress for most people is the Leesa Sapira Hybrid. Choose the Tuft &amp; Needle if you sleep on your side, the Siena if you wake easily, and the Linenspa for a spare room.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Put it on a frame with a center leg and use the trial. If you would like to compare beds in every size, see our <a href="/top-rated-mattresses/" class="text-[#38BDF8]">top rated mattresses</a>.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,1041 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Pillow for Side Sleepers",
+    "url": "/best-pillow-for-side-sleepers/"
+  },
+  {
+    "title": "Mattress for Hip Pain",
+    "url": "/mattress-for-hip-pain/"
+  },
+  {
+    "title": "Best Mattress for Side Sleepers",
+    "url": "/best-mattress-for-side-sleepers/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-29", modified: "2026-12-29" });
+const title = "8 Best Body Pillows in 2026: Straight, U-Shaped, Cooling";
+const description =
+  "The best body pillow for most people is the Coop Original, because you can add or remove fill. Eight straight, U, C and S-shaped picks compared by use.";
+
+const PRODUCTS = [
+  {
+    "id": "coop-original-adjustable-body-pillow",
+    "brand": "Coop Home Goods",
+    "name": "Coop Home Goods Original Adjustable Body Pillow",
+    "category": "Adjustable Memory Foam Fill, 20 x 54 Inches",
+    "badge": "Best Body Pillow Overall",
+    "pros": [
+      "Add or remove fill to change height and firmness",
+      "20 x 54 inches fits standard body pillow covers",
+      "Washable cover",
+      "Suits short and tall people, per the maker"
+    ],
+    "cons": [
+      "Foam pieces can be messy when you adjust it",
+      "Straight, so it supports only one side at a time",
+      "Heavier than a polyester pillow"
+    ],
+    "bottomLine": "The one to buy if you do not know how thick a pillow you need.",
+    "description": "The gap between your knees is not the same as anyone else's. It depends on how wide your hips are and how far your knee drops. That is why a pillow you can change is worth more here than any clever shape. The Coop is filled with pieces of memory foam. Unzip it, take some out for a softer, flatter pillow, or put more in for a firm one. The best part is that you can do it by feel over several nights. It is 20 by 54 inches, the usual size, so spare covers are easy to find. The maker says it suits anyone from petite to over 6 feet. For most people 54 inches runs from the chest to about the shin. If you are tall and want your ankles supported too, bend your knees a bit more, or look for a longer pillow. Foam holds its height better than fluffy fiber when a leg rests on it all night, which is another reason it comes first. It does weigh more, and it sleeps warmer. Take fill out over a bag or in the bath, because the small bits cling to everything.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "momcozy-u-shaped-pregnancy-pillow-57",
+    "brand": "Momcozy",
+    "name": "Momcozy U-Shaped Pregnancy Pillow",
+    "category": "U Shape, Polyester Fill, 57 Inches",
+    "badge": "Best for Pregnancy",
+    "pros": [
+      "Supports the front and back at the same time",
+      "No need to move it when you turn over",
+      "Removable cover",
+      "Has a built-in place for your head"
+    ],
+    "cons": [
+      "Takes up a lot of a queen bed",
+      "Polyester is warmer and softens over time",
+      "The health claims on the listing are the maker's own"
+    ],
+    "bottomLine": "Two body pillows in one, for people who turn over all night.",
+    "description": "The trouble with a straight pillow is that you have to drag it across the bed whenever you roll over. A U shape solves that. You lie in the middle, with one arm of the pillow in front of you and one behind. Turn over, and the support is already there. In late pregnancy, when turning is hard work, that is a real help. The front arm holds the bump and knee, and the back arm gives you something to lean on so you are less likely to end up flat on your back. The Momcozy is 57 inches long, filled with polyester and has a cover you can take off. The listing also says it improves circulation and relieves swelling. We found nothing to back that up, and it is not why we picked it. Think about space before you order. A pillow like this turns a queen bed into a bed for one and a half people, and some partners do not enjoy sleeping next to a wall. If that is a worry, the C-shaped INSEN takes less room.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "utopia-bedding-full-body-pillow",
+    "brand": "Utopia Bedding",
+    "name": "Utopia Bedding Full Body Pillow",
+    "category": "Polyester Fill, 20 x 54 Inches",
+    "badge": "Best Simple Body Pillow",
+    "pros": [
+      "Soft and easy to hug",
+      "Standard 20 x 54 inch size",
+      "Nothing to adjust or put together",
+      "Works as a backrest or a bed bolster"
+    ],
+    "cons": [
+      "Spot clean only, so use a cover",
+      "Fiber flattens under a heavy leg",
+      "You cannot change the firmness"
+    ],
+    "bottomLine": "A plain long pillow for people who just want something to hold.",
+    "description": "Not everybody needs a project. If you have never used a body pillow, a plain one tells you quickly whether you like the idea. This is a long, soft pillow filled with polyester, and that is all it is. It feels plush, bends easily and does not weigh much. For hugging, for resting an arm or for a teenager's bed, that is just right. Where it falls short is under the knee. Fiber squashes, and by morning the part under your leg will be flatter than when you went to bed. The listing says it keeps its shape. In our view every fiber pillow settles, so shake it out each day and expect to replace it sooner than a foam one. The care advice is spot cleaning only, and that matters for something you press your face against. Buy a zipped cover in the 20 by 54 inch size on the same day and wash that. If you try it and find you love having your knee supported, move up to the Coop, and use this one on the sofa.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "insen-c-shaped-pregnancy-pillow",
+    "brand": "INSEN",
+    "name": "INSEN C-Shaped Pregnancy Pillow",
+    "category": "C Shape, Fiber Fill, 58 Inches",
+    "badge": "Best C Shape for Smaller Beds",
+    "pros": [
+      "Supports head, back and knees in one piece",
+      "Takes less room than a U",
+      "Jersey cotton cover",
+      "Inner and outer cases both unzip for washing, per the listing"
+    ],
+    "cons": [
+      "You must turn it when you change sides",
+      "Fiber fill softens with use",
+      "Pain relief claims are the maker's own"
+    ],
+    "bottomLine": "Most of the support of a U in less of the bed.",
+    "description": "A C shape curves around you on one side. Your head goes on the top curve, your back or your front rests against the long part, and the bottom curve tucks between your knees. You can wear it either way round, and that is what makes it useful. Face the open side if you want your back propped, or face the pillow if you want to hug it. Because there is only one long side, it uses much less of the bed than a U. That makes it a better fit for a full or a shared queen. The price you pay is having to flip it when you roll over. If you stay on one side for most of the night, you will hardly notice. If you change sides every hour, buy the U. The jersey cotton cover should feel like a T-shirt, and the listing says both cases have zippers so you can wash them. It also makes a lot of promises about back and neck pain. Take those lightly. What it can do is hold you in a comfortable position, and for many people that is enough.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "snuggle-pedic-shredded-foam-body-pillow",
+    "brand": "Snuggle-Pedic",
+    "name": "Snuggle-Pedic Body Pillow",
+    "category": "Shredded Gel Memory Foam, 20 x 54 Inches",
+    "badge": "Best for Moulding Around You",
+    "pros": [
+      "Shredded foam bends around your body",
+      "Breathable fill, per the maker",
+      "Standard 20 x 54 inch size",
+      "Made in the USA, per the listing"
+    ],
+    "cons": [
+      "The listing does not say you can remove fill",
+      "Can feel lumpy if you do not shake it",
+      "Memory foam still holds some heat"
+    ],
+    "bottomLine": "A closer, heavier hug than fiber can give.",
+    "description": "There are two kinds of hug. Fiber gives a light one that springs away from you. Shredded foam gives a heavy one that stays where you push it. If you like the second kind, this is a good match. The small pieces shift around your arm and knee and then hold the shape, so there is less empty space than with a solid block of foam. The maker says the fill breathes, and loose pieces do let more air through than one solid slab. It is the same length and width as the Coop, so the same covers fit. The main difference between them is control. The Coop listing explains how to unzip it and change the amount of fill. This listing says the pillow adapts to you but does not mention taking anything out, so we would treat it as fixed. If it is the right height for you, that does not matter at all. Shake it hard from both ends every few days, because loose foam drifts away from the place your knee presses. Air it for a day before you sleep with it.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "naturepedic-latex-body-pillow",
+    "brand": "Naturepedic",
+    "name": "Naturepedic Latex Body Pillow",
+    "category": "Latex Fill, Organic Cotton Case, 24 x 54 Inches",
+    "badge": "Best Natural Body Pillow",
+    "pros": [
+      "Latex springs back after you press it",
+      "Organic cotton case, per the listing",
+      "No polyurethane foam or memory foam, per the listing",
+      "4 inches wider than most"
+    ],
+    "cons": [
+      "Not for anyone with a latex allergy",
+      "24 inches wide needs a special cover",
+      "Heavier than fiber"
+    ],
+    "bottomLine": "A firmer, springier pillow for people who avoid regular foam.",
+    "description": "If you do not want memory foam near your face, most body pillows are out. This one uses latex inside an organic cotton case, and the listing names several certifications for the materials. Latex behaves well in a body pillow. It gives when your knee lands on it and pushes back when you move, so it does not slowly go flat in the way that fiber does. The maker describes it as firm support in a soft case. It is also wider than the rest at 24 inches. That suits broad people, since there is more to hug and a taller cushion for the knee. It may be too much for someone small. The odd width has another effect. Standard covers are made for 20 or 21 inches and will not fit, so check that you can get a spare. We have to repeat the warning that applies to any latex product. If you or the person next to you is allergic, choose something else. For everyone who likes natural bedding and can live with the size, this is the one we would look at first.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "queen-rose-s-shaped-body-pillow",
+    "brand": "QUEEN ROSE",
+    "name": "QUEEN ROSE S-Shaped Hug Pillow",
+    "category": "S Shape, Cooling Cover",
+    "badge": "Best S Shape",
+    "pros": [
+      "Curves to give the arm and knee their own space",
+      "Long tail supports the lower legs",
+      "Lies in front of you only, so your partner keeps their space",
+      "Smooth, cool-feeling cover, per the maker"
+    ],
+    "cons": [
+      "No support behind your back",
+      "The maker asks for 48 hours to air out",
+      "The listing we read does not name the fill or size"
+    ],
+    "bottomLine": "For side sleepers who want a shaped pillow and only need it in front.",
+    "description": "A straight pillow is a compromise. The part you hug is as thick as the part under your knee, and they do not need to be. An S shape bends to follow you. Your arms wrap around the upper curve and your knee sits in the lower one, with an extra-long tail for the shin and foot. It lies in front of you only, so your partner keeps their half of the bed. The cover is made to feel cool, which is pleasant for the first few minutes. No cover will keep you cool all night. The maker is open about one thing we appreciate. The pillow is vacuum packed, and it asks you to air it for 48 hours before you use it, so do not order it for tomorrow. On the other hand, the listing we read does not give the size or say what is inside. Ask about both if you are tall or if you react to certain fills. You also give up some freedom, since the curves only work one way round, and you have to flip it when you change sides.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "coop-cool-plus-adjustable-body-pillow",
+    "brand": "Coop Home Goods",
+    "name": "Coop Home Goods Cool+ Adjustable Body Pillow",
+    "category": "Gel Memory Foam and Microfiber, 18 x 52 Inches",
+    "badge": "Best Cooling Body Pillow",
+    "pros": [
+      "Fill can be added or removed",
+      "Plus-shaped foam pieces leave gaps for air",
+      "Cool-feeling cover you can machine wash",
+      "2-inch side panel helps it keep its shape"
+    ],
+    "cons": [
+      "Slightly smaller, so a standard cover will be loose",
+      "Cooling claims are the maker's own",
+      "More layers mean more to put back after washing"
+    ],
+    "bottomLine": "The Coop to choose if a body pillow usually makes you sweat.",
+    "description": "Holding a large pillow against your chest all night is warm. If that has put you off before, this is the version to try. The foam is cut into little plus shapes that cannot pack tightly together, so there is space for air between them. Around that is a liner with a material that takes in heat, and then a cover that feels cool to the touch. The maker says the shape allows 50 percent more airflow than its usual cut foam. We have not seen how that was measured. The idea makes sense, though, and it costs you nothing in support, because you can add or remove fill just as you can with the Original. It is a little smaller, at 18 by 52 inches. That helps small people and those who share a bed. It also means that a standard 20 by 54 cover will be baggy. If heat is not your problem, buy the Original and keep things simple. If heat is the whole reason you are looking, change your sheets and lower the thermostat as well, because one pillow can only do so much.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Body Pillow",
+    "item": "https://www.topratedmattresses.org/best-body-pillow/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best body pillow?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most people we suggest the Coop Home Goods Original Adjustable Body Pillow. It is 20 x 54 inches, filled with memory foam pieces, and you can add or remove fill until it fits you."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What is the best body pillow for side sleepers?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A straight pillow that is firm enough to hold up your knee. The Coop Original is our first choice. The QUEEN ROSE S shape is a good pick if you want more space for your arm."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a U-shaped or C-shaped pregnancy pillow better?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A U is better if you turn over a lot, because it supports both sides. A C is better if you share a smaller bed, since it takes less room."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "When should you start using a pregnancy pillow?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Whenever sleeping on your side becomes uncomfortable. The NHS advises going to sleep on your side, and says falling asleep on your back after 28 weeks is linked with a higher risk of stillbirth."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is it good to sleep with a body pillow every night?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is fine for most adults if it keeps you comfortable. Wash the cover often. Do not put body pillows or other loose bedding in a baby's crib."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What size is a standard body pillow?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most straight body pillows are 20 x 54 inches. Some are a little smaller or wider, so check the size before you buy a cover."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can a body pillow help with back pain?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It may help you stay in a comfortable position on your side. It is not a treatment. See a doctor about back pain that is severe, new or not getting better."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best body pillow",
+  "best body pillows",
+  "body pillow",
+  "best body pillow for side sleepers",
+  "pregnancy pillow",
+  "cooling body pillow"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 8 Best <span class="text-[#38BDF8]">Body Pillows</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A body pillow gives a side sleeper something to hug and something for the top knee to rest on. Eight picks, from a plain long pillow to a full U shape.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#coop-original-adjustable-body-pillow"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 8 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#which-one" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Which One Suits You</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 8 Best Body Pillows</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Compare All 8</a>
+          <a href="#shapes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Straight, U, C or S</a>
+          <a href="#how-to-use" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. How to Use One</a>
+          <a href="#pregnancy" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Body Pillows in Pregnancy</a>
+          <a href="#side-sleepers" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Hips, Back and Shoulders</a>
+          <a href="#fill" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. What Should Be Inside</a>
+          <a href="#or-instead" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Body Pillow or Something Smaller?</a>
+          <a href="#who-else" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Who Else Can Use One</a>
+          <a href="#size" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. What Size to Get</a>
+          <a href="#buying" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. Before You Order</a>
+          <a href="#care" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">13. Washing and Care</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">14. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">15. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best body pillow for most people is the Coop Home Goods Original, because it opens up and lets you add or take out fill until it fits the gap between your knees. If you are pregnant or want support on both sides, choose the U-shaped Momcozy. If you only want something long and soft to hug, the Utopia Bedding pillow does that simply. Pick the shape first, because that decides whether you will still be using it in a month.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="which-one" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Which Body Pillow Is Right for You?
+          </h2>
+
+          <p>
+            Choose by shape first and filling second. The shape decides how much of the bed you lose and whether you have to move the pillow when you turn.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">If you...</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Shape to look for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Our pick</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sleep on one side and want knee support</td>
+                    <td class="px-4 py-4 text-gray-700">Straight, adjustable</td>
+                    <td class="px-4 py-4 text-gray-700">Coop Original</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Turn over many times a night</td>
+                    <td class="px-4 py-4 text-gray-700">U</td>
+                    <td class="px-4 py-4 text-gray-700">Momcozy</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Are pregnant and share a smaller bed</td>
+                    <td class="px-4 py-4 text-gray-700">C</td>
+                    <td class="px-4 py-4 text-gray-700">INSEN</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Only want something to hug</td>
+                    <td class="px-4 py-4 text-gray-700">Straight and soft</td>
+                    <td class="px-4 py-4 text-gray-700">Utopia Bedding</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Share a bed and want a shaped pillow</td>
+                    <td class="px-4 py-4 text-gray-700">S</td>
+                    <td class="px-4 py-4 text-gray-700">QUEEN ROSE</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Get hot</td>
+                    <td class="px-4 py-4 text-gray-700">Straight, with airy fill</td>
+                    <td class="px-4 py-4 text-gray-700">Coop Cool+</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Avoid regular foam</td>
+                    <td class="px-4 py-4 text-gray-700">Straight, latex</td>
+                    <td class="px-4 py-4 text-gray-700">Naturepedic</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A body pillow does not replace the pillow under your head, unless it is a U or a C with a section made for it. If your neck is the problem, start with our guide to the <a href="/best-pillow-for-side-sleepers/">best pillow for side sleepers</a>.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Are the Best Body Pillows in 2026?
+          </h2>
+
+          <p>
+            We compared body pillows sold on Amazon by reading the makers' own listings on December 29, 2026. We looked at shape, size, what is inside, whether you can adjust it, and how it is washed. We have not slept with or tested any of them. Where a listing makes a medical promise, we say so and give it no weight.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How Do the Best Body Pillows Compare?
+          </h2>
+
+          <p>
+            Details come from the Amazon listings we read. Where a listing does not say, we tell you.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Pillow</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Shape</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fill</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Adjustable</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Coop Original</td>
+                    <td class="px-4 py-4 text-gray-700">Straight</td>
+                    <td class="px-4 py-4 text-gray-700">20 x 54 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam pieces</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Momcozy</td>
+                    <td class="px-4 py-4 text-gray-700">U</td>
+                    <td class="px-4 py-4 text-gray-700">57 inches long</td>
+                    <td class="px-4 py-4 text-gray-700">Polyester</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Utopia Bedding</td>
+                    <td class="px-4 py-4 text-gray-700">Straight</td>
+                    <td class="px-4 py-4 text-gray-700">20 x 54 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Polyester</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">INSEN</td>
+                    <td class="px-4 py-4 text-gray-700">C</td>
+                    <td class="px-4 py-4 text-gray-700">58 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Fiber</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Snuggle-Pedic</td>
+                    <td class="px-4 py-4 text-gray-700">Straight</td>
+                    <td class="px-4 py-4 text-gray-700">20 x 54 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Shredded gel memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Naturepedic</td>
+                    <td class="px-4 py-4 text-gray-700">Straight</td>
+                    <td class="px-4 py-4 text-gray-700">24 x 54 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">QUEEN ROSE</td>
+                    <td class="px-4 py-4 text-gray-700">S</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Coop Cool+</td>
+                    <td class="px-4 py-4 text-gray-700">Straight</td>
+                    <td class="px-4 py-4 text-gray-700">18 x 52 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Gel memory foam and microfiber</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Straight pillows are the easiest to live with. They fit a normal cover, they store under a bed, and you can push one aside when you do not want it.
+          </p>
+        </div>
+
+        <div id="shapes" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. What Shape of Body Pillow Is Best?
+          </h2>
+
+          <p>
+            A straight pillow is best for most people, and a U is best for people who want support on both sides. The other two sit in between.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Straight</h3>
+
+          <p>
+            Simple, cheap to cover and easy to share a bed with. You hug the top half and rest your knee on the bottom half. The weak point is that you have to bring it with you when you turn.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">U shape</h3>
+
+          <p>
+            Surrounds you, so both your front and back are supported. It is the best choice for turning, and the worst for space and for warmth. You will need a queen bed at least if two of you share.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">C shape</h3>
+
+          <p>
+            Supports the head, one side of the body and the knees. It fits a smaller bed but has to be flipped when you change sides.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">S or J shape</h3>
+
+          <p>
+            Curved to give the arm and knee their own place. These sit in front of you only and do nothing for your back.
+          </p>
+        </div>
+
+        <div id="how-to-use" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. How Do You Sleep With a Body Pillow?
+          </h2>
+
+          <p>
+            Lie on your side, hug the top, and put the pillow between your legs from the knee down to the ankle. Supporting only the knee lets the foot drop, and that still twists the leg.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Set the height</h3>
+
+          <p>
+            Your top leg should lie about level, as if you were standing up. If the knee points down toward the mattress, the pillow is too thin. If it is pushed up toward the ceiling, take some fill out.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Keep it close</h3>
+
+          <p>
+            Pull the pillow in against your chest and stomach. If it is far away, you will roll forward to reach it, and your shoulder will take the strain.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Use it behind you</h3>
+
+          <p>
+            Some people sleep better with it against their back. It stops them rolling over, and that can help if you are trying to stay off your back.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">If you sleep on your back</h3>
+
+          <p>
+            Slide it under both knees. That takes some of the arch out of the lower back. Our guide to the <a href="/best-pillow-for-back-sleepers/">best pillow for back sleepers</a> covers what to put under your head.
+          </p>
+        </div>
+
+        <div id="pregnancy" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Does a Body Pillow Help in Pregnancy?
+          </h2>
+
+          <p>
+            It can make side sleeping more comfortable, and side sleeping is what matters in later pregnancy. The proof that a special pillow eases pain is thin.
+          </p>
+
+          <p>
+            <a href="https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/tiredness/" target="_blank" rel="noopener">The NHS says</a> the safest position to go to sleep in is on your side, either left or right. It adds that research suggests falling asleep on your back after 28 weeks can double the risk of stillbirth. If you wake up on your back, it says not to worry and to turn onto your side again. It also suggests supporting your bump with pillows and putting one between your knees. Ordinary pillows are fine for that.
+          </p>
+
+          <p>
+            As for backache, <a href="https://pubmed.ncbi.nlm.nih.gov/2529841/" target="_blank" rel="noopener">a small 1989 study</a> of 92 women at 36 weeks compared a wedge that held up the bump with a standard hospital pillow. Backache scores were lower in the week they used the wedge. That was a wedge and not a body pillow. <a href="https://pubmed.ncbi.nlm.nih.gov/23904227/" target="_blank" rel="noopener">A 2013 Cochrane review</a> rated the evidence that a specially designed pillow helps with back pain at night as very low quality. The summary of its 2015 update does not mention pillows at all.
+          </p>
+
+          <p>
+            So buy one for comfort, and do not expect treatment. Talk to your midwife or doctor about pain that is strong or new, and about your baby's movements at any time they worry you.
+          </p>
+        </div>
+
+        <div id="side-sleepers" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Can a Body Pillow Help Sore Hips or Shoulders?
+          </h2>
+
+          <p>
+            It can make you more comfortable by keeping your knees apart and giving your top arm somewhere to rest. It cannot fix a joint problem or a bad mattress.
+          </p>
+
+          <p>
+            When you sleep on your side with nothing between your knees, the top leg falls forward and pulls the hip with it. A pillow holds it up. In the same way, a top arm with no support hangs across your chest and drags on the shoulder. Hugging something stops that.
+          </p>
+
+          <p>
+            Look at the bed too. If the hip or shoulder underneath is the sore one, a body pillow will not help it much, because the pressure comes from the mattress. Read about the right <a href="/mattress-for-hip-pain/">mattress for hip pain</a> and the best <a href="/mattress-for-shoulder-pain/">mattress type for shoulder pain</a>, or add a soft layer from our guide to the <a href="/best-mattress-topper-for-side-sleepers/">best mattress topper for side sleepers</a>. See a doctor about pain that wakes you night after night.
+          </p>
+        </div>
+
+        <div id="fill" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. What Is the Best Filling for a Body Pillow?
+          </h2>
+
+          <p>
+            Foam pieces for support, fiber for softness and latex for spring. Think about where your knee goes, since that spot takes the most weight.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fill</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feels like</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Good for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Watch out for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Polyester fiber</td>
+                    <td class="px-4 py-4 text-gray-700">Light and fluffy</td>
+                    <td class="px-4 py-4 text-gray-700">Hugging, children, occasional use</td>
+                    <td class="px-4 py-4 text-gray-700">Goes flat under the knee</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Shredded memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Heavy, stays put</td>
+                    <td class="px-4 py-4 text-gray-700">Knee and hip support</td>
+                    <td class="px-4 py-4 text-gray-700">Warmth, loose bits</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Springy and firm</td>
+                    <td class="px-4 py-4 text-gray-700">People who avoid regular foam</td>
+                    <td class="px-4 py-4 text-gray-700">Allergies, weight</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Foam and microfiber mix</td>
+                    <td class="px-4 py-4 text-gray-700">Softer than foam alone</td>
+                    <td class="px-4 py-4 text-gray-700">People who want some of each</td>
+                    <td class="px-4 py-4 text-gray-700">Can clump if not shaken</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you cannot decide, buy a pillow with a zipper on the inner case. You can always take some out and keep it in a bag.
+          </p>
+        </div>
+
+        <div id="or-instead" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. Do You Need a Body Pillow or Just a Knee Pillow?
+          </h2>
+
+          <p>
+            Try an ordinary pillow between your knees for a week first. If it helps and stays put, you may not need to buy anything.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Option</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Good for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Weak point</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Spare bed pillow</td>
+                    <td class="px-4 py-4 text-gray-700">Testing the idea for nothing</td>
+                    <td class="px-4 py-4 text-gray-700">Slips out and goes flat</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Knee pillow</td>
+                    <td class="px-4 py-4 text-gray-700">Travel, small beds, hot sleepers</td>
+                    <td class="px-4 py-4 text-gray-700">Leaves the foot and the top arm without support</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Straight body pillow</td>
+                    <td class="px-4 py-4 text-gray-700">Knee, ankle and arm together</td>
+                    <td class="px-4 py-4 text-gray-700">Has to be moved when you turn</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">U or C shape</td>
+                    <td class="px-4 py-4 text-gray-700">Support behind you as well</td>
+                    <td class="px-4 py-4 text-gray-700">Takes up space and holds heat</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            A knee pillow is the better choice if you share a small bed or if holding things at night annoys you. A body pillow earns its place when your top shoulder is uncomfortable too, or when you like to feel held. Some people start with one and end up using both, with the short one on trips.
+          </p>
+        </div>
+
+        <div id="who-else" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. Who Else Is a Body Pillow Good For?
+          </h2>
+
+          <p>
+            Most adults who sleep on their side, and a few people who do not.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">People who want to stop rolling onto their back</h3>
+
+          <p>
+            A long pillow behind you makes it harder to roll over. If you are doing this because of loud snoring or gasping, see a doctor first, because those can be signs of sleep apnea.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">People changing from stomach to side</h3>
+
+          <p>
+            Hugging a pillow gives you some of the pressure on your front that stomach sleepers like, so the change feels less strange. Lean into it a little and put your top knee on it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Tall people</h3>
+
+          <p>
+            Look for the longest one you can find, or let the pillow start lower down and use your normal pillow for your head. Your ankle needs the support more than your chin does.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">After an operation</h3>
+
+          <p>
+            Ask your surgeon or physiotherapist how you should lie before you buy anything. Some operations come with rules about which side to use and how far to bend the leg.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Not for babies</h3>
+
+          <p>
+            Never put a body pillow in a crib or use one to wall off a baby in an adult bed. <a href="https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/" target="_blank" rel="noopener">The NHS</a> says to keep a cot clear of anything that could cover a baby's face and head, pillows included.
+          </p>
+        </div>
+
+        <div id="size" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            11. What Size Body Pillow Should You Get?
+          </h2>
+
+          <p>
+            20 by 54 inches suits most adults. It is the usual size, and covers for it are sold everywhere.
+          </p>
+
+          <p>
+            Measure from your chin to your ankle while you lie on your side with your knees bent. For somebody 5 feet 6 inches tall, that is often close to 50 inches. If your number is well over 54, look for an extra-long pillow. If you are small, 48 to 52 inches will be easier to handle.
+          </p>
+
+          <p>
+            Then measure the bed. A straight pillow uses 15 to 20 inches of width, and a U can use far more. In a queen, two people have 30 inches each, so somebody will notice. Our <a href="/queen-size-bed-dimensions/">queen size bed dimensions</a> page helps you work out what is left.
+          </p>
+        </div>
+
+        <div id="buying" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            12. What Should You Check Before You Buy a Body Pillow?
+          </h2>
+
+          <p>
+            Check the return rules first. Many sellers will not take back a pillow once the bag is open, because it touches your skin. If the listing is not clear, ask.
+          </p>
+
+          <p>
+            After that, look for three things. The first is a cover that comes off, since you will wash it often. The second is the real size once it is on the bed, because the figure for a U or C may be the height of the shape and not the length around it. The third is what is inside. If the listing avoids saying, expect fiber. Then allow a week to get used to it. A body pillow feels like a lot of pillow on the first night, and most of that feeling goes once you find the right height.
+          </p>
+        </div>
+
+        <div id="care" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            13. How Do You Wash a Body Pillow?
+          </h2>
+
+          <p>
+            Wash the cover every week or two with your sheets, and follow the label for the pillow itself. Most foam and latex must never go in a washing machine.
+          </p>
+
+          <p>
+            Fiber pillows can sometimes be washed, but a 54-inch pillow needs a large machine and a long, low dry. If the middle stays damp, it will smell. Spot cleaning and a good airing in the sun are safer. Shake the pillow out each morning to even up the fill. When it stays folded after you bend it in half, or your knee touches the mattress through it, it is time for a new one.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            14. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying a U for a small bed</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Two people, a full mattress and a U-shaped pillow do not fit together.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Supporting the knee and not the foot</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Let the pillow run all the way to your ankle so the leg does not twist.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Forgetting the cover</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Some body pillows can only be spot cleaned. Order a zipped cover at the same time.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Expecting it to fix the mattress</h3>
+              <p class="text-gray-700 text-sm m-0">
+                If the hip you lie on hurts, look at the bed first.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            15. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best body pillow?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most people we suggest the Coop Home Goods Original Adjustable Body Pillow. It is 20 x 54 inches, filled with memory foam pieces, and you can add or remove fill until it fits you.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best body pillow for side sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A straight pillow that is firm enough to hold up your knee. The Coop Original is our first choice. The QUEEN ROSE S shape is a good pick if you want more space for your arm.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a U-shaped or C-shaped pregnancy pillow better?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A U is better if you turn over a lot, because it supports both sides. A C is better if you share a smaller bed, since it takes less room.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">When should you start using a pregnancy pillow?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Whenever sleeping on your side becomes uncomfortable. The NHS advises going to sleep on your side, and says falling asleep on your back after 28 weeks is linked with a higher risk of stillbirth.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is it good to sleep with a body pillow every night?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It is fine for most adults if it keeps you comfortable. Wash the cover often. Do not put body pillows or other loose bedding in a baby's crib.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What size is a standard body pillow?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most straight body pillows are 20 x 54 inches. Some are a little smaller or wider, so check the size before you buy a cover.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can a body pillow help with back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It may help you stay in a comfortable position on your side. It is not a treatment. See a doctor about back pain that is severe, new or not getting better.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Pillow Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-pillow-for-side-sleepers/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Pillow for Side Sleepers</h3>
+              <p class="text-gray-500 text-sm mt-2">The right height for your head.</p>
+            </a>
+            <a href="/best-mattress-for-side-sleepers/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress for Side Sleepers</h3>
+              <p class="text-gray-500 text-sm mt-2">Beds that spare the hip and shoulder.</p>
+            </a>
+            <a href="/mattress-for-hip-pain/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress for Hip Pain</h3>
+              <p class="text-gray-500 text-sm mt-2">What to change under a sore hip.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best body pillow for most people is the Coop Original, because you can set its height yourself. Choose the Momcozy if you want support on both sides, and the Coop Cool+ if you get hot.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            If your hip or shoulder still aches with a pillow in place, the bed is the next thing to check. Our <a href="/best-mattress-for-side-sleepers/" class="text-[#38BDF8]">best mattresses for side sleepers</a> are a good place to start.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Pillows" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

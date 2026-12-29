@@ -1,5 +1,7 @@
 {
   "titles": {
+    "best-body-pillow": "8 Best Body Pillows",
+    "best-cooling-mattress": "7 Best Cooling Mattresses for Hot Sleepers",
     "best-firm-mattress": "7 Best Firm Mattresses",
     "best-mattress-for-seniors": "7 Best Mattresses for Seniors",
     "best-mattress-topper-for-back-pain": "6 Best Mattress Toppers for Back Pain",
@@ -9,11 +11,11 @@
     "best-pillow-for-side-sleepers": "7 Best Pillows for Side Sleepers",
     "best-pillow-top-mattress": "7 Best Pillow Top Mattresses",
     "best-adjustable-beds": "6 Best Adjustable Beds",
-    "best-cooling-mattress": "7 Best Cooling Mattresses for Hot Sleepers",
+    "best-bed-sheets": "7 Best Bed Sheets",
     "best-mattress-for-heavy-people": "7 Best Mattresses for Heavy People",
     "best-mattress-topper": "7 Best Mattress Toppers",
-    "best-bed-sheets": "7 Best Bed Sheets",
     "best-king-size-mattress": "7 Best King Size Mattresses",
+    "best-queen-size-mattress": "7 Best Queen Size Mattresses",
     "best-mattress-for-back-pain": "7 Best Mattresses for Back Pain",
     "best-mattress-for-side-sleepers": "6 Best Mattresses for Side Sleepers"
   },
@@ -33,11 +35,17 @@
     "best-king-size-mattress": [
       {
         "slug": "california-king-vs-king",
-        "title": "California King vs King: Which Is Better in 2026?"
+        "title": "California King vs King"
       },
       {
         "slug": "king-size-bed-dimensions",
         "title": "King Size Bed Dimensions"
+      }
+    ],
+    "best-queen-size-mattress": [
+      {
+        "slug": "queen-size-bed-dimensions",
+        "title": "Queen Size Bed Dimensions"
       }
     ],
     "best-mattress-for-back-pain": [

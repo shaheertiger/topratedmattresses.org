@@ -2,6 +2,10 @@
 // renders the visible FAQ and the FAQPage structured data, so they never drift apart.
 export const HOME_FAQ: { q: string; a: string }[] = [
   {
+    q: 'What are the top rated mattresses in 2026?',
+    a: 'Our first choice for most people is the Nectar Classic. We suggest the Helix Midnight for side sleepers, the Casper Original Hybrid for back pain, the Tuft & Needle Original for stomach sleepers, the Brooklyn Bedding Signature Hybrid in Firm for heavier people and the Zinus Green Tea for a small budget. The best one for you depends on your sleep position, your weight and who shares the bed.',
+  },
+  {
     q: 'What is the best type of mattress for most people?',
     a: 'For most people, a medium-firm hybrid is the safest starting point. The coil core gives even support and airflow, the foam or latex comfort layers relieve pressure, and the feel suits back sleepers, combination sleepers and many side sleepers. All-foam beds cost less and isolate motion better; latex lasts longer but costs more.',
   },
