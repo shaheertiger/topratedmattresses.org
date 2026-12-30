@@ -3,6 +3,7 @@
     "best-body-pillow": "8 Best Body Pillows",
     "best-cooling-mattress": "7 Best Cooling Mattresses for Hot Sleepers",
     "best-firm-mattress": "7 Best Firm Mattresses",
+    "best-mattress-for-heavy-people": "7 Best Mattresses for Heavy People",
     "best-mattress-for-seniors": "7 Best Mattresses for Seniors",
     "best-mattress-topper-for-back-pain": "6 Best Mattress Toppers for Back Pain",
     "best-mattress-topper-for-side-sleepers": "6 Best Mattress Toppers for Side Sleepers",
@@ -10,10 +11,11 @@
     "best-pillow-for-neck-pain": "7 Best Pillows for Neck Pain",
     "best-pillow-for-side-sleepers": "7 Best Pillows for Side Sleepers",
     "best-pillow-top-mattress": "7 Best Pillow Top Mattresses",
+    "best-rv-mattress": "8 Best RV Mattresses",
     "best-adjustable-beds": "6 Best Adjustable Beds",
     "best-bed-sheets": "7 Best Bed Sheets",
-    "best-mattress-for-heavy-people": "7 Best Mattresses for Heavy People",
     "best-mattress-topper": "7 Best Mattress Toppers",
+    "best-memory-foam-mattress": "8 Best Memory Foam Mattresses",
     "best-king-size-mattress": "7 Best King Size Mattresses",
     "best-queen-size-mattress": "7 Best Queen Size Mattresses",
     "best-mattress-for-back-pain": "7 Best Mattresses for Back Pain",
@@ -29,7 +31,7 @@
     "best-mattress-topper": [
       {
         "slug": "mattress-pad-vs-topper",
-        "title": "Mattress Pad vs Topper: Which Is Better in 2026?"
+        "title": "Mattress Pad vs Topper"
       }
     ],
     "best-king-size-mattress": [

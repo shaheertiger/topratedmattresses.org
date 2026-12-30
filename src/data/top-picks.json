@@ -18,6 +18,12 @@
       "badge": "Best Overall Firm Mattress",
       "guide": "7 Best Firm Mattresses"
     },
+    "best-mattress-for-heavy-people": {
+      "id": "brooklyn-titan-hybrid-luxe",
+      "name": "Brooklyn Bedding Titan Hybrid Luxe",
+      "badge": "Best Mattress for Heavy People Overall",
+      "guide": "7 Best Mattresses for Heavy People"
+    },
     "best-mattress-for-seniors": {
       "id": "sealy-posturepedic-fayette-medium",
       "name": "Sealy Posturepedic Fayette Medium Tight Top Hybrid",
@@ -60,6 +66,12 @@
       "badge": "Best Pillow Top Mattress Overall",
       "guide": "7 Best Pillow Top Mattresses"
     },
+    "best-rv-mattress": {
+      "id": "brooklyn-copperflex-rv-hybrid-short-queen",
+      "name": "Brooklyn Bedding CopperFlex RV Hybrid, Short Queen",
+      "badge": "Best RV Mattress Overall",
+      "guide": "8 Best RV Mattresses"
+    },
     "best-adjustable-beds": {
       "id": "nectar-premier-adjustable-base",
       "name": "Nectar Premier Adjustable Base (Queen)",
@@ -72,17 +84,17 @@
       "badge": "Best Bed Sheets Overall",
       "guide": "7 Best Bed Sheets"
     },
-    "best-mattress-for-heavy-people": {
-      "id": "brooklyn-titan-hybrid-luxe",
-      "name": "Brooklyn Bedding Titan Hybrid Luxe",
-      "badge": "Best Mattress for Heavy People Overall",
-      "guide": "7 Best Mattresses for Heavy People"
-    },
     "best-mattress-topper": {
       "id": "viscosoft-restore-hd-topper",
       "name": "Viscosoft Restore HD 3 Inch Topper",
       "badge": "Best Mattress Topper Overall",
       "guide": "7 Best Mattress Toppers"
+    },
+    "best-memory-foam-mattress": {
+      "id": "nectar-premier-13-memory-foam",
+      "name": "Nectar Premier 13 Inch Memory Foam",
+      "badge": "Best Memory Foam Mattress Overall",
+      "guide": "8 Best Memory Foam Mattresses"
     },
     "best-king-size-mattress": {
       "id": "brooklyn-bedding-signature-medium-king",
@@ -128,7 +140,7 @@
     "air-mattress": "best-mattress-for-back-pain",
     "bed-bugs-in-mattress": "best-mattress-for-side-sleepers",
     "futon-mattress": "best-mattress-for-side-sleepers",
-    "how-long-does-a-mattress-last": "best-mattress-for-heavy-people",
+    "how-long-does-a-mattress-last": "best-memory-foam-mattress",
     "how-much-does-a-mattress-cost": "best-king-size-mattress",
     "how-to-clean-a-mattress": "best-mattress-for-side-sleepers",
     "mattress-firmness-scale": "best-mattress-for-back-pain",

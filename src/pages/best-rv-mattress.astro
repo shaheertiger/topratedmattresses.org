@@ -1,0 +1,1036 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Mattress Sizes Chart",
+    "url": "/mattress-sizes/"
+  },
+  {
+    "title": "Best Mattress Topper",
+    "url": "/best-mattress-topper/"
+  },
+  {
+    "title": "Best Queen Size Mattress",
+    "url": "/best-queen-size-mattress/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-30", modified: "2026-12-30" });
+const title = "8 Best RV Mattresses in 2026: Short Queen, King and Bunk";
+const description =
+  "The best RV mattress for most campers is the Brooklyn Bedding CopperFlex RV Hybrid in short queen, 60 x 75. Eight picks by size, plus how to measure.";
+
+const PRODUCTS = [
+  {
+    "id": "brooklyn-copperflex-rv-hybrid-short-queen",
+    "brand": "Brooklyn Bedding",
+    "name": "Brooklyn Bedding CopperFlex RV Hybrid, Short Queen",
+    "category": "Copper Memory Foam and Encased Coils, 10 Inches",
+    "badge": "Best RV Mattress Overall",
+    "pros": [
+      "Built and sold as an RV size",
+      "Encased coils limit how much movement you share",
+      "Reinforced edges, per the listing",
+      "Medium-firm feel for most positions"
+    ],
+    "cons": [
+      "Coils make it harder to trim or bend than foam",
+      "No weight or trial length on the listing we read",
+      "10 inches may be too tall under low cabinets"
+    ],
+    "bottomLine": "The closest thing to a good bed at home in a camper size.",
+    "description": "In a camper you cannot get away from each other. The bed is narrow, often pushed against a wall, and one person has to climb over the other. That is why we put a hybrid with separately wrapped coils first. When one of you moves, less of it reaches the other side. The coils also leave space inside for air to move, which counts for a lot in a small room that heats up in the sun. The feel is medium-firm, and the maker suggests it for side, back and combination sleepers. Reinforced edges are useful too, because in many campers the edge of the bed is also the only seat. At 10 inches it is thicker than the pad most trailers come with, without being so tall that your nose is near the ceiling. Check that part all the same. Sit on the platform, add 10 inches, and see whether you can still sit up. Hybrids are heavier than foam, and this listing does not give a weight, so ask if you are close to your vehicle's load limit. It arrives compressed, and that is the only easy way to get a bed through an RV door.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "zinus-ultima-rv-10-short-queen",
+    "brand": "Zinus",
+    "name": "Zinus Ultima RV Memory Foam, 10 Inch Short Queen",
+    "category": "Memory Foam, 10 Inches, Medium-Firm",
+    "badge": "Best Foam RV Mattress",
+    "pros": [
+      "Made for RVs and also sold in an 8-inch version",
+      "All foam, so there is nothing to rattle",
+      "Fiberglass free, per the listing",
+      "10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Foam holds more heat than coils",
+      "Memory foam gets stiffer in a cold camper",
+      "Needs 24 to 72 hours to expand"
+    ],
+    "bottomLine": "A quiet, simple replacement for a worn factory pad.",
+    "description": "Foam suits a camper for a practical reason. There is no metal in it, so nothing squeaks on a rough road, and it will bend a little to get past a tight corner. The Ultima is made for RVs, comes in a short queen and has a medium-firm feel. It is divided into zones that are meant to be softer or firmer under different parts of the body. We would not buy it for the zones, but we like that it is neither a thin pad nor a giant slab. There is an 8-inch version as well, and that is the one to choose if there is a cabinet over your head or a storage lid under the bed that you have to lift. Two things are worth knowing about foam on the road. It gets firmer when it is cold, so on a winter morning it may feel like a different bed until you warm it up. It also keeps heat in on hot nights. If you mostly camp in summer without air conditioning, take a hybrid. Unroll it at home if you can, because a camper is a poor place to wait three days for a bed to open.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "zinus-8-hybrid-short-queen",
+    "brand": "Zinus",
+    "name": "Zinus 8 Inch Foam and Spring Hybrid, Short Queen",
+    "category": "Gel Foam and Steel Springs, 8 Inches, Medium",
+    "badge": "Best Low-Profile RV Mattress",
+    "pros": [
+      "8 inches leaves more headroom",
+      "Listing gives a limit of 500 pounds for the short queen",
+      "Edge support along the sides, per the listing",
+      "Also sold in 10 and 12-inch heights"
+    ],
+    "cons": [
+      "Less cushion for side sleepers",
+      "Not described as wrapped coils, so couples may feel more",
+      "500 pounds covers both of you together"
+    ],
+    "bottomLine": "The one for bunks over a cab and beds under a cabinet.",
+    "description": "Height is the measurement people forget. In many trailers the bed sits on a storage box, with a cabinet or a sloped roof above it. An 8-inch bed can be the difference between sitting up to read and hitting your head. This Zinus keeps things low and still has springs inside, so it breathes better than a slab of foam. The top is gel foam under a quilted cover, and the maker calls the feel medium, neither very firm nor very soft. We like that this listing gives a weight limit. It is 500 pounds for the short queen, which is for two people together and anything else on the bed. Add it up honestly, and include the dog. The listing talks about steel springs but does not say that each one is wrapped, so we would expect a restless partner to be easier to notice than on the CopperFlex. It is also thin for a side sleeper with sore shoulders. If you have the headroom, the 10-inch version gives you a bit more to sink into. For weekends away and for one or two average-size people, 8 inches is plenty.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "celestial-sleep-10-rv-short-queen",
+    "brand": "Celestial Sleep",
+    "name": "Celestial Sleep 10 Inch RV Short Queen",
+    "category": "Gel Memory Foam, 10 Inches, Medium",
+    "badge": "Best for Side Sleepers in an RV",
+    "pros": [
+      "Medium feel with more give at the shoulder",
+      "Quilted cover, so it feels softer to lie on",
+      "Made in the USA, per the listing",
+      "Sold as an RV and camper mattress"
+    ],
+    "cons": [
+      "Softer beds show wear sooner under heavy use",
+      "No warranty length on the listing we read",
+      "May be too soft for stomach sleepers"
+    ],
+    "bottomLine": "A softer bed for people who sleep on their side.",
+    "description": "Most RV mattresses are medium-firm, and that can be hard on a side sleeper's shoulder. This one is listed as medium. It has a quilted cover, a layer of memory foam with gel beads in it, a comfort foam below that and a firm base. The extra softness at the top is what you want if you wake with a numb arm in your camper and sleep well at home. It is all foam, so it stays quiet, and it was designed for RVs from the start, so you are not trying to squeeze a house mattress into a trailer. There is an 8-inch version too. For side sleeping we would take the 10, because you need some depth before your hip meets the base. Do not expect gel to beat a hot July night in a parked trailer. It can feel cooler when you first lie down, and after that you need a fan or an open window. If you sleep on your stomach, or if either of you is over about 230 pounds, pick something firmer. We did not see the warranty length in the listing, so ask before you order.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "lucid-10-gel-short-queen",
+    "brand": "LUCID",
+    "name": "Lucid 10 Inch Gel Memory Foam, Short Queen",
+    "category": "Gel Memory Foam, 10 Inches, Medium",
+    "badge": "Best for Camper Vans and Guest Beds",
+    "pros": [
+      "Maker says it suits RVs, vans and guest beds",
+      "Works on slats, platforms and adjustable bases, per the listing",
+      "Charcoal in the foam is meant to catch smells",
+      "10-year warranty, per the listing"
+    ],
+    "cons": [
+      "Not designed only for RVs",
+      "Foam sleeps warmer than a hybrid",
+      "Up to 72 hours to open fully"
+    ],
+    "bottomLine": "A flexible choice if the bed may end up somewhere else one day.",
+    "description": "Campers get sold, and vans get rebuilt. If you are not sure how long you will need a short bed, it helps to buy one that makes sense in other places. The Lucid is a normal foam mattress made in a short queen size, and the maker suggests it for RVs, camper vans, guest beds and rental homes. It is listed as working on slats, a platform or an adjustable base, so it does not need any special support. The feel is medium, a touch softer than the Zinus Ultima. There is gel in the foam to move heat, and bamboo charcoal to hold on to odors. In a small space that has been closed up for a month, anything that helps with smells is welcome. It will not replace airing the place out. It is all foam, so the usual warning applies to hot nights. It is also a little awkward to lift when you need to reach the storage underneath, because foam folds in the middle. If you open that hatch every day, choose a bed with coils or cut a thin board to go under it.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "mlily-rv-king-10",
+    "brand": "MLILY",
+    "name": "MLILY 10 Inch RV King",
+    "category": "Green Tea Memory Foam, 10 Inches, 72 x 80 Inches",
+    "badge": "Best RV King Mattress",
+    "pros": [
+      "72 x 80 inches, a size home stores rarely carry",
+      "Medium feel, rated about 5 out of 10 by the maker",
+      "Fiberglass free, per the listing",
+      "Foam is easier to get through a narrow door"
+    ],
+    "cons": [
+      "Too soft for many stomach sleepers",
+      "No trial length on the listing we read",
+      "Check the size, because some RV kings are narrower"
+    ],
+    "bottomLine": "For fifth wheels and motorhomes with a full bedroom.",
+    "description": "Larger rigs often have a king platform, but it is usually not a king you can buy in a furniture store. A home king is 76 by 80 inches. The common RV version is 72 by 80, so the slide or the wardrobe door can still move. This MLILY is made in that size. The maker rates it about 5 out of 10 for firmness and describes it as slightly softer, which suits side sleepers and couples who like some give. We also like that it is foam. A king with springs is a very heavy thing to turn in a hallway 24 inches wide, and foam is more forgiving. Its inner cover is described as a cotton blend and not fiberglass. That matters more in a camper than people think, because beds there get dragged, folded and unzipped more often. Measure twice before you buy. We saw RV kings on Amazon listed at 70 by 80 as well as 72 by 80, and 2 inches is enough to block a slide. If you would rather have springs in this size, look at the WanderRest below.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "wanderrest-12-hybrid-rv-king",
+    "brand": "RV Mattress Solutions",
+    "name": "WanderRest 12 Inch Cool Hybrid, RV King",
+    "category": "Gel Memory Foam and Pocketed Coils, 12 Inches, 72 x 80 Inches",
+    "badge": "Best for Full-Time RV Living",
+    "pros": [
+      "12 inches with five layers, close to a home bed",
+      "Pocketed coils with stronger edges, per the listing",
+      "Plush-medium feel",
+      "10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "The tallest pick, so check your headroom",
+      "Heavy to move in a tight space",
+      "Too soft for stomach sleepers"
+    ],
+    "bottomLine": "Worth the size if the camper is your home.",
+    "description": "If you sleep in your rig 200 nights a year, stop thinking of it as a camping bed. It is your bed, and it should be as good as the one you would buy for a house. The WanderRest is the most substantial mattress in this guide, at 12 inches, with gel memory foam, other comfort foams and individually wrapped coils. The maker calls the feel plush-medium and suggests it for side and combination sleepers. Coils give it air and bounce, and stronger edges help when you sit down to put on your boots. It is sold by a company that makes RV beds, in the 72 by 80 inch size. Now the practical side. Twelve inches is a lot in a vehicle. Your platform might end up so high that you need a step, and a cabinet door may no longer open. Hybrids of this size are also heavy, and that weight counts toward your cargo limit. Ask the seller for the figure. If you use the camper for a few long weekends a year, you do not need this much bed, and the MLILY will be easier to live with.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "foamrush-6-bunk-28x72",
+    "brand": "FoamRush",
+    "name": "FoamRush 6 Inch RV Bunk Mattress",
+    "category": "Gel Memory Foam, 28 x 72 Inches, Medium-Firm",
+    "badge": "Best RV Bunk Mattress",
+    "pros": [
+      "Narrow 28 x 72 inch size for bunks",
+      "You can cut it to fit, per the listing",
+      "Comes with a cotton cover",
+      "Also sold in other thicknesses"
+    ],
+    "cons": [
+      "The listing says little about the foam itself",
+      "Trimming it may affect the cover and any return",
+      "Short for anyone over about 5 feet 8 inches"
+    ],
+    "bottomLine": "The answer for odd bunks that no normal mattress fits.",
+    "description": "Bunks are where factory mattresses are worst. They are often a couple of inches of foam on a board, and the sizes are strange. This one measures 28 by 72 inches and is 6 inches thick, which is a big step up for a child or a smaller adult. The best thing about it is that it can be cut. The listing says you can trim the foam with ordinary tools to get the shape you need, so a rounded corner or a missing inch is not a disaster. Mark the line with a pen, use a long sharp blade, and take off a little at a time. Keep in mind that a cut mattress probably cannot go back, and the cotton cover will be loose where you trimmed. The feel is medium-firm. The same brand sells thinner and thicker versions, and thickness needs care on an upper bunk. The mattress must stay well below the top of the guard rail, or a child can roll over it. Read the label on your bunk for the highest mattress it allows. The listing is vague about the foam, so buy it for the fit.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best RV Mattress",
+    "item": "https://www.topratedmattresses.org/best-rv-mattress/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best RV mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most campers we suggest the Brooklyn Bedding CopperFlex RV Hybrid in short queen. It is 10 inches tall and medium-firm, with separately encased coils and reinforced edges, per the listing."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What size is an RV queen mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually 60 x 74 or 60 x 75 inches, which is also called a short queen. Some RVs have a full 60 x 80 queen, so measure the platform before you order."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What size is an RV king mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most often 72 x 80 inches, which is 4 inches narrower than a home king. We also saw 70 x 80 on Amazon, so check yours."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can you put a regular mattress in an RV?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if the size and height fit. A home queen is 5 inches longer than a short queen, so it only works on a 60 x 80 platform with enough room around it."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How thick should an RV mattress be?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "8 to 10 inches suits most rigs. Go thinner on bunks or under low cabinets, and up to 12 inches if you live in the RV and have the headroom."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can you cut a memory foam mattress to fit an RV?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can cut plain foam with a long sharp blade, but it will usually end your warranty and your right to return it. Never cut a mattress with coils or one that lists fiberglass."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How often should you replace an RV mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Go by its condition. Replace it when it dips, smells of damp or lets you feel the board. A bed used a few weeks a year can last much longer than one used every night."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best rv mattress",
+  "rv mattress",
+  "short queen mattress",
+  "camper mattress",
+  "rv queen mattress",
+  "rv king mattress"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 8 Best <span class="text-[#38BDF8]">RV Mattresses</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          The mattress that came with your camper is often thin, and a normal queen will probably not fit. Eight that are made in RV sizes, and how to measure before you order.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#brooklyn-copperflex-rv-hybrid-short-queen"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 8 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#which-one" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Which One Suits You</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 8 Best RV Mattresses</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Compare All 8</a>
+          <a href="#sizes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. RV Mattress Sizes</a>
+          <a href="#measure" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. How to Measure</a>
+          <a href="#type" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Foam or Hybrid</a>
+          <a href="#moisture" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Stopping Damp and Mold</a>
+          <a href="#topper-or-new" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. New Mattress or Topper?</a>
+          <a href="#by-rig" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. By Type of RV</a>
+          <a href="#comfort" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Sleeping Well on the Road</a>
+          <a href="#sheets-setup" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Sheets and Setup</a>
+          <a href="#buying" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. Before You Order</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">13. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">14. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best RV mattress for most campers is the Brooklyn Bedding CopperFlex RV Hybrid in short queen, because it is medium-firm, has separately wrapped coils for couples and is only 10 inches tall. If you want foam, choose the Zinus Ultima RV. If your platform is 72 by 80 inches, you need an RV king like the MLILY. Measure the platform before anything else, since two campers with a queen bed can need two different sizes.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="which-one" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Which RV Mattress Is Right for Your Camper?
+          </h2>
+
+          <p>
+            Start with the platform, then the headroom, then the feel. A mattress that is perfect to lie on is no use if the slide cannot close.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">If you have...</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Look for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Our pick</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A short queen bed and share it</td>
+                    <td class="px-4 py-4 text-gray-700">Hybrid, 60 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">CopperFlex RV Hybrid</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A short queen and want it simple</td>
+                    <td class="px-4 py-4 text-gray-700">Foam, 60 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">Zinus Ultima RV</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A low cabinet over the bed</td>
+                    <td class="px-4 py-4 text-gray-700">8 inches or less</td>
+                    <td class="px-4 py-4 text-gray-700">Zinus 8 Inch Hybrid</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sore shoulders on your side</td>
+                    <td class="px-4 py-4 text-gray-700">Medium foam</td>
+                    <td class="px-4 py-4 text-gray-700">Celestial Sleep</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A camper van or a mixed-use bed</td>
+                    <td class="px-4 py-4 text-gray-700">Foam that works on any base</td>
+                    <td class="px-4 py-4 text-gray-700">Lucid short queen</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A 72 x 80 platform</td>
+                    <td class="px-4 py-4 text-gray-700">RV king</td>
+                    <td class="px-4 py-4 text-gray-700">MLILY</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">A rig you live in</td>
+                    <td class="px-4 py-4 text-gray-700">Thick hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">WanderRest</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Narrow bunks</td>
+                    <td class="px-4 py-4 text-gray-700">Foam you can cut</td>
+                    <td class="px-4 py-4 text-gray-700">FoamRush</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Are the Best RV Mattresses in 2026?
+          </h2>
+
+          <p>
+            We compared RV mattresses sold on Amazon by reading the makers' own listings on December 30, 2026. We looked for real RV sizes, a height that works in a vehicle, a clear feel, and edges and materials that suit a small space. We have not slept on or tested any of them. Each link goes to the size we name.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How Do the Best RV Mattresses Compare?
+          </h2>
+
+          <p>
+            Details come from the Amazon listings we read. Where a listing does not say, we tell you.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">RV size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Height</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">CopperFlex RV Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Short queen</td>
+                    <td class="px-4 py-4 text-gray-700">10 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Foam and coils</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Zinus Ultima RV</td>
+                    <td class="px-4 py-4 text-gray-700">Short queen</td>
+                    <td class="px-4 py-4 text-gray-700">10 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Zinus Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Short queen</td>
+                    <td class="px-4 py-4 text-gray-700">8 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Foam and springs</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Celestial Sleep</td>
+                    <td class="px-4 py-4 text-gray-700">Short queen</td>
+                    <td class="px-4 py-4 text-gray-700">10 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Lucid Gel</td>
+                    <td class="px-4 py-4 text-gray-700">Short queen</td>
+                    <td class="px-4 py-4 text-gray-700">10 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">MLILY</td>
+                    <td class="px-4 py-4 text-gray-700">RV king, 72 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">10 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium, about 5 of 10</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">WanderRest</td>
+                    <td class="px-4 py-4 text-gray-700">RV king, 72 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Foam and coils</td>
+                    <td class="px-4 py-4 text-gray-700">Plush-medium</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">FoamRush</td>
+                    <td class="px-4 py-4 text-gray-700">Bunk, 28 x 72</td>
+                    <td class="px-4 py-4 text-gray-700">6 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you have a home-size queen in your rig, you do not need an RV mattress at all. Any normal bed of the right height will do, and our <a href="/best-queen-size-mattress/">best queen size mattress</a> guide has more choice.
+          </p>
+        </div>
+
+        <div id="sizes" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. What Are the Standard RV Mattress Sizes?
+          </h2>
+
+          <p>
+            There is no single standard. These are the sizes you will see most often, but a builder can use anything that fits the floor plan.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Name</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Usual size in inches</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Compared with a home bed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Short queen, or RV queen</td>
+                    <td class="px-4 py-4 text-gray-700">60 x 74 or 60 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">5 to 6 inches shorter than a queen</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">RV king</td>
+                    <td class="px-4 py-4 text-gray-700">72 x 80, sometimes 70 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">4 to 6 inches narrower than a king</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bunk</td>
+                    <td class="px-4 py-4 text-gray-700">28 x 72, 28 x 74 or 28 x 75</td>
+                    <td class="px-4 py-4 text-gray-700">10 inches narrower than a twin</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Full queen</td>
+                    <td class="px-4 py-4 text-gray-700">60 x 80</td>
+                    <td class="px-4 py-4 text-gray-700">The same as a home queen</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Be careful with the words RV queen. Some sellers use them for a 60 by 75 bed and others for a full 60 by 80. Go by the numbers and never by the name. Our <a href="/mattress-sizes/">mattress sizes</a> chart lists the home sizes, and <a href="/queen-size-bed-dimensions/">queen size bed dimensions</a> explains how a short queen differs.
+          </p>
+        </div>
+
+        <div id="measure" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. How Do You Measure for an RV Mattress?
+          </h2>
+
+          <p>
+            Take the old mattress off and measure the platform. Foam spreads and shrinks with age, so the old bed can be a couple of inches out.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Length and width</h3>
+
+          <p>
+            Measure in at least two places each way, because walls in a camper are not always straight. Use the smallest number. Do it with the slide in and with it out.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Height</h3>
+
+          <p>
+            Sit on the platform and have someone measure from the board to whatever is above your head. Then take away the height of the new mattress. You want to be able to sit up, or at least prop yourself on an elbow. Check that windows, cabinet doors and light switches will still work.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Corners</h3>
+
+          <p>
+            Look for rounded or cut corners. A foam mattress can overlap a small cut without trouble, but a coil mattress cannot be trimmed.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The door</h3>
+
+          <p>
+            A rolled mattress is a tight, heavy tube. Measure the narrowest part of the way in, which is usually the turn at the top of the steps.
+          </p>
+        </div>
+
+        <div id="type" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Is Foam or a Hybrid Better for an RV?
+          </h2>
+
+          <p>
+            Foam is easier to carry, trim and store under. A hybrid is cooler and easier to share. Choose according to how you travel.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm"></th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Foam</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Hybrid</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hot nights</td>
+                    <td class="px-4 py-4 text-gray-700">Warmer</td>
+                    <td class="px-4 py-4 text-gray-700">Cooler, more air inside</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Cold mornings</td>
+                    <td class="px-4 py-4 text-gray-700">Memory foam feels stiffer</td>
+                    <td class="px-4 py-4 text-gray-700">Changes less</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Weight</td>
+                    <td class="px-4 py-4 text-gray-700">Usually lighter</td>
+                    <td class="px-4 py-4 text-gray-700">Usually heavier</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Cutting to shape</td>
+                    <td class="px-4 py-4 text-gray-700">Possible</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Movement from a partner</td>
+                    <td class="px-4 py-4 text-gray-700">Very little</td>
+                    <td class="px-4 py-4 text-gray-700">Little, if the coils are wrapped</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Lifting to reach storage</td>
+                    <td class="px-4 py-4 text-gray-700">Folds in the middle</td>
+                    <td class="px-4 py-4 text-gray-700">Holds its shape better</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Weight matters on the road in a way that it does not at home. Your vehicle has a limit for everything you add, and it is printed on a label inside the door or near the entrance. A mattress is not a large part of it, but if you are already close, ask the seller for the shipping weight and compare it with the bed you are taking out. The basics of each type are the same as in a house, and you can read more in <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid</a>.
+          </p>
+        </div>
+
+        <div id="moisture" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. How Do You Stop Mold Under an RV Mattress?
+          </h2>
+
+          <p>
+            Let air get under the bed, and dry anything wet quickly. Two people breathing in a small, cold space make a lot of moisture, and it collects where warm foam meets a cold board.
+          </p>
+
+          <p>
+            <a href="https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home" target="_blank" rel="noopener">The EPA's guide to mold</a> says that controlling moisture is the key. It advises keeping indoor humidity below 60 percent, and ideally between 30 and 50 percent. It also says that if wet materials are dried within 24 to 48 hours, mold will not grow in most cases. That was written for houses, but the same rules help in a trailer.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Raise the mattress</h3>
+
+          <p>
+            Put slats or an open mesh mat between the bed and the platform, or drill a few holes in the board if it is yours to drill.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Open things up</h3>
+
+          <p>
+            Crack a roof vent at night, even in winter. In the morning, prop the mattress up for half an hour while you have breakfast.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Watch the storage months</h3>
+
+          <p>
+            Stand the mattress on its side or take it indoors. A small humidity meter costs little and will tell you if you need a moisture absorber.
+          </p>
+        </div>
+
+        <div id="topper-or-new" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Should You Replace an RV Mattress or Add a Topper?
+          </h2>
+
+          <p>
+            Add a topper if the bed is flat and only too hard. Replace it if it dips, smells or lets you feel the board.
+          </p>
+
+          <p>
+            A 2 or 3-inch topper is the cheap way to rescue a thin factory pad, and you can cut a foam one to match odd corners. It adds height too, so do the headroom check again. Our <a href="/best-mattress-topper/">best mattress topper</a> guide points out which ones can be trimmed. A topper will not fix a hollow, because it bends into it.
+          </p>
+
+          <p>
+            If you only need a bed for visitors on the dinette or the floor, you may not need a mattress. An <a href="/air-mattress/">air mattress</a> packs small and does that job for a night or two.
+          </p>
+        </div>
+
+        <div id="by-rig" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. Which Mattress Works Best in Each Type of RV?
+          </h2>
+
+          <p>
+            Rigs differ in where the bed sits and how you get to it. These are the usual trouble spots, but floor plans vary, so check your own.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Travel trailers</h3>
+
+          <p>
+            The bed is often a short queen at the front, on a lift-up platform with storage below. Weigh the mattress in your mind each time you think about that hatch. A lighter foam bed of 8 to 10 inches is easier on the struts and on your back.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Fifth wheels</h3>
+
+          <p>
+            The bedroom is in the raised front section, and the roof can be low there. Many have a king platform that is 72 by 80 or 70 by 80 inches. Measure the height at the head of the bed and not only in the middle of the room.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Motorhomes</h3>
+
+          <p>
+            Beds may sit in a slide with a wardrobe opposite. Check that the slide closes with an inch to spare on each side. Beds over the cab are short on height, so stay at 6 to 8 inches and pick something light enough to push up a ladder.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Camper vans</h3>
+
+          <p>
+            Most van beds are homemade, and few are a standard size. Foam that you can cut is the simplest answer. If the bed folds into a sofa, a mattress will have to be cut into sections, so plan the joins to fall away from your hips and shoulders.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Bunkhouses</h3>
+
+          <p>
+            Children outgrow bunks quickly in length. A 72-inch bunk suits people up to about 5 feet 8 inches. Keep the mattress low on the top bunk so that the rail still does its job.
+          </p>
+        </div>
+
+        <div id="comfort" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. How Can You Sleep Better in an RV?
+          </h2>
+
+          <p>
+            Level the rig, manage the temperature and bring your own pillow. Those three do as much as a new mattress.
+          </p>
+
+          <p>
+            If your head is lower than your feet, no bed will feel right. Put a small level on the bed platform and not on the floor, since the two can differ. On a slope you cannot fix, sleep with your head at the high end.
+          </p>
+
+          <p>
+            For hot nights, open a vent on the roof and a window low down, so warm air can rise and leave. Cotton sheets help. Our <a href="/best-bed-sheets/">best bed sheets</a> guide lists crisp and light ones. For cold nights, put insulation below you as well as on top, because a cold platform pulls heat out through the bed. A wool pad or a thin foam layer does that well.
+          </p>
+
+          <p>
+            Bring the pillow you use at home. If your neck is sore on every trip and fine in between, the pillow is a more likely cause than the mattress, and it is a much cheaper thing to change.
+          </p>
+        </div>
+
+        <div id="sheets-setup" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            11. What Sheets Fit an RV Mattress?
+          </h2>
+
+          <p>
+            Short queen sheets fit a 60 by 75 bed, and ordinary queen sheets can be made to work. A normal queen fitted sheet is 5 inches too long, so tuck the extra under the foot end or hold it with clips.
+          </p>
+
+          <p>
+            An RV king is harder. King sheets are 4 inches too wide, and California king sheets are the right width but 4 inches too long. Search for the exact size, 72 by 80. For bunks, a camp cot or bunk sheet is closer than a twin, which is 10 inches too wide.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Setting it up</h3>
+
+          <p>
+            Open the mattress on the platform if there is room, since it only gets bigger from there. Give it one to three days, and leave the vents open while it expands. If you have to load it already open, two people can fold a foam bed loosely for a minute to get it round a corner. Do not fold one with coils. If the smell bothers you in such a small space, let it air in the house or a garage first. Put a washable, breathable protector on before the first trip, because campers bring in mud, sand and wet dogs.
+          </p>
+        </div>
+
+        <div id="buying" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            12. What Should You Check Before You Buy an RV Mattress?
+          </h2>
+
+          <p>
+            Check the exact size, the return rules and where it will be delivered. RV sizes are more often treated as special orders, so a return may cost you more than it would for a normal queen.
+          </p>
+
+          <p>
+            Read the size in the cart as well as in the title. The same page often sells a short queen and a full queen, one click apart. Ask if the trial counts when the bed is used in a vehicle, since some warranties only cover use at home. Have it sent to your house and not to a campground. If you leave on Friday, do not order on Tuesday, because the box still has to arrive, open and air out.
+          </p>
+
+          <p>
+            Last, keep the old mattress until you have slept on the new one for a weekend. It is much easier to swap back at home than in a parking lot.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            13. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Ordering a normal queen</h3>
+              <p class="text-gray-700 text-sm m-0">
+                It is 5 inches longer than a short queen, and those 5 inches are usually your walkway.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Forgetting the slide</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Measure with the slide closed. A mattress that is 2 inches too wide can jam it.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Going too thick</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Twelve inches feels great until you cannot sit up or open the cabinet.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Sealing it to the board</h3>
+              <p class="text-gray-700 text-sm m-0">
+                With no air under the bed, damp has nowhere to go.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            14. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best RV mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most campers we suggest the Brooklyn Bedding CopperFlex RV Hybrid in short queen. It is 10 inches tall and medium-firm, with separately encased coils and reinforced edges, per the listing.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What size is an RV queen mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually 60 x 74 or 60 x 75 inches, which is also called a short queen. Some RVs have a full 60 x 80 queen, so measure the platform before you order.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What size is an RV king mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most often 72 x 80 inches, which is 4 inches narrower than a home king. We also saw 70 x 80 on Amazon, so check yours.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you put a regular mattress in an RV?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes, if the size and height fit. A home queen is 5 inches longer than a short queen, so it only works on a 60 x 80 platform with enough room around it.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How thick should an RV mattress be?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                8 to 10 inches suits most rigs. Go thinner on bunks or under low cabinets, and up to 12 inches if you live in the RV and have the headroom.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you cut a memory foam mattress to fit an RV?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                You can cut plain foam with a long sharp blade, but it will usually end your warranty and your right to return it. Never cut a mattress with coils or one that lists fiberglass.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How often should you replace an RV mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Go by its condition. Replace it when it dips, smells of damp or lets you feel the board. A bed used a few weeks a year can last much longer than one used every night.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/mattress-sizes/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Size Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress Sizes Chart</h3>
+              <p class="text-gray-500 text-sm mt-2">Every home size, and the odd ones.</p>
+            </a>
+            <a href="/best-mattress-topper/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress Topper</h3>
+              <p class="text-gray-500 text-sm mt-2">Rescue a bed that is only too hard.</p>
+            </a>
+            <a href="/air-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Air Mattress Guide</h3>
+              <p class="text-gray-500 text-sm mt-2">For guests and short trips.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best RV mattress for most campers is the Brooklyn Bedding CopperFlex RV Hybrid in short queen. Choose the Zinus Ultima if you want foam, the MLILY for a 72 by 80 platform, and the FoamRush for bunks.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Measure the platform and the headroom first, and leave air under the bed. For the bedroom at home, see our <a href="/top-rated-mattresses/" class="text-[#38BDF8]">top rated mattresses</a>.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

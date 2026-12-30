@@ -14,6 +14,8 @@ export const NAV_GROUPS: NavGroup[] = [
       { title: 'Best Pillow Top Mattress', href: '/best-pillow-top-mattress/' },
       { title: 'Best King Size Mattress', href: '/best-king-size-mattress/' },
       { title: 'Best Queen Size Mattress', href: '/best-queen-size-mattress/' },
+      { title: 'Best Memory Foam Mattress', href: '/best-memory-foam-mattress/' },
+      { title: 'Best RV Mattress', href: '/best-rv-mattress/' },
       { title: 'Best Cooling Mattress', href: '/best-cooling-mattress/' },
       { title: 'Best Mattress for Seniors', href: '/best-mattress-for-seniors/' },
       { title: 'Best Mattress for Side Sleepers', href: '/best-mattress-for-side-sleepers/' },

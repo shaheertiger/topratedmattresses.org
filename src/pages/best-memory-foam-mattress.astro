@@ -1,0 +1,1042 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Memory Foam vs Hybrid",
+    "url": "/memory-foam-vs-hybrid-mattress/"
+  },
+  {
+    "title": "Latex vs Memory Foam",
+    "url": "/latex-vs-memory-foam-mattress/"
+  },
+  {
+    "title": "Top Rated Mattresses",
+    "url": "/top-rated-mattresses/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-30", modified: "2026-12-30" });
+const title = "8 Best Memory Foam Mattresses in 2026: Plush to Firm";
+const description =
+  "The best memory foam mattress for most people is the 13-inch Nectar Premier, medium-firm with a 365-night trial. Eight all-foam beds compared by feel.";
+
+const PRODUCTS = [
+  {
+    "id": "nectar-premier-13-memory-foam",
+    "brand": "Nectar",
+    "name": "Nectar Premier 13 Inch Memory Foam",
+    "category": "All Foam, 13 Inches, Medium-Firm",
+    "badge": "Best Memory Foam Mattress Overall",
+    "pros": [
+      "Medium-firm, the easiest feel to live with",
+      "An extra inch of memory foam over the Classic, per the listing",
+      "365-night trial and a warranty the maker calls forever",
+      "Ready to sleep on in 24 hours, per the listing"
+    ],
+    "cons": [
+      "Still foam, so not the coolest choice",
+      "The cooling and relief percentages are the maker's own",
+      "Three Nectar ranges have similar names"
+    ],
+    "bottomLine": "Enough foam to feel the hug, enough support to keep your back level.",
+    "description": "People go wrong with memory foam in two ways. They buy a thin bed and feel the base, or a very soft one and sink. The Premier sits between those. The maker calls it medium-firm and suggests it for back and combination sleepers. It has one more inch of contouring foam than the brand's Classic bed, and at 13 inches in total it has the depth for two adults. You feel the slow give that memory foam is known for, and the firmer layers below stop your hips from dropping. The 365-night trial is the other reason it comes first. Foam changes a little in its first weeks, and it feels different in summer and in winter, so a whole year is a fair test. Read the marketing with care. The listing claims 60 percent more cooling and twice the pressure relief. Those compare it with Nectar's own Classic and not with other brands, and we have not seen how they were measured. Check the name as well, since there is also a hybrid Premier that looks nearly the same. If you always kick off the covers, consider that hybrid.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "tempur-adapt-2-medium-11",
+    "brand": "Tempur-Pedic",
+    "name": "TEMPUR-Adapt 2.0 Medium",
+    "category": "TEMPUR Material, 11 Inches, Medium",
+    "badge": "Best Slow, Close Hug",
+    "pros": [
+      "Dense, slow material that shapes itself to you",
+      "Very good at absorbing movement, per the maker",
+      "Cool-feeling cover",
+      "10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Usually one of the higher-priced foam beds",
+      "Slow foam makes it harder to turn over",
+      "No trial length on the listing we read"
+    ],
+    "bottomLine": "For people who tried one, loved it and never stopped thinking about it.",
+    "description": "Tempur-Pedic is the brand many people think of when they hear memory foam. Its material reacts to your weight and warmth, softens where you press and takes its time to come back. If you like that feeling, cheaper foams can seem thin and springy beside it. The Adapt 2.0 is 11 inches tall and comes in a medium. That is enough give for a side sleeper of average weight and enough support for most people on their back. It is also a strong choice if one of you is a light sleeper, because slow foam soaks up movement instead of passing it on. The same slowness is the main reason to say no. You have to climb out of your own dent to change position, and some people find that tiring. It is likely to cost more than most beds here, so we would not buy it as a first try at foam. Lie on one in a shop for 15 minutes, in the position you sleep in. The listing does not mention a trial, so find out what happens if you change your mind.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "nectar-12-firm-memory-foam",
+    "brand": "Nectar",
+    "name": "Nectar 12 Inch Memory Foam, Firm",
+    "category": "All Foam, 12 Inches, Firm",
+    "badge": "Best Firm Memory Foam Mattress",
+    "pros": [
+      "Firm feel for stomach and back sleepers",
+      "Softer on top than a true extra-firm bed",
+      "365-night trial, per the listing",
+      "Foam that stays still when your partner moves"
+    ],
+    "cons": [
+      "Too firm for many side sleepers",
+      "Back pain claims are the maker's own",
+      "Foam edges are weaker than coils"
+    ],
+    "bottomLine": "Foam for people who do not want to sink.",
+    "description": "Memory foam has a name for being soft, but it does not have to be. The maker calls this one firm, with a little more cradling than an extra-firm bed, and suggests it for stomach sleepers. That makes sense. On your front, your hips are the heaviest part, and a soft bed lets them fall and bends your lower back. A firm core stops that, and a thinner soft layer on top still takes the edge off. It is 12 inches thick and has the same 365-night trial as the Premier. The word firm can be confusing here, because the brand sells several beds with similar names, and this listing also calls the bed the Classic. Go by the title of the listing, which says firm feel, 12 inch. Be careful with the promise that it relieves back pain. No mattress can be sure of that, and a bed that is too hard can make a side sleeper's shoulder and hip worse. If you sleep on your side for most of the night, take the Premier or the Lucid. If you are not sure how you sleep, ask your partner.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "lucid-12-plush-gel-memory-foam",
+    "brand": "LUCID",
+    "name": "Lucid 12 Inch Gel Memory Foam, Plush",
+    "category": "All Foam, 12 Inches, Plush",
+    "badge": "Best Plush Memory Foam for Side Sleepers",
+    "pros": [
+      "Soft top that lets the shoulder and hip sink",
+      "The listing gives the depth of each layer",
+      "Works on adjustable bases, platforms and slats",
+      "10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Too soft for stomach sleepers",
+      "The title says plush and a bullet says medium plush",
+      "Deep foam can feel warm"
+    ],
+    "bottomLine": "The sink-in feel, for light and average-weight side sleepers.",
+    "description": "If you wake up with a sore shoulder, you probably want more give than a medium-firm bed has. This is our pick for that. It has 3 inches of gel foam on top, 1.5 inches in the middle and a 7.5-inch dense base, and we give credit to any maker that writes those numbers down. That is a good depth of soft foam for a side sleeper, with a firm floor under it. The name says plush, while one line on the page says medium plush. Expect something soft but not bottomless. It suits people under about 200 pounds best. If you are heavier, you will press through the soft layers and may not feel properly held up. It bends with an adjustable base, so it is an easy match if you like to raise your head or your knees. The gel and charcoal are there to move heat and moisture. In our view they help at the start of the night more than at the end of it. Lucid sells medium and firm versions with almost the same photo, so make sure that the word plush is in your cart.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "zinus-green-tea-12-medium-firm-queen",
+    "brand": "Zinus",
+    "name": "Zinus 12 Inch Green Tea Memory Foam",
+    "category": "All Foam, 12 Inches, Medium-Firm",
+    "badge": "Best Simple Memory Foam Mattress",
+    "pros": [
+      "The most detailed listing in this guide",
+      "Weight limits are given: 500 pounds for a queen",
+      "Fiberglass free, per the listing",
+      "Sold from 6 to 14 inches tall"
+    ],
+    "cons": [
+      "No trial length on the listing we read",
+      "500 pounds is for everyone on the bed",
+      "Many Zinus models have similar names"
+    ],
+    "bottomLine": "A plain, clearly described foam bed for everyday use.",
+    "description": "Some listings are all adjectives. This one answers questions. It tells you the feel, the height, the warranty, what the fire barrier is made of and how much weight each size is built for. A queen is listed for up to 500 pounds, and a twin for 250. That covers most couples, but not all of them, so add up your own numbers. The feel is medium-firm, and the maker places it between a plush bed that lets you sink and a firm one that does not give. The green tea in the name is an extract mixed into the foam, with charcoal, to keep smells down. It will not make you sleepy, and we would not pay extra for it. The listing says that any smell on opening usually goes within 24 to 48 hours. If you want the same bed for a bunk or a spare room, it comes in thinner heights, down to 6 inches. For two adults every night, stay at 10 inches or more. There is also a Green Tea Cooling version and an Essential one, and both are listed as medium, so match the words exactly.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "sealy-dreamlife-12-foam",
+    "brand": "Sealy",
+    "name": "Sealy Dreamlife 12 Inch Foam",
+    "category": "All Foam, 12 Inches",
+    "badge": "Best From a Traditional Brand",
+    "pros": [
+      "2.5 inches of gel memory foam over 2.5 inches of denser foam",
+      "Arrives in a box",
+      "10-year limited warranty, per the listing",
+      "Also made as a hybrid if you change your mind"
+    ],
+    "cons": [
+      "The listing does not say how firm it is",
+      "No trial length on the listing we read",
+      "The antimicrobial layer protects the bed, not you"
+    ],
+    "bottomLine": "A sensible stack of foams from an old name.",
+    "description": "Good foam beds are built in steps. The top should be soft enough to shape itself to you, and each layer below should be a bit firmer, so you slow down gently. The Dreamlife follows that pattern, with 2.5 inches of gel memory foam and then 2.5 inches of denser foam before the base. That middle layer is what cheap beds often leave out, and you notice it when your hip reaches the hard part. Buying from a company that has made mattresses for generations will also suit people who are nervous about brands they have never heard of. What we miss is a clear word on firmness. Nothing on the page tells you if it is medium or firm. The layers suggest somewhere in the middle, but ask the seller if you are fussy. The listing also describes a treatment that helps stop bacteria growing on the surface. That is about keeping the mattress fresh. You still need a protector you can wash. If you like the sound of this bed but sleep hot, the hybrid version swaps the foam core for coils.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "novaform-serafina-pearl-14",
+    "brand": "Novaform",
+    "name": "Novaform Serafina Pearl 14 Inch",
+    "category": "Gel Memory Foam, 14 Inches",
+    "badge": "Best Thick Memory Foam Mattress",
+    "pros": [
+      "14 inches, the thickest pick here",
+      "Handles make it easier to move, per the listing",
+      "Listing mentions plush, medium and firm options",
+      "Gel foam on top"
+    ],
+    "cons": [
+      "A very short listing with few details",
+      "You must confirm which firmness you will get",
+      "Needs deep-pocket sheets"
+    ],
+    "bottomLine": "A tall foam bed for people who dislike feeling the base.",
+    "description": "Thickness is not quality, but it does solve one problem. If you are a bit heavier, or have always felt the hard layer under a foam bed, a 14-inch mattress gives you further to go. The Serafina Pearl has a gel memory foam top, a middle layer and a dense base, and it is the tallest bed in this guide. It also has handles. That sounds minor until you try to turn a queen foam mattress, which behaves like a very large fish. Our worry is the listing. It has four short lines, and one of them mentions plush, medium and firm options without saying which one you are buying. Do not guess. Ask the seller, and keep the answer. We could not find a trial or a warranty on the page either. Think about the final height too. Fourteen inches of mattress on a normal frame can leave shorter people sitting with their feet off the floor. If those gaps in the listing bother you, and they would bother us, the Nectar Premier is only an inch thinner and much better described.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "amazon-basics-plush-12-memory-foam",
+    "brand": "Amazon Basics",
+    "name": "Amazon Basics Soft Plush 12 Inch Memory Foam",
+    "category": "All Foam, 12 Inches, Plush",
+    "badge": "Best for a Guest Room",
+    "pros": [
+      "Soft feel that suits side-sleeping guests",
+      "Middle layer has holes for air, per the listing",
+      "Also sold in 8 and 10-inch heights",
+      "Certified foam and cover fabric, per the listing"
+    ],
+    "cons": [
+      "No warranty or trial on the listing we read",
+      "Too soft for most stomach sleepers",
+      "Can take 72 hours to expand"
+    ],
+    "bottomLine": "A soft spare bed without extras.",
+    "description": "A guest bed has to please people you cannot ask in advance. Medium-firm is the usual answer. If most of your visitors are older relatives who sleep on their side, though, something softer is kinder, and that is where this fits. It has three layers: memory foam on top, a middle layer with holes to let air through, and a shaped foam base. It is 12 inches thick, so nobody will feel the slats. The page is plain, which we do not mind, but it leaves out the warranty and any trial. Look for both before you order, and keep the packaging until you have slept on it yourself. We would not choose it as a main bed for two heavier adults, since plush foam is the kind that wears soonest. Open it at least three days before your guests are due. Foam that has just been unrolled can be uneven at the corners and may smell a little. If the room is used by children, or the bed is a trundle, the 8-inch version is easier to manage and leaves more space to sit up.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Memory Foam Mattress",
+    "item": "https://www.topratedmattresses.org/best-memory-foam-mattress/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best memory foam mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most people we suggest the Nectar Premier 13 Inch. It is medium-firm, has an extra inch of memory foam over the brand's Classic, and comes with a 365-night trial, per the listing."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What is the best memory foam mattress for side sleepers?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Lucid 12 Inch in Plush. It has 3 inches of gel foam over a 1.5-inch middle layer, which gives the shoulder and hip room to sink in."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How long does a memory foam mattress last?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A good one usually lasts about 7 to 10 years. Light, low-density foam can soften in 3 to 5 years of nightly use."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is memory foam good for your back?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can be, if it is medium-firm and holds your hips level with your shoulders. A bed that is too soft lets your middle drop. See a doctor about back pain that is severe or lasts."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How thick should a memory foam mattress be?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "10 to 14 inches for adults who use it every night. Six to 8 inches is fine for children, bunks and guest beds."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a memory foam or hybrid mattress better?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hybrids suit more people because they are cooler and have firmer edges. Memory foam is better if you wake when your partner moves or want a close, slow hug."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How long does a memory foam mattress take to expand?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most makers say 24 to 72 hours. A warm room speeds it up. You can often sleep on it sooner, but the corners may still be low."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can you use a memory foam mattress on an adjustable bed?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most foam beds bend well enough, but check the listing. The Lucid says it works with adjustable bases. Beds over about 14 inches bend less easily."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best memory foam mattress",
+  "best memory foam mattresses",
+  "best foam mattress",
+  "memory foam mattress",
+  "memory foam mattress queen",
+  "top rated memory foam mattresses"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 8 Best <span class="text-[#38BDF8]">Memory Foam Mattresses</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          Memory foam is the quietest, stillest kind of bed, and also the one people most often find too hot or too soft. Eight picks from plush to firm, and who should skip foam.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#nectar-premier-13-memory-foam"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 8 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#which-one" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Which One Suits You</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 8 Best Picks</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Compare All 8</a>
+          <a href="#heat" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Does It Sleep Hot?</a>
+          <a href="#density" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. What Makes Foam Good</a>
+          <a href="#smell" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Smell and Safety</a>
+          <a href="#who-skip" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Who Should Skip It</a>
+          <a href="#couples" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Foam for Couples</a>
+          <a href="#types" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Gel, Copper and Open-Cell</a>
+          <a href="#topper" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. New Bed or Topper?</a>
+          <a href="#setup" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Setup and Care</a>
+          <a href="#buying" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. Before You Order</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">13. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">14. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best memory foam mattress for most people is the Nectar Premier, because it is medium-firm, 13 inches thick and comes with a 365-night trial. Side sleepers who want to sink in should choose the plush Lucid, and stomach sleepers should choose the firm Nectar 12 Inch. If you know you love the slow, close hug of the original material, look at the TEMPUR-Adapt 2.0. If you usually sleep hot, read the heat section before you buy any of them.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="which-one" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Which Memory Foam Mattress Is Right for You?
+          </h2>
+
+          <p>
+            Choose by sleep position first. Foam follows your shape, so if the firmness is wrong, it will hold you in the wrong shape all night.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">If you...</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel to look for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Our pick</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Change position or sleep on your back</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Nectar Premier</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sleep on your side</td>
+                    <td class="px-4 py-4 text-gray-700">Plush</td>
+                    <td class="px-4 py-4 text-gray-700">Lucid 12 Inch Plush</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sleep on your stomach</td>
+                    <td class="px-4 py-4 text-gray-700">Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Nectar 12 Inch Firm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Want the slowest, closest feel</td>
+                    <td class="px-4 py-4 text-gray-700">Medium, dense foam</td>
+                    <td class="px-4 py-4 text-gray-700">TEMPUR-Adapt 2.0</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Want clear facts and no frills</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Zinus Green Tea</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Always feel the base of the bed</td>
+                    <td class="px-4 py-4 text-gray-700">Thick</td>
+                    <td class="px-4 py-4 text-gray-700">Novaform Serafina</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Need a soft spare bed</td>
+                    <td class="px-4 py-4 text-gray-700">Plush</td>
+                    <td class="px-4 py-4 text-gray-700">Amazon Basics</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you are not sure that foam is right for you at all, read <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid</a> first. Most couples and warm sleepers do better on a hybrid.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Are the Best Memory Foam Mattresses in 2026?
+          </h2>
+
+          <p>
+            We compared all-foam memory foam mattresses sold on Amazon by reading the makers' own listings on December 30, 2026. We looked at feel, thickness, how clearly the layers are described, and how long you get to change your mind. We left out hybrids, which have coils. We have not slept on or tested any of them. Links go to the queen size.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How Do the Best Memory Foam Mattresses Compare?
+          </h2>
+
+          <p>
+            Details come from the Amazon listings we read. Where a listing does not say, we tell you.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Height</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Trial</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Warranty</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Nectar Premier</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">13 inches</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                    <td class="px-4 py-4 text-gray-700">Called forever</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">TEMPUR-Adapt 2.0</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">11 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">10 years</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Nectar 12 Inch</td>
+                    <td class="px-4 py-4 text-gray-700">Firm</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                    <td class="px-4 py-4 text-gray-700">Called forever</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Lucid Gel</td>
+                    <td class="px-4 py-4 text-gray-700">Plush</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">10 years</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Zinus Green Tea</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">10 years</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sealy Dreamlife Foam</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">10 years</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Novaform Serafina Pearl</td>
+                    <td class="px-4 py-4 text-gray-700">Ask the seller</td>
+                    <td class="px-4 py-4 text-gray-700">14 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Amazon Basics</td>
+                    <td class="px-4 py-4 text-gray-700">Plush</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Not one of these listings gives the density of its foam. That is the number that tells you most about how long a foam bed will last, so it is worth asking for.
+          </p>
+        </div>
+
+        <div id="heat" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Do Memory Foam Mattresses Sleep Hot?
+          </h2>
+
+          <p>
+            They usually sleep warmer than beds with coils. Memory foam softens around you, so more of your skin is covered and less air gets past.
+          </p>
+
+          <p>
+            There is a little research on this. In <a href="https://pubmed.ncbi.nlm.nih.gov/29949584/" target="_blank" rel="noopener">a 2018 study</a>, 30 men slept on a springy topper and on a slow, memory-foam type of topper. Their core body temperature dropped further early in the night on the springy one, and they had more deep sleep in those hours. Treat it with caution. It was small, it tested toppers and not whole mattresses, it included no women, and a company that makes springy bedding paid for it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What helps</h3>
+
+          <p>
+            A firmer bed, because you sink less. Open or ventilated foam. Cotton sheets and a light cover. A cooler room does more than any of these.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What helps less than you hope</h3>
+
+          <p>
+            Gel. It takes in some heat when you first lie down and then warms up with you. If you wake up sweating most nights, go for coils and see our guide to the <a href="/best-cooling-mattress/">best cooling mattress</a>.
+          </p>
+        </div>
+
+        <div id="density" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. How Can You Tell Good Memory Foam From Bad?
+          </h2>
+
+          <p>
+            Ask for the density. It is the weight of one cubic foot of the foam, and denser foam generally holds its shape for longer.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Memory foam density</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to expect</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Under 3 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">Light and quick to soften. Fine for occasional use</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">3 to 4 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">Middle of the road for a daily bed</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">4 to 5 pounds or more</td>
+                    <td class="px-4 py-4 text-gray-700">Slower, heavier and longer lasting, and often warmer</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            These are rough industry bands, not rules. Density is also not firmness, as a dense foam can still be soft. Next, look at how thick the memory foam layer is. Some beds called memory foam have an inch of it on top of ordinary foam. Two to four inches is a sensible amount.
+          </p>
+
+          <p>
+            Last, look for a middle layer. A soft top straight on a hard base feels fine for ten minutes and poor by morning. You can read more about how materials age in <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a>.
+          </p>
+        </div>
+
+        <div id="smell" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Is Memory Foam Safe, and What Is the Smell?
+          </h2>
+
+          <p>
+            The smell comes from chemicals that escape from new foam into the air, and it fades as the bed airs out. Zinus, for example, says any mild smell from its bed usually goes within 24 to 48 hours.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What the label means</h3>
+
+          <p>
+            Several of our picks carry the CertiPUR-US label. <a href="https://certipur.us/about-the-seal/" target="_blank" rel="noopener">The program says</a> its foams are made without formaldehyde and are tested for low emissions, below 0.5 parts per million. Low does not mean none. It covers the foam and not the cover or the glue.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What the research says</h3>
+
+          <p>
+            In <a href="https://pubmed.ncbi.nlm.nih.gov/31290311/" target="_blank" rel="noopener">a 2019 laboratory study</a> of eight types of polyurethane mattress, emissions rose under the warm, humid conditions of a bed in use, and heat mattered most. The authors were most concerned about estimated levels for babies and small children. So unroll a new bed in an empty room, open the windows and wait until the smell has gone before anyone sleeps on it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Fiberglass</h3>
+
+          <p>
+            Some foam beds use it as a fire barrier under the cover. Never unzip a cover unless the maker says you can. If you want to avoid it, look for the words fiberglass free, which are on the Zinus and Lucid listings.
+          </p>
+        </div>
+
+        <div id="who-skip" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Who Should Not Buy a Memory Foam Mattress?
+          </h2>
+
+          <p>
+            Skip it if you sleep hot, weigh well over 230 pounds, or find it hard to turn over in bed. Those are the three complaints foam is least able to fix.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Heavier people</h3>
+
+          <p>
+            More weight presses deeper and wears foam out sooner. A bed with strong coils is the safer buy, and we list some in our <a href="/best-mattress-for-heavy-people/">best mattress for heavy people</a> guide.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">People with stiff joints</h3>
+
+          <p>
+            Slow foam holds you in place. If rolling over already hurts, latex or a hybrid will push you along a little.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">People who sit on the edge</h3>
+
+          <p>
+            Foam edges squash. Unless the listing says that the sides are reinforced, expect to feel as if you are sliding off.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Babies</h3>
+
+          <p>
+            Memory foam is not for a crib. A baby needs a firm, flat mattress made for the purpose.
+          </p>
+
+          <p>
+            Not sure between springy and slow? See <a href="/latex-vs-memory-foam-mattress/">latex vs memory foam</a>.
+          </p>
+        </div>
+
+        <div id="couples" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Is a Memory Foam Mattress Good for Couples?
+          </h2>
+
+          <p>
+            Yes, if the main problem is being woken up. Nothing else keeps movement on one side of the bed as well.
+          </p>
+
+          <p>
+            There are two things to weigh against that. Two people make more heat, and foam gives it fewer ways out. And the edges are softer, so you lose some usable width when you both sleep near the side. In a queen you have 30 inches each, and it can feel like less. A king helps with both, and our <a href="/best-king-size-mattress/">best king size mattress</a> guide includes beds in foam and in hybrid.
+          </p>
+
+          <p>
+            Think about bounce too. Foam has very little, and some couples miss it. A hybrid with a memory foam top is the usual compromise.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">If you want different feels</h3>
+
+          <p>
+            Foam is easy to change on one side. Buy for the person who needs the firmer bed, then add a soft topper to the other half. In a king, two twin XL beds side by side let each of you choose your own feel. Order them in the same height from the same range, or you will notice the step in the middle.
+          </p>
+        </div>
+
+        <div id="types" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. What Are the Different Types of Memory Foam?
+          </h2>
+
+          <p>
+            They all start from the same slow material, with something added or changed to make it cooler or quicker. The base foam matters more than the extra.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Type</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What is different</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to expect</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Traditional</td>
+                    <td class="px-4 py-4 text-gray-700">Nothing added</td>
+                    <td class="px-4 py-4 text-gray-700">The closest hug and the most warmth</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Gel-infused</td>
+                    <td class="px-4 py-4 text-gray-700">Gel beads or swirls mixed in</td>
+                    <td class="px-4 py-4 text-gray-700">Feels cooler at first</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Open-cell</td>
+                    <td class="px-4 py-4 text-gray-700">A looser structure inside</td>
+                    <td class="px-4 py-4 text-gray-700">Lets more air through, springs back faster</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Copper or graphite</td>
+                    <td class="px-4 py-4 text-gray-700">Particles that conduct heat</td>
+                    <td class="px-4 py-4 text-gray-700">A small help with warmth</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Charcoal or green tea</td>
+                    <td class="px-4 py-4 text-gray-700">Added to deal with smells</td>
+                    <td class="px-4 py-4 text-gray-700">No change in comfort</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Makers also give their foams brand names, and those names tell you very little. Ask two things. How thick is the memory foam layer, and what is its density? A seller who can answer both is worth more than one with a clever name. If a listing says infused with something but not how much, assume it is a small amount.
+          </p>
+        </div>
+
+        <div id="topper" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. Should You Buy a Memory Foam Mattress or a Topper?
+          </h2>
+
+          <p>
+            Buy a topper if your bed is level and only too hard. Buy a mattress if it dips, squeaks or is near the end of its life.
+          </p>
+
+          <p>
+            A 3-inch memory foam topper gives you most of the feel for a small part of the cost, and it is a cheap way to find out if you like foam at all. Put it on for a month. If you sleep well and do not wake up hot, you will probably get on with a foam bed. If you feel stuck or sweaty, you have saved yourself a difficult return. We compare them in our <a href="/best-mattress-topper/">best mattress topper</a> guide.
+          </p>
+
+          <p>
+            A topper cannot lift a sagging bed. It bends into the hollow, and you end up in the same place with a softer landing.
+          </p>
+        </div>
+
+        <div id="setup" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            11. How Do You Set Up and Look After a Memory Foam Mattress?
+          </h2>
+
+          <p>
+            Put it on a flat, firm base, let it open for up to three days, and never soak it. Foam is easy to care for as long as it stays dry.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The base</h3>
+
+          <p>
+            Use a platform or slats no more than about 3 inches apart, and closer if you can. An old box spring with bouncy coils will let foam sag. We explain why in <a href="/do-you-need-a-box-spring/">do you need a box spring</a>.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The first month</h3>
+
+          <p>
+            It may feel firm at the start, particularly in a cold room, because memory foam softens with warmth. Walk over it in clean socks, or lie on different parts of it, to help it loosen up.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Cleaning</h3>
+
+          <p>
+            Wipe spills at once, use as little water as you can and let it dry completely. A waterproof protector is well worth having, since a soaked foam bed is very hard to dry. Our page on <a href="/how-to-clean-a-mattress/">how to clean a mattress</a> covers stains and smells.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Turning</h3>
+
+          <p>
+            Rotate it head to foot every three to six months. Do not flip it, because the soft foam is only on one side.
+          </p>
+        </div>
+
+        <div id="buying" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            12. What Should You Check Before You Buy a Foam Mattress?
+          </h2>
+
+          <p>
+            Match the firmness and height in the title to what is in your cart. Foam brands sell plush, medium and firm beds with the same photo.
+          </p>
+
+          <p>
+            Then find the trial. Foam feels different after a few weeks and again when the seasons change, so a short return window is worth less here than on other beds. Only the two Nectar listings we read state a trial. For the others, check who is selling the mattress and what the return page says. A foam bed cannot be squeezed back into its box, so ask how a return would work before you need one.
+          </p>
+
+          <p>
+            Give it 30 nights if you can. If your lower back aches in the morning and eases once you are up, the bed may be too soft. If your shoulder or hip aches, it may be too firm. See a doctor about pain that is severe or does not go away.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            13. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Judging it cold</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Memory foam is stiffer in a cool room. Give it an hour with you on it before you decide.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying the thinnest one</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A 6-inch foam bed is for children and bunks. Two adults need 10 inches or more.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Trusting gel to keep you cool</h3>
+              <p class="text-gray-700 text-sm m-0">
+                It helps for a while. Coils and a cooler room help all night.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using a wide-slatted frame</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Foam sinks into gaps. Keep slats about 3 inches apart or less.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            14. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best memory foam mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most people we suggest the Nectar Premier 13 Inch. It is medium-firm, has an extra inch of memory foam over the brand's Classic, and comes with a 365-night trial, per the listing.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best memory foam mattress for side sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The Lucid 12 Inch in Plush. It has 3 inches of gel foam over a 1.5-inch middle layer, which gives the shoulder and hip room to sink in.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does a memory foam mattress last?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A good one usually lasts about 7 to 10 years. Light, low-density foam can soften in 3 to 5 years of nightly use.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is memory foam good for your back?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                It can be, if it is medium-firm and holds your hips level with your shoulders. A bed that is too soft lets your middle drop. See a doctor about back pain that is severe or lasts.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How thick should a memory foam mattress be?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                10 to 14 inches for adults who use it every night. Six to 8 inches is fine for children, bunks and guest beds.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a memory foam or hybrid mattress better?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Hybrids suit more people because they are cooler and have firmer edges. Memory foam is better if you wake when your partner moves or want a close, slow hug.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does a memory foam mattress take to expand?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most makers say 24 to 72 hours. A warm room speeds it up. You can often sleep on it sooner, but the corners may still be low.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you use a memory foam mattress on an adjustable bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most foam beds bend well enough, but check the listing. The Lucid says it works with adjustable bases. Beds over about 14 inches bend less easily.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/memory-foam-vs-hybrid-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Compare</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Memory Foam vs Hybrid</h3>
+              <p class="text-gray-500 text-sm mt-2">Why hybrids suit most people.</p>
+            </a>
+            <a href="/best-mattress-for-side-sleepers/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress for Side Sleepers</h3>
+              <p class="text-gray-500 text-sm mt-2">Foam and hybrid picks for shoulders.</p>
+            </a>
+            <a href="/mattress-in-a-box/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress in a Box</h3>
+              <p class="text-gray-500 text-sm mt-2">Four things to check first.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best memory foam mattress for most people is the Nectar Premier. Choose the plush Lucid if you sleep on your side, the firm Nectar if you sleep on your stomach, and the TEMPUR-Adapt 2.0 if you want the slowest hug.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            If heat or a heavier build is a concern, think about coils before you buy. Our <a href="/top-rated-mattresses/" class="text-[#38BDF8]">top rated mattresses</a> include both kinds.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

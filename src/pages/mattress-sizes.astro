@@ -25,7 +25,7 @@ const moreInCategory = [
   }
 ];
 const dates = pageDates(Astro.url.pathname, { published: "2026-12-08", modified: "2026-12-08" });
-const title = "Mattress Sizes and Dimensions Chart (2026): Twin to King";
+const title = "Mattress Sizes in Inches: Chart From Twin 38x75 to King 76x80";
 const description =
   "Every US mattress size in inches and centimeters: twin 38x75, full 54x75, queen 60x80, king 76x80, California king 72x84, plus room sizes.";
 
@@ -104,6 +104,14 @@ const schema = {
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Both are 38 inches wide, but a twin XL is 80 inches long and a twin is 75. Two twin XLs together make a king-size bed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are RV mattress sizes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The most common RV size is the short queen, about 60 x 74 or 60 x 75 inches. RV kings are often 72 x 80 inches, and bunks are often about 28 x 72 to 28 x 75. Builders differ, so measure the platform."
           }
         },
         {
@@ -519,7 +527,7 @@ const schema = {
           <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">RV Mattresses</h3>
 
           <p>
-            RV and camper mattresses are usually shorter or narrower than home sizes to fit the vehicle. The most common is the RV short queen, about 60 by 74 or 75 inches, and RV kings are often about 72 by 80 inches. Sizes vary between manufacturers, so measure the platform rather than relying on the name.
+            RV and camper mattresses are usually shorter or narrower than home sizes to fit the vehicle. The most common is the RV short queen, about 60 by 74 or 75 inches, and RV kings are often about 72 by 80 inches. Sizes vary between manufacturers, so measure the platform rather than relying on the name. Our <a href="/best-rv-mattress/">best RV mattress</a> guide shows how, with picks in each size.
           </p>
 
           <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Oversized Beds</h3>
@@ -808,6 +816,13 @@ const schema = {
               <h3 class="text-lg font-bold text-gray-900 mb-2">How big is a twin XL compared with a twin?</h3>
               <p class="text-gray-700 text-sm leading-relaxed">
                 Both are 38 inches wide, but a twin XL is 80 inches long and a twin is 75. Two twin XLs together make a king-size bed.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What are RV mattress sizes?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The most common RV size is the short queen, about 60 x 74 or 60 x 75 inches. RV kings are often 72 x 80 inches, and bunks are often about 28 x 72 to 28 x 75. Builders differ, so measure the platform.
               </p>
             </div>
 
