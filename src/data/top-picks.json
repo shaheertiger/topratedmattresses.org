@@ -30,6 +30,12 @@
       "badge": "Best Overall for Seniors",
       "guide": "7 Best Mattresses for Seniors"
     },
+    "best-mattress-for-stomach-sleepers": {
+      "id": "brooklyn-signature-hybrid-firm-stomach",
+      "name": "Brooklyn Bedding Signature Hybrid, Firm",
+      "badge": "Best Mattress for Stomach Sleepers Overall",
+      "guide": "7 Best Mattresses for Stomach Sleepers"
+    },
     "best-mattress-topper-for-back-pain": {
       "id": "viscosoft-restore-hd-topper",
       "name": "Viscosoft Restore HD 3 Inch Memory Foam Topper",
@@ -84,6 +90,12 @@
       "badge": "Best Bed Sheets Overall",
       "guide": "7 Best Bed Sheets"
     },
+    "best-hybrid-mattress": {
+      "id": "brooklyn-signature-hybrid-medium-13",
+      "name": "Brooklyn Bedding Signature Hybrid, Medium",
+      "badge": "Best Hybrid Mattress Overall",
+      "guide": "8 Best Hybrid Mattresses"
+    },
     "best-mattress-topper": {
       "id": "viscosoft-restore-hd-topper",
       "name": "Viscosoft Restore HD 3 Inch Topper",
@@ -123,6 +135,7 @@
   },
   "spokes": {
     "adjustable-bed": "best-adjustable-beds",
+    "what-is-a-hybrid-mattress": "best-hybrid-mattress",
     "mattress-pad-vs-topper": "best-mattress-topper",
     "california-king-vs-king": "best-king-size-mattress",
     "king-size-bed-dimensions": "best-king-size-mattress",
@@ -146,7 +159,6 @@
     "mattress-firmness-scale": "best-mattress-for-back-pain",
     "mattress-in-a-box": "best-mattress-for-side-sleepers",
     "mattress-sizes": "best-queen-size-mattress",
-    "what-is-a-hybrid-mattress": "best-queen-size-mattress",
     "when-to-buy-a-mattress": "best-mattress-for-back-pain"
   },
   "categories": {}

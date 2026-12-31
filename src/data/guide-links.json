@@ -5,6 +5,7 @@
     "best-firm-mattress": "7 Best Firm Mattresses",
     "best-mattress-for-heavy-people": "7 Best Mattresses for Heavy People",
     "best-mattress-for-seniors": "7 Best Mattresses for Seniors",
+    "best-mattress-for-stomach-sleepers": "7 Best Mattresses for Stomach Sleepers",
     "best-mattress-topper-for-back-pain": "6 Best Mattress Toppers for Back Pain",
     "best-mattress-topper-for-side-sleepers": "6 Best Mattress Toppers for Side Sleepers",
     "best-pillow-for-back-sleepers": "7 Best Pillows for Back Sleepers",
@@ -14,6 +15,7 @@
     "best-rv-mattress": "8 Best RV Mattresses",
     "best-adjustable-beds": "6 Best Adjustable Beds",
     "best-bed-sheets": "7 Best Bed Sheets",
+    "best-hybrid-mattress": "8 Best Hybrid Mattresses",
     "best-mattress-topper": "7 Best Mattress Toppers",
     "best-memory-foam-mattress": "8 Best Memory Foam Mattresses",
     "best-king-size-mattress": "7 Best King Size Mattresses",
@@ -26,6 +28,12 @@
       {
         "slug": "adjustable-bed",
         "title": "Adjustable Bed"
+      }
+    ],
+    "best-hybrid-mattress": [
+      {
+        "slug": "what-is-a-hybrid-mattress",
+        "title": "What Is a Hybrid Mattress?"
       }
     ],
     "best-mattress-topper": [

@@ -1,0 +1,1085 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "What Is a Hybrid Mattress?",
+    "url": "/what-is-a-hybrid-mattress/"
+  },
+  {
+    "title": "Memory Foam vs Hybrid",
+    "url": "/memory-foam-vs-hybrid-mattress/"
+  },
+  {
+    "title": "Top Rated Mattresses",
+    "url": "/top-rated-mattresses/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2026-12-31", modified: "2026-12-31" });
+const title = "8 Best Hybrid Mattresses in 2026: Soft, Medium and Firm";
+const description =
+  "The best hybrid mattress for most people is the Brooklyn Bedding Signature Hybrid in Medium, with a 365-night trial. Eight foam-and-coil beds compared.";
+
+const PRODUCTS = [
+  {
+    "id": "brooklyn-signature-hybrid-medium-13",
+    "brand": "Brooklyn Bedding",
+    "name": "Brooklyn Bedding Signature Hybrid, Medium",
+    "category": "Gel Foam and Encased Coils, 13 Inches",
+    "badge": "Best Hybrid Mattress Overall",
+    "pros": [
+      "Also made in soft and firm",
+      "365-night trial, per the listing",
+      "Several foam layers over individually encased coils",
+      "Fiberglass free, per the listing"
+    ],
+    "cons": [
+      "Medium may be too soft for stomach sleepers",
+      "Many versions share the same photos",
+      "13 inches needs deeper sheets"
+    ],
+    "bottomLine": "The one to start with if you do not know exactly what you need.",
+    "description": "Choosing a hybrid is mostly choosing a firmness, and this one gives you room to get that right. It comes in soft, medium and firm, so the same bed can suit a small side sleeper or a big back sleeper. We link to the medium, which is the feel most couples can agree on. The listing says the current version has more foam than the last one, with a quilted cover, gel memory foam and two more springy foams before you reach the coils. That mix matters. The slow foam eases pressure, and the springy foam keeps you from getting stuck. The coils are wrapped one by one, which cuts down on movement and leaves space for air. What settles it for us is the 365-night trial. Few people know in a month if a bed is right. Watch out when you order, because the same page family has pillow top versions, an odd-sized Olympic queen and all three firmness levels. Read the title in your cart. If you sleep on your stomach or weigh more than about 230 pounds, choose the firm version instead.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "helix-midnight-queen-hybrid",
+    "brand": "Helix",
+    "name": "Helix Midnight",
+    "category": "Foam and Wrapped Coils, 6 out of 10",
+    "badge": "Best Hybrid for Side Sleepers",
+    "pros": [
+      "Made with side sleepers in mind, per the maker",
+      "Rated 6 out of 10 for firmness by the maker",
+      "Reinforced sides",
+      "365-night trial and limited lifetime warranty, per the listing"
+    ],
+    "cons": [
+      "Too soft for many stomach sleepers",
+      "The height is not on the listing we read",
+      "The cushioning comparison is the maker's own"
+    ],
+    "bottomLine": "Enough give for the shoulder without losing your waist.",
+    "description": "When you lie on your side, two small areas carry most of you: the shoulder and the hip. A good side-sleeper bed lets them in and keeps the waist from hanging. The Midnight is built for that. Three layers of foam sit over hundreds of wrapped steel coils, and the maker puts the feel at 6 out of 10. It calls this medium, and it also names people who toss and turn. That is where a hybrid beats plain foam, because the springs help you over when you roll. The edges are reinforced as well, so you can use the whole bed. The listing says its foam has 2.5 times more cushioning than other mattresses. It does not say which ones or how that was measured, so ignore the number and use the trial. You get 365 nights. If you are very light, under about 130 pounds, 6 out of 10 can still feel firm on the shoulder, and a thin topper would help. If you are well over 230, look at a stronger hybrid. This is also our side-sleeper choice on other pages, and nothing we read today changed that.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "casper-original-hybrid-11-queen",
+    "brand": "Casper",
+    "name": "Casper Original Hybrid 11 Inch",
+    "category": "Open-Cell Foam and Encased Coils, 11 Inches, Medium",
+    "badge": "Best Zoned Hybrid for Back Sleepers",
+    "pros": [
+      "Firmer foam under the hips, waist and lower back",
+      "Medium feel at the shoulders",
+      "11 inches works with ordinary sheets",
+      "100-night trial and 10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Shorter trial than several rivals here",
+      "Medium can be soft for heavier people",
+      "The no-sagging claim is the maker's own"
+    ],
+    "bottomLine": "Support where you are heaviest, softness where you are not.",
+    "description": "On your back, the danger is in the middle. Your hips weigh more than your chest, so on an even bed they sink a little further and your lower back has to bridge the gap. Zoning is meant to stop that. In this Casper, the foam is firmer under the hips, waist and lower back and softer toward the shoulders. It is a simple idea, and it helps people who like a medium bed but wake up stiff. The top foam has an open structure that lets air through, and the wrapped coils below keep movement from spreading. At 11 inches it is one of the lower beds here, so your sheets will probably fit and the bed will not feel like a tower. There are two limits. The trial is 100 nights, which is fair but much shorter than a year. And although the listing says the foams prevent sagging, no maker can promise that for every body. Rotate it and use a solid base. Lie with your hips in the right place, too, because zones only work if you line up with them. Very tall or very short people may not.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "brooklyn-copperflex-12-hybrid",
+    "brand": "Brooklyn Bedding",
+    "name": "Brooklyn Bedding CopperFlex 12 Inch",
+    "category": "Copper Foam and Encased Coils, 12 Inches, 7 out of 10",
+    "badge": "Best Medium-Firm Hybrid",
+    "pros": [
+      "The maker gives a clear firmness figure, 7 out of 10",
+      "Extra support in the lumbar zone",
+      "Reinforced edges, per the listing",
+      "120-night trial, per the listing"
+    ],
+    "cons": [
+      "Too firm for light side sleepers",
+      "Copper does not make a bed cold",
+      "A shorter trial than the Signature"
+    ],
+    "bottomLine": "A flatter, steadier hybrid for backs and mixed sleepers.",
+    "description": "Medium-firm is the feel that research tends to support, and it is also the word that brands use most loosely. This listing puts a number on it: 7 out of 10. That is on the firm side of the middle. You will feel some cushioning from the foam, but you lie on top of this bed more than in it. The maker suggests it for back and combination sleepers and has added extra support across the lower back. The edges are reinforced, and that helps if you sit on the side to dress. Then there is the copper. It is mixed into the memory foam, and the claim is that it carries off moisture and keeps the surface fresher. We would treat it as a detail. The coils and the firmer feel do more to keep you cool, because more of you stays out in the air. The trial is 120 nights, enough to get through the first stiff weeks. Do not confuse it with the CopperFlex Pro, which is 14 inches, or with the RV version, which is shorter. If your shoulder goes numb on firm beds, take the Helix.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "nectar-premier-hybrid-13",
+    "brand": "Nectar",
+    "name": "Nectar Premier Hybrid 13 Inch",
+    "category": "Memory Foam and Wrapped Coils, 13 Inches, Medium",
+    "badge": "Best for Memory Foam Lovers",
+    "pros": [
+      "An extra inch of memory foam over the Classic, per the listing",
+      "Wrapped coils add air and firmer edges",
+      "365-night trial and a warranty the maker calls forever",
+      "Ready to sleep on in 24 hours, per the listing"
+    ],
+    "cons": [
+      "Slower to turn over on than springier hybrids",
+      "The cooling percentage is the maker's own",
+      "Easy to confuse with the all-foam Premier"
+    ],
+    "bottomLine": "The hug of foam with fewer of its problems.",
+    "description": "Some people love the way memory foam holds them and hate how hot it gets. This is the bed for that person. It has a thick layer of contouring foam, one inch more than the Classic, but the core is wrapped coils and not solid foam. Air can move through the lower half, the sides hold up better when you sit on them, and it does not feel as dead when you roll over. The listing gives the feel as medium. That suits side sleepers and lighter back sleepers best. You also get a 365-night trial, so you can find out how it feels in August. The page promises 60 percent more cooling and twice the pressure relief. Both are comparisons with Nectar's own Classic, and it does not say how they were measured. Nectar makes this bed in all foam under almost the same name, and that one is medium-firm. Look for the word hybrid. If you prefer to rest on the surface and move freely, memory foam of any kind is not for you, and the Brooklyn Signature will be easier to live with.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "beautyrest-world-class-level-three-medium",
+    "brand": "Beautyrest",
+    "name": "Beautyrest World Class Level Three Medium",
+    "category": "High-Density Foam and Pocketed Coils, 13 Inches",
+    "badge": "Best Traditional Hybrid",
+    "pros": [
+      "High-density foams, per the listing",
+      "Pocketed coils made to separate movement",
+      "Also made in firm, medium-firm and plush",
+      "100-night trial and 10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Ships full size, so you need help and a clear path",
+      "Level names are hard to follow",
+      "Several beds in the range look alike"
+    ],
+    "bottomLine": "A department-store style bed for people who do not want a box.",
+    "description": "Not every hybrid comes rolled up. This one arrives flat and full size, as mattresses used to. The maker says so clearly and warns that you may need help because of the size and weight. Some people prefer that. There is no wait for it to open, and nothing has been crushed for weeks in a warehouse. The build is also good on paper. It uses foams the listing calls high density, a layer of memory foam, and pocketed coils that move separately. Denser foam usually keeps its shape for longer, so this is the pick we would look at first if you want to keep a bed for many years. The feel is medium, with some contour. The names are the confusing part. World Class comes in levels, and each level comes in several feels and heights, so write down the exact one you want. Ask who carries it up the stairs, and whether they take the old bed away. If you live on the fifth floor with no elevator, a boxed hybrid will save you a hard afternoon, and the Casper is a similar feel.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "bear-elite-hybrid-medium-cooling",
+    "brand": "Bear",
+    "name": "Bear Elite Hybrid, Medium",
+    "category": "Copper Foam and Five-Zone Coils, 14 Inches",
+    "badge": "Best Thick Hybrid",
+    "pros": [
+      "Five-zone coils with extra lumbar support",
+      "Reinforced edges, per the listing",
+      "Soft, medium and firm versions",
+      "14 inches with a quilted top"
+    ],
+    "cons": [
+      "No trial or warranty length on the listing we read",
+      "Recovery claims are the maker's own",
+      "Two cooling versions with nearly the same name"
+    ],
+    "bottomLine": "A cushioned, zoned bed for people who like some height.",
+    "description": "At 14 inches, the Bear has the most room for padding, and it uses it. There is a plush quilted top, then copper-infused memory foam, then coils arranged in five zones with extra push under the lower back. For a couple in which one person wants softness and the other wants support, that is a useful mix. It comes in three feels, and we link to the medium. The edges are reinforced, and you will be glad of that on a bed this tall. Now for what we would ignore. The cover is described as an infrared fabric that supports recovery while you sleep. That may sound good to athletes, but the listing gives no proof, and we would not pay for it. We also could not find the trial or the warranty in the listing, so check both with the seller before you order. This link is for the upgraded cooling version, and there is a standard one that looks the same. Measure your sheets, and check how high the bed will be on your frame. Shorter people may prefer the 11-inch Casper.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "zinus-14-cooling-comfort-hybrid",
+    "brand": "Zinus",
+    "name": "Zinus 14 Inch Cooling Comfort Support Hybrid",
+    "category": "Gel Memory Foam and Wrapped Coils, 14 Inches",
+    "badge": "Best Simple Hybrid",
+    "pros": [
+      "Individually wrapped coils, which not every plain hybrid has",
+      "Gel memory foam on top",
+      "Fiberglass free, per the listing",
+      "10-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "The title says medium plush and a bullet says medium",
+      "You cannot choose which of two covers you get",
+      "No trial length on the listing we read"
+    ],
+    "bottomLine": "The right idea without a long list of extras.",
+    "description": "You do not need copper, infrared or a famous name to get a proper hybrid. What you need is decent foam over coils that are wrapped separately, and this Zinus has both. It is 14 inches tall, with gel memory foam at the top. The feel is less clear than we would like. The title calls it medium plush, while the details call it medium and say that back and stomach sleepers often enjoy this level of support. We would treat it as a medium, and we would not buy it for sleeping on your stomach. There is one odd thing on the page that we are glad they mention. The bed comes with one of two covers, and you do not get to pick. It will be under a sheet, so it hardly matters unless you care about such things. The listing gives a 10-year limited warranty but no trial, so read the return rules. Allow up to 72 hours for it to open. For a first apartment or a guest room that gets a lot of use, this is a sensible bed. For a couple's main bed we would rather have the long trial of the Signature.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Hybrid Mattress",
+    "item": "https://www.topratedmattresses.org/best-hybrid-mattress/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best hybrid mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most people we suggest the Brooklyn Bedding Signature Hybrid in Medium. It has several foam layers over individually encased coils, comes in three firmness levels and has a 365-night trial, per the listing."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What is the best hybrid mattress for side sleepers?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Helix Midnight. The maker rates it 6 out of 10 for firmness and designed it for side sleepers, with foam that gives at the shoulder and hip over wrapped coils."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is a hybrid mattress better than memory foam?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most people, yes. A hybrid is cooler, has firmer edges and is easier to move on. Memory foam is better if you wake up whenever your partner moves."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How long does a hybrid mattress last?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 7 to 10 years for most. The foam on top wears out before the coils, so rotate the bed and use a strong base."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Do hybrid mattresses need a box spring?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually not. Use a platform, a foundation or slats no more than about 3 inches apart, with a center leg under a queen or king."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Are hybrid mattresses good for back pain?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A medium-firm one is a sensible choice. In a 2003 trial, adults with long-term lower back pain did better on medium-firm beds than on firm ones. See a doctor about severe or lasting pain."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How thick should a hybrid mattress be?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "11 to 14 inches suits most adults. Under 10 inches there is often little foam above the coils, which is fine for guests and children."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best hybrid mattress",
+  "hybrid mattress",
+  "best hybrid mattresses",
+  "best hybrid mattress for couples",
+  "hybrid mattress queen",
+  "best hybrid mattress 2026"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated December 2026
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 8 Best <span class="text-[#38BDF8]">Hybrid Mattresses</span> in 2026
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A hybrid has foam on top for comfort and wrapped coils below for support. It is the type that suits the most people. Eight picks by sleeper and by feel.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#brooklyn-signature-hybrid-medium-13"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 8 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#which-one" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Which One Suits You</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 8 Best Hybrids</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Compare All 8</a>
+          <a href="#why" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Who a Hybrid Suits</a>
+          <a href="#firmness" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. How Firm to Go</a>
+          <a href="#coils" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Coils: What Matters</a>
+          <a href="#comfort" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Foam, Latex or Pillow Top</a>
+          <a href="#hot" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Heat and Movement</a>
+          <a href="#couples" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Hybrids for Couples</a>
+          <a href="#value" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. What to Pay For</a>
+          <a href="#setup" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Frame and Setup</a>
+          <a href="#lifespan" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. How Long It Lasts</a>
+          <a href="#buying" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">13. Before You Order</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">14. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">15. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best hybrid mattress for most people is the Brooklyn Bedding Signature Hybrid in Medium, because it is sold in three firmness levels, has separately wrapped coils and comes with a 365-night trial. Side sleepers should look at the Helix Midnight first. If you like a firmer surface, choose the CopperFlex 12 Inch, which the maker rates 7 out of 10. All eight have foam above real coils, so pick by feel and by how you sleep.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="which-one" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Which Hybrid Mattress Is Right for You?
+          </h2>
+
+          <p>
+            Match the feel to your sleep position, then check the trial. Everything else is a smaller decision.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">If you...</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel to look for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Our pick</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Share a bed or are not sure</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Brooklyn Signature Hybrid</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sleep on your side</td>
+                    <td class="px-4 py-4 text-gray-700">Medium, about 6 out of 10</td>
+                    <td class="px-4 py-4 text-gray-700">Helix Midnight</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sleep on your back</td>
+                    <td class="px-4 py-4 text-gray-700">Medium with firmer hips</td>
+                    <td class="px-4 py-4 text-gray-700">Casper Original Hybrid</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Want a flatter, firmer bed</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm, about 7</td>
+                    <td class="px-4 py-4 text-gray-700">CopperFlex 12 Inch</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Love memory foam but get hot</td>
+                    <td class="px-4 py-4 text-gray-700">Medium, thick foam</td>
+                    <td class="px-4 py-4 text-gray-700">Nectar Premier Hybrid</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Do not want a bed in a box</td>
+                    <td class="px-4 py-4 text-gray-700">Medium, delivered flat</td>
+                    <td class="px-4 py-4 text-gray-700">Beautyrest World Class</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Like a tall, padded bed</td>
+                    <td class="px-4 py-4 text-gray-700">Medium with zones</td>
+                    <td class="px-4 py-4 text-gray-700">Bear Elite</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Want something plain</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Zinus 14 Inch</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you are still deciding between types, read <a href="/memory-foam-vs-hybrid-mattress/">memory foam vs hybrid</a>. If you want to know what is inside one, see <a href="/what-is-a-hybrid-mattress/">what is a hybrid mattress</a>.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Are the Best Hybrid Mattresses in 2026?
+          </h2>
+
+          <p>
+            We compared hybrid mattresses sold on Amazon by reading the makers' own listings on December 31, 2026. A bed had to have foam over individually wrapped coils to make the list. We then looked at feel, zoning, edges, trial and how clearly the listing describes the bed. We have not slept on or tested any of them. Links go to the queen size.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How Do the Best Hybrid Mattresses Compare?
+          </h2>
+
+          <p>
+            Details come from the Amazon listings we read. Where a listing does not say, we tell you.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Mattress</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feel</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Height</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Zoned</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Trial</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Brooklyn Signature Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Medium, also soft and firm</td>
+                    <td class="px-4 py-4 text-gray-700">13 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Helix Midnight</td>
+                    <td class="px-4 py-4 text-gray-700">Medium, 6 of 10</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Casper Original Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">11 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">CopperFlex 12 Inch</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm, 7 of 10</td>
+                    <td class="px-4 py-4 text-gray-700">12 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Lumbar</td>
+                    <td class="px-4 py-4 text-gray-700">120 nights</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Nectar Premier Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">13 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">365 nights</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Beautyrest World Class</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">13 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">100 nights</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bear Elite Hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Medium, also soft and firm</td>
+                    <td class="px-4 py-4 text-gray-700">14 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Five zones</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Zinus Cooling Comfort</td>
+                    <td class="px-4 py-4 text-gray-700">Medium or medium plush</td>
+                    <td class="px-4 py-4 text-gray-700">14 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            We leave out prices because they change daily. Compare the price of the queen alone, without free pillows or sheets, and add any delivery or return fee.
+          </p>
+        </div>
+
+        <div id="why" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Who Should Buy a Hybrid Mattress?
+          </h2>
+
+          <p>
+            Most people, and couples in particular. Coils let heat out, hold up the edges and help you turn over. Heat, weak edges and a stuck feeling are the usual problems with all-foam beds, so a hybrid fixes the right things.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">It suits you if</h3>
+
+          <p>
+            You share a bed, sleep warm, change position a lot, or weigh more than about 230 pounds. In the last case, choose a firm or heavy-duty version. Our guide to the <a href="/best-mattress-for-heavy-people/">best mattress for heavy people</a> has beds with stated limits.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">It may not suit you if</h3>
+
+          <p>
+            You wake at the slightest movement. A good hybrid is quiet, but solid foam is quieter still, and our <a href="/best-memory-foam-mattress/">best memory foam mattress</a> guide covers those. A hybrid is also heavier to carry, so think twice if you move often.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">It is not a cure</h3>
+
+          <p>
+            If your back hurts, a better bed may ease the mornings, but it will not treat the cause. See a doctor about pain that is severe, new or lasts.
+          </p>
+        </div>
+
+        <div id="firmness" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. How Firm Should a Hybrid Mattress Be?
+          </h2>
+
+          <p>
+            Medium to medium-firm suits most people, or about 6 to 7 out of 10. In <a href="https://pubmed.ncbi.nlm.nih.gov/14630439/" target="_blank" rel="noopener">a 2003 trial of 313 adults</a> with long-term lower back pain, those who slept on medium-firm beds had better results after 90 days than those on firm ones, both for pain in bed and for disability.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Your position</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Under 130 lb</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">130 to 230 lb</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Over 230 lb</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Side</td>
+                    <td class="px-4 py-4 text-gray-700">Soft to medium</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Back</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Firm</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Stomach</td>
+                    <td class="px-4 py-4 text-gray-700">Medium-firm</td>
+                    <td class="px-4 py-4 text-gray-700">Firm</td>
+                    <td class="px-4 py-4 text-gray-700">Extra firm</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The numbers brands use are not a shared scale. A 6 from one maker can feel like a 7 from another. Use them to compare beds from the same brand, and use the trial for everything else. Our <a href="/mattress-firmness-scale/">mattress firmness scale</a> explains how weight changes the feel.
+          </p>
+        </div>
+
+        <div id="coils" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. What Kind of Coils Should a Hybrid Have?
+          </h2>
+
+          <p>
+            Individually wrapped ones. They may be called pocketed, encased or wrapped, and all three words mean that each spring sits in its own fabric sleeve and moves alone.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Coil count</h3>
+
+          <p>
+            More is not always better. Past a certain point the coils only get thinner. Use the count to compare two beds of the same size and brand, and do not pay extra for a large number by itself.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Gauge</h3>
+
+          <p>
+            This is how thick the wire is, and a lower number means a thicker wire. Thicker coils feel firmer and hold more weight. Few listings give it, so ask if you are heavy.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Zones</h3>
+
+          <p>
+            Firmer coils or foam under the hips can keep you level. It works best if you are of average height, because your hips have to land on the right part.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Older coil types</h3>
+
+          <p>
+            Coils that are wired together, often called Bonnell, pass on more movement. They are common in thin, cheap hybrids. That is fine for a guest room and less fine for two people.
+          </p>
+        </div>
+
+        <div id="comfort" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. What Should Be on Top of the Coils?
+          </h2>
+
+          <p>
+            Two to four inches of good foam or latex. Less than that and you may feel the springs. Much more and the bed starts to act like an all-foam one.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Top layer</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feels like</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Slow, close hug</td>
+                    <td class="px-4 py-4 text-gray-700">Sore shoulders, light sleepers</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Springy polyfoam</td>
+                    <td class="px-4 py-4 text-gray-700">Soft but quick</td>
+                    <td class="px-4 py-4 text-gray-700">People who move around</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Bouncy, cooler</td>
+                    <td class="px-4 py-4 text-gray-700">Warm sleepers without a latex allergy</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Pillow top</td>
+                    <td class="px-4 py-4 text-gray-700">Deep and plush</td>
+                    <td class="px-4 py-4 text-gray-700">Side sleepers who like a hotel bed</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            The top is also the part that wears out first. Coils often outlast the foam above them, so ask about foam density if you plan to keep the bed for ten years. If you love a plush surface, see our <a href="/best-pillow-top-mattress/">best pillow top mattress</a> guide.
+          </p>
+        </div>
+
+        <div id="hot" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Are Hybrid Mattresses Cooler and Quieter?
+          </h2>
+
+          <p>
+            They are usually cooler than foam, and quieter than old innersprings. They are not the best at either one.
+          </p>
+
+          <p>
+            Air can move between the coils, so the heat has somewhere to go. The foam on top still warms up, and a thick memory foam layer can cancel out a lot of the gain. If you wake up sweating, choose a hybrid with latex or thin foam, use cotton sheets and turn the heating down. Our <a href="/best-cooling-mattress/">best cooling mattress</a> guide goes into more detail.
+          </p>
+
+          <p>
+            As for movement, wrapped coils stop most of it. To check, put a full glass of water on a tray on one side and have someone sit down on the other. Then do it with a person lying there, because that is the test that counts. New beds should not squeak. If one does, look at the frame first.
+          </p>
+        </div>
+
+        <div id="couples" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. Is a Hybrid Mattress Good for Couples?
+          </h2>
+
+          <p>
+            Yes. It is the best all-round type for two people, because it balances movement, edges and heat instead of being great at one and poor at the others.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">If you want different feels</h3>
+
+          <p>
+            Buy for the person who needs the firmer bed and add a topper to the other half. Some brands make split kings, where each side is its own mattress. That is the cleanest answer if you are far apart, for example a light side sleeper with a heavy back sleeper.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">If one of you is much heavier</h3>
+
+          <p>
+            Choose the firmer version and look for a stated weight limit. On a soft hybrid, the lighter person tends to roll toward the dip.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">If one of you gets up at night</h3>
+
+          <p>
+            Look for wrapped coils with a layer of memory foam above them. The foam soaks up the first jolt and the separate coils stop the rest. Two separate blankets help too, because a lot of what wakes people is the cover being pulled and not the bed moving.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">If the bed feels small</h3>
+
+          <p>
+            Strong edges help, but width helps more. Each of you gets 30 inches in a queen and 38 in a king. Our <a href="/best-king-size-mattress/">best king size mattress</a> guide includes several hybrids.
+          </p>
+        </div>
+
+        <div id="value" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. Which Hybrid Features Are Worth Paying For?
+          </h2>
+
+          <p>
+            Pay for better foam, wrapped coils and a long trial. Be slow to pay for fabrics and minerals with impressive names.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Feature</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Worth it?</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Individually wrapped coils</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">Less movement and better shaping</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Denser foam in the top layers</td>
+                    <td class="px-4 py-4 text-gray-700">Yes</td>
+                    <td class="px-4 py-4 text-gray-700">It keeps its shape for longer</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Reinforced edges</td>
+                    <td class="px-4 py-4 text-gray-700">Yes, for couples</td>
+                    <td class="px-4 py-4 text-gray-700">You can use the full width</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Zoned support</td>
+                    <td class="px-4 py-4 text-gray-700">Sometimes</td>
+                    <td class="px-4 py-4 text-gray-700">Helps if your hips land in the right place</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Copper, gel or graphite</td>
+                    <td class="px-4 py-4 text-gray-700">A little</td>
+                    <td class="px-4 py-4 text-gray-700">Small effect on heat</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Recovery or infrared covers</td>
+                    <td class="px-4 py-4 text-gray-700">Not on current evidence we have seen</td>
+                    <td class="px-4 py-4 text-gray-700">The listings we read give claims and not proof</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Free pillows and sheets</td>
+                    <td class="px-4 py-4 text-gray-700">No</td>
+                    <td class="px-4 py-4 text-gray-700">Judge the price of the bed alone</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Timing matters as well. Mattress brands discount heavily around holidays, so choose the exact model first and then watch it. Our calendar of <a href="/when-to-buy-a-mattress/">when to buy a mattress</a> shows which weekends are usually best.
+          </p>
+        </div>
+
+        <div id="setup" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            11. What Base Does a Hybrid Mattress Need?
+          </h2>
+
+          <p>
+            A flat, strong one with support in the middle. Hybrids are heavy, and a queen or king needs a center rail with at least one leg on the floor.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What works</h3>
+
+          <p>
+            Platforms, slats about 3 inches apart or less, and foundations that do not bounce. Many hybrids also work on an adjustable base, but look for those words in the listing. You do not usually need a box spring, and we explain why in <a href="/do-you-need-a-box-spring/">do you need a box spring</a>.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What to do on day one</h3>
+
+          <p>
+            Put the box in the bedroom before you open it, with two people to lift. Lay the roll on the base, cut the plastic with care and stand back. Allow 24 to 72 hours. A faint smell is normal, so open a window.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What to do every few months</h3>
+
+          <p>
+            Turn it head to foot every three to six months. Do not flip it unless the maker says that both sides are for sleeping.
+          </p>
+        </div>
+
+        <div id="lifespan" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            12. How Long Does a Hybrid Mattress Last?
+          </h2>
+
+          <p>
+            Usually about 7 to 10 years. The foam decides it, not the coils.
+          </p>
+
+          <p>
+            You will see it before you feel it. Lay a broom handle across the bed and look for a gap underneath where you sleep. More than an inch or so, with nobody on the bed, means the foam is going. Check your warranty, because most name a depth that counts as a fault. You can slow the wear with a good base, regular turning and a protector that keeps sweat out of the foam. There is more on every type in <a href="/how-long-does-a-mattress-last/">how long a mattress lasts</a>.
+          </p>
+        </div>
+
+        <div id="buying" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            13. What Should You Check Before You Buy a Hybrid?
+          </h2>
+
+          <p>
+            Make sure it is a hybrid. Several brands sell a foam bed and a hybrid under the same name, with the same photo and a small difference in price.
+          </p>
+
+          <p>
+            Look for the word coils in the details as well as in the title. Then check the feel, the size and the height in your cart. Find the trial and ask who pays if you send the bed back. Ask about the weight if you have stairs. Last, look at who is selling it, since a trial may only apply when you buy from the brand itself.
+          </p>
+
+          <p>
+            When it comes, give it about 30 nights. New foam softens a little, and your body needs time as well. Sleep on it as you normally would, with your own pillow, and change nothing else in that month, or you will not know what made the difference. Keep the receipt, the box label and the law tag, since a claim may need them. If your shoulder goes numb, the bed is too firm. If your lower back aches until you have been up for an hour, it is probably too soft.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            14. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying on coil count</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A big number tells you little. Wrapped coils and good foam matter more.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Choosing firm for a bad back</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Medium-firm did better than firm in the best-known trial.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Mixing up the foam and hybrid versions</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Check that the word hybrid is in your cart, not only on the page.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using a weak frame</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A heavy bed on a frame with no center leg will dip in the middle.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            15. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best hybrid mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most people we suggest the Brooklyn Bedding Signature Hybrid in Medium. It has several foam layers over individually encased coils, comes in three firmness levels and has a 365-night trial, per the listing.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best hybrid mattress for side sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The Helix Midnight. The maker rates it 6 out of 10 for firmness and designed it for side sleepers, with foam that gives at the shoulder and hip over wrapped coils.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is a hybrid mattress better than memory foam?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most people, yes. A hybrid is cooler, has firmer edges and is easier to move on. Memory foam is better if you wake up whenever your partner moves.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long does a hybrid mattress last?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                About 7 to 10 years for most. The foam on top wears out before the coils, so rotate the bed and use a strong base.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do hybrid mattresses need a box spring?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Usually not. Use a platform, a foundation or slats no more than about 3 inches apart, with a center leg under a queen or king.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Are hybrid mattresses good for back pain?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                A medium-firm one is a sensible choice. In a 2003 trial, adults with long-term lower back pain did better on medium-firm beds than on firm ones. See a doctor about severe or lasting pain.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How thick should a hybrid mattress be?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                11 to 14 inches suits most adults. Under 10 inches there is often little foam above the coils, which is fine for guests and children.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/what-is-a-hybrid-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Explainer</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">What Is a Hybrid Mattress?</h3>
+              <p class="text-gray-500 text-sm mt-2">The layers and what each one does.</p>
+            </a>
+            <a href="/memory-foam-vs-hybrid-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Compare</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Memory Foam vs Hybrid</h3>
+              <p class="text-gray-500 text-sm mt-2">Why hybrids suit most people.</p>
+            </a>
+            <a href="/best-queen-size-mattress/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Queen Size Mattress</h3>
+              <p class="text-gray-500 text-sm mt-2">Seven queens by sleeper.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best hybrid mattress for most people is the Brooklyn Bedding Signature Hybrid in Medium. Choose the Helix Midnight for side sleeping, the Casper for your back and the CopperFlex for a firmer feel.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Check the word hybrid, the firmness and the trial before you pay. To compare them with beds of every type, see our <a href="/top-rated-mattresses/" class="text-[#38BDF8]">top rated mattresses</a>.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Mattresses" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

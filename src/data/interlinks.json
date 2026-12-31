@@ -18,7 +18,7 @@
     "queen-size-bed-dimensions": "best-queen-size-mattress",
     "soft-vs-firm-mattress": "best-mattress-for-side-sleepers",
     "top-rated-mattresses": "best-mattress-for-side-sleepers",
-    "what-is-a-hybrid-mattress": "best-queen-size-mattress"
+    "what-is-a-hybrid-mattress": "best-hybrid-mattress"
   },
   "more": {
     "adjustable-bed": [
@@ -149,14 +149,40 @@
         "url": "/best-mattress-for-back-pain/"
       }
     ],
+    "best-hybrid-mattress": [
+      {
+        "title": "What Is a Hybrid Mattress?",
+        "url": "/what-is-a-hybrid-mattress/"
+      },
+      {
+        "title": "Soft vs Firm Mattress: Which Is Better?",
+        "url": "/soft-vs-firm-mattress/"
+      },
+      {
+        "title": "Memory Foam vs Hybrid",
+        "url": "/memory-foam-vs-hybrid-mattress/"
+      },
+      {
+        "title": "Top Rated Mattresses",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Best Mattress Type for Shoulder Pain",
+        "url": "/mattress-for-shoulder-pain/"
+      },
+      {
+        "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
+        "url": "/firm-vs-medium-firm-mattress/"
+      }
+    ],
     "best-king-size-mattress": [
       {
         "title": "King Size Bed Dimensions",
         "url": "/king-size-bed-dimensions/"
       },
       {
-        "title": "7 Best Queen Size Mattresses",
-        "url": "/best-queen-size-mattress/"
+        "title": "Mattress Sizes in Inches",
+        "url": "/mattress-sizes/"
       },
       {
         "title": "California King vs King",
@@ -167,8 +193,12 @@
         "url": "/top-rated-mattresses/"
       },
       {
-        "title": "Mattress Sizes in Inches",
-        "url": "/mattress-sizes/"
+        "title": "7 Best Queen Size Mattresses",
+        "url": "/best-queen-size-mattress/"
+      },
+      {
+        "title": "8 Best Hybrid Mattresses",
+        "url": "/best-hybrid-mattress/"
       }
     ],
     "best-mattress-for-back-pain": [
@@ -251,6 +281,32 @@
         "url": "/best-mattress-topper-for-side-sleepers/"
       }
     ],
+    "best-mattress-for-stomach-sleepers": [
+      {
+        "title": "8 Top Rated Mattresses of",
+        "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Best Firm Mattress",
+        "url": "/best-firm-mattress/"
+      },
+      {
+        "title": "Best Hybrid Mattress",
+        "url": "/best-hybrid-mattress/"
+      },
+      {
+        "title": "Mattress Firmness Scale",
+        "url": "/mattress-firmness-scale/"
+      },
+      {
+        "title": "Soft vs Firm Mattress: Which Is Better?",
+        "url": "/soft-vs-firm-mattress/"
+      },
+      {
+        "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
+        "url": "/firm-vs-medium-firm-mattress/"
+      }
+    ],
     "best-mattress-topper": [
       {
         "title": "Best Mattress Topper for Side Sleepers",
@@ -271,10 +327,6 @@
       {
         "title": "7 Best Cooling Mattresses for Hot Sleepers",
         "url": "/best-cooling-mattress/"
-      },
-      {
-        "title": "Soft vs Firm Mattress: Which Is Better?",
-        "url": "/soft-vs-firm-mattress/"
       }
     ],
     "best-mattress-topper-for-back-pain": [
@@ -461,8 +513,8 @@
         "url": "/queen-size-bed-dimensions/"
       },
       {
-        "title": "What Is a Hybrid Mattress?",
-        "url": "/what-is-a-hybrid-mattress/"
+        "title": "Mattress Sizes in Inches",
+        "url": "/mattress-sizes/"
       },
       {
         "title": "Best King Size Mattress",
@@ -473,12 +525,12 @@
         "url": "/top-rated-mattresses/"
       },
       {
-        "title": "Mattress Sizes in Inches",
-        "url": "/mattress-sizes/"
-      },
-      {
         "title": "Latex vs Memory Foam Mattress: Which Is Better?",
         "url": "/latex-vs-memory-foam-mattress/"
+      },
+      {
+        "title": "King Size Bed Dimensions",
+        "url": "/king-size-bed-dimensions/"
       }
     ],
     "best-rv-mattress": [
@@ -535,6 +587,10 @@
         "url": "/best-mattress-for-back-pain/"
       },
       {
+        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
+        "url": "/best-mattress-topper-for-back-pain/"
+      },
+      {
         "title": "Top Rated Mattresses of 2026",
         "url": "/top-rated-mattresses/"
       },
@@ -553,10 +609,6 @@
       {
         "title": "Do Mattress Toppers Work?",
         "url": "/do-mattress-toppers-work/"
-      },
-      {
-        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
-        "url": "/best-mattress-topper-for-back-pain/"
       }
     ],
     "do-mattress-toppers-work": [
@@ -1001,8 +1053,8 @@
         "url": "/firm-vs-medium-firm-mattress/"
       },
       {
-        "title": "7 Best Mattresses for Back Pain",
-        "url": "/best-mattress-for-back-pain/"
+        "title": "8 Best Hybrid Mattresses",
+        "url": "/best-hybrid-mattress/"
       }
     ],
     "mattress-in-a-box": [
@@ -1113,12 +1165,12 @@
         "url": "/mattress-firmness-scale/"
       },
       {
-        "title": "Do Mattress Toppers Work?",
-        "url": "/do-mattress-toppers-work/"
+        "title": "8 Best Hybrid Mattresses",
+        "url": "/best-hybrid-mattress/"
       },
       {
-        "title": "7 Best Queen Size Mattresses",
-        "url": "/best-queen-size-mattress/"
+        "title": "Do Mattress Toppers Work?",
+        "url": "/do-mattress-toppers-work/"
       }
     ],
     "murphy-bed": [
@@ -1237,14 +1289,18 @@
         "url": "/memory-foam-vs-hybrid-mattress/"
       },
       {
-        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
-        "url": "/best-mattress-topper-for-back-pain/"
+        "title": "8 Best Hybrid Mattresses",
+        "url": "/best-hybrid-mattress/"
       }
     ],
     "top-rated-mattresses": [
       {
         "title": "Best Mattress for Side Sleepers",
         "url": "/best-mattress-for-side-sleepers/"
+      },
+      {
+        "title": "7 Best Mattresses for Stomach Sleepers",
+        "url": "/best-mattress-for-stomach-sleepers/"
       },
       {
         "title": "Best Mattress for Back Pain",
@@ -1259,12 +1315,8 @@
         "url": "/how-much-does-a-mattress-cost/"
       },
       {
-        "title": "7 Best Cooling Mattresses for Hot Sleepers",
-        "url": "/best-cooling-mattress/"
-      },
-      {
-        "title": "7 Best Pillows for Back Sleepers",
-        "url": "/best-pillow-for-back-sleepers/"
+        "title": "8 Best Hybrid Mattresses",
+        "url": "/best-hybrid-mattress/"
       },
       {
         "title": "Soft vs Firm Mattress: Which Is Better?",
@@ -1337,12 +1389,12 @@
     ],
     "what-is-a-hybrid-mattress": [
       {
-        "title": "7 Best Queen Size Mattresses",
-        "url": "/best-queen-size-mattress/"
+        "title": "8 Best Hybrid Mattresses",
+        "url": "/best-hybrid-mattress/"
       },
       {
-        "title": "Memory Foam vs Hybrid Mattress",
-        "url": "/memory-foam-vs-hybrid-mattress/"
+        "title": "7 Best Queen Size Mattresses",
+        "url": "/best-queen-size-mattress/"
       },
       {
         "title": "Top Rated Mattresses of 2026",
@@ -1351,6 +1403,10 @@
       {
         "title": "Best Mattress for Side Sleepers",
         "url": "/best-mattress-for-side-sleepers/"
+      },
+      {
+        "title": "Memory Foam vs Hybrid Mattress",
+        "url": "/memory-foam-vs-hybrid-mattress/"
       },
       {
         "title": "Latex vs Memory Foam Mattress",
@@ -1399,11 +1455,13 @@
     "best-body-pillow",
     "best-cooling-mattress",
     "best-firm-mattress",
+    "best-hybrid-mattress",
     "best-king-size-mattress",
     "best-mattress-for-back-pain",
     "best-mattress-for-heavy-people",
     "best-mattress-for-seniors",
     "best-mattress-for-side-sleepers",
+    "best-mattress-for-stomach-sleepers",
     "best-mattress-topper",
     "best-mattress-topper-for-back-pain",
     "best-mattress-topper-for-side-sleepers",

@@ -3,6 +3,23 @@
 Newest first. One entry per run, written by the steps in `daily-money-pages.md`: Bing totals and the
 day they cover, what Bing likes, what it does not, what was changed, and the two new pages with keyword and volume.
 
+## 2026-12-31
+
+- **Bing** (23-29 Dec, latest day 29 Dec): 20 impressions, 0 clicks (52 the week before). Page and query tables have not refreshed since 28 Dec:
+  `/` 37, `/king-size-bed-dimensions/` 8, `/pillow-top-mattress/` 6, `/queen-size-bed-dimensions/` 5, `/do-mattress-toppers-work/` 4.
+- **New pages** (Bing volume = last 4 weeks, US):
+  - `/best-hybrid-mattress/`: "best hybrid mattress" 107 (also "hybrid mattress" 274, broader); 8 Amazon products.
+  - `/best-mattress-for-stomach-sleepers/`: "best mattress for stomach sleepers" 83; 7 Amazon products. Sleep-position statements cite PubMed
+    abstracts read today.
+- **Doubled down**: `/pillow-top-mattress/` now links front sleepers to the stomach sleeper guide.
+- **Changed** (no impressions 23 days after publishing on 8 Dec, titles from 8 Dec):
+  - `/futon-mattress/` ("futon mattress" 483): title and first sentence now give the thickness.
+  - `/do-you-need-a-box-spring/`: title and first sentence now say no.
+- **To check**: titles across the site say 2026 and need a decision on moving to 2027. The unsourced owner-review claims on
+  `/top-rated-mattresses/` and in `src/data/reviews.ts` (raised 24 Dec) are still open.
+- **Raw keywords**: `research/bing/2026-12-31-keywords.json`. Not used: "best mattress under 500" (103), "best pillow for stomach sleepers" (90),
+  "best twin mattress" (90), "best crib mattress" (83), "best mattress protector" (56).
+
 ## 2026-12-30
 
 - **Bing** (22-28 Dec, latest day 28 Dec): 19 impressions, 0 clicks (51 the week before). Page and query tables have not refreshed since 28 Dec:
