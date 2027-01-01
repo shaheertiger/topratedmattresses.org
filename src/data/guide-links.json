@@ -11,6 +11,7 @@
     "best-pillow-for-back-sleepers": "7 Best Pillows for Back Sleepers",
     "best-pillow-for-neck-pain": "7 Best Pillows for Neck Pain",
     "best-pillow-for-side-sleepers": "7 Best Pillows for Side Sleepers",
+    "best-pillow-for-stomach-sleepers": "7 Best Pillows for Stomach Sleepers",
     "best-pillow-top-mattress": "7 Best Pillow Top Mattresses",
     "best-rv-mattress": "8 Best RV Mattresses",
     "best-adjustable-beds": "6 Best Adjustable Beds",
@@ -18,6 +19,7 @@
     "best-hybrid-mattress": "8 Best Hybrid Mattresses",
     "best-mattress-topper": "7 Best Mattress Toppers",
     "best-memory-foam-mattress": "8 Best Memory Foam Mattresses",
+    "best-twin-mattress": "8 Best Twin Mattresses",
     "best-king-size-mattress": "7 Best King Size Mattresses",
     "best-queen-size-mattress": "7 Best Queen Size Mattresses",
     "best-mattress-for-back-pain": "7 Best Mattresses for Back Pain",
@@ -40,6 +42,16 @@
       {
         "slug": "mattress-pad-vs-topper",
         "title": "Mattress Pad vs Topper"
+      }
+    ],
+    "best-twin-mattress": [
+      {
+        "slug": "twin-vs-twin-xl",
+        "title": "Twin vs Twin XL"
+      },
+      {
+        "slug": "twin-bed-dimensions",
+        "title": "Twin Bed Dimensions"
       }
     ],
     "best-king-size-mattress": [

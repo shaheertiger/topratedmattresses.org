@@ -18,6 +18,8 @@
     "queen-size-bed-dimensions": "best-queen-size-mattress",
     "soft-vs-firm-mattress": "best-mattress-for-side-sleepers",
     "top-rated-mattresses": "best-mattress-for-side-sleepers",
+    "twin-bed-dimensions": "best-twin-mattress",
+    "twin-vs-twin-xl": "best-twin-mattress",
     "what-is-a-hybrid-mattress": "best-hybrid-mattress"
   },
   "more": {
@@ -37,6 +39,10 @@
       {
         "title": "How Much Does a Mattress Cost?",
         "url": "/how-much-does-a-mattress-cost/"
+      },
+      {
+        "title": "Pillow Top Mattress",
+        "url": "/pillow-top-mattress/"
       }
     ],
     "air-mattress": [
@@ -155,16 +161,16 @@
         "url": "/what-is-a-hybrid-mattress/"
       },
       {
-        "title": "Soft vs Firm Mattress: Which Is Better?",
-        "url": "/soft-vs-firm-mattress/"
-      },
-      {
         "title": "Memory Foam vs Hybrid",
         "url": "/memory-foam-vs-hybrid-mattress/"
       },
       {
         "title": "Top Rated Mattresses",
         "url": "/top-rated-mattresses/"
+      },
+      {
+        "title": "Soft vs Firm Mattress: Which Is Better?",
+        "url": "/soft-vs-firm-mattress/"
       },
       {
         "title": "Best Mattress Type for Shoulder Pain",
@@ -283,6 +289,10 @@
     ],
     "best-mattress-for-stomach-sleepers": [
       {
+        "title": "7 Best Pillows for Stomach Sleepers",
+        "url": "/best-pillow-for-stomach-sleepers/"
+      },
+      {
         "title": "8 Top Rated Mattresses of",
         "url": "/top-rated-mattresses/"
       },
@@ -301,10 +311,6 @@
       {
         "title": "Soft vs Firm Mattress: Which Is Better?",
         "url": "/soft-vs-firm-mattress/"
-      },
-      {
-        "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
-        "url": "/firm-vs-medium-firm-mattress/"
       }
     ],
     "best-mattress-topper": [
@@ -351,18 +357,14 @@
         "url": "/best-mattress-topper/"
       },
       {
-        "title": "Best Mattress Type for Shoulder Pain",
-        "url": "/mattress-for-shoulder-pain/"
+        "title": "Firm vs Medium-Firm Mattress: Which Is Better?",
+        "url": "/firm-vs-medium-firm-mattress/"
       }
     ],
     "best-mattress-topper-for-side-sleepers": [
       {
         "title": "7 Best Mattress Toppers",
         "url": "/best-mattress-topper/"
-      },
-      {
-        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
-        "url": "/best-mattress-topper-for-back-pain/"
       },
       {
         "title": "Do Mattress Toppers Work?",
@@ -375,6 +377,10 @@
       {
         "title": "Best Mattress for Side Sleepers",
         "url": "/best-mattress-for-side-sleepers/"
+      },
+      {
+        "title": "6 Best Mattress Toppers for Back Pain: Firm or Soft?",
+        "url": "/best-mattress-topper-for-back-pain/"
       },
       {
         "title": "Soft vs Firm Mattress: Which Is Better?",
@@ -409,8 +415,8 @@
         "url": "/best-pillow-top-mattress/"
       },
       {
-        "title": "Pillow Top Mattress",
-        "url": "/pillow-top-mattress/"
+        "title": "7 Best Pillows for Stomach Sleepers",
+        "url": "/best-pillow-for-stomach-sleepers/"
       },
       {
         "title": "Best Pillow for Side Sleepers",
@@ -425,14 +431,18 @@
         "url": "/best-mattress-for-back-pain/"
       },
       {
-        "title": "8 Best Body Pillows",
-        "url": "/best-body-pillow/"
+        "title": "Pillow Top Mattress",
+        "url": "/pillow-top-mattress/"
       }
     ],
     "best-pillow-for-neck-pain": [
       {
         "title": "7 Best Pillow Top Mattresses",
         "url": "/best-pillow-top-mattress/"
+      },
+      {
+        "title": "7 Best Pillows for Stomach Sleepers",
+        "url": "/best-pillow-for-stomach-sleepers/"
       },
       {
         "title": "Best Pillow for Side Sleepers",
@@ -473,8 +483,34 @@
         "url": "/mattress-for-shoulder-pain/"
       },
       {
-        "title": "8 Best Body Pillows",
+        "title": "7 Best Pillows for Stomach Sleepers",
+        "url": "/best-pillow-for-stomach-sleepers/"
+      }
+    ],
+    "best-pillow-for-stomach-sleepers": [
+      {
+        "title": "7 Best Pillows for Back Sleepers",
+        "url": "/best-pillow-for-back-sleepers/"
+      },
+      {
+        "title": "7 Best Pillow Top Mattresses",
+        "url": "/best-pillow-top-mattress/"
+      },
+      {
+        "title": "Best Mattress for Stomach Sleepers",
+        "url": "/best-mattress-for-stomach-sleepers/"
+      },
+      {
+        "title": "Best Pillow for Neck Pain",
+        "url": "/best-pillow-for-neck-pain/"
+      },
+      {
+        "title": "Best Body Pillow",
         "url": "/best-body-pillow/"
+      },
+      {
+        "title": "Pillow Top Mattress",
+        "url": "/pillow-top-mattress/"
       }
     ],
     "best-pillow-top-mattress": [
@@ -499,12 +535,12 @@
         "url": "/top-rated-mattresses/"
       },
       {
-        "title": "7 Best Pillows for Neck Pain",
-        "url": "/best-pillow-for-neck-pain/"
+        "title": "7 Best Pillows for Stomach Sleepers",
+        "url": "/best-pillow-for-stomach-sleepers/"
       },
       {
-        "title": "8 Best Body Pillows",
-        "url": "/best-body-pillow/"
+        "title": "7 Best Pillows for Neck Pain",
+        "url": "/best-pillow-for-neck-pain/"
       }
     ],
     "best-queen-size-mattress": [
@@ -545,6 +581,20 @@
       {
         "title": "Best Queen Size Mattress",
         "url": "/best-queen-size-mattress/"
+      }
+    ],
+    "best-twin-mattress": [
+      {
+        "title": "Twin Bed Dimensions",
+        "url": "/twin-bed-dimensions/"
+      },
+      {
+        "title": "Twin vs Twin XL",
+        "url": "/twin-vs-twin-xl/"
+      },
+      {
+        "title": "Top Rated Mattresses",
+        "url": "/top-rated-mattresses/"
       }
     ],
     "california-king-vs-king": [
@@ -885,8 +935,8 @@
         "url": "/best-king-size-mattress/"
       },
       {
-        "title": "Full Size Bed Dimensions",
-        "url": "/full-size-bed-dimensions/"
+        "title": "Queen Size Bed Dimensions",
+        "url": "/queen-size-bed-dimensions/"
       },
       {
         "title": "Mattress Sizes and Dimensions",
@@ -901,12 +951,12 @@
         "url": "/how-much-does-a-mattress-cost/"
       },
       {
-        "title": "Twin Bed Dimensions",
-        "url": "/twin-bed-dimensions/"
+        "title": "Full Size Bed Dimensions",
+        "url": "/full-size-bed-dimensions/"
       },
       {
-        "title": "Queen Size Bed Dimensions",
-        "url": "/queen-size-bed-dimensions/"
+        "title": "Twin Bed Dimensions",
+        "url": "/twin-bed-dimensions/"
       },
       {
         "title": "California King vs King",
@@ -947,8 +997,8 @@
         "url": "/pillow-top-mattress/"
       },
       {
-        "title": "7 Best Queen Size Mattresses",
-        "url": "/best-queen-size-mattress/"
+        "title": "Soft vs Firm Mattress: Which Is Better?",
+        "url": "/soft-vs-firm-mattress/"
       }
     ],
     "mattress-firmness-scale": [
@@ -1119,8 +1169,8 @@
         "url": "/queen-size-bed-dimensions/"
       },
       {
-        "title": "Full Size Bed Dimensions",
-        "url": "/full-size-bed-dimensions/"
+        "title": "7 Best King Size Mattresses",
+        "url": "/best-king-size-mattress/"
       },
       {
         "title": "Top Rated Mattresses of 2026",
@@ -1169,8 +1219,8 @@
         "url": "/best-hybrid-mattress/"
       },
       {
-        "title": "Do Mattress Toppers Work?",
-        "url": "/do-mattress-toppers-work/"
+        "title": "Soft vs Firm Mattress: Which Is Better?",
+        "url": "/soft-vs-firm-mattress/"
       }
     ],
     "murphy-bed": [
@@ -1235,8 +1285,8 @@
         "url": "/full-size-bed-dimensions/"
       },
       {
-        "title": "Twin Bed Dimensions",
-        "url": "/twin-bed-dimensions/"
+        "title": "King Size Bed Dimensions",
+        "url": "/king-size-bed-dimensions/"
       },
       {
         "title": "Mattress Sizes and Dimensions",
@@ -1251,8 +1301,8 @@
         "url": "/how-much-does-a-mattress-cost/"
       },
       {
-        "title": "King Size Bed Dimensions",
-        "url": "/king-size-bed-dimensions/"
+        "title": "Twin Bed Dimensions",
+        "url": "/twin-bed-dimensions/"
       }
     ],
     "soft-vs-firm-mattress": [
@@ -1289,8 +1339,8 @@
         "url": "/memory-foam-vs-hybrid-mattress/"
       },
       {
-        "title": "8 Best Hybrid Mattresses",
-        "url": "/best-hybrid-mattress/"
+        "title": "Latex vs Memory Foam Mattress: Which Is Better?",
+        "url": "/latex-vs-memory-foam-mattress/"
       }
     ],
     "top-rated-mattresses": [
@@ -1319,18 +1369,22 @@
         "url": "/best-hybrid-mattress/"
       },
       {
-        "title": "Soft vs Firm Mattress: Which Is Better?",
-        "url": "/soft-vs-firm-mattress/"
+        "title": "7 Best Pillows for Back Sleepers",
+        "url": "/best-pillow-for-back-sleepers/"
       }
     ],
     "twin-bed-dimensions": [
       {
-        "title": "Queen Size Bed Dimensions",
-        "url": "/queen-size-bed-dimensions/"
+        "title": "8 Best Twin Mattresses",
+        "url": "/best-twin-mattress/"
       },
       {
-        "title": "King Size Bed Dimensions",
-        "url": "/king-size-bed-dimensions/"
+        "title": "Twin vs Twin XL",
+        "url": "/twin-vs-twin-xl/"
+      },
+      {
+        "title": "Queen Size Bed Dimensions",
+        "url": "/queen-size-bed-dimensions/"
       },
       {
         "title": "Mattress Sizes and Dimensions",
@@ -1345,8 +1399,8 @@
         "url": "/how-much-does-a-mattress-cost/"
       },
       {
-        "title": "Twin vs Twin XL",
-        "url": "/twin-vs-twin-xl/"
+        "title": "King Size Bed Dimensions",
+        "url": "/king-size-bed-dimensions/"
       },
       {
         "title": "Full Size Bed Dimensions",
@@ -1354,6 +1408,10 @@
       }
     ],
     "twin-vs-twin-xl": [
+      {
+        "title": "8 Best Twin Mattresses",
+        "url": "/best-twin-mattress/"
+      },
       {
         "title": "Twin Bed Dimensions",
         "url": "/twin-bed-dimensions/"
@@ -1469,9 +1527,11 @@
     "best-pillow-for-back-sleepers",
     "best-pillow-for-neck-pain",
     "best-pillow-for-side-sleepers",
+    "best-pillow-for-stomach-sleepers",
     "best-pillow-top-mattress",
     "best-queen-size-mattress",
     "best-rv-mattress",
+    "best-twin-mattress",
     "top-rated-mattresses"
   ]
 }

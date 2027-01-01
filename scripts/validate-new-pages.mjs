@@ -48,7 +48,7 @@ function newSlugs() {
 }
 
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
-const STOP = new Set(['the', 'a', 'an', 'in', 'for', 'and', 'or', 'of', 'to', 'is', 'do', 'best', '2026']);
+const STOP = new Set(['the', 'a', 'an', 'in', 'for', 'and', 'or', 'of', 'to', 'is', 'do', 'best', '2026', '2027']);
 const keyTokens = (s) => new Set(norm(s).filter((w) => !STOP.has(w)));
 // Jaccard similarity. Short titles share their few meaningful words too easily
 // ("asphalt sealer"), so only compare titles with real substance to them.

@@ -3,6 +3,22 @@
 Newest first. One entry per run, written by the steps in `daily-money-pages.md`: Bing totals and the
 day they cover, what Bing likes, what it does not, what was changed, and the two new pages with keyword and volume.
 
+## 2027-01-01
+
+- **Bing** (24-30 Dec, latest day 30 Dec): 20 impressions, 0 clicks (59 the week before). Page table unchanged since 28 Dec: `/` 37,
+  `/king-size-bed-dimensions/` 8, `/pillow-top-mattress/` 6, `/queen-size-bed-dimensions/` 5, `/do-mattress-toppers-work/` 4.
+- **New pages** (Bing volume = last 4 weeks, US), the first with 2027 in the title:
+  - `/best-twin-mattress/`: "best twin mattress" 90 (also "twin mattress" 1,590, broader); 8 Amazon products. Bunk bed rules cite 16 CFR 1513.
+  - `/best-pillow-for-stomach-sleepers/`: "best pillow for stomach sleepers" 90; 7 Amazon products. Pillow height cites two PubMed abstracts.
+- **Doubled down**: `/king-size-bed-dimensions/` has a new FAQ, "Do two twin beds make a king?"
+- **Changed** (no impressions 24 days after publishing on 8 Dec, titles from 8 Dec): `/twin-bed-dimensions/` and `/full-size-bed-dimensions/`
+  now give the size in inches and in feet in the title.
+- **Validator**: '2027' joins '2026' in the ignored title words, so the year cannot make two similar titles look different.
+- **To check**: older titles still say 2026 (Bing has almost no 2027 demand yet: "best mattresses 2027" 16). The unsourced owner-review claims on
+  `/top-rated-mattresses/` and in `src/data/reviews.ts` (raised 24 Dec) are still open.
+- **Raw keywords**: `research/bing/2027-01-01-keywords.json`. Not used: "best pillows" (745, broad), "best weighted blanket" (91),
+  "best comforter" (77), "best latex mattress" (65), "best full size mattress" (62), "best memory foam pillow" (59), "best mattress protector" (56).
+
 ## 2026-12-31
 
 - **Bing** (23-29 Dec, latest day 29 Dec): 20 impressions, 0 clicks (52 the week before). Page and query tables have not refreshed since 28 Dec:

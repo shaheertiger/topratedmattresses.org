@@ -66,6 +66,12 @@
       "badge": "Best Overall for Side Sleepers",
       "guide": "7 Best Pillows for Side Sleepers"
     },
+    "best-pillow-for-stomach-sleepers": {
+      "id": "bluewave-ultra-slim-275",
+      "name": "Bluewave Bedding Ultra Slim Gel Memory Foam Pillow",
+      "badge": "Best Pillow for Stomach Sleepers Overall",
+      "guide": "7 Best Pillows for Stomach Sleepers"
+    },
     "best-pillow-top-mattress": {
       "id": "beautyrest-days-end-medium-firm-pillow-top",
       "name": "Beautyrest Days End Medium Firm Pillow Top",
@@ -108,6 +114,12 @@
       "badge": "Best Memory Foam Mattress Overall",
       "guide": "8 Best Memory Foam Mattresses"
     },
+    "best-twin-mattress": {
+      "id": "siena-signature-10-twin",
+      "name": "Siena Signature 10 Inch, Twin",
+      "badge": "Best Twin Mattress Overall",
+      "guide": "8 Best Twin Mattresses"
+    },
     "best-king-size-mattress": {
       "id": "brooklyn-bedding-signature-medium-king",
       "name": "Brooklyn Bedding Signature Hybrid King, Medium",
@@ -137,6 +149,8 @@
     "adjustable-bed": "best-adjustable-beds",
     "what-is-a-hybrid-mattress": "best-hybrid-mattress",
     "mattress-pad-vs-topper": "best-mattress-topper",
+    "twin-bed-dimensions": "best-twin-mattress",
+    "twin-vs-twin-xl": "best-twin-mattress",
     "california-king-vs-king": "best-king-size-mattress",
     "king-size-bed-dimensions": "best-king-size-mattress",
     "queen-size-bed-dimensions": "best-queen-size-mattress",
