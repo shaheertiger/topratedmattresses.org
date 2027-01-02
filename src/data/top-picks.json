@@ -36,6 +36,12 @@
       "badge": "Best Mattress for Stomach Sleepers Overall",
       "guide": "7 Best Mattresses for Stomach Sleepers"
     },
+    "best-mattress-topper": {
+      "id": "viscosoft-restore-hd-topper",
+      "name": "Viscosoft Restore HD 3 Inch Topper",
+      "badge": "Best Mattress Topper Overall",
+      "guide": "7 Best Mattress Toppers"
+    },
     "best-mattress-topper-for-back-pain": {
       "id": "viscosoft-restore-hd-topper",
       "name": "Viscosoft Restore HD 3 Inch Memory Foam Topper",
@@ -84,6 +90,12 @@
       "badge": "Best RV Mattress Overall",
       "guide": "8 Best RV Mattresses"
     },
+    "best-weighted-blankets": {
+      "id": "ynm-weighted-15-48x72",
+      "name": "YnM Weighted Blanket, 15 Pounds, 48 x 72 Inches",
+      "badge": "Best Weighted Blanket Overall",
+      "guide": "8 Best Weighted Blankets"
+    },
     "best-adjustable-beds": {
       "id": "nectar-premier-adjustable-base",
       "name": "Nectar Premier Adjustable Base (Queen)",
@@ -96,17 +108,17 @@
       "badge": "Best Bed Sheets Overall",
       "guide": "7 Best Bed Sheets"
     },
+    "best-heated-mattress-pad": {
+      "id": "sunbeam-restful-quilted-queen",
+      "name": "Sunbeam Restful Quilted Heated Mattress Pad",
+      "badge": "Best Heated Mattress Pad Overall",
+      "guide": "8 Best Heated Mattress Pads"
+    },
     "best-hybrid-mattress": {
       "id": "brooklyn-signature-hybrid-medium-13",
       "name": "Brooklyn Bedding Signature Hybrid, Medium",
       "badge": "Best Hybrid Mattress Overall",
       "guide": "8 Best Hybrid Mattresses"
-    },
-    "best-mattress-topper": {
-      "id": "viscosoft-restore-hd-topper",
-      "name": "Viscosoft Restore HD 3 Inch Topper",
-      "badge": "Best Mattress Topper Overall",
-      "guide": "7 Best Mattress Toppers"
     },
     "best-memory-foam-mattress": {
       "id": "nectar-premier-13-memory-foam",
@@ -147,8 +159,8 @@
   },
   "spokes": {
     "adjustable-bed": "best-adjustable-beds",
+    "mattress-pad-vs-topper": "best-heated-mattress-pad",
     "what-is-a-hybrid-mattress": "best-hybrid-mattress",
-    "mattress-pad-vs-topper": "best-mattress-topper",
     "twin-bed-dimensions": "best-twin-mattress",
     "twin-vs-twin-xl": "best-twin-mattress",
     "california-king-vs-king": "best-king-size-mattress",

@@ -1,0 +1,1053 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Weighted Blankets",
+    "url": "/best-weighted-blankets/"
+  },
+  {
+    "title": "Mattress Pad vs Topper",
+    "url": "/mattress-pad-vs-topper/"
+  },
+  {
+    "title": "Best Bed Sheets",
+    "url": "/best-bed-sheets/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2027-01-02", modified: "2027-01-02" });
+const title = "8 Best Heated Mattress Pads in 2027: Dual Zone and Wi-Fi";
+const description =
+  "The best heated mattress pad for most beds is the Sunbeam Restful Quilted, with two controllers and 12 heat settings. Eight compared, plus safety rules.";
+
+const PRODUCTS = [
+  {
+    "id": "sunbeam-restful-quilted-queen",
+    "brand": "Sunbeam",
+    "name": "Sunbeam Restful Quilted Heated Mattress Pad",
+    "category": "Quilted Polyester, Dual Control, Queen",
+    "badge": "Best Heated Mattress Pad Overall",
+    "pros": [
+      "Two digital controllers on the queen",
+      "12 heat settings and selectable shut-off up to 12 hours",
+      "Fits mattresses up to 18 inches high",
+      "Overheat protection, per the listing"
+    ],
+    "cons": [
+      "Polyester top is less breathable than cotton",
+      "No washing advice on the listing we read",
+      "Warms the whole side and not just your feet"
+    ],
+    "bottomLine": "Everything most couples need and nothing extra.",
+    "description": "Heated pads are simple things, and most of the extra features do not change how warm you are. What does matter is here. There is a controller for each side, so one of you can be at 9 while the other is off. There are 12 settings, which lets you creep down until you find the one that does not wake you at 2 a.m. You can choose when it switches off, up to 12 hours, and it has overheat protection. The skirt stretches over mattresses up to 18 inches high, and that covers nearly every bed, including many with a pillow top. The screen is backlit in blue so you can see it in the dark. If you are sensitive to light, turn it to face the floor. The top is quilted polyester. It feels soft, and under a fitted sheet you will not notice what it is made of. If you care about that, the cotton Sunbeam lower down the page is the better buy. Turn it on about half an hour before bed, and then turn it well down when you get in. Almost everyone sets it too high at first, and then wakes up too hot.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "sunbeam-zoned-heated-king",
+    "brand": "Sunbeam",
+    "name": "Sunbeam Zoned Heated Mattress Pad, King",
+    "category": "Upper and Lower Heat Zones, Dual Control, King",
+    "badge": "Best for Cold Feet",
+    "pros": [
+      "Warms your feet without baking your shoulders",
+      "Each side controls its own two zones",
+      "Controllers remember the last setting",
+      "Display dims after 10 seconds, per the listing"
+    ],
+    "cons": [
+      "We link to the king, so check your size",
+      "Listing says both 9 and 10 hours for the shut-off",
+      "More settings to learn"
+    ],
+    "bottomLine": "Four zones in one bed, for couples who agree on nothing.",
+    "description": "Cold feet keep people awake, but heating the whole bed to fix them leaves your chest too hot. This pad splits each side into an upper and a lower part. You can put the foot end on high and leave the top off. With two people, that makes four separate zones, and each of you has your own controller. We think that this is the one feature worth paying more for. The controllers remember what you used last, so you are not pressing buttons half asleep, and the display dims after 10 seconds. There are 10 heat levels. It fits mattresses up to 18 inches. One thing on the listing bothers us a little. The title says it shuts off after 9 hours, and the details say 10. Either is fine for a night, but ask if it matters to you, or look at the manual when it comes. The link goes to the king, 76 by 80 inches, so choose your own size if you have something else. If only one of you feels the cold, the plain Sunbeam may be enough. Try warming the foot end for 20 minutes and then switching it off completely. Many people find that this is all they need.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "bedsure-heated-pad-queen",
+    "brand": "Bedsure",
+    "name": "Bedsure Heated Mattress Pad",
+    "category": "Quilted Polyester, Dual Control, Queen",
+    "badge": "Best Feature Set",
+    "pros": [
+      "Preheat and memory functions",
+      "10 heat levels and a timer with 12 steps",
+      "Shuts off after 8 hours unless you change it",
+      "ETL and FCC certified, and fits up to 18 inches, per the listing"
+    ],
+    "cons": [
+      "All polyester",
+      "Energy claims are the maker's own",
+      "Strong wording about beating safety standards"
+    ],
+    "bottomLine": "Lots of thoughtful touches for couples.",
+    "description": "This is a close rival to our first pick, and it has a few extras that make daily life easier. Preheat warms the bed fast before you get in. Memory brings back the level you used last time. And if you forget to set the timer, it switches off after 8 hours by itself. That last one is the sort of thing you only value on the morning you leave in a hurry. Each side has its own controller with 10 levels. The elastic goes all the way around, which holds better than straps at the corners, and it stretches to 18 inches. The listing says that each controller uses 100 watts, a helpful figure if you want to work out the running cost. At full power, both sides together draw 200 watts. That is far less than a space heater, and after the first half hour you will have it turned down. We would not lean on the claim that it uses a thirtieth of the energy of ordinary heaters, since it does not say which ones. It also talks about tests that go beyond the usual standard. The ETL mark is the part that you can check, so look for it on the label.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "sunbeam-premium-cotton-quilted-queen",
+    "brand": "Sunbeam",
+    "name": "Sunbeam Premium Quilted Cotton Heated Mattress Pad",
+    "category": "Cotton Top, Dual Control, Queen",
+    "badge": "Best for Deep Mattresses",
+    "pros": [
+      "Fits mattresses up to 21 inches, the deepest here",
+      "100 percent cotton top, per the listing",
+      "12 heat settings and up to 12 hours before shut-off",
+      "Overheat protection"
+    ],
+    "cons": [
+      "Too loose for thin mattresses",
+      "No washing advice on the listing we read",
+      "No zones for feet"
+    ],
+    "bottomLine": "For tall beds and people who prefer cotton.",
+    "description": "Modern mattresses keep getting taller. Add a pillow top or a 3-inch topper, and a pad made for 15 or 16 inches will spring off at the corner every night. This one goes up to 21 inches. That alone makes it the right choice for many beds. The other reason is the cotton top. It breathes better than polyester and feels less clammy if you end up sweating a little, and with a heated pad you probably will on some nights. The controls are the same kind as on our top pick, with 12 settings, a backlit screen and a shut-off you can set up to 12 hours. Queen size has two controllers. The maker says that the wires sense and adjust to keep the warmth even. That is useful on a bed, where part of the pad is under a warm person and part is not. Measure your mattress at the corner, with any topper on, before you choose. If it is only 10 inches deep, all that spare fabric will bunch up underneath, and a smaller pad will lie flatter. Flat is what you want, since folds are bad for the wires inside.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "serta-heated-pad-deep-pocket-queen",
+    "brand": "Serta",
+    "name": "Serta Heated Mattress Pad",
+    "category": "Microfiber, Dual Control, Queen",
+    "badge": "Best Timer",
+    "pros": [
+      "Shut-off can be set hour by hour, from 1 to 12",
+      "10 heat settings with a controller for each side",
+      "ETL certified and machine washable, per the listing",
+      "Soft microfiber top"
+    ],
+    "cons": [
+      "Title says up to 17 inches and the details say 18",
+      "Spill protection should not be relied on",
+      "Power cord is 6 feet"
+    ],
+    "bottomLine": "Set it for two hours and forget about it.",
+    "description": "A good way to use a heated pad is to have it on while you fall asleep and off for the rest of the night. For that you need a proper timer, and this one moves in steps of a single hour, from 1 to 12. Set it to 2, and you will be asleep long before it stops. Each side of the queen has its own controller with 10 heat settings. It is ETL certified and can go in the washing machine, per the listing. There is a sentence on the page that we wish every brand would print in large letters. It says not to leave the controller covered while it is in use, because it could overheat. So keep it on the nightstand, and not under the pillow or the duvet. The listing also says the pad protects the bed from spills and pet accidents. Do not count on this. It is an electrical item, and if it gets soaked you should unplug it and let it dry fully before you use it again. The cord is 6 feet long. Check where your outlet is, as you should not run these from an extension cord. The title and the details differ by an inch on the depth, so allow for 17.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "beautyrest-cotton-blend-heated-queen",
+    "brand": "Beautyrest",
+    "name": "Beautyrest Cotton Blend Heated Mattress Pad",
+    "category": "Cotton Blend, Dual Control, Queen",
+    "badge": "Best Simple Controls",
+    "pros": [
+      "Just 5 heat settings, so it is easy to learn",
+      "Works with timer plugs and smart outlets, per the listing",
+      "12-foot controller cord and 5-year warranty",
+      "UL certified and machine washable, per the listing"
+    ],
+    "cons": [
+      "Fewer steps between warm and hot",
+      "Shuts off after 10 hours, with no shorter timer stated",
+      "Fabric is a blend and not pure cotton"
+    ],
+    "bottomLine": "The one to buy for a parent or grandparent.",
+    "description": "Not everybody wants 12 levels and a memory button. This has five settings, and you can learn it in a minute. It is also one of the few that the maker says will work with a smart outlet or an ordinary timer plug. Many digital pads forget what they were doing when the power is cut, so they will not come back on by themselves. With this one, you could have the bed warm at nine every evening without touching anything. There is a one-hour preheat, and it switches off after 10 hours. The listing gives full details on the cords, which we like: 6 feet from the wall and 12 feet to the controller. It is UL certified, can be machine washed, and has a 5-year warranty. It fits mattresses up to 18 inches. Like the Serta, it warns you not to cover the controller. The price of being simple is that the steps are bigger, so you may find that 2 is too cool and 3 is too warm. For an older person, please read our safety section before you buy. People who cannot feel heat well in their feet or legs can be burned without noticing.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "sunbeam-wifi-heated-pad-queen",
+    "brand": "Sunbeam",
+    "name": "Sunbeam Wi-Fi Heated Mattress Pad",
+    "category": "Quilted Polyester, App and Voice Control, Queen",
+    "badge": "Best Smart Heated Mattress Pad",
+    "pros": [
+      "Warm the bed from your phone before you go upstairs",
+      "Still has a wired controller",
+      "Washer and dryer safe with the controller off, per the listing",
+      "5-year limited warranty, per the listing"
+    ],
+    "cons": [
+      "Fits up to 16 inches, less than most here",
+      "Needs Wi-Fi and an app to be worth it",
+      "One more device to set up"
+    ],
+    "bottomLine": "For people who already talk to their lights.",
+    "description": "The best moment with a heated pad is getting into a bed that is already warm. The trouble is remembering to turn it on. With this one you can do it from the couch, by app or by voice, and it also has an ordinary wired controller for the nights when the internet is down. There are 10 heat settings, a shut-off you can set up to 10 hours, and overheat protection. It is one of the few listings that gives clear washing instructions. Take the controller off, and then it can go in the washer and the dryer. There is also a 5-year limited warranty and a cETLus safety mark. Two things hold it back. It only stretches over mattresses up to 16 inches, so measure yours with any topper in place. And a smart feature is only as good as its app, which can change or disappear in the years that you own the pad. Think about safety too. Being able to switch on a heater in a room you are not in is handy, but do it only when the bed is flat and clear. Do not use it if there may be a pet, a pile of laundry or a sleeping child on top.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "aquapad-cozyflow-water-queen",
+    "brand": "NEAT",
+    "name": "AquaPad CozyFlow Water Heated Mattress Pad",
+    "category": "Warm Water, No Electric Wires in the Pad, Queen",
+    "badge": "Best Without Electric Wires",
+    "pros": [
+      "Warm water runs through the pad, so no heating wires in the bed",
+      "Child lock, auto shut-off and sleep mode, per the listing",
+      "Under 20 decibels, per the maker",
+      "5-year warranty and ETL certified, per the listing"
+    ],
+    "cons": [
+      "A water unit has to sit next to the bed",
+      "Needs filling and looking after",
+      "Can reach 149 degrees, so start low"
+    ],
+    "bottomLine": "Gentle, even heat for people who dislike wires.",
+    "description": "Some people can feel the wires in an electric pad, and others simply do not want them there. This one works in a different way. A small unit beside the bed heats water and moves it through the pad. The heat is even, and there is nothing electric under you. It is a style of heating that is popular in Korea, where it is known as an onsu mat. The listing gives a long list of features, among them a child lock, protection against freezing, automatic shut-off and a sleep mode. The maker says it makes less than 20 decibels of noise, which is very quiet if it is true. It also says that the system removes the risk of fire. We would not go that far, as the unit still plugs into the wall. Two things to know before you buy. The listing says it heats up to 149 degrees Fahrenheit. That is far hotter than your skin should be against for any length of time, so start at the bottom and go up slowly. And this is an appliance that needs water and some care, not a pad you throw in the wash. It only heats. It will not cool you in summer.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Heated Mattress Pad",
+    "item": "https://www.topratedmattresses.org/best-heated-mattress-pad/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What is the best heated mattress pad?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most beds we suggest the Sunbeam Restful Quilted. The queen has two digital controllers, 12 heat settings, a selectable shut-off of up to 12 hours and a skirt that fits mattresses up to 18 inches, per the listing."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Is it safe to sleep on a heated mattress pad all night?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For most healthy adults, a modern pad with automatic shut-off is fine on low. It is safer to warm the bed and then turn it off. People who cannot feel heat well should ask a doctor first."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What is the best dual zone heated mattress pad?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Sunbeam Zoned. Each side has its own controller, and each controller sets the upper and lower half of the bed separately."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can you put a heated mattress pad on a memory foam mattress?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only if the mattress maker allows it. Heat makes memory foam softer, and some makers say that it ends the warranty."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Does a heated mattress pad go under the fitted sheet?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Put it on top of the mattress and any topper, and under the fitted sheet."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How long do heated mattress pads last?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fire services advise replacing electric blankets at least every 10 years, and the same is sensible for pads. Replace yours sooner if it has scorch marks, frayed fabric or a hot connector."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Do heated mattress pads use a lot of electricity?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Bedsure lists 100 watts for each side of its queen. At full power on both sides, that is 200 watts, and most people turn it down after the first half hour."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best heated mattress pad",
+  "heated mattress pad",
+  "best heated mattress pads",
+  "heated mattress pad queen",
+  "heated mattress pad dual control",
+  "electric mattress pad"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated January 2027
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 8 Best <span class="text-[#38BDF8]">Heated Mattress Pads</span> in 2027
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          A heated pad warms the bed from below, so the heat goes into you and not the ceiling. Eight picks for couples, cold feet, deep mattresses and people who do not want wires.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#sunbeam-restful-quilted-queen"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 8 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#which-one" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Which One Suits You</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 8 Best Pads</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Compare All 8</a>
+          <a href="#safe" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. Is It Safe?</a>
+          <a href="#who-not" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Who Should Not Use One</a>
+          <a href="#mattress" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Will It Suit Your Mattress?</a>
+          <a href="#vs-blanket" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Pad or Electric Blanket</a>
+          <a href="#use" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. How to Use It</a>
+          <a href="#zones" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. Zones and Controls</a>
+          <a href="#alternatives" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Other Ways to Warm a Bed</a>
+          <a href="#cost" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Running Cost</a>
+          <a href="#wash" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. Washing and Storing</a>
+          <a href="#buying" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">13. Before You Order</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">14. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">15. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best heated mattress pad for most beds is the Sunbeam Restful Quilted, because each side of the queen has its own controller, it has 12 heat settings, it turns itself off, and it fits mattresses up to 18 inches deep. If your feet are the problem, choose the Sunbeam Zoned, which heats the top and bottom of the bed separately. If you do not want wires under you, look at the water-heated AquaPad. Before you buy any of them, check that your mattress maker allows heat, because memory foam in particular can be sensitive to it.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="which-one" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Which Heated Mattress Pad Is Right for You?
+          </h2>
+
+          <p>
+            Measure the depth of your mattress first. A pad that pops off the corner creases, and creases are what you most want to avoid.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">If you...</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Look for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Our pick</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Want one good pad for two</td>
+                    <td class="px-4 py-4 text-gray-700">Dual control, 12 settings</td>
+                    <td class="px-4 py-4 text-gray-700">Sunbeam Restful Quilted</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Have cold feet</td>
+                    <td class="px-4 py-4 text-gray-700">Separate top and foot zones</td>
+                    <td class="px-4 py-4 text-gray-700">Sunbeam Zoned</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Forget to turn things off</td>
+                    <td class="px-4 py-4 text-gray-700">Automatic shut-off at 8 hours</td>
+                    <td class="px-4 py-4 text-gray-700">Bedsure</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Have a bed over 18 inches deep</td>
+                    <td class="px-4 py-4 text-gray-700">Deep skirt</td>
+                    <td class="px-4 py-4 text-gray-700">Sunbeam Premium Cotton</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Want heat only to fall asleep</td>
+                    <td class="px-4 py-4 text-gray-700">Timer in one-hour steps</td>
+                    <td class="px-4 py-4 text-gray-700">Serta</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Want very simple controls</td>
+                    <td class="px-4 py-4 text-gray-700">Five settings</td>
+                    <td class="px-4 py-4 text-gray-700">Beautyrest</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Like to use your phone</td>
+                    <td class="px-4 py-4 text-gray-700">App and voice control</td>
+                    <td class="px-4 py-4 text-gray-700">Sunbeam Wi-Fi</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Do not want wires in bed</td>
+                    <td class="px-4 py-4 text-gray-700">Water heated</td>
+                    <td class="px-4 py-4 text-gray-700">AquaPad</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If you like to be warm and weighed down, our <a href="/best-weighted-blankets/">best weighted blankets</a> guide has fleece and sherpa ones. Use one or the other, and not both together.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Are the Best Heated Mattress Pads in 2027?
+          </h2>
+
+          <p>
+            We compared heated mattress pads sold on Amazon by reading the makers' own listings on January 2, 2027. We looked for automatic shut-off, overheat protection or a safety mark, a controller for each side, and the depth of mattress that each one fits. We have not slept on or tested any of them.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How Do the Best Heated Mattress Pads Compare?
+          </h2>
+
+          <p>
+            Details come from the Amazon listings we read. Where a listing does not say, we tell you.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Pad</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Heat settings</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Shut-off</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Fits up to</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Top</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sunbeam Restful Quilted</td>
+                    <td class="px-4 py-4 text-gray-700">12</td>
+                    <td class="px-4 py-4 text-gray-700">Up to 12 hours</td>
+                    <td class="px-4 py-4 text-gray-700">18 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Polyester</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sunbeam Zoned</td>
+                    <td class="px-4 py-4 text-gray-700">10 per zone</td>
+                    <td class="px-4 py-4 text-gray-700">9 or 10 hours</td>
+                    <td class="px-4 py-4 text-gray-700">18 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Quilted, not named</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bedsure</td>
+                    <td class="px-4 py-4 text-gray-700">10</td>
+                    <td class="px-4 py-4 text-gray-700">8 hours, can be changed</td>
+                    <td class="px-4 py-4 text-gray-700">18 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Polyester</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sunbeam Premium</td>
+                    <td class="px-4 py-4 text-gray-700">12</td>
+                    <td class="px-4 py-4 text-gray-700">Up to 12 hours</td>
+                    <td class="px-4 py-4 text-gray-700">21 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Cotton</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Serta</td>
+                    <td class="px-4 py-4 text-gray-700">10</td>
+                    <td class="px-4 py-4 text-gray-700">1 to 12 hours</td>
+                    <td class="px-4 py-4 text-gray-700">17 to 18 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Microfiber</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Beautyrest</td>
+                    <td class="px-4 py-4 text-gray-700">5</td>
+                    <td class="px-4 py-4 text-gray-700">10 hours</td>
+                    <td class="px-4 py-4 text-gray-700">18 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Cotton blend</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sunbeam Wi-Fi</td>
+                    <td class="px-4 py-4 text-gray-700">10</td>
+                    <td class="px-4 py-4 text-gray-700">Up to 10 hours</td>
+                    <td class="px-4 py-4 text-gray-700">16 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Polyester</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">AquaPad</td>
+                    <td class="px-4 py-4 text-gray-700">Digital, up to 149°F</td>
+                    <td class="px-4 py-4 text-gray-700">Automatic</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            We leave out prices because they change daily, and they often drop toward the end of winter.
+          </p>
+        </div>
+
+        <div id="safe" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. Are Heated Mattress Pads Safe to Sleep On?
+          </h2>
+
+          <p>
+            Yes, for most healthy adults, if the pad is modern, lies flat, is in good condition and shuts itself off. Turning it down or off once you are warm is safer still.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">What the fire service says</h3>
+
+          <p>
+            The advice from <a href="https://www.london-fire.gov.uk/safety/the-home/electrical-items/electric-blankets/" target="_blank" rel="noopener">London Fire Brigade</a> is written for electric blankets, and it is good sense for pads too. Do not buy second-hand. Check often for wear, and replace it at least every 10 years. Store it flat, rolled or loosely folded. Unplug it before you get in, unless it has a thermostat made for use all night. Never use a hot water bottle at the same time. And do not use one with an air flow pressure relief mattress or if you use emollient skin creams.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Throw it out if you see</h3>
+
+          <p>
+            Scorch marks, frayed fabric, a bare wire, damp patches, or a plug or connector that gets hot.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Keep it simple on top</h3>
+
+          <p>
+            One fitted sheet and your normal covers are enough. Do not put a heavy pile of blankets, a second heater or the controller itself under the duvet.
+          </p>
+        </div>
+
+        <div id="who-not" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Who Should Not Use a Heated Mattress Pad?
+          </h2>
+
+          <p>
+            Babies, young children, and anyone who cannot feel heat properly or cannot turn it off alone.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">If you have lost some feeling</h3>
+
+          <p>
+            Doctors have <a href="https://pubmed.ncbi.nlm.nih.gov/7533807/" target="_blank" rel="noopener">reported serious burns to the feet</a> from an electric heating pad in people with numb skin, who did not feel the damage happening. If you have diabetes with numb feet, nerve damage, or a spinal injury, ask your doctor first.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">If you use it on high for months</h3>
+
+          <p>
+            Skin that is warmed again and again, even below the temperature that burns, can develop <a href="https://pubmed.ncbi.nlm.nih.gov/30855838/" target="_blank" rel="noopener">a net-like red or brown rash</a> called erythema ab igne. It often appears where people use a heating pad. If you see it, stop using the heat and show a doctor.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Babies</h3>
+
+          <p>
+            The NHS warns that <a href="https://www.nhs.uk/conditions/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/" target="_blank" rel="noopener">overheating can raise the risk of sudden infant death</a>. Never put a baby down on a heated bed.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Ask your doctor or midwife</h3>
+
+          <p>
+            If you are pregnant, have a heart condition, or have a pacemaker or another implant, get advice before you use one.
+          </p>
+        </div>
+
+        <div id="mattress" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Can You Use a Heated Mattress Pad on Memory Foam?
+          </h2>
+
+          <p>
+            Sometimes, and you must ask the mattress maker. Some allow it on low, and some say that it ends the warranty.
+          </p>
+
+          <p>
+            Memory foam gets softer as it gets warmer. On a heated pad you may sink in more than usual, and a bed that felt medium may feel soft. That can be a nuisance if you need support for your back. Coils and latex change much less.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Your mattress</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">What to expect</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Innerspring or hybrid</td>
+                    <td class="px-4 py-4 text-gray-700">Usually fine. Check the depth.</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Memory foam</td>
+                    <td class="px-4 py-4 text-gray-700">Gets softer with heat. Ask the maker.</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Latex</td>
+                    <td class="px-4 py-4 text-gray-700">Ask the maker. Keep the heat low.</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Air bed or pressure relief mattress</td>
+                    <td class="px-4 py-4 text-gray-700">Do not use one.</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Adjustable bed</td>
+                    <td class="px-4 py-4 text-gray-700">Only if the pad maker says it can bend.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Put the pad on top of any topper, and not below it. Under 3 inches of foam, the heat cannot reach you and builds up instead. Our page on <a href="/mattress-pad-vs-topper/">mattress pad vs topper</a> explains which layer goes where.
+          </p>
+        </div>
+
+        <div id="vs-blanket" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. Is a Heated Mattress Pad Better Than an Electric Blanket?
+          </h2>
+
+          <p>
+            For most people, yes. Heat rises, so a pad below you warms the bed and your covers hold it in. A blanket on top loses more to the room.
+          </p>
+
+          <p>
+            A pad is also held in place by elastic, so it stays flat and does not get kicked onto the floor. You do not have to fold it up every morning. An electric blanket wins if you want to move it to the couch, if you share with somebody who wants no heat at all near them, or if your mattress maker does not allow heat on the bed.
+          </p>
+
+          <p>
+            Never use an electric blanket as a pad. They are not built to have your weight on them, and a pad is not built to be wrapped around you.
+          </p>
+        </div>
+
+        <div id="use" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. How Do You Use a Heated Mattress Pad Without Overheating?
+          </h2>
+
+          <p>
+            Warm the bed for about 30 minutes before you get in. Then turn it down to a low setting, or off.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">On the first night</h3>
+
+          <p>
+            Start at 2 or 3, whatever the scale. You can go up tomorrow. People who start high wake up sweating and blame the pad.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Fitting it</h3>
+
+          <p>
+            Lay it flat with the wires on the side that the label shows, pull the skirt down at all four corners, and smooth out any folds. Put the controllers where you can reach them without lying on the cord. Plug straight into the wall.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">If you sleep hot later on</h3>
+
+          <p>
+            Your body cools down as you fall asleep, and a bed that stays hot can work against that. Use a timer of one or two hours. Cotton sheets help as well, and our <a href="/best-bed-sheets/">best bed sheets</a> guide has some.
+          </p>
+        </div>
+
+        <div id="zones" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. Do You Need Dual Control or Foot Zones?
+          </h2>
+
+          <p>
+            Get dual control if two people share the bed. Get foot zones if only your feet are cold.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Dual control</h3>
+
+          <p>
+            Each side has its own controller, so one of you can have heat while the other has none. Most queen and king pads work this way. On a full, look carefully, since many have one controller for the whole bed.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Foot zones</h3>
+
+          <p>
+            The pad is split across the middle as well. Your feet can be warm while your chest stays cool, and this is how most people sleep best. Few pads have it, and they cost more.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Number of settings</h3>
+
+          <p>
+            Ten or twelve steps let you make small changes. Five is enough if you only ever use low. More than twelve adds nothing that you would notice.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Preheat and memory</h3>
+
+          <p>
+            Preheat runs the pad at full power for a short while and then drops back. Memory brings back the last level. Both are handy, and neither should decide your choice.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Lights</h3>
+
+          <p>
+            A bright screen on a nightstand is annoying at 3 a.m. Look for one that dims, or lay a cloth beside it and not over it, because controllers need air.
+          </p>
+        </div>
+
+        <div id="alternatives" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. What Are the Alternatives to a Heated Mattress Pad?
+          </h2>
+
+          <p>
+            If a heated pad does not suit your mattress or your health, you can warm a bed in other ways.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Option</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Good for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Watch out for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Hot water bottle</td>
+                    <td class="px-4 py-4 text-gray-700">Feet, for an hour</td>
+                    <td class="px-4 py-4 text-gray-700">Burns from hot water. Never use it with a heated pad.</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Flannel sheets and wool</td>
+                    <td class="px-4 py-4 text-gray-700">Steady warmth with no power</td>
+                    <td class="px-4 py-4 text-gray-700">Can be too warm later</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Warm socks</td>
+                    <td class="px-4 py-4 text-gray-700">Cold feet</td>
+                    <td class="px-4 py-4 text-gray-700">Take them off if you get hot</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Heated throw</td>
+                    <td class="px-4 py-4 text-gray-700">The couch, before bed</td>
+                    <td class="px-4 py-4 text-gray-700">Not made to lie on</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Weighted fleece blanket</td>
+                    <td class="px-4 py-4 text-gray-700">People who like pressure</td>
+                    <td class="px-4 py-4 text-gray-700">Not for children or frail adults</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Look for where the cold comes from, too. A bed against an outside wall is colder than one a foot away from it. Slats over a bare floor let cold air up under the mattress, and a rug below the bed helps. A mattress topper also keeps in some warmth, and our <a href="/best-mattress-topper/">best mattress topper</a> guide lists foam and fiber ones.
+          </p>
+
+          <p>
+            If your feet are always cold, even in a warm room, tell your doctor. It can be a sign of poor circulation, and heating the bed would only hide it.
+          </p>
+        </div>
+
+        <div id="cost" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            11. How Much Does a Heated Mattress Pad Cost to Run?
+          </h2>
+
+          <p>
+            Very little. Work it out with three numbers: watts, hours and the price of power on your bill.
+          </p>
+
+          <p>
+            Take the 100 watts that Bedsure gives for each side. Both sides on full for an hour use 200 watt-hours, or 0.2 of a kilowatt-hour. Five hours at that level would be 1 kilowatt-hour, so the most it could cost is what you pay for one unit of electricity. In real life it will be less, since the pad cycles on and off and you will turn it down.
+          </p>
+
+          <p>
+            The bigger saving comes from the heating. If a warm bed lets you turn the thermostat down overnight, you heat a mattress and not a whole house. Keep the room warm enough for babies, older people and your pipes.
+          </p>
+        </div>
+
+        <div id="wash" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            12. Can You Wash a Heated Mattress Pad?
+          </h2>
+
+          <p>
+            Most of them, yes, but follow the label on yours. Unplug it and take off every controller and cord first.
+          </p>
+
+          <p>
+            Use cool water, a little mild soap and a short, gentle cycle. Do not use bleach or take it to a dry cleaner, because the chemicals can damage the insulation on the wires. Some can go in a dryer on low for a few minutes. Otherwise stretch it back to shape and let it dry flat or over two lines. It must be completely dry, including the sockets for the controllers, before you plug it in again. Never turn it on to dry it. In spring, you can leave it on the bed unplugged, or roll it up and store it on a shelf with nothing heavy on top.
+          </p>
+        </div>
+
+        <div id="buying" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            13. What Should You Check Before You Buy?
+          </h2>
+
+          <p>
+            Look for a safety mark from UL or ETL, automatic shut-off, and overheat protection. If a listing has none of the three, move on.
+          </p>
+
+          <p>
+            Then check the depth, and add the height of any topper. Count the controllers: queens and kings should have two, and a full often has only one. Find your outlet and compare it with the length of the cord. On a split king, ask whether you need two twin XL pads, as a single king pad will stretch across the gap and crease when one side moves. Last, see who handles the warranty. When an electrical item fails, you want a company that answers.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            14. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Leaving it on high all night</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Warm the bed first, and then turn it down or off.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Hiding the controller under the covers</h3>
+              <p class="text-gray-700 text-sm m-0">
+                It can overheat. Keep it on the nightstand.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Putting it under a thick topper</h3>
+              <p class="text-gray-700 text-sm m-0">
+                The heat gets trapped and never reaches you.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying one second-hand</h3>
+              <p class="text-gray-700 text-sm m-0">
+                You cannot see damaged wires. Buy new, and replace it after 10 years at most.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            15. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best heated mattress pad?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most beds we suggest the Sunbeam Restful Quilted. The queen has two digital controllers, 12 heat settings, a selectable shut-off of up to 12 hours and a skirt that fits mattresses up to 18 inches, per the listing.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Is it safe to sleep on a heated mattress pad all night?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                For most healthy adults, a modern pad with automatic shut-off is fine on low. It is safer to warm the bed and then turn it off. People who cannot feel heat well should ask a doctor first.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best dual zone heated mattress pad?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The Sunbeam Zoned. Each side has its own controller, and each controller sets the upper and lower half of the bed separately.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you put a heated mattress pad on a memory foam mattress?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Only if the mattress maker allows it. Heat makes memory foam softer, and some makers say that it ends the warranty.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Does a heated mattress pad go under the fitted sheet?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Yes. Put it on top of the mattress and any topper, and under the fitted sheet.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How long do heated mattress pads last?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Fire services advise replacing electric blankets at least every 10 years, and the same is sensible for pads. Replace yours sooner if it has scorch marks, frayed fabric or a hot connector.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do heated mattress pads use a lot of electricity?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. Bedsure lists 100 watts for each side of its queen. At full power on both sides, that is 200 watts, and most people turn it down after the first half hour.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Bedding and Mattress Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-weighted-blankets/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Weighted Blankets</h3>
+              <p class="text-gray-500 text-sm mt-2">Weight by body size, and what studies show.</p>
+            </a>
+            <a href="/mattress-pad-vs-topper/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Compare</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Mattress Pad vs Topper</h3>
+              <p class="text-gray-500 text-sm mt-2">Which layer does what.</p>
+            </a>
+            <a href="/best-mattress-topper/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Mattress Topper</h3>
+              <p class="text-gray-500 text-sm mt-2">Seven toppers by problem.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best heated mattress pad for most beds is the Sunbeam Restful Quilted. Choose the Sunbeam Zoned for cold feet, the cotton Sunbeam for a deep mattress and the AquaPad if you do not want wires.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Keep it flat, keep it low, and replace it when it shows wear. If the bed under it is the real problem, see our <a href="/top-rated-mattresses/" class="text-[#38BDF8]">top rated mattresses</a>.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Bedding" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>

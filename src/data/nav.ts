@@ -31,6 +31,8 @@ export const NAV_GROUPS: NavGroup[] = [
       { title: 'Best Pillow for Back Sleepers', href: '/best-pillow-for-back-sleepers/' },
       { title: 'Best Pillow for Neck Pain', href: '/best-pillow-for-neck-pain/' },
       { title: 'Best Bed Sheets', href: '/best-bed-sheets/' },
+      { title: 'Best Weighted Blankets', href: '/best-weighted-blankets/' },
+      { title: 'Best Heated Mattress Pad', href: '/best-heated-mattress-pad/' },
       { title: 'Best Adjustable Beds', href: '/best-adjustable-beds/' },
     ],
   },

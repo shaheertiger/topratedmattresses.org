@@ -3,6 +3,23 @@
 Newest first. One entry per run, written by the steps in `daily-money-pages.md`: Bing totals and the
 day they cover, what Bing likes, what it does not, what was changed, and the two new pages with keyword and volume.
 
+## 2027-01-02
+
+- **Bing** (25-31 Dec, latest day 31 Dec): 25 impressions, 0 clicks (59 the week before). The query table refreshed (week of 1 Jan, 25 impressions)
+  and shows more questions: "queen bed measurements 60 x 80", "should you buy a pillowtop matress", "when to consider replacing a pillowtop
+  mattress", "can mattress cause middle back pain", "what are the dips in an air mattress for?" (position 1). Page table unchanged.
+- **New pages** (Bing volume = last 4 weeks, US):
+  - `/best-weighted-blankets/`: "best weighted blankets" 317, "best weighted blanket" 91; 8 Amazon products, adults only. Cites three PubMed
+    abstracts and the AAP warning for babies.
+  - `/best-heated-mattress-pad/`: "best heated mattress pad" 92; 8 Amazon products. Cites London Fire Brigade, NHS and two PubMed abstracts.
+- **Doubled down** (new FAQs for queries Bing showed us for): `/pillow-top-mattress/` (should you buy one, when to replace),
+  `/can-a-mattress-cause-back-pain/` (middle back), `/queen-size-bed-dimensions/` (is 60 x 80 a queen), `/air-mattress/` (the dips).
+- **Changed** (no impressions 25 days after publishing on 8 Dec, titles from 8 Dec): `/how-to-clean-a-mattress/` ("how to clean a mattress" 142)
+  and `/how-to-fix-a-sagging-mattress/` (16): titles now name the method.
+- **To check**: the unsourced owner-review claims on `/top-rated-mattresses/` and in `src/data/reviews.ts` (raised 24 Dec) are still open.
+- **Raw keywords**: `research/bing/2027-01-02-keywords.json`. Not used: "best pillows" (745) and "best heated blanket" (360), both broad;
+  "best pillows for sleeping" (141), "best organic mattress" (88), "best mattress for hip pain" (70), "best latex mattress" (65).
+
 ## 2027-01-01
 
 - **Bing** (24-30 Dec, latest day 30 Dec): 20 impressions, 0 clicks (59 the week before). Page table unchanged since 28 Dec: `/` 37,

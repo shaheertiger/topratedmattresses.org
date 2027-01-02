@@ -38,6 +38,8 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       { title: 'Best Pillow for Back Sleepers', description: 'Seven medium-height pillows for sleeping on your back, with a two-minute test to check the one you have.', badge: "Buyer's Guide", url: '/best-pillow-for-back-sleepers/' },
       { title: 'Best Pillow for Neck Pain', description: 'Seven pillows matched to how you sleep, what pillow trials found, and the signs that mean you should see a doctor.', badge: "Buyer's Guide", url: '/best-pillow-for-neck-pain/' },
       { title: 'Best Bed Sheets', description: 'Seven sheet sets in cotton, bamboo rayon, linen, flannel and more, with pocket depths and a plain guide to thread count.', badge: "Buyer's Guide", url: '/best-bed-sheets/' },
+      { title: 'Best Weighted Blankets', description: 'Eight adult weighted blankets by weight, size and warmth, with sizing help and what studies show.', badge: "Buyer's Guide", url: '/best-weighted-blankets/' },
+      { title: 'Best Heated Mattress Pad', description: 'Eight heated pads with dual control, foot zones, Wi-Fi or warm water, plus safety rules.', badge: "Buyer's Guide", url: '/best-heated-mattress-pad/' },
       { title: 'Best Adjustable Beds', description: 'Six powered bases compared on lift angles, presets, weight limits and warranty, with picks for couples, seniors and back support.', badge: "Buyer's Guide", url: '/best-adjustable-beds/' },
     ],
   },

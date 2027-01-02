@@ -1,0 +1,1066 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoreInCategory from "../components/MoreInCategory.astro";
+import EverythingElse from "../components/EverythingElse.astro";
+import { authorSchema, authorName } from "../data/authors";
+import AuthorAvatar from "../components/AuthorAvatar.astro";
+import QuickPicks from "../components/QuickPicks.astro";
+import PlanTheJob from "../components/PlanTheJob.astro";
+import AuthorBio from "../components/AuthorBio.astro";
+import { amazonLink } from "../data/affiliate";
+import TrustBadge from "../components/TrustBadge.astro";
+import PickReview from "../components/PickReview.astro";
+import SocialProof from "../components/SocialProof.astro";
+import productImages from "../data/product-images.json";
+import { pageDates } from "../data/dates";
+
+const moreInCategory = [
+  {
+    "title": "Best Bed Sheets",
+    "url": "/best-bed-sheets/"
+  },
+  {
+    "title": "Best Heated Mattress Pad",
+    "url": "/best-heated-mattress-pad/"
+  },
+  {
+    "title": "Best Body Pillow",
+    "url": "/best-body-pillow/"
+  }
+];
+const dates = pageDates(Astro.url.pathname, { published: "2027-01-02", modified: "2027-01-02" });
+const title = "8 Best Weighted Blankets in 2027: Cool, Knit and Warm";
+const description =
+  "The best weighted blanket for most people is the YnM 15-pound, 48 by 72 inches. Eight compared by weight, size and warmth, and what the research shows.";
+
+const PRODUCTS = [
+  {
+    "id": "ynm-weighted-15-48x72",
+    "brand": "YnM",
+    "name": "YnM Weighted Blanket, 15 Pounds, 48 x 72 Inches",
+    "category": "Glass Beads, 15 Pounds, One Person",
+    "badge": "Best Weighted Blanket Overall",
+    "pros": [
+      "2 by 2-inch pockets keep the beads in place",
+      "16 loops to hold a duvet cover",
+      "Listing explains sizing clearly",
+      "Machine washable on a gentle cycle, per the listing"
+    ],
+    "cons": [
+      "Cover is sold separately",
+      "The outer fabric is not named on the listing",
+      "Too small for two people"
+    ],
+    "bottomLine": "The sensible default, in a size that stays on the bed.",
+    "description": "A weighted blanket goes wrong in two ways. The beads slide to one end, or the whole thing slides off the bed. This one deals with both. It is sewn into 2 by 2-inch squares, which is small for this kind of blanket, so the beads have nowhere to go. And it measures 48 by 72 inches, so it covers your body and does not hang over the side. The listing is clear about this. It says that weight hanging off the edge is weight that is not on you, and that the blanket is meant to be smaller than your bed. People often get that wrong and buy a queen size for a queen bed. YnM suggests 15 pounds for someone of about 140. The same blanket comes in other weights, so match yours. There are 16 loops around the edge for a duvet cover, and we would buy one on day one. Washing a thin cover is easy, and washing 15 pounds of wet beads is not. Dry it on low or on a line. It looks plain and feels plain, and that is fine for something that will spend its life inside a cover.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "ynm-cooling-rayon-15-60x80",
+    "brand": "YnM",
+    "name": "YnM Cooling Weighted Blanket, 15 Pounds, 60 x 80 Inches",
+    "category": "Rayon From Bamboo, Glass Beads",
+    "badge": "Best for Hot Sleepers",
+    "pros": [
+      "Smooth rayon made from bamboo feels cooler than fleece",
+      "Small 2-inch pockets",
+      "Loops for a cover",
+      "Maker gives a simple sizing rule"
+    ],
+    "cons": [
+      "Still traps some heat, as all heavy covers do",
+      "60 by 80 inches can slide off a narrow bed",
+      "The softest-in-the-world claim is the maker's own"
+    ],
+    "bottomLine": "The one to get if you kick off normal covers.",
+    "description": "Heat is the main reason people give up on a weighted blanket, and the fabric makes the biggest difference. This one is covered in rayon made from bamboo. It is smooth, thin and quick to let go of warmth, so it feels cool when you first get under it. There is little fiberfill inside, and that matters more than any word on the label. Less stuffing means less trapped heat. The pockets are the same small 2-inch squares as on our first pick. YnM suggests it for one person of about 140 pounds, and gives a rule for everyone else: a tenth of your weight plus one pound. At 60 by 80 inches, it covers a wider area, so each part of you gets a little less pressure than under a 48 by 72 blanket of the same weight. If you want to feel it more, go smaller and not heavier. We would not expect any weighted blanket to be as cool as a sheet. If you sweat at night even in a cold room, fix that first, and start with your sheets and mattress. Pair it with a light cotton sheet and nothing else on top.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "bearaby-cotton-napper-15",
+    "brand": "Bearaby",
+    "name": "Bearaby Cotton Napper, 15 Pounds",
+    "category": "Hand-Knit Cotton, No Beads, 40 x 72 Inches",
+    "badge": "Best Knitted Weighted Blanket",
+    "pros": [
+      "No beads to leak, clump or rattle",
+      "Open knit lets heat out",
+      "Cotton, with OEKO-TEX certification, per the listing",
+      "Machine washable, per the listing"
+    ],
+    "cons": [
+      "40 inches wide is narrow",
+      "Fingers, toes and pets catch in the loops",
+      "Harder to cover or hide than a flat blanket"
+    ],
+    "bottomLine": "All the weight comes from the yarn.",
+    "description": "Instead of hiding beads in pockets, Bearaby knits a blanket so thick that it is heavy by itself. That solves several problems in one go. Nothing can leak out. Nothing makes a noise when you turn over. And since the knit is open, warm air goes straight through the holes, so it is one of the better choices if you sleep warm. This version is pure cotton and weighs 15 pounds. It also looks good thrown over a couch, which nobody has ever said about a bag of glass beads. The shape takes some getting used to. At 40 by 72 inches, it is made for one person and no more, and it is long and narrow. If you sleep with your knees pulled up or roll around a lot, a part of you will be outside it. The big loops also catch on things. Rings, toes and cat claws are the usual suspects. The maker suggests about 10 percent of your weight and says to round up if you are between sizes. We would round down for a first blanket. You can wash it in a machine, but check that yours can take 15 pounds dry, because wet cotton weighs far more.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "ynm-weighted-20-60x80",
+    "brand": "YnM",
+    "name": "YnM Weighted Blanket, 20 Pounds, 60 x 80 Inches",
+    "category": "Glass Beads, 20 Pounds, One Person",
+    "badge": "Best for People Around 190 Pounds",
+    "pros": [
+      "Maker suggests it for one person of about 190 pounds",
+      "Wider, so it suits bigger bodies",
+      "Same small pockets and loops as our first pick",
+      "Machine washable, per the listing"
+    ],
+    "cons": [
+      "20 pounds is a lot to lift and make the bed with",
+      "Needs a large-capacity washer",
+      "Too heavy for most people under 170 pounds"
+    ],
+    "bottomLine": "Our top pick, scaled up.",
+    "description": "Fifteen pounds is the size that shops push, and on a larger person it can feel like not very much. This is the same YnM design with 20 pounds of beads across 60 by 80 inches. The maker suggests it for one person of about 190 pounds. The extra width is useful if you have broad shoulders or if you move about, because you do not wake up with one arm out in the cold. The 2-inch pockets and 16 loops are the same. Before you order, pick up something that weighs 20 pounds, like a big bag of dog food, and imagine making the bed with it every morning. If you share, think about your partner too. A blanket this heavy does not stay neatly on one side. It pulls toward whoever weighs more. YnM makes separate sizes for couples, 80 by 87 and 88 by 104 inches, but we think two single blankets are a better idea. You can then each have the right weight. As with any blanket this heavy, you must be able to push it off by yourself, easily, while half asleep. If there is any doubt about that, do not buy it.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "gravity-weighted-blanket-15",
+    "brand": "Gravity",
+    "name": "Gravity Weighted Blanket, 15 Pounds",
+    "category": "Glass Beads With Duvet Cover, 48 x 72 Inches",
+    "badge": "Best With a Cover Included",
+    "pros": [
+      "Comes with a soft micro-plush duvet cover",
+      "Grid stitching keeps the beads even",
+      "Sized for one person",
+      "Weights of 15, 20 and 35 pounds, per the listing"
+    ],
+    "cons": [
+      "Plush cover is warm",
+      "Only three weights, and none under 15 pounds",
+      "Title and details describe the cover in different ways"
+    ],
+    "bottomLine": "Ready to use out of the bag, and nicely soft.",
+    "description": "With most of the blankets on this page, you need to buy a cover. Here it is in the bag. The inner part holds the glass beads in a stitched grid, and the outer part is a soft, plush duvet cover that you can take off and wash. That makes living with it much easier, since you almost never have to wash the heavy part. It is also the one we would give as a present, because there is nothing else to buy. The plush feels lovely in January and may feel like a mistake in July. If you run warm, swap it for a cotton cover of the same size or choose the rayon YnM. There are only three weights: 15, 20 and 35 pounds. If you weigh less than about 130 pounds, even the lightest one is more than the usual guide suggests, so look at the Aricove. The listing says research backs the blanket up but does not link to any. We went and read some studies ourselves, and you will find them lower down this page. The short version is that results are promising for some people but not settled.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "wemore-sherpa-weighted-15",
+    "brand": "Wemore",
+    "name": "Wemore Sherpa Fleece Weighted Blanket, 15 Pounds",
+    "category": "Fleece and Sherpa, Glass Beads, 60 x 80 Inches",
+    "badge": "Best for Cold Sleepers",
+    "pros": [
+      "Fleece on one side and fuzzy sherpa on the other",
+      "Double inner layer to keep beads in and quiet",
+      "Needs no extra cover",
+      "Lots of colors and sizes, per the listing"
+    ],
+    "cons": [
+      "Too warm for most people from spring on",
+      "Maker suggests a commercial washing machine",
+      "Light fleece shows dirt and pet hair"
+    ],
+    "bottomLine": "A heavy hug for cold bedrooms and couches.",
+    "description": "Not everybody gets hot. If you wear socks to bed and keep a throw on the couch until May, the cooling blankets will disappoint you. This one goes the other way. One side is soft fleece and the other is thick, curly sherpa, with the beads held between two layers of fabric in the middle. The maker says that the double layer also keeps them quiet. It is the coziest pick here and works as well in front of the TV as it does in bed. Wash day is the weak point. The listing itself recommends a commercial machine and says to clean small marks by hand. So this is not the blanket for a child who spills juice, or for a dog who thinks it owns the couch. It gives a sensible range for the weight, 8 to 12 percent of yours, and suggests starting on the lighter side. It also says you may need 3 to 5 days to get used to it. We agree with both. At 60 by 80 inches it drapes nicely over one person. On a shiny sofa or a slippery duvet it will slide, so put it right on top of you.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "aricove-bamboo-weighted-12",
+    "brand": "Aricove",
+    "name": "Aricove Cooling Weighted Blanket, 12 Pounds",
+    "category": "Bamboo Viscose, Fine Glass Beads, 48 x 72 Inches",
+    "badge": "Best Lighter Weighted Blanket",
+    "pros": [
+      "12 pounds, with a 10-pound version too",
+      "Bamboo viscose outside, soft microfiber inside",
+      "Fine beads, described as silent",
+      "Carry bag included, per the listing"
+    ],
+    "cons": [
+      "White shows every mark",
+      "Wash it alone, per the listing",
+      "Big promises from athletes and experts with no names given"
+    ],
+    "bottomLine": "For smaller adults and first-timers.",
+    "description": "Plenty of adults weigh 110 or 120 pounds, and the standard 15-pound blanket is too much for them. This one starts at 10. We link to the 12-pound version, which suits someone of around 120 pounds by the usual guide. It is also a gentle way in if you are bigger but not sure that you will like the feeling. The outside is viscose made from bamboo in a smooth twill, so it does not grab at your pajamas when you turn. Inside there are very fine glass beads between layers of microfiber. Fine beads feel more like heavy sand than like gravel, and they are less likely to make a noise. It is washed before it is packed, so you can use it on the first night. The listing says to wash it at up to 110 degrees Fahrenheit, and never with other things. White is a brave color for bedding that is hard to clean, so add a cover. Ignore the line about pro athletes and health experts recommending it, as it does not name them. What you are paying for is a smooth fabric and a choice of five weights in a one-person size.",
+    "amazonUrl": "#"
+  },
+  {
+    "id": "mr-sandman-minky-weighted-15",
+    "brand": "Mr. Sandman",
+    "name": "Mr. Sandman Cooling Weighted Blanket, 15 Pounds",
+    "category": "Two-Sided Minky, Glass Beads, 60 x 80 Inches",
+    "badge": "Best for All Seasons",
+    "pros": [
+      "One side for warm months and one for cold",
+      "Dotted minky is pleasant to touch",
+      "Washer safe, and dries on low, per the listing",
+      "12-month guarantee, per the listing"
+    ],
+    "cons": [
+      "Minky is not truly cool",
+      "No loops for a cover mentioned",
+      "Dotted side shows wear first"
+    ],
+    "bottomLine": "Flip it over when the weather turns.",
+    "description": "If you want one blanket for the whole year and have no space to store two, this is a fair compromise. It has a side for the warmer months and a side for winter. One is covered in raised dots, and children and adults alike tend to rub them without thinking about it. The maker calls it cooling and says it is for hot sleepers. We would not go that far. Minky is a soft, short pile made of synthetic fiber, and it holds more heat than rayon or cotton. Call it less warm than sherpa. The listing gives the same range as several others, 8 to 12 percent of your weight, and says that lighter blankets are better for first-time users. It is machine washable and can be dried on low, and its layered build is meant to keep the beads from leaking. We did not see any loops for a cover in the details, so if you plan to use one, look at the YnM. There is a 12-month guarantee. Keep the packing until you have slept under it for a week, because sending back a 15-pound parcel without its bag is a real nuisance.",
+    "amazonUrl": "#"
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.topratedmattresses.org/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Best Lists",
+    "item": "https://www.topratedmattresses.org/best-of/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Best Weighted Blankets",
+    "item": "https://www.topratedmattresses.org/best-weighted-blankets/"
+  }
+],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+  {
+    "@type": "Question",
+    "name": "What are the best weighted blankets?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We suggest the YnM 15-pound in 48 by 72 inches for most people, the YnM Cooling in rayon for hot sleepers, the Bearaby for people who want a knitted one and the Wemore Sherpa for cold sleepers."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How heavy should a weighted blanket be?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 10 percent of your body weight, with a range of 8 to 12 percent. Go to the lighter side for your first one."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Do weighted blankets help with sleep?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They may help adults with insomnia. A 2020 trial of 120 patients found a large improvement, but other studies were small and had mixed results. They are not a cure."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "What is the best weighted blanket for hot sleepers?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The YnM Cooling, which is covered in rayon made from bamboo and has little filling. An open knit, such as the Bearaby, also lets heat out."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Are weighted blankets safe for children?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Never use one on or near a baby. For an older child, ask your doctor first, and only use one that the child can take off without help."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can you wash a weighted blanket?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most can go in a washing machine on a gentle cycle, but check the limit of your machine. A 15-pound blanket gets much heavier when wet. A removable cover saves most of the work."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Should a weighted blanket hang over the bed?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It should lie on top of you and stop before the edge. If it hangs over, its own weight pulls it off."
+    }
+  }
+],
+    },
+    {
+      "@type": "Article",
+      headline: title,
+      author: authorSchema(Astro.url.pathname),
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      publisher: { "@type": "Organization", name: "Top Rated Mattresses" },
+    },
+    {
+      "@type": "ItemList",
+      name: title,
+      numberOfItems: PRODUCTS.length,
+      itemListElement: PRODUCTS.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: product.name,
+        url: new URL(`#${product.id}`, Astro.url).toString(),
+      })),
+    },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      brand: {
+        "@type": "Brand",
+        name: product.brand,
+      },
+    })),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  article={{
+    publishedTime: dates.published,
+    modifiedTime: dates.modified,
+    author: authorName(Astro.url.pathname),
+    section: "Mattresses",
+    tags: [
+  "best weighted blankets",
+  "best weighted blanket",
+  "weighted blankets for adults",
+  "best cooling weighted blanket",
+  "best knitted weighted blanket",
+  "weighted blanket for sleep"
+],
+  }}
+  jsonLd={schema}
+>
+  <article class="relative overflow-hidden">
+    <!-- Hero Section -->
+    <div class="bg-gray-900 py-16 lg:py-24 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, #38BDF8 0, transparent 45%), radial-gradient(circle at 80% 60%, #FF4500 0, transparent 40%);"></div>
+      <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+        <div class="flex justify-center mb-6">
+          <TrustBadge />
+        </div>
+        <div class="flex justify-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FF4500]/20 text-[#FF4500] text-xs font-black uppercase tracking-widest border border-[#FF4500]/30">
+            Buyer's Guide
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-500/10 text-green-400 text-xs font-bold uppercase tracking-widest border border-green-500/20">
+            Updated January 2027
+          </span>
+        </div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-8">
+          The 8 Best <span class="text-[#38BDF8]">Weighted Blankets</span> in 2027
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+          The right one is about a tenth of your weight, covers you and not the whole bed, and does not cook you. Eight picks for cool sleepers, hot sleepers and everyone who steals the covers.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#ynm-weighted-15-48x72"
+            class="px-8 py-4 bg-[#FF4500] hover:bg-[#E63E00] text-white font-black rounded-xl shadow-lg transition-all no-underline"
+          >
+            See Our #1 Pick
+          </a>
+          <a
+            href="#top-picks"
+            class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/10 no-underline"
+          >
+            See All 8 Picks
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author & Meta -->
+    <div class="max-w-3xl mx-auto px-4 pt-12">
+      <div class="flex items-center gap-6 border-b border-gray-100 pb-8">
+        <div class="flex items-center gap-3">
+          <AuthorAvatar size={48} />
+          <div>
+            <p class="text-sm font-bold text-gray-900">Shaheer Ali Khan</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Sleep Products Editor</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-gray-200 hidden sm:block"></div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold text-gray-900">Last Updated</p>
+          <p class="text-xs text-gray-500">{dates.display}</p>
+        </div>
+        <div class="hidden sm:block ml-auto">
+          <SocialProof users="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-3xl mx-auto px-4 py-10">
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 lg:p-8">
+        <h2 class="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+          In This Guide
+        </h2>
+        <nav class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a href="#which-one" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">1. Which One Suits You</a>
+          <a href="#top-picks" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">2. The 8 Best Blankets</a>
+          <a href="#compare" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">3. Compare All 8</a>
+          <a href="#weight" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">4. How Heavy to Go</a>
+          <a href="#evidence" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">5. Do They Work?</a>
+          <a href="#safety" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">6. Who Should Not Use One</a>
+          <a href="#size" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">7. Picking a Size</a>
+          <a href="#filling" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">8. Beads, Yarn and Fabric</a>
+          <a href="#hot" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">9. If You Sleep Hot</a>
+          <a href="#alternatives" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">10. Other Options</a>
+          <a href="#buying" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">11. Before You Order</a>
+          <a href="#care" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">12. Washing and Care</a>
+          <a href="#start" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">13. The First Week</a>
+          <a href="#mistakes" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">14. Common Mistakes</a>
+          <a href="#faq" class="text-sm text-gray-600 hover:text-[#1E90FF] no-underline py-1 font-medium">15. FAQ</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl mx-auto px-4 pb-16 lg:pb-24">
+      <div class="prose prose-lg prose-blue max-w-none text-gray-700 leading-relaxed">
+        <p class="text-2xl font-medium text-gray-900 mb-8 italic">
+          The best weighted blanket for most people is the YnM 15-pound in 48 by 72 inches, because its small 2-inch pockets keep the beads spread out, it is sized for one person, and it comes in many weights. Hot sleepers should choose the YnM Cooling in rayon, and anyone who dislikes beads should look at the hand-knit Bearaby. Start near 10 percent of your body weight. If you are between two weights, we suggest the lighter one.
+        </p>
+
+        <QuickPicks products={PRODUCTS} />
+
+        <div id="which-one" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            1. Which Weighted Blanket Is Right for You?
+          </h2>
+
+          <p>
+            Pick the weight from your body, the size from your shape, and the fabric from how hot you get. Your bed size does not matter.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">If you...</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Look for</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Our pick</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Want a safe first choice</td>
+                    <td class="px-4 py-4 text-gray-700">Small pockets, one-person size</td>
+                    <td class="px-4 py-4 text-gray-700">YnM 15 Pounds</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Sleep hot</td>
+                    <td class="px-4 py-4 text-gray-700">Smooth rayon, little filling</td>
+                    <td class="px-4 py-4 text-gray-700">YnM Cooling</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Dislike beads</td>
+                    <td class="px-4 py-4 text-gray-700">Heavy knitted yarn</td>
+                    <td class="px-4 py-4 text-gray-700">Bearaby Napper</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Weigh around 190 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">20 pounds, wider</td>
+                    <td class="px-4 py-4 text-gray-700">YnM 20 Pounds</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Want a cover in the box</td>
+                    <td class="px-4 py-4 text-gray-700">Duvet cover included</td>
+                    <td class="px-4 py-4 text-gray-700">Gravity</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Are always cold</td>
+                    <td class="px-4 py-4 text-gray-700">Sherpa and fleece</td>
+                    <td class="px-4 py-4 text-gray-700">Wemore Sherpa</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Weigh 100 to 125 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">10 to 12 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">Aricove</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Want one for all year</td>
+                    <td class="px-4 py-4 text-gray-700">Two different sides</td>
+                    <td class="px-4 py-4 text-gray-700">Mr. Sandman</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            If it is a cold bed you want to fix and not a restless night, a <a href="/best-heated-mattress-pad/">best heated mattress pad</a> pick will do more for you. Do not use the two together, for the reason we give below.
+          </p>
+        </div>
+
+        <div id="top-picks" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            2. What Are the Best Weighted Blankets in 2027?
+          </h2>
+
+          <p>
+            We compared adult weighted blankets sold on Amazon by reading the makers' own listings on January 2, 2027. We looked at how the weight is held in place, size, fabric, washing, and how honest the sizing advice is. We have not slept under or tested any of them. We left out blankets for children, for the safety reasons below.
+          </p>
+
+          {PRODUCTS.map((product, index) => <PickReview product={product} rank={index + 1} />)}
+        </div>
+
+        <div id="compare" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            3. How Do the Best Weighted Blankets Compare?
+          </h2>
+
+          <p>
+            Details come from the Amazon listings we read. Where a listing does not say, we tell you.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Blanket</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Weight</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Size</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Filling</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Outside</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">YnM 15 Pounds</td>
+                    <td class="px-4 py-4 text-gray-700">15 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">48 x 72 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Glass beads</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">YnM Cooling</td>
+                    <td class="px-4 py-4 text-gray-700">15 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">60 x 80 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Glass beads</td>
+                    <td class="px-4 py-4 text-gray-700">Rayon from bamboo</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Bearaby Napper</td>
+                    <td class="px-4 py-4 text-gray-700">15 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">40 x 72 inches</td>
+                    <td class="px-4 py-4 text-gray-700">None, knitted yarn</td>
+                    <td class="px-4 py-4 text-gray-700">Cotton</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">YnM 20 Pounds</td>
+                    <td class="px-4 py-4 text-gray-700">20 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">60 x 80 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Glass beads</td>
+                    <td class="px-4 py-4 text-gray-700">Not stated</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Gravity</td>
+                    <td class="px-4 py-4 text-gray-700">15 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">48 x 72 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Glass beads</td>
+                    <td class="px-4 py-4 text-gray-700">Micro-plush cover</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Wemore Sherpa</td>
+                    <td class="px-4 py-4 text-gray-700">15 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">60 x 80 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Glass beads</td>
+                    <td class="px-4 py-4 text-gray-700">Fleece and sherpa</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Aricove</td>
+                    <td class="px-4 py-4 text-gray-700">12 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">48 x 72 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Fine glass beads</td>
+                    <td class="px-4 py-4 text-gray-700">Bamboo viscose</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Mr. Sandman</td>
+                    <td class="px-4 py-4 text-gray-700">15 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">60 x 80 inches</td>
+                    <td class="px-4 py-4 text-gray-700">Glass beads</td>
+                    <td class="px-4 py-4 text-gray-700">Minky</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            We leave out prices because they change daily. Most of these come in other weights and colors on the same page, so check the weight in your cart.
+          </p>
+        </div>
+
+        <div id="weight" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            4. How Heavy Should a Weighted Blanket Be?
+          </h2>
+
+          <p>
+            About 10 percent of your body weight. The listings we read all land near there, with a range of 8 to 12 percent. It is a rule of thumb from makers and not a medical standard.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Your weight</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Start with</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Upper end</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">100 to 125 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">10 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">12 pounds</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">125 to 160 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">12 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">15 pounds</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">160 to 200 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">15 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">20 pounds</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Over 200 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">20 pounds</td>
+                    <td class="px-4 py-4 text-gray-700">25 pounds</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Go lighter if</h3>
+
+          <p>
+            It is your first one, you have sore joints, or you feel trapped under heavy covers. You can always move up.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The test that matters</h3>
+
+          <p>
+            Lie down under it and throw it off with one arm. If that takes effort, it is too heavy, whatever the chart says.
+          </p>
+        </div>
+
+        <div id="evidence" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            5. Do Weighted Blankets Really Help You Sleep?
+          </h2>
+
+          <p>
+            They may help some people, above all adults who already have insomnia. The studies are small, and it is hard to run a fair test, because you can tell if your blanket is heavy.
+          </p>
+
+          <p>
+            In <a href="https://pubmed.ncbi.nlm.nih.gov/32536366/" target="_blank" rel="noopener">a 2020 Swedish trial</a>, 120 patients with insomnia and a condition such as depression, anxiety or ADHD used either a heavy chain blanket or a light one for four weeks. Insomnia scores improved much more in the heavy group.
+          </p>
+
+          <p>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/39501163/" target="_blank" rel="noopener">A 2024 pilot trial in China</a> with 102 adults found better self-reported sleep after a month than with a normal blanket. Wrist trackers, though, did not show a clear difference in how often people woke up.
+          </p>
+
+          <p>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/39447684/" target="_blank" rel="noopener">A 2024 review of eight trials</a> in people with mental health conditions found a small drop in anxiety. Its main result for insomnia was not clear enough to be sure, and half of the trials had a high risk of bias.
+          </p>
+
+          <p>
+            So it is fair to hope for a calmer feeling at bedtime, and unwise to expect a cure. If you have slept badly for weeks, see a doctor.
+          </p>
+        </div>
+
+        <div id="safety" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            6. Who Should Not Use a Weighted Blanket?
+          </h2>
+
+          <p>
+            Babies, never. Also anyone who cannot push it off without help.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Babies and small children</h3>
+
+          <p>
+            The American Academy of Pediatrics tells parents <a href="https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx" target="_blank" rel="noopener">not to use weighted blankets, sleepers or swaddles</a> on or near a baby. For an older child, ask your own doctor before you buy, and do not leave one on a child who cannot take it off alone.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Ask a doctor first if</h3>
+
+          <p>
+            You have trouble with your breathing or your circulation, sleep apnea, very fragile skin, or a condition that makes you weak or unsteady. Do the same if you are pregnant or have had surgery not long ago.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Keep your head clear</h3>
+
+          <p>
+            The blanket stops at your shoulders. Never pull it over your face, and keep small pets out from under it.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Do not add heat</h3>
+
+          <p>
+            Do not pile one on top of an electric blanket or heated pad. Weight presses on the wires, and the heat cannot get out.
+          </p>
+        </div>
+
+        <div id="size" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            7. What Size Weighted Blanket Do You Need?
+          </h2>
+
+          <p>
+            One that covers you from chin to toes and about shoulder to shoulder, with a little to spare. For most adults that is 48 by 72 inches.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Why not match your bed</h3>
+
+          <p>
+            If the blanket hangs over the side, its own weight drags it to the floor. You will wake up at 3 a.m. to haul it back. A weighted blanket should sit on top of the mattress and stop before the edge.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">When to get 60 by 80</h3>
+
+          <p>
+            You are broad or over about 6 feet tall, or you turn a lot. The weight is spread more thinly, so it will feel lighter than a smaller blanket of the same weight.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">For two people</h3>
+
+          <p>
+            Get two. You each need a different weight, and one big blanket slides toward the heavier person. They fit side by side on a <a href="/best-king-size-mattress/">best king size mattress</a> pick, and will be a squeeze on a queen.
+          </p>
+        </div>
+
+        <div id="filling" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            8. Are Glass Beads or Knitted Blankets Better?
+          </h2>
+
+          <p>
+            Glass beads are better value and give more even pressure. Knitted ones are cooler, quieter and nicer to look at.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Glass beads</h3>
+
+          <p>
+            They are small and heavy, so the blanket can be thin. Look for small pockets, about 2 inches across. In big pockets the beads gather at the bottom, and you get a cold, flat patch and a lumpy one.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Plastic pellets</h3>
+
+          <p>
+            They are lighter for their size, so the blanket is thicker and warmer. They can also rustle. None of our picks list them.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Knitted yarn</h3>
+
+          <p>
+            There is nothing inside to leak. Air goes through the gaps, and that is the real cooling. But so do toes, and a snagged loop is hard to mend.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">The cover</h3>
+
+          <p>
+            Rayon, viscose and cotton are the coolest. Minky is in the middle. Fleece and sherpa are the warmest. Your sheets count as well, and our <a href="/best-bed-sheets/">best bed sheets</a> guide covers the crisp ones.
+          </p>
+        </div>
+
+        <div id="hot" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            9. Are Weighted Blankets Too Hot to Sleep Under?
+          </h2>
+
+          <p>
+            Some are, and it is the most common reason for sending one back. A weighted blanket lies close to your body, so there is less air around you than under a fluffy duvet.
+          </p>
+
+          <div class="overflow-hidden border border-gray-200 rounded-2xl my-8">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Outside</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">How warm</th>
+                    <th class="px-4 py-4 font-bold text-gray-600 text-sm">Good for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Open cotton knit</td>
+                    <td class="px-4 py-4 text-gray-700">Coolest</td>
+                    <td class="px-4 py-4 text-gray-700">Hot sleepers, warm rooms</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Rayon or bamboo viscose</td>
+                    <td class="px-4 py-4 text-gray-700">Cool and smooth</td>
+                    <td class="px-4 py-4 text-gray-700">Hot sleepers, all year</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Cotton weave</td>
+                    <td class="px-4 py-4 text-gray-700">Medium</td>
+                    <td class="px-4 py-4 text-gray-700">Most people</td>
+                  </tr>
+                  <tr class="bg-gray-50 border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Minky</td>
+                    <td class="px-4 py-4 text-gray-700">Medium to warm</td>
+                    <td class="px-4 py-4 text-gray-700">Spring and fall</td>
+                  </tr>
+                  <tr class="bg-white border-b border-gray-100">
+                    <td class="px-4 py-4 font-black text-gray-900">Fleece or sherpa</td>
+                    <td class="px-4 py-4 text-gray-700">Warmest</td>
+                    <td class="px-4 py-4 text-gray-700">Cold rooms, couches</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>
+            Use it in place of your duvet and not on top of it. Put a thin cotton sheet between you and the blanket, and set the room a few degrees cooler than you are used to. A fan helps with a knitted one, since the air can pass through it.
+          </p>
+
+          <p>
+            If you are still hot after that, look under you. Thick memory foam holds on to heat, and a heavy cover makes it worse. Our <a href="/best-cooling-mattress/">best cooling mattress</a> guide explains which beds let it out. Sweating that soaks the sheets in a cool room is worth mentioning to a doctor.
+          </p>
+        </div>
+
+        <div id="alternatives" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            10. What Can You Use Instead of a Weighted Blanket?
+          </h2>
+
+          <p>
+            Try something cheaper first if you only want to see whether you like the feeling.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Two normal blankets</h3>
+
+          <p>
+            Fold a pair of heavy cotton or wool blankets over your legs. You will not get to 15 pounds, but you will learn whether weight calms you or annoys you.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">A body pillow</h3>
+
+          <p>
+            It gives you something to press against, and you can push it away in a second. It is a better choice for people who feel trapped under covers.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Tucked sheets</h3>
+
+          <p>
+            A flat sheet tucked in firmly on three sides gives light, even pressure and adds almost no heat.
+          </p>
+
+          <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-4">A smaller weighted piece</h3>
+
+          <p>
+            Some brands sell lap pads and throws of 5 to 10 pounds. They are made for the couch, and they are easy to lift, wash and store. For many people that is enough.
+          </p>
+        </div>
+
+        <div id="buying" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            11. What Should You Check Before You Buy?
+          </h2>
+
+          <p>
+            Check the weight and the size together, because both change on the same page. A 15-pound blanket in a bigger size is a different product from the small one, and it will feel lighter.
+          </p>
+
+          <p>
+            Look for the size of the pockets, and choose 2 inches if you can. See if there are loops for a cover, and if the cover is included. Read the care label in the photos, as some say machine wash and some ask for a commercial washer. Then look at the returns. These are heavy parcels, and the cost of sending one back can be a surprise. Ask who pays for that before you place the order.
+          </p>
+
+          <p>
+            When it arrives, hold it up by one edge over a clean floor and shake it gently. If beads fall out, or you hear them running from one end to the other, send it back. Run your hand along each seam as well. Faults like these usually show up on the first day, and it is much easier to return a blanket that has not been slept under.
+          </p>
+        </div>
+
+        <div id="care" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            12. How Do You Wash a Weighted Blanket?
+          </h2>
+
+          <p>
+            Wash the cover every week or two and the blanket itself only a few times a year. Check the weight limit on your washing machine first, because water adds a lot to it.
+          </p>
+
+          <p>
+            For blankets of 15 pounds and more, a large machine at a laundromat is safer than the one at home. Use cool or warm water, a mild soap and a gentle cycle, and skip bleach and fabric softener. Look for loose seams before it goes in, since one open pocket will fill the drum with beads. Dry it on low, and stop to shake it out a couple of times. A damp blanket left folded will smell, and can grow mold. If you hang it, lay it over two or three lines or a strong rail so the weight does not stretch one spot. Store it flat on a low shelf, where it cannot fall on anyone.
+          </p>
+        </div>
+
+        <div id="start" class="scroll-mt-24">
+          <h2 class="text-3xl font-black text-gray-900 mt-16 mb-6">
+            13. How Do You Get Used to a Weighted Blanket?
+          </h2>
+
+          <p>
+            Start on the couch, not in bed. Use it over your legs for half an hour in the evening, and then bring it up to your chest.
+          </p>
+
+          <p>
+            When you take it to bed, lay it only on your lower half for the first two nights. Move it up when that feels normal. One maker here says it may take 3 to 5 days, and a week is a fair trial. Turn the heating down a little, and take away your normal duvet. If you wake up hot, sore or anxious, stop. Some people simply do not like the feeling, and that is a good reason to check the return rules before you order. If what you miss is something to hold, a <a href="/best-body-pillow/">best body pillow</a> pick may suit you better.
+          </p>
+        </div>
+
+        <!-- Common Mistakes -->
+        <div id="mistakes" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            14. Common Mistakes to Avoid
+          </h2>
+
+          <div class="space-y-6 my-8">
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Buying a size to match the bed</h3>
+              <p class="text-gray-700 text-sm m-0">
+                It will slide to the floor. Match it to your body.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Going heavier to get more effect</h3>
+              <p class="text-gray-700 text-sm m-0">
+                A smaller blanket feels firmer than a heavier, wider one.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Sharing one blanket</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Two people need two weights. Buy two singles.
+              </p>
+            </div>
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-red-900 mt-0 mb-2">Using one on a baby</h3>
+              <p class="text-gray-700 text-sm m-0">
+                Never. Pediatricians warn against any weighted item for babies.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <PlanTheJob />
+
+        <!-- FAQ -->
+        <div id="faq" class="scroll-mt-24 mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">
+            15. Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-6">
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What are the best weighted blankets?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                We suggest the YnM 15-pound in 48 by 72 inches for most people, the YnM Cooling in rayon for hot sleepers, the Bearaby for people who want a knitted one and the Wemore Sherpa for cold sleepers.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">How heavy should a weighted blanket be?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                About 10 percent of your body weight, with a range of 8 to 12 percent. Go to the lighter side for your first one.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Do weighted blankets help with sleep?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                They may help adults with insomnia. A 2020 trial of 120 patients found a large improvement, but other studies were small and had mixed results. They are not a cure.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">What is the best weighted blanket for hot sleepers?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                The YnM Cooling, which is covered in rayon made from bamboo and has little filling. An open knit, such as the Bearaby, also lets heat out.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Are weighted blankets safe for children?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Never use one on or near a baby. For an older child, ask your doctor first, and only use one that the child can take off without help.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Can you wash a weighted blanket?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                Most can go in a washing machine on a gentle cycle, but check the limit of your machine. A 15-pound blanket gets much heavier when wet. A removable cover saves most of the work.
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Should a weighted blanket hang over the bed?</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                No. It should lie on top of you and stop before the edge. If it hangs over, its own weight pulls it off.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Related Guides -->
+        <div class="mt-16">
+          <h2 class="text-3xl font-black text-gray-900 mb-6">Related Bedding and Sleep Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a href="/best-heated-mattress-pad/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#FF4500] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Heated Mattress Pad</h3>
+              <p class="text-gray-500 text-sm mt-2">Warm the bed and not the room.</p>
+            </a>
+            <a href="/best-bed-sheets/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#1E90FF] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Bed Sheets</h3>
+              <p class="text-gray-500 text-sm mt-2">Crisp, soft and cool sets.</p>
+            </a>
+            <a href="/best-body-pillow/" class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow no-underline group">
+              <p class="text-[#16A34A] font-black text-xs uppercase tracking-widest mb-2">Buyer's Guide</p>
+              <h3 class="text-gray-900 font-bold text-lg group-hover:text-[#1E90FF] transition-colors">Best Body Pillow</h3>
+              <p class="text-gray-500 text-sm mt-2">Something to hold at night.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="mt-16 bg-gray-900 text-white rounded-2xl p-8">
+          <h2 class="text-2xl font-black text-white mb-4">The Bottom Line</h2>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            The best weighted blanket for most people is the YnM 15-pound in 48 by 72 inches. Choose the YnM Cooling if you run hot, the Bearaby if you dislike beads and the Aricove if you weigh less than about 125 pounds.
+          </p>
+          <p class="text-gray-300 leading-relaxed mb-4">
+            Start light, make sure you can throw it off, and give it a week. If the bed itself is what keeps you awake, start with our <a href="/top-rated-mattresses/" class="text-[#38BDF8]">top rated mattresses</a>.
+          </p>
+        </div>
+
+        <EverythingElse />
+
+        <MoreInCategory category="Bedding" links={moreInCategory} />
+
+        <AuthorBio />
+      </div>
+    </div>
+  </article>
+</Layout>
